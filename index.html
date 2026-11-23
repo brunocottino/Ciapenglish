@@ -9419,6 +9419,157 @@ TH.france=Object.assign(TH.france,{farH:0,farBlend:1,farInset:.2,water:-.5,deep:
   const gk=TH.greece.keep;TH.greece.keep=(x,z)=>gk(x,z)||GR_EDGE(x,z)>.15}
  /* Brasile: niente pozzanghere nell'entroterra (restano il mare e la laguna) */const bh=TH.brazil.terrain.h;TH.brazil.terrain.h=(x,z)=>{const h=bh(x,z);return x<SHORE(z)-12&&BR_EDGE(x,z)<.02?Math.max(h,.3):h};
 })();
+/* ================= GRECIA 4.0 — un viaggio dal porto all'Acropoli =================
+   Ogni tappa è un luogo diverso: 1 il porto del Pireo · 2 l'uliveto col frantoio · 3 la bottega del vasaio · 4 lo stadio di Olimpia ·
+   5 il giardino della geometria di Pitagora · 6 l'agorà dei filosofi · 7 il teatro (come Epidauro: si passa tra l'orchestra e la scena) ·
+   8 il cavallo di Troia · 9 ai piedi della grande rampa · 10 in cima all'Acropoli, oltre i Propilei, davanti al Partenone.
+   Sullo sfondo il monte Olimpo con il tempio di Zeus e i lampi; delfini nel mare, triremi, pubblico che applaude, attori con le maschere. */
+const GR_N=[[22,44],[2,40],[-20,32],[-28,12],[-12,0],[10,6],[8,-16],[-30,-30],[-42,-52],[-2,-62]];
+TH.greece.nodes=()=>GR_N.map(p=>p.slice());
+WORLD_NODES.greece=GR_N.map(([x,z],i)=>[Math.round(180+x*3.4),852-i*72]);
+/* il teatro: l'asse va dall'orchestra verso la cavea (a sud-est, verso la collina dell'Acropoli) */
+const GRT=(()=>{const a=GR_N[5],c=GR_N[7],t=[c[0]-a[0],c[1]-a[1]],L=Math.hypot(...t);const d=[t[0]/L,t[1]/L],A=[-d[1],d[0]].map(v=>v);const Ax=A[0]>0?A:[-A[0],-A[1]];
+ const O=[GR_N[6][0]+Ax[0]*6.8,GR_N[6][1]+Ax[1]*6.8];return {O,A:Ax,D:d,th:Math.atan2(Ax[1],Ax[0]),span:1.62,rows:11}})();
+const grRowR=k=>6.2+k*.9+(k>=6?.9:0),grRowY=k=>.35+k*.42+(k>=6?.2:0);
+{const g3=TH.greece.terrain.h;let RAMP=null,TY=null;
+ TH.greece.terrain.h=(x,z)=>{let h=g3(x,z);if(!C||C.wi!==21)return h;
+  /* la collina sotto le gradinate del teatro */{if(TY==null||TY.c!==C)TY={c:C,y:g3(GRT.O[0],GRT.O[1])};const dx=x-GRT.O[0],dz=z-GRT.O[1],r=Math.hypot(dx,dz);
+   if(r<6)h=h+(TY.y-h)*(1-ss(4.8,6,r));else if(r<26){let da=Math.atan2(dz,dx)-GRT.th;da=Math.atan2(Math.sin(da),Math.cos(da));const ang=1-ss(GRT.span,GRT.span+.35,Math.abs(da));
+    if(ang>0){const Rout=grRowR(GRT.rows-1)+.9;let k=0;for(let i=0;i<GRT.rows;i++)if(r>=grRowR(i))k=i;const top=TY.y+grRowY(Math.min(k,GRT.rows-1))-.12;const tgt=r<=Rout?top:TY.y+grRowY(GRT.rows-1)*(1-ss(Rout,Rout+7,r));if(tgt>h)h=h+(tgt-h)*ang}}}
+  /* la grande rampa che sale all'Acropoli segue il sentiero tra la tappa 9 e la 10 */
+  const P=C.pts;if(P&&P.length>180){if(!RAMP||RAMP.P!==P){let jE=180;for(let j=160;j<=180;j++)if(grAcD(P[j][0],P[j][1])<15.2){jE=j;break}RAMP={P,jE,h0:g3(P[160][0],P[160][1]),top:g3(P[jE][0],P[jE][1])}}
+   let best=1e9,bj=0;for(let j=152;j<=180;j++){const d=(P[j][0]-x)**2+(P[j][1]-z)**2;if(d<best){best=d;bj=j}}const d=Math.sqrt(best);
+   if(d<6.5&&bj>=158){const t=Math.max(0,Math.min(1,(bj-160)/Math.max(1,RAMP.jE-160)));const hr=RAMP.h0+(RAMP.top-RAMP.h0)*t;if(hr>h)h=h+(hr-h)*(1-ss(3.2,6,d))}}
+  return h}}
+{const c3=TH.greece.terrain.col;TH.greece.terrain.col=(x,z,h,sl)=>{if(C&&C.wi===21&&C.pts&&C.pts.length>180&&h>1.5){const P=C.pts;let best=1e9,bj=0;for(let j=156;j<=180;j++){const d=(P[j][0]-x)**2+(P[j][1]-z)**2;if(d<best){best=d;bj=j}}
+   const d=Math.sqrt(best);if(d<4.2&&bj>=158)return d>3.3?"#c8b894":Math.floor(h*2.4)%2?"#e8dcc0":"#d8ccae"}return c3(x,z,h,sl)}}
+let GR_PROP=null;
+/* la telecamera non entra mai nei Propilei, nel Partenone o nell'Eretteo: si avvicina a Lea */
+TH.greece.camIn=(x,y,z)=>{if(!C||C.wi!==21)return false;if(GR_PROP){const [px,pz,py]=GR_PROP;if(Math.abs(x-px)<4.2&&Math.abs(z-pz)<10.5&&y>py-1&&y<py+10.5)return true}
+ if(Math.abs(x-8)<14.5&&Math.abs(z+50.5)<7.5&&y<C.H(8,-50.5)+10)return true;if(Math.abs(x+13)<6.5&&Math.abs(z+67)<4&&y<C.H(-13,-67)+8)return true;return false};
+const grEM=(geo,e)=>C.items.push({m:R.mesh(geo),M:M4.id(),emis:e??1,noShadow:1});
+const grSide=(i,dist,sgn)=>{const P=C.pts,j=Math.min(P.length-1,i*20),a=P[Math.min(P.length-1,j+1)],b=P[Math.max(0,j-1)];const dx=a[0]-b[0],dz=a[1]-b[1],L=Math.hypot(dx,dz)||1;return [P[j][0]-dz/L*dist*sgn,P[j][1]+dx/L*dist*sgn,Math.atan2(dx,dz)]};
+/* ---------- 1. il porto ---------- */
+function grHarbor(){const [x0,z0]=GR_N[0];const g=GG(),gn=GN();
+ /* molo di legno che entra nel mare */const px=x0+7,pz=z0+1;for(let i=0;i<9;i++){const x=px+i*1.6;g.add(PR.box(1.5,.18,3.2,true),T([x,.35,pz]),i%2?"#a8743e":"#b8844e");for(const s of [-1,1])gn.add(PR.cyl(.14,.14,2.4,6),T([x,-1.8,pz+s*1.45]),"#6a4a2a")}
+ for(let i=0;i<5;i++)g.add(PR.cyl(.16,.16,.8,6),T([px+1+i*3,.5,pz+1.55]),"#6a4a2a");
+ /* la trireme ormeggiata con la vela rossa ammainata e gli occhi dipinti */const tr=trireme();tr.p=[px+8,-.55,pz-4.2];tr.r=[0,TAU/4,0];C.dyn.push(tr);C.upd.push(t=>{tr.p[1]=-.55+Math.sin(t*1.2)*.08;tr.r[2]=Math.sin(t*.9)*.03});
+ /* anfore e casse */for(let i=0;i<10;i++){const x=x0+3+(i%5)*.75,z=z0-2.6+Math.floor(i/5)*.75,y=Y(x,z);g.add(PR.sphere(.32,10,8),T([x,y+.45,z],0,[.8,1.3,.8]),i%3?"#c8703a":"#b85a2a");g.add(PR.cyl(.1,.14,.35,8),T([x,y+.85,z]),"#c8703a");g.add(PR.cyl(0,.14,.25,8),T([x,y+.05,z],[Math.PI,0,0]),"#b85a2a")}
+ for(let i=0;i<3;i++){const x=x0+6.5+i*1.1,z=z0-3,y=Y(x,z);g.add(PR.box(1,1,1,true),T([x,y,z],[0,i*.3,0]),"#a8743e")}
+ /* i pescatori con la rete */{const f=npc({skin:"#c08a60",hair:"#2a1a12",top:"#2a5ab8",legs:"#5a4a3a",beard:true,hat:"straw"});npcAt(f,x0+5,z0+3,Math.PI*.5,"sell",1);
+  const f2=npc({skin:"#d8a07a",hair:"#5a3a22",top:"#f4f0e6",legs:"#3a4a6a",dress:false});npcAt(f2,px+12,pz,-Math.PI/2,"wave",2);gn.add(PR.box(2.2,.04,1.6,true),T([x0+5.5,Y(x0+5.5,z0+4.6)+.05,z0+4.6],[0,.4,0]),"#4a8a5a")}
+ /* il faro sul molo frangiflutti */grLighthouse(px+16,pz+6);
+ /* delfini che saltano */for(let i=0;i<3;i++){const d=new N3(null);d.add(new N3(lp([[-.9,0,.18,.16],[-.4,.05,.32,.28],[.3,.02,.3,.26],[.8,-.05,.14,.13],[1.05,-.08,.05,.05]],"#6a8ab8",null,{sides:12}),OL),
+   new N3(part(PR.prism(.5,.45,.08),"#5a7aa8",T([0,.25,0])),OL),new N3(part(PR.box(.08,.5,.7,true),"#5a7aa8",T([-.95,-.25,0],[0,0,.3])),OL),new N3(bx([.62,.06,.18],.045,"#1a1020",1,6),{}),new N3(bx([.62,.06,-.18],.045,"#1a1020",1,6),{}),new N3(bx([.5,-.12,0],.2,"#e8eef8",[2,.5,1],8),{toon:1}));
+  d.kids.forEach(k=>{if(k.mesh&&k.mesh.src){}});C.dyn.push(d);const cx=44+i*4,cz=20-i*14,ph=i*2.1;
+  C.upd.push(t=>{const T2=(t*.5+ph)%4;if(T2>1.2){d.hide=true;return}d.hide=false;const u=T2/1.2,x=cx+(u-.5)*7,y=-1.6+Math.sin(u*Math.PI)*3.2;d.p=[x,y,cz];d.r=[0,0,-Math.cos(u*Math.PI)*1.1]})}
+ flock(6,x0+10,z0,14,10,"#ffffff");occ(x0+5,z0,6)}
+/* ---------- 2. l'uliveto e il frantoio ---------- */
+function grOlives(){const [x0,z0]=GR_N[1];
+ for(let i=-3;i<=3;i++)for(let j=-2;j<=2;j++){const x=x0+i*4.2+(j%2)*2,z=z0+8+j*4;if(free(x,z,2.8))tree(x,z,rr(1.05,1.35),"olive")}
+ /* il frantoio: la macina di pietra gira, l'asino la tira */const s=grSide(1,7,-1);if(free(s[0],s[1],3.4)){const [x,z]=s,y=Y(x,z),g=GG();g.add(PR.cyl(2.2,2.4,.9,24),T([x,y,z]),"#c8bca0");g.add(PR.cyl(1.9,1.9,.1,24),T([x,y+.9,z]),"#8a8a3a");g.add(PR.cyl(.18,.18,2.2,8),T([x,y+.9,z]),"#6a4a2a");
+  const mill=new N3(null,{p:[x,y+.9,z]});mill.add(new N3(part(PR.cyl(.9,.9,.45,20),"#d8ccb0",T([1,.9,0],[TAU/4,0,0])),OL),new N3(part(PR.cyl(.07,.07,3.8,6),"#6a4a2a",T([0,.9,0],[0,0,TAU/4])),{toon:1}));C.dyn.push(mill);
+  const dk=ANIM.donkey();C.dyn.push(dk);C.upd.push((t,dt)=>{const a=t*.35;mill.r=[0,-a,0];const R2=3.6;dk.p=[x+Math.cos(a)*R2,Y(x+Math.cos(a)*R2,z-Math.sin(a)*R2),z-Math.sin(a)*R2];dk.r=[0,-a-Math.PI/2+Math.PI,0];dk.gait&&dk.gait(t,1,dt||.03)});
+  for(let i=0;i<4;i++){const ax=x+3.2+i*.7,az=z+2.6;GG().add(PR.sphere(.3,10,8),T([ax,Y(ax,az)+.4,az],0,[.8,1.3,.8]),"#c8703a")}occ(x,z,4.6)}
+ for(let i=0;i<2;i++){const f=npc({skin:NPC_SKIN[i+2],hair:NPC_HAIR[i],dress:i===1,long:i===1,top:i?"#e8e0d0":"#8a6a4a",hat:"straw"});const p=grSide(1,4+i*2.5,1);if(free(p[0],p[1],1.5)){npcAt(f,p[0],p[1],p[2]+Math.PI/2,"sell",i);GG().add(PR.cyl(.32,.25,.35,10),T([p[0]+.6,Y(p[0]+.6,p[1])+.05,p[1]]),"#a8743e")}}}
+/* ---------- 3. la bottega del vasaio ---------- */
+function grPotter(){const s=grSide(2,6.5,1);if(!free(s[0],s[1],3))return;const [x,z]=s,y=Y(x,z),g=GG(),rot=s[2];const m=T([x,y,z],[0,rot,0]),P=(p,r,sc)=>M4.mul(m,T(p,r,sc));
+ g.add(PR.box(6,.2,4,true),P([0,0,0]),"#d8ccae");for(const a of [-2.7,2.7])for(const b of [-1.7,1.7])g.add(PR.cyl(.14,.16,2.6,8),P([a,.2,b]),"#a8743e");g.add(PR.box(6.4,.2,4.4,true),P([0,2.8,0]),"#c8643a");
+ /* il forno a cupola */g.add(PR.sphere(1.3,14,10).filter(t=>t.some(q=>q[1]>-.05)),P([-4.6,0,0]),"#b8603a");GN().add(PR.box(.7,.7,.06,true),P([-4.6,.2,1.25]),"#2a1410");grEM(new Geo().add(PR.box(.5,.5,.05,true),P([-4.6,.28,1.29]),"#ff9a3a"),1.4);
+ C.sprites.push({t:tx("glow"),c:M4.pt(m,[-4.6,.6,1.6]),w:1.6,h:1.6,a:.6,tint:[1,.6,.25]});
+ /* i vasi a figure nere sulle mensole */const VC=t=>{const c=cen(t);return Math.abs(c[1]-(t.y0||0))<.0?"#2a2a2a":"#d8703a"};
+ for(let i=0;i<7;i++){const q=[-2.4+i*.8,0,-1.6];const vy=q[1]+.2;g.add(PR.sphere(.3,12,8),P([q[0],vy+.4,q[2]],0,[.8,1.25,.8]),i%2?"#d8703a":"#2a2a2a");GN().add(PR.cyl(.255,.255,.12,12),P([q[0],vy+.42,q[2]]),i%2?"#2a2a2a":"#d8703a");g.add(PR.cyl(.1,.15,.3,8),P([q[0],vy+.8,q[2]]),i%2?"#d8703a":"#2a2a2a")}
+ /* il vasaio al tornio */const wh=new N3(part(PR.cyl(.5,.5,.12,16),"#8a5a2c",null),{toon:1,out:.03});const wp=M4.pt(m,[.6,.75,.6]);wh.p=wp;C.dyn.push(wh);GG().add(PR.cyl(.1,.1,.55,8),P([.6,.2,.6]),"#6a4a2a");
+ const pot=new N3(part(PR.sphere(.22,10,8),"#c8764a",T([0,.2,0],0,[1,1.3,1])),{toon:1,out:.03});pot.p=[wp[0],wp[1]+.06,wp[2]];C.dyn.push(pot);C.upd.push(t=>{wh.r=[0,t*6,0];pot.r=[0,t*6,0]});
+ const pt=npc({skin:"#c08a60",hair:"#2a1a12",top:"#e8e0d0",beard:true,apron:"#8a6a4a"});const pp=M4.pt(m,[.6,.2,1.5]);npcAt(pt,pp[0],pp[2],rot+Math.PI,"play",0);occ(x,z,5.5)}
+/* ---------- 5. il giardino della geometria di Pitagora ---------- */
+function grGeometry(){const s=grSide(4,8,1);const ok=free(s[0],s[1],4.2);const [x,z]=ok?s:grSide(4,8,-1);const y=Y(x,z),g=GG(),gn=GN(),rot=s[2];const m=T([x,y,z],[0,rot,0]),P=(p,r,sc)=>M4.mul(m,T(p,r,sc));
+ g.add(PR.cyl(6.2,6.4,.25,32),P([0,0,0]),"#e8dcc0");
+ /* il triangolo 3-4-5 con i quadrati sui lati: 9 + 16 = 25 */const U=.42,tri=[[0,0],[4*U,0],[0,3*U]];
+ const sq=(a,b,col)=>{const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),n=Math.round(L/U),nx=dz/L,nz=-dx/L;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const cx=a[0]+dx*(i+.5)/n+nx*U*(j+.5),cz=a[1]+dz*(i+.5)/n+nz*U*(j+.5);gn.add(PR.box(U*.9,.06,U*.9,true),P([cx-1.2,.25,cz-.4],[0,-Math.atan2(dz,dx),0]),(i+j)%2?col[0]:col[1])}};
+ sq(tri[1],tri[0],["#2a7de1","#5aa0f0"]);sq(tri[0],tri[2],["#e5484d","#f07a7e"]);sq(tri[2],tri[1],["#2fb857","#6ad888"]);
+ gn.add([[ [tri[0][0]-1.2,.33,tri[0][1]-.4],[tri[1][0]-1.2,.33,tri[1][1]-.4],[tri[2][0]-1.2,.33,tri[2][1]-.4] ]],m,"#ffc933",{fix:false,up:true});
+ /* i solidi giganti sui piedistalli: cubo, sfera, cilindro, cono, piramide, prisma */
+ const SOL=[[a=>g.add(PR.box(1.2,1.2,1.2,true),a,"#2a7de1")],[a=>g.add(PR.sphere(.7,16,12),M4.mul(a,T([0,.7,0])),"#e5484d",{smooth:true})],[a=>g.add(PR.cyl(.55,.55,1.3,18),a,"#2fb857",{smooth:true})],[a=>g.add(PR.cyl(0,.7,1.4,18),a,"#ffc933")],[a=>g.add(PR.pyr(1.3,1.2,1.3),a,"#ff8a3a")],[a=>g.add(PR.prism(1.3,1.1,1.2),a,"#8a5cf6")]];
+ SOL.forEach(([f],i)=>{const an=-1.2+i*.48,r=4.9,q=[Math.sin(an)*r,0,-Math.cos(an)*r];g.add(PR.box(1.1,.9,1.1,true),P([q[0],.25,q[2]]),"#f2ead8");f(P([q[0],1.15,q[2]],[0,an,0]))});
+ /* la meridiana */g.add(PR.cyl(.9,.9,.12,20),P([3,.25,2.4]),"#f2ead8");g.add(PR.prism(.05,.8,.7),P([3,.37,2.4]),"#c8a040");
+ /* Pitagora spiega ai bambini */const py=npc({skin:"#d8a07a",hair:"#e8e4dc",dress:true,top:"#f4f0e6",top2:"#ffffff",beard:true});const pq=M4.pt(m,[-2.4,0,1.8]);npcAt(py,pq[0],pq[2],rot+Math.PI*.8,"wave",0);
+ for(let i=0;i<3;i++){const k=townsfolk(4+i*3);k.s=[.62,.62,.62];const kq=M4.pt(m,[-.6+i*.9,0,3.4]);npcAt(k,kq[0],kq[2],rot+Math.PI,i===1?"hands":"idle",i)}
+ occ(x,z,6.8)}
+/* ---------- 6. l'agorà ---------- */
+function grAgora(){const s=grSide(5,11,-1);const [x,z]=free(s[0],s[1],6)?s:grSide(5,11,1);const g=GN();
+ g.add(PR.cyl(9,9,.12,28),T([x,Y(x,z)-.02,z]),"#e4d8bc");stoa(x+Math.cos(s[2])*8,z-Math.sin(s[2])*8,s[2]+TAU/4,14);
+ /* bancarelle con i tendoni a strisce */for(let i=0;i<3;i++){const a=i/3*TAU+.6,bx2=x+Math.cos(a)*5,bz=z+Math.sin(a)*5,by=Y(bx2,bz);if(!free(bx2,bz,2.2))continue;const gg=GG();gg.add(PR.box(1.8,.9,1,true),T([bx2,by,bz],[0,-a,0]),"#a8743e");for(const c of [-.8,.8])gg.add(PR.cyl(.05,.05,2.1,6),T([bx2+Math.cos(-a)*c,by,bz-Math.sin(-a)*c]),"#6a4a2a");
+  gg.add(PR.box(2.2,.08,1.5,true),T([bx2,by+2.1,bz],[0,-a,.12]),["#c4283a","#2a5ab8","#ffc933"][i]);for(let k=0;k<4;k++)gg.add(PR.sphere(.18,8,6),T([bx2-.6+k*.4,by+1,bz],0,[1,.8,1]),["#5a8a3a","#ffd040","#d8703a","#8a3a6a"][(k+i)%4]);
+  const v=townsfolk(i*2+1);npcAt(v,bx2-Math.sin(a)*1.1,bz+Math.cos(a)*1.1,-a+Math.PI/2,"sell",i)}
+ /* Socrate discute con gli allievi */for(let i=0;i<4;i++){const n=npc({skin:NPC_SKIN[i%6],hair:i?NPC_HAIR[i]:"#d8d0c8",dress:true,top:i?["#c4283a","#2a5ab8","#f4e0a8"][i-1]:"#f4f0e6",top2:"#ffffff",beard:i===0||i===2});const a=i/4*TAU;npcAt(n,x-2+Math.cos(a)*1.5,z+2+Math.sin(a)*1.5,-a-TAU/4,i===0?"wave":"idle",i)}
+ hephaisteion(...(()=>{for(const c of [[x-10,z-12],[x+12,z-10],[x-14,z+4]])if(free(c[0],c[1],7.5))return c;return [x-10,z-12]})());
+ {const o=[[x+6,z+5],[x-6,z-5],[x+3,z-7]].find(([a,b])=>free(a,b,1.6));if(o)owlStatue(o[0],o[1])}occ(x,z,9.5)}
+/* ---------- 7. il teatro (come Epidauro) ---------- */
+function grTheatre(){const {O,A,th,span,rows}=GRT,yO=Y(O[0],O[1]);const g=GG(),gn=GN(),ST="#ece2c8",ST2="#ddd0b2",STEP="#f8f2e2";
+ const pt=(r,a,y)=>[O[0]+Math.cos(th+a)*r,y,O[1]+Math.sin(th+a)*r];const N=34;
+ for(let k=0;k<rows;k++){const r0=grRowR(k),r1=r0+.9,y1=yO+grRowY(k),y0=k?yO+grRowY(k-1):yO;const tris=[];
+  /* ogni triangolo rivolto dalla parte giusta: sopra i sedili in su, il gradino verso l'orchestra, i fianchi verso l'esterno */
+  const ori=(t,d)=>{const n=V3.cross(V3.sub(t[1],t[0]),V3.sub(t[2],t[0]));return V3.dot(n,d)>=0?t:[t[0],t[2],t[1]]};
+  for(let i=0;i<N;i++){const a0=-span+i/N*2*span,a1=-span+(i+1)/N*2*span;const A0=pt(r0,a0,y1),A1=pt(r0,a1,y1),B0=pt(r1,a0,y1),B1=pt(r1,a1,y1),F0=pt(r0,a0,y0),F1=pt(r0,a1,y0);
+   const am=(a0+a1)/2,inw=[-Math.cos(th+am),0,-Math.sin(th+am)];tris.push(ori([A0,B1,A1],[0,1,0]),ori([A0,B0,B1],[0,1,0]),ori([F0,A1,F1],inw),ori([F0,A0,A1],inw))}
+  for(const s of [-1,1]){const a=s*span,q=[pt(r0,a,yO-.2),pt(r1,a,yO-.2),pt(r1,a,y1),pt(r0,a,y1)],out=[-Math.sin(th+a)*s,0,Math.cos(th+a)*s];tris.push(ori([q[0],q[1],q[2]],out),ori([q[0],q[2],q[3]],out))}
+  gn.add(tris,null,k===6?STEP:k%2?ST:ST2,{fix:false,up:false});
+  /* le scalette radiali */if(k!==6)for(let si=0;si<7;si++){const a=-span+(si+.5)/7*2*span;const q=pt(r0+.45,a,y1);g.add(PR.box(.7,.21,.45,true),T([q[0],q[1],q[2]],[0,-(th+a),0]),STEP)}}
+ /* il muro di fondo in alto */{const r=grRowR(rows-1)+.9,y=yO+grRowY(rows-1);for(let i=0;i<N;i++){const a0=-span+i/N*2*span,a1=a0+2*span/N,p0=pt(r,a0,y),p1=pt(r,a1,y);g.add(PR.box(Math.hypot(p1[0]-p0[0],p1[2]-p0[2])+.05,.7,.3,true),T([(p0[0]+p1[0])/2,y,(p0[2]+p1[2])/2],[0,-Math.atan2(p1[2]-p0[2],p1[0]-p0[0]),0]),ST2)}}
+ /* l'orchestra rotonda con l'altare di Dioniso */gn.add(PR.cyl(5.5,5.5,.14,36),T([O[0],yO-.02,O[1]]),"#e8d4a8");gn.add(PR.torus(5.5,.16,40,4),T([O[0],yO+.1,O[1]]),"#c8b48e");g.add(PR.cyl(.55,.65,.8,14),T([O[0],yO,O[1]]),"#f4ecd8");g.add(PR.cyl(.7,.7,.12,14),T([O[0],yO+.8,O[1]]),"#e4d8bc");
+ for(let i=0;i<6;i++){const a=i/6*TAU;GN().add(PR.sphere(.12,6,4),T([O[0]+Math.cos(a)*.5,yO+.95,O[1]+Math.sin(a)*.5]),["#ff7ab0","#ffd040","#ffffff"][i%3])}
+ /* la scena: edificio con le colonne del proscenio, i pannelli dipinti e tre porte (dall'altra parte del sentiero) */
+ {let sk=null;for(let dd=5;dd<=10;dd+=.5){const c=[GR_N[6][0]-A[0]*dd,GR_N[6][1]-A[1]*dd];const ends=[-3.4,0,3.4].map(u=>[c[0]+(-A[1])*u,c[1]+A[0]*u]);if(ends.every(([a,b])=>nearPath(a,b)[0]>3.4)){sk=c;break}}
+  if(sk){const ry=-Math.atan2(A[0],-A[1]),y=Y(sk[0],sk[1])-.1,m=T([sk[0],y,sk[1]],[0,ry,0]),P=(p,r,s)=>M4.mul(m,T(p,r,s));
+   g.add(PR.box(7.4,4.2,2.4,true),P([0,0,0]),"#f2e8d4");g.add(PR.box(7.8,.4,2.8,true),P([0,4.2,0]),"#c8643a");for(let i=0;i<6;i++)g.add(PR.cyl(.16,.2,2.6,10),P([-3.1+i*1.24,0,1.5]),"#f8f2e2");g.add(PR.box(7.8,.3,1,true),P([0,2.6,1.5]),"#e4d8bc");
+   for(const u of [-2.4,0,2.4])GN().add(PR.box(1,1.9,.06,true),P([u,0,1.22]),"#3a2414");for(const u of [-1.2,1.2])GN().add(PR.box(.9,1.1,.06,true),P([u,2.95,1.22]),u<0?"#2a5ab8":"#c4283a");occ(sk[0],sk[1],4)}}
+ /* il pubblico seduto che applaude */
+ for(let i=0;i<22;i++){const k=2+Math.floor(rnd()*(rows-3)),a=rr(-span+.25,span-.25);const q=pt(grRowR(k)+.45,a,yO+grRowY(k));const n=townsfolk(i*3+1);n.s=[.85,.85,.85];
+  n.p=[q[0],q[1]-.5,q[2]];n.r=[0,Math.atan2(O[0]-q[0],O[1]-q[2]),0];const ph=rnd()*9;C.upd.push(t=>{n.body.p=[0,0,0];n.legs.forEach(l=>l.r=[-1.45,0,0]);const clap=((t*.13+ph)%3)<.9;const w=clap?Math.abs(Math.sin(t*14+ph))*.35:0;
+   n.arms[0].r=clap?[-1.25,0,-.32+w]:[-.6,0,-.1];n.arms[1].r=clap?[-1.25,0,.32-w]:[-.6,0,.1];n.head.r=[0,Math.sin(t*.5+ph)*.3,0]})}
+ /* gli attori con le maschere e il coro */const MS=[["#ffffff","#c4283a"],["#ffd040","#2a2a2a"],["#ffffff","#2a5ab8"]];
+ for(let i=0;i<3;i++){const n=npc({skin:"#f2c8a0",hair:NPC_HAIR[i+1],dress:true,top:["#c4283a","#ffc933","#2a5ab8"][i],top2:"#ffffff"});const a=(i-1)*.9,q=[O[0]+Math.cos(th+a)*2.6,O[1]+Math.sin(th+a)*2.6];
+  npcAt(n,q[0],q[1],Math.atan2(GR_N[6][0]-q[0],GR_N[6][1]-q[1])*.0+Math.atan2(-A[0],-A[1]),i===1?"dance":"wave",i);
+  n.head.add(new N3(bx([0,0,.3],.3,MS[i][0],[1,1.12,.4],12),{toon:1,out:.025}),new N3(part(PR.torus(.09,.022,10,4).filter(t=>t.every(q=>i===1?q[2]<.004:q[2]>-.004)),MS[i][1],T([0,-.1,.43],[TAU/4,0,0])),{}),new N3(bx([-.1,.06,.42],.045,"#1a1020",1,6),{}),new N3(bx([.1,.06,.42],.045,"#1a1020",1,6),{}))}
+ musicNotes(O[0],yO+2.6,O[1],5);occ(O[0],O[1],7);/* la cavea intera resta libera (niente case sulle gradinate) */for(const f of [.45,.8])for(let i=-3;i<=3;i++){const a=i/3*span,r=f*(grRowR(rows-1)+2);occ(O[0]+Math.cos(th+a)*r,O[1]+Math.sin(th+a)*r,6.5)}}
+/* ---------- il monte Olimpo con il tempio di Zeus e i lampi ---------- */
+function grOlympus(){const X=-150,Z=-150,g=new Geo(),HZ=["#9fb0c8","#a8b8cc","#b4c2d4"];
+ /* massiccio lontano e velato dalla foschia: tante vette, la più alta innevata */
+ const peak=(x,z,r,h,c,snow)=>{const tris=PR.cyl(r*.08,r,h,16).map(t=>t.map(q=>{const k=q[1]/h,n=(Math.sin(q[0]*.31+q[2]*.17)+Math.sin(q[2]*.43-q[0]*.12))*r*.09*(1-k);return [q[0]+n,q[1]+n*.6,q[2]-n*.7]}));g.add(tris,T([x,-8,z],[0,rnd(),0]),c);if(snow)g.add(PR.cyl(r*.06,r*.36,h*.32,16),T([x,-8+h*.68,z],[0,rnd(),0]),"#f4f8ff")};
+ peak(X,Z,34,72,HZ[0],1);peak(X+30,Z+14,26,50,HZ[1],1);peak(X-28,Z+20,24,46,HZ[1],1);peak(X+52,Z+34,20,34,HZ[2],0);peak(X-50,Z+36,22,32,HZ[2],0);peak(X+10,Z+30,18,40,HZ[2],1);
+ for(let i=0;i<6;i++)g.add(PR.cyl(.6,.6,3.4,8),T([X-3+i*1.2,64,Z]),"#fff4c8");g.add(PR.box(8,.9,3,true),T([X,67.4,Z]),"#ffe8a0");g.add(PR.prism(8.6,1.4,3.4),T([X,68.3,Z],[0,TAU/4,0]),"#ffd860");
+ C.items.push({m:R.mesh(g),M:M4.id(),noShadow:1,noFC:1});
+ for(let i=0;i<12;i++){const a=i/12*TAU;C.sprites.push({t:tx("puff"),c:[X+Math.cos(a)*30,30+Math.sin(i*2.3)*5,Z+Math.sin(a)*26],w:30,h:14,a:.8,tint:[1,1,1]})}
+ const bolt=texC(64,128,x=>{x.strokeStyle="#fff6a0";x.lineWidth=9;x.lineJoin="round";x.beginPath();x.moveTo(38,2);x.lineTo(20,56);x.lineTo(40,58);x.lineTo(22,126);x.stroke();x.strokeStyle="#ffffff";x.lineWidth=4;x.stroke()});
+ const B={t:bolt,c:[X+9,80,Z],w:9,h:18,a:0,tint:[1,1,1]};C.sprites.push(B);const G={t:tx("glow"),c:[X,72,Z],w:40,h:40,a:0,tint:[1,.95,.6]};C.sprites.push(G);
+ C.upd.push(t=>{const k=t%7.3,on=k<.18||(k>.3&&k<.42);B.a=on?1:0;G.a=on?.7:Math.max(0,.15-Math.abs(k-1)*.05)})}
+/* ---------- la nuova Grecia ---------- */
+TH.greece.build=function(){const ac=C.H(4,-58);
+ /* l'Acropoli: i Propilei dove il sentiero entra in cima, il Partenone dietro al guardiano, l'Eretteo, Atena */
+ {const P=C.pts;let jE=176;for(let j=160;j<=180;j++)if(grAcD(P[j][0],P[j][1])<15.6){jE=j;break}const q=P[Math.min(178,jE+1)];const py=C.H(q[0],q[1])-.1;propylaea(q[0],q[1],py);GR_PROP=[q[0],q[1],py]}
+ /* i parapetti di pietra lungo la rampa */{const P=C.pts,g=GG();let jE=176;for(let j=160;j<=180;j++)if(grAcD(P[j][0],P[j][1])<14.6){jE=j;break}
+  for(let j=161;j<jE;j++){const a=P[j-1],b=P[j],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||1;for(const sg2 of [-1,1]){const x=(a[0]+b[0])/2-dz/L*3.5*sg2,z=(a[1]+b[1])/2+dx/L*3.5*sg2;g.add(PR.box(L+.15,.9,.4,true),T([x,C.H(x,z)-.3,z],[0,-Math.atan2(dz,dx),0]),"#d4c6a4")}}}
+ parthenon(8,-50.5,C.H(8,-50.5)-.1);erechtheion(-13,-67,C.H(-13,-67)-.1);athena(13,-66,C.H(13,-66)-.1,.9);tree(-15,-57,1.2,"olive");
+ grOlympus();grHarbor();grOlives();grPotter();grGeometry();grAgora();grTheatre();
+ /* 4. lo stadio, accanto alla tappa 4 */{const L2=9.5+4.4+1.5,W2=4.4+2+2.2+1;let best=null;const n4=GR_N[3];
+  for(let x=-52;x<=-6;x+=2)for(let z=-6;z<=34;z+=2)for(const rot of [1,0]){const P=[];for(const u of [-1,-.5,0,.5,1])for(const v of [-1,0,1])P.push(rot?[x+v*W2,z+u*L2]:[x+u*L2,z+v*W2]);
+   if(!P.every(([a,b])=>free(a,b,2.6)&&C.rawH(a,b)>.35))continue;let lo=1e9,hi=-1e9;P.forEach(([a,b])=>{const h=Y(a,b);lo=Math.min(lo,h);hi=Math.max(hi,h)});if(hi-lo>2.4)continue;
+   const d=Math.hypot(x-n4[0],z-n4[1]);if(!best||d<best[3])best=[x,z,rot,d]}if(best)grStadium(best[0],best[1],best[2])}
+ /* 8. il cavallo di Troia accanto alla tappa 8, con i soldati che sbirciano */{const s=grSide(7,6,1),o=free(s[0],s[1],3.6)?s:grSide(7,6,-1);trojanHorse(o[0],o[1],o[2]+TAU/4);
+  for(let i=0;i<2;i++){const n=npc({armor:true,top:"#c4283a",cape:"#c4283a",s:.85});npcAt(n,o[0]+(i?1.6:-1.6),o[1]+1.8,o[2],"idle",i)}}
+ /* il labirinto del Minotauro dove c'è posto */{const s=flatSpot([[-46,-14],[-44,-2],[24,24],[-46,-30],[26,-2]],8.5,1.6);if(s)labyrinth(s[0],s[1])}
+ /* 9. la porta della città ai piedi della rampa */{const s=grSide(8,4.2,1),s2=grSide(8,4.2,-1),g=GG();for(const q of [s,s2]){const y=Y(q[0],q[1]);g.add(PR.box(2,4.6,2,true),T([q[0],y-.1,q[1]],[0,q[2],0]),"#d4c6a4");g.add(PR.box(2.4,.5,2.4,true),T([q[0],y+4.5,q[1]],[0,q[2],0]),"#c8b894");GN().add(PR.box(.06,1,.8,true),T([q[0],y+2.6,q[1]],[0,q[2],0]),"#c4283a")}}
+ /* la città: case bianche coi tetti in coppi, dove resta posto */for(let k=0;k<60;k++){const x=rr(-52,26),z=rr(-40,50);if(free(x,z,5.8))grHouse(x,z,pick([0,TAU/4,.2,-.2]))}
+ /* il mare: triremi che navigano, isole */for(let i=0;i<3;i++){const sh=trireme();C.dyn.push(sh);const ph=i*1.6;C.upd.push(t=>{const z=((t*1.5+ph*30)%150)-90;sh.p=[54+Math.sin(z*.05+i)*5+i*4,-.55+Math.sin(t*1.4+i)*.12,z];sh.r=[Math.sin(t*1.1+i)*.04,0,Math.cos(t*.9+i)*.05]})}
+ scatter(55,(x,z,i)=>i%5===4?tree(x,z,1.2,"cypress"):tree(x,z,rr(1.1,1.5),"olive"),{clear:3.4});
+ /* massi di calcare ai piedi della rupe */for(let i=0;i<26;i++){const a=i/26*TAU+rr(-.1,.1),r=rr(19.5,23);const x=GR_AC[0]+Math.cos(a)*r*1.35,z=GR_AC[1]+Math.sin(a)*r;if(free(x,z,2.4))rock(x,z,rr(.8,1.8))}
+ {const G2=GG(),cols=["#d6c8a6","#c9b994","#ddd0b0","#bfae88"];for(let i=0;i<44;i++){const a=i/44*TAU;let skip=false;{const P=C.pts;for(let j=158;j<=180;j+=2){const q=P[Math.min(P.length-1,j)];const aa=Math.atan2(q[1]-GR_AC[1],(q[0]-GR_AC[0])/1.35);if(Math.abs(Math.atan2(Math.sin(a-aa),Math.cos(a-aa)))<.22)skip=true}}if(skip)continue;
+   for(const f of [.12,.3,.48,.66,.84]){const tgt=.6+13.5*f+2.2*.5+rr(-.4,.4);let lo=10,hi=30;for(let k=0;k<14;k++){const mm=(lo+hi)/2,x=GR_AC[0]+Math.cos(a)*mm*1.35,z=GR_AC[1]+Math.sin(a)*mm;if(C.H(x,z)>tgt)lo=mm;else hi=mm}
+    const r=(lo+hi)/2-.1,x=GR_AC[0]+Math.cos(a)*r*1.35,z=GR_AC[1]+Math.sin(a)*r,sz=rr(1.3,1.8);G2.add(PR.ico(sz,1),T([x,tgt-sz*.12,z],[rr(-.08,.08),-a,rr(-.08,.08)],[.9,.42,2.1]),cols[(i+Math.round(f*7))%4])}}}
+ {const hg=flatSpot([[-42,40],[-46,-12],[-38,44],[16,24]],6,4),hs=flatSpot([[18,22],[-30,46],[-48,-24]],6,4);if(hg)herd("goat",4,hg[0],hg[1],4,1.2);if(hs)herd("sheep",5,hs[0],hs[1],4,1)}
+ flowers(40,["#ffffff","#ffd040","#a987ff"]);flock(5,30,10,30,16,"#ffffff");clouds(4,46)};
+
 
 /* ================= CAMBOGIA 2.0 — Angkor viva =================
    Intorno ad Angkor Wat: il lago Tonle Sap con il villaggio di case su palafitte e le barche del mercato galleggiante,
