@@ -1700,6 +1700,23 @@ WORLDS.forEach(W=>W.topics.forEach(t=>t.words.forEach(fix)));try{ALLWORDS.forEac
  const ICO={Colosseum:"@rcolos",ruins:"@rruins",knight:"@rknight",helmet:"@rhelmet",bridge:"@rbridge",crane:"@rcrane",shepherd:"@rshep",soldier:"@rsoldier",builder:"@rbuilder",pilgrim:"@rpilgrim"};
  const fx=x=>{if(x&&x.w===22&&ICO[x.en])x.e=ICO[x.en]};WORLDS.forEach(W=>W.topics.forEach(t=>t.words.forEach(fx)));try{ALLWORDS.forEach(fx)}catch(e){}})();
 
+/* ================= CAMBOGIA: figure delle parole più chiare =================
+   Prima: «stone face» era un moai, «staircase» una scala a pioli, «grow» un grafico di borsa, «monk» una persona che medita,
+   «melt» e «freeze» due faccine, «moat» un castello europeo, «temple» un tempio indiano. */
+(function(){const K=INK,S=`stroke="${K}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+ const prang=(x,y,w,h,c)=>`<path d="M${x-w/2} ${y}q${w*.05}-${h*.5} ${w/2}-${h}q${w*.45} ${h*.5} ${w/2} ${h}z" fill="${c}"/><path d="M${x-w*.38} ${y-h*.3}h${w*.76}M${x-w*.28} ${y-h*.55}h${w*.56}" stroke-width="2.5"/>`;
+ Object.assign(ICON_SVG,{
+  ktemple:`<g ${S}><rect x="8" y="70" width="84" height="20" fill="#b8a680"/><rect x="18" y="56" width="64" height="14" fill="#a8987a"/>${prang(26,56,14,22,"#a8987a")}${prang(74,56,14,22,"#a8987a")}${prang(38,56,14,30,"#9a8a6a")}${prang(62,56,14,30,"#9a8a6a")}${prang(50,56,18,46,"#9a8a6a")}<path d="M44 90V78h12v12" fill="#4a3a28"/></g>`,
+  kmoat:`<g ${S}><rect x="4" y="54" width="92" height="40" rx="6" fill="#5ab8e8"/><rect x="18" y="58" width="64" height="26" fill="#cbbd98"/>${prang(36,74,12,26,"#9a8a6a")}${prang(64,74,12,26,"#9a8a6a")}${prang(50,74,16,40,"#9a8a6a")}<path d="M46 84v10h8V84" fill="#b8a684"/><circle cx="14" cy="64" r="3" fill="#ff8ac0" stroke-width="2"/><circle cx="86" cy="88" r="3" fill="#ff8ac0" stroke-width="2"/></g>`,
+  kface:`<g ${S}><path d="M14 92V22q36-22 72 0v70z" fill="#9a8a6a"/><path d="M28 44q8-6 16 0M56 44q8-6 16 0" fill="none" stroke-width="5"/><path d="M28 52q8 4 16 0M56 52q8 4 16 0" fill="none"/><path d="M50 50v14q-4 4-6 2" fill="none"/><path d="M34 72q16 12 32 0" fill="#86765a"/><path d="M30 10q20-14 40 0l-6 10H36z" fill="#86765a"/><path d="M14 30l-6 26 6 8M86 30l6 26-6 8" fill="#86765a"/></g>`,
+  kstairs:`<g ${S}><path d="M10 92h80V20H70v12H58v12H46v12H34v12H22v12H10z" fill="#b8a684"/><path d="M22 80h68M34 68h56M46 56h44M58 44h32M70 32h20" stroke-width="2.5"/>${prang(80,20,16,18,"#9a8a6a")}</g>`,
+  kgrow:`<g ${S}><path d="M4 86h92" /><path d="M4 86q46-8 92 0v8H4z" fill="#8a5a32"/><ellipse cx="16" cy="82" rx="6" ry="4" fill="#8a5a2c"/><path d="M38 84v-8M38 76q-6-6-10-2 4 4 10 2" fill="#5ac04a"/><path d="M60 84V60M60 70q-10-8-16-2 8 6 16 2M60 64q10-8 16-2-8 6-16 2" fill="#5ac04a"/><path d="M84 84V28" stroke-width="5"/><path d="M84 52q-14-10-20-2 10 8 20 2M84 40q14-10 20-2-10 8-20 2" fill="#5ac04a"/><circle cx="84" cy="24" r="8" fill="#ff7ab0"/><circle cx="84" cy="24" r="3" fill="#ffd040" stroke-width="2"/><path d="M22 36l50-14" stroke="#e5484d" stroke-width="4" stroke-dasharray="2 7" fill="none"/></g>`,
+  kmonk:`<g ${S}><path d="M24 96q0-36 26-36t26 36z" fill="#ff8a1a"/><path d="M34 62l30 34" stroke="#e86a0a" stroke-width="7"/><path d="M62 66q10 6 12 20" fill="#c08a60"/><circle cx="50" cy="40" r="16" fill="#c08a60"/><path d="M42 42q3 3 6 0M52 42q3 3 6 0" fill="none" stroke-width="3"/><path d="M45 50q5 4 10 0" fill="none" stroke-width="3"/><path d="M36 26q14-10 28 0" fill="none" stroke="#a8724a" stroke-width="3"/></g>`,
+  kmelt:`<g ${S}><path d="M26 22l26-10 24 10v26l-24 10-26-10z" fill="#cdeeff"/><path d="M26 22l26 10 24-10M52 32v26" fill="none"/><path d="M30 50q-2 14 4 16M46 58q0 12 6 14M70 46q4 10-2 18" fill="none" stroke="#7ac8f0" stroke-width="4"/><ellipse cx="50" cy="86" rx="38" ry="8" fill="#7ac8f0"/><circle cx="84" cy="22" r="10" fill="#ffd040"/></g>`,
+  kfreeze:`<g ${S}><path d="M26 30q0-20 10-24 10 4 10 24a10 10 0 0 1-20 0z" fill="#5ab8e8"/><path d="M50 42h12M58 36l6 6-6 6" fill="none" stroke-width="5"/><path d="M80 18v52M57 31l46 26M57 57l46-26" stroke="#2a7de1" stroke-width="5"/><path d="M74 18l6 6 6-6M74 70l6-6 6 6" fill="none" stroke="#2a7de1" stroke-width="3"/><path d="M8 84h46" stroke="#9aa2b8"/><text x="10" y="80" font-family="Arial" font-weight="900" font-size="20" fill="${K}" stroke="none">0°C</text></g>`});
+ const ICO={temple:"@ktemple",moat:"@kmoat","stone face":"@kface",staircase:"@kstairs",grow:"@kgrow",monk:"@kmonk",melt:"@kmelt",freeze:"@kfreeze"};
+ const fx=x=>{if(x&&x.w===23&&ICO[x.en])x.e=ICO[x.en]};WORLDS.forEach(W=>W.topics.forEach(t=>t.words.forEach(fx)));try{ALLWORDS.forEach(fx)}catch(e){}})();
+
 /* ================= MAPPE DEI MONDI 3.0 — illustrazione "da gioco" con profondità, luce e sentieri coerenti ================= */
 /* Ogni mondo ha il SUO percorso, disegnato insieme al paesaggio (y dei livelli: 832 → 76, dal basso verso la meta) */
 const WORLD_NODES={
@@ -5077,6 +5094,7 @@ function farm(o){const n=new N3(null),b=new N3(null);n.add(b);const coat=o.coat,
   else hd.add(new N3(bx([0,0,0],E.s,o.earC||coat,[.55,E.l||1.8,.75],10),Object.assign({p:[E.p[0],E.p[1],d*E.p[2]],r:[d*(E.tilt||.25),0,E.back||-.2]},OL)));
   if(E.pink)hd.add(new N3(bx([.03,0,0],E.s*.65,"#f0a8b0",E.t==="side"?[.35,.7,1.5]:[.35,(E.l||1.8)*.9,.55],8),{toon:1,p:[E.p[0]+.01,E.p[1],d*E.p[2]],r:E.t==="side"?[d*.3,0,0]:[d*(E.tilt||.25),0,E.back||-.2]}));
   if(o.horns==="cow")hd.add(new N3(lp([[-.06,.18,.05,.05,d*.12],[-.04,.26,.045,.045,d*.22],[.0,.32,.03,.03,d*.27],[.04,.35,.015,.015,d*.28]],"#f2ead8",null,{sides:8}),OL));
+  if(o.horns==="buf")hd.add(new N3(lp([[-.04,.14,.08,.08,d*.1],[-.08,.2,.07,.07,d*.34],[-.2,.25,.055,.055,d*.55],[-.36,.33,.035,.035,d*.64],[-.44,.45,.014,.014,d*.6]],"#d8d0c0",null,{sides:8}),OL));
   if(o.horns==="goat")hd.add(new N3(lp([[0,0,.05,.05,d*.08],[-.08,.14,.04,.04,d*.11],[-.2,.2,.03,.03,d*.14],[-.3,.16,.015,.015,d*.15]],"#a89880",null,{sides:8}),Object.assign({p:[o.hornP[0],o.hornP[1],0]},OL)));
   if(o.nostril)hd.add(new N3(bx([0,0,0],.03,"#2a1410",[1,1.4,.8],6),{p:[o.nostril[0],o.nostril[1],d*o.nostril[2]]}))});
  if(o.beard)hd.add(new N3(bx([0,0,0],.07,o.beard,[.8,1.8,.7],8),Object.assign({p:o.beardP},OL)));
@@ -9746,6 +9764,7 @@ TH.rome.build=function(){RM_GATE=null;RM_BOX=[];
 
 
 
+
 /* ================= CAMBOGIA 2.0 — Angkor viva =================
    Intorno ad Angkor Wat: il lago Tonle Sap con il villaggio di case su palafitte e le barche del mercato galleggiante,
    le risaie a terrazze con i bufali d'acqua, la processione dei monaci in tunica arancione, le danzatrici apsara,
@@ -9781,6 +9800,177 @@ TH.cambodia.build=function(){_khBuild();
  {const s=flatSpot([[14,22],[-14,4],[16,-14]],4,1);if(s)bigLotus(s[0],s[1])}
  /* animali: tigre, cobra, coccodrillo nel fossato, farfalle */bigCat(-30,-6,"tiger",.8);{const s=flatSpot([[-22,40],[24,40]],1.6,1);if(s)cobra(s[0],s[1])}croc(-34,-60);croc(34,-46);morphos(10,0,10,20);
  /* lanterne di carta lungo il sentiero */for(let k=12;k<C.pts.length-6;k+=18){const p=C.pts[k],q=C.pts[k+1];const dx=q[0]-p[0],dz=q[1]-p[1],L=Math.hypot(dx,dz)||1;const x=p[0]-dz/L*2.8,z=p[1]+dx/L*2.8;if(nearPath(x,z)[0]>2.2&&C.occ.every(o=>Math.hypot(x-o[0],z-o[1])>o[2]+.8))chochin(x,z,3.4)}};
+/* ================= CAMBOGIA 3.0 — «L'alba ad Angkor» =================
+   1 il villaggio su palafitte del lago Tonle Sap · 2 le risaie col bufalo · 3 l'orto della scienza (seme, radice, stelo, foglia, fiore, frutto) ·
+   4 la collina del ciclo dell'acqua (evapora, nuvola, pioggia, fiume; il ghiaccio che si scioglie) · 5 la giungla di Ta Prohm ·
+   6 la porta di Angkor Thom coi quattro volti e le torri del Bayon · 7 la terrazza degli elefanti · 8 il viale degli stagni di loto all'alba ·
+   9 la strada rialzata sul fossato coi naga a sette teste · 10 dentro la cinta, davanti ad Angkor Wat: il Re Tigre. */
+const KH_N=[[-30,46],[-6,50],[20,42],[36,22],[14,6],[-14,8],[-34,-6],[0,-18],[0,-31],[0,-50]];
+const KHL=[-44,38],khLake=(x,z)=>Math.hypot((x-KHL[0])/12,(z-KHL[1])/11);
+const khPad=(x,z)=>x>-4&&x<14&&z>20&&z<34;
+const khIsland=(x,z)=>Math.abs(x)<31&&z<=-40.8&&z>=-86;
+const khCause=(x,z)=>Math.abs(x)<3.4&&z<=-32.6&&z>-41;
+const khMoat=(x,z)=>Math.abs(x)<40&&z<-33&&z>-96&&!khIsland(x,z)&&!khCause(x,z);
+const khEdge=(x,z)=>{const n=(fbm(x*.04+21,z*.04+3)-.5)*10;return Math.max(ss(53,64,Math.abs(x)+n),ss(54,63,z+n*.5))};
+let KH_BOX=[];const khBox=(x,z,w,d,h,rot)=>KH_BOX.push({x,z,w:w/2+.4,d:d/2+.4,y:Y(x,z)+h,c:Math.cos(rot||0),s:Math.sin(rot||0)});
+Object.assign(TH.cambodia,{_cu:1,autoCine:{kicker:"Angkor · l'alba",title:"Cambogia",sub:"Dal villaggio sul lago al tempio di Angkor Wat"},
+ env:sky("#5aa6ee","#ffdcbc","#cfe4b4",{sun:"#fff0d2",L:[.55,.52,.42],haze:.25,fogN:75,fogF:320}),water:-.5,deep:"#2a7a8a",shallow:"#5ab8b0",road:["#c8b088","#8a7454"],roadW:1.2,leaf:["#2f7a3a","#3f9a44","#5ab450"],dust:"#e0d0a8",farH:.45,
+ nodes:()=>KH_N.map(p=>p.slice()),
+ terrain:{h:(x,z)=>{let h=.35+hills(x,z,.6,.05)+cone(x,z,56,22,14,13,1.2);
+   const l=khLake(x,z);if(l<1.25)h=-1.8+ss(.8,1.15,l)*(h+1.8);
+   if(khPad(x,z)){const cx=((x+4)%4.5+4.5)%4.5,cz=((z-20)%3.5+3.5)%3.5;h=(cx<.5||cz<.5)?-.16:-.56}
+   {const pd=Math.hypot(x-44,z-22);if(pd<5.2)h=Math.min(h,-1.4+ss(3,5.2,pd)*(h+1.4))}
+   for(const s of [-1,1]){const e=Math.hypot((x-s*10.5)/5.6,(z+22)/3.4);if(e<1.25)h=-1.5+ss(.8,1.2,e)*(h+1.5)}
+   if(khMoat(x,z))h=-1.9;if(khIsland(x,z)||khCause(x,z))h=.45;
+   const e=khEdge(x,z);return h+e*(6+fbm(x*.05,z*.05)*8)},
+  col:(x,z,h,sl)=>{if(h<-.45)return khPad(x,z)?"#6a8a4a":"#5a7a5a";if(khPad(x,z))return "#8aac4a";if(khIsland(x,z))return Math.abs(x)<3.4?"#b8a684":"#cbbd98";if(khCause(x,z))return "#b8a684";
+   if(Math.abs(x)<3.4&&z<-8&&z>-33)return "#b8a684";if(h>9)return "#7a8a62";if(khEdge(x,z)>.3)return fbm(x*.2,z*.2)>.5?"#2f6a34":"#28602e";if(khLake(x,z)<1.4)return "#d8c89a";
+   return GRASS(x,z,h,0,["#5ab450","#4aa448","#6ac25a"])}},
+ keep:(x,z)=>khMoat(x,z)||khIsland(x,z)||khCause(x,z)||khLake(x,z)<1.05||khPad(x,z),
+ camIn:(x,y,z)=>{if(!C||C.wi!==23)return false;if(Math.abs(x)<26&&z<-53&&z>-83&&y<12)return true;
+  for(const b of KH_BOX){if(y>b.y)continue;const dx=x-b.x,dz=z-b.z,lx=dx*b.c-dz*b.s,lz=dx*b.s+dz*b.c;if(Math.abs(lx)<b.w&&Math.abs(lz)<b.d)return true}return false},bossYaw:-.65});
+WORLD_NODES.cambodia=KH_N.map(([x,z],i)=>[Math.round(180+x*3.6),852-i*72]);
+/* ---------- utilità ---------- */
+function khSign(x,z,word,o){o=o||{};const y=o.y??Y(x,z),h=o.h??2.2,g=GG();if(!o.noPost)g.add(PR.box(.16,h,.16,true),T([x,y,z]),"#6a4a2a");
+ const tex=texC(256,112,c=>{c.fillStyle=o.bg||"#7a4a24";c.beginPath();if(c.roundRect)c.roundRect(4,4,248,104,20);else c.rect(4,4,248,104);c.fill();c.lineWidth=6;c.strokeStyle="#3a2210";c.stroke();
+  let fs=54;c.font=`900 ${fs}px Arial`;while(c.measureText(word).width>226&&fs>20){fs-=2;c.font=`900 ${fs}px Arial`}c.fillStyle=o.fg||"#fff6dc";c.textAlign="center";c.textBaseline="middle";c.fillText(word,128,60)});
+ const s={t:tex,c:[x,y+h+.75,z],w:3.3,h:1.45,a:1,solid:1};C.sprites.push(s);occ(x,z,1);return s}
+const stoneNpc=(x,z,rot,s)=>{const n=npc({skin:"#a8987a",top:"#a8987a",legs:"#9a8a6c",shoes:"#9a8a6c",hair:"#9a8a6c",dress:false,belt:false,s:s||1});n.p=[x,Y(x,z),z];n.r=[0,rot,0];return n};
+/* ---------- 1 · il villaggio su palafitte ---------- */
+function khVillage(){for(let k=0;k<9;k++){const a=-1.3+k*.42,x=KHL[0]+Math.cos(a)*12.6,z=KHL[1]+Math.sin(a)*11.6;if(nearPath(x,z)[0]>4.6)stiltHouse(x,z,-a+TAU/4)}
+ for(let i=0;i<3;i++)longBoat(i*2.1,KHL[0],KHL[1],4.2+i*1.3);
+ {/* il pontile del pescatore */const a=.15,x0=KHL[0]+Math.cos(a)*11,z0=KHL[1]+Math.sin(a)*10,g=GG();for(let i=0;i<5;i++){const x=x0-i*1.4;g.add(PR.box(1.4,.15,1.6,true),T([x,-.15,z0]),"#a8743e");for(const s of [-1,1])GN().add(PR.cyl(.1,.1,1.8,6),T([x,-1.8,z0+s*.7]),"#6a4a2a")}
+  const f=npc({skin:"#c08a60",hair:"#1a1a1a",top:"#2a7de1",legs:"#5a4a3a",hat:"straw"});npcAt(f,x0-5.4,z0,-Math.PI/2,"play",1);f.p[1]=0}
+ for(let i=0;i<2;i++){const k=townsfolk(5+i*4);k.s=[.62,.62,.62];const q=pSide(0,4.5+i*1.6,1);npcAt(k,q[0],q[1],q[2]+Math.PI/2,"wave",i)}
+ khSign(...(()=>{const q=pSide(0,3.2,-1);return [q[0],q[1]]})(),"water")}
+/* ---------- 2 · le risaie ---------- */
+function khPaddies(){const gs=GS();for(let x=-3.6;x<14;x+=.75)for(let z=20.4;z<34;z+=.75){const cx=((x+4)%4.5+4.5)%4.5,cz=((z-20)%3.5+3.5)%3.5;if(cx<.7||cz<.7)continue;const gold=(Math.floor((x+4)/4.5)+Math.floor((z-20)/3.5))%5===0;
+  gs.add(PR.cyl(0,.12,rr(.55,.75),4),T([x+rr(-.12,.12),-.58,z+rr(-.12,.12)]),gold?"#d8c050":pick(["#6ac040","#5ab03a","#7ad04a"]))}
+ /* il bufalo che ara e il contadino dietro */{const bf=ANIM.buffalo(),pl=npc({skin:"#c08a60",hair:"#1a1a1a",top:"#e8e0d0",legs:"#3a3a4a",hat:"straw"});C.dyn.push(bf);const A=[-1.6,27.8],B=[8.6,27.8];
+  C.upd.push((t,dt)=>{const k=(t*.05)%2,u=k<1?k:2-k,x=A[0]+(B[0]-A[0])*u,dir=k<1?1:-1;bf.p=[x,-.55,A[1]];bf.r=[0,dir>0?0:Math.PI,0];bf.gait&&bf.gait(t,1,dt||.03);pl.p=[x-dir*2.6,-.55,A[1]];pl.r=[0,dir>0?Math.PI/2:-Math.PI/2,0];npcPose(pl,"walk",t*.7,0)})}
+ {const f=npc({skin:"#d8a07a",hair:"#1a1a1a",top:"#c4283a",legs:"#3a3a4a",hat:"straw",dress:true,top2:"#c4283a"});f.p=[10.2,-.6,23.6];f.r=[0,.4,0];C.upd.push(t=>{f.body.r=[.55+Math.sin(t*1.4)*.08,0,0];f.arms.forEach((a,i)=>a.r=[-1+Math.sin(t*1.4+i)*.3,0,0])})}
+ for(let i=0;i<3;i++){const e=ANIM.egret();e.p=[-2+i*6.5,-.6,31-i*3.6];e.r=[0,i*1.7,0];C.dyn.push(e);C.upd.push(t=>{if(e.head){const k=(t*.4+i)%3;e.head.r[2]=k<.5?-.9*Math.sin(k/.5*Math.PI):0}})}
+ for(let i=0;i<4;i++){const fr=ANIM.frog();const x=-3.75+i*4.5,z=24+((i*1.7)%2)*7;fr.p=[x,-.16,z];fr.s=[.55,.55,.55];C.dyn.push(fr);C.upd.push(t=>{const k=(t*.6+i)%4;fr.p[1]=-.16+(k<.4?Math.sin(k/.4*Math.PI)*.5:0)})}
+ khSign(15.6,27,"rice");occ(5,27,9)}
+/* ---------- 3 · l'orto della scienza ---------- */
+function khGarden(){let s=pSide(2,8,1);if(!free(s[0],s[1],5))s=pSide(2,8,-1);const P=C.pts,j=40,a=P[j+1],b=P[j-1],dx=a[0]-b[0],dz=a[1]-b[1],L=Math.hypot(dx,dz)||1,ux=dx/L,uz=dz/L;
+ const toPath=[KH_N[2][0]-s[0],KH_N[2][1]-s[1]],tl=Math.hypot(...toPath)||1,nx=toPath[0]/tl,nz=toPath[1]/tl,face=Math.atan2(nx,nz);
+ const W=["seed","root","stem","leaf","flower","fruit"],G=GG(),GNn=GN();
+ W.forEach((w,k)=>{const off=(k-2.5)*3.1,x=s[0]+ux*off,z=s[1]+uz*off,y=Y(x,z),yt=y+.5;
+  G.add(PR.box(2.4,.5,2.4,true),T([x,y-.05,z],[0,face,0]),"#a8743e");GNn.add(PR.box(2.1,.06,2.1,true),T([x,yt-.02,z],[0,face,0]),"#5a3a22");
+  const m=T([x,yt,z],[0,face,0]),Q=(p,r,sc)=>M4.mul(m,T(p,r,sc));
+  if(k===0){G.add(PR.sphere(.38,12,10),Q([0,.08,0],[0,0,.3],[1.3,.8,.9]),"#8a5a2c");G.add(PR.sphere(.1,6,4),Q([.42,.05,0],0,[1.6,.5,.5]),"#f4ecd8")}
+  if(k===1){C.items.push({m:R.mesh(new Geo().add(PR.box(1.4,1.6,1.4,true),Q([0,0,0]),"#d8f4ff")),M:M4.id(),alpha:.32});G.add(PR.box(1.3,.9,1.3,true),Q([0,0,0]),"#6a4a2a");
+   for(const [p,q] of [[[0,.9,.66],[0,.45,.66]],[[0,.45,.66],[-.32,.12,.66]],[[0,.45,.66],[.3,.18,.66]],[[0,.6,.66],[.36,.42,.66]],[[0,.6,.66],[-.3,.5,.66]]])beam(GNn,M4.pt(m,p),M4.pt(m,q),.05,"#f8f0e0");
+   G.add(PR.cyl(.04,.05,.6,6),Q([0,.9,0]),"#4a9a3a");for(const sd of [-1,1])G.add(PR.sphere(.16,8,6),Q([sd*.16,1.5,0],0,[1.4,.4,.8]),"#5ac04a")}
+  if(k===2){G.add(PR.cyl(.05,.07,1.1,8),Q([0,0,0]),"#4a9a3a");for(const sd of [-1,1])G.add(PR.sphere(.2,8,6),Q([sd*.2,1.1,0],[0,0,sd*.4],[1.5,.35,.8]),"#5ac04a")}
+  if(k===3){G.add(PR.cyl(.06,.09,1.5,8),Q([0,0,0]),"#4a9a3a");for(let i=0;i<7;i++){const an=i*2.4,hh=.4+i*.17;G.add(PR.sphere(.34,10,6),Q([Math.cos(an)*.42,hh,Math.sin(an)*.42],[0,-an,.3],[1.6,.25,.8]),i%2?"#3faa44":"#5ac04a")}
+   const bub=texC(64,64,c=>{c.strokeStyle="#7ad0ff";c.lineWidth=5;c.beginPath();c.arc(32,32,26,0,TAU);c.stroke();c.fillStyle="rgba(200,240,255,.35)";c.fill();c.fillStyle="#2a6ab8";c.font="900 22px Arial";c.textAlign="center";c.textBaseline="middle";c.fillText("O₂",32,34)});
+   for(let i=0;i<6;i++){const sp={t:bub,c:[x,yt,z],w:.55,h:.55,a:.9};C.sprites.push(sp);C.upd.push(t=>{const q=(t*.3+i/6)%1;sp.c=[x+Math.sin(t+i*2)*.5,yt+1.2+q*3.2,z+Math.cos(i*1.7)*.4];sp.a=1-q})}}
+  if(k===4){G.add(PR.cyl(.06,.09,1.4,8),Q([0,0,0]),"#4a9a3a");for(let i=0;i<4;i++){const an=i*1.6;G.add(PR.sphere(.3,8,6),Q([Math.cos(an)*.35,.45+i*.15,Math.sin(an)*.35],[0,-an,.3],[1.6,.25,.8]),"#4ab048")}
+   for(const [fx,fy,fz] of [[0,1.45,0],[.4,1.1,.1],[-.35,1.2,-.1]]){for(let p=0;p<5;p++){const an=p/5*TAU;G.add(PR.sphere(.16,8,6),Q([fx+Math.cos(an)*.17,fy,fz+Math.sin(an)*.17],[0,-an,0],[1.3,.35,.8]),"#ff7ab0")}G.add(PR.sphere(.08,6,4),Q([fx,fy+.03,fz]),"#ffd040")}}
+  if(k===5)tree(x,z,1.05,"fruit",yt-.1);
+  khSign(x-nx*1.6,z-nz*1.6,w,{y:Y(x-nx*1.6,z-nz*1.6),h:2.4})});
+ /* il sole sull'orto e il monaco che annaffia */C.sprites.push({t:tx("glow"),c:[s[0],Y(s[0],s[1])+9,s[1]],w:5,h:5,a:.8,tint:[1,.9,.4]});
+ {const mk=npc({skin:"#c08a60",hair:null,monk:"theravada",top:"#ff8a1a",top2:"#ff9a2a",shoes:"#c08a60"});mk.arms[1].add(new N3(part(PR.box(.3,.26,.4,true),"#7aa8c8",T([0,-.68,.12])),{toon:1}),new N3(part(PR.cyl(.03,.04,.4,6),"#7aa8c8",T([0,-.62,.32],[1.1,0,0])),{toon:1}));
+  const A2=[s[0]+nx*2.2-ux*8,s[1]+nz*2.2-uz*8],B2=[s[0]+nx*2.2+ux*8,s[1]+nz*2.2+uz*8];npcWalk(mk,[A2,B2],.6,.2,2.5)}
+ occ(s[0],s[1],9.6)}
+/* ---------- 4 · il ciclo dell'acqua ---------- */
+function khWater(){const pond=[44,22],top=[56,22],yt=Y(top[0],top[1]);
+ /* il fiume che scende dalla collina nel laghetto (nastro d'acqua e scintille) */const G=GN(),N=12,pts=[];for(let i=0;i<=N;i++){const u=i/N,x=top[0]-2+(pond[0]+3.5-(top[0]-2))*u,z=top[1]+Math.sin(u*3)*1.6;pts.push([x,Y(x,z)+.12,z])}
+ for(let i=0;i<N;i++){const a=pts[i],b=pts[i+1];const L=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);grEM(new Geo().add(PR.box(1.3,.08,L+.1,true),M4.mul(T([(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2],[0,Math.atan2(b[0]-a[0],b[2]-a[2]),0]),T([0,0,0],[Math.atan2(-(b[1]-a[1]),Math.hypot(b[0]-a[0],b[2]-a[2])),0,0])),"#5ab8f0"),.35)}
+ for(let i=0;i<16;i++){const sp={t:tx("spark"),c:[0,0,0],w:.45,h:.45,a:.9,tint:[.75,.92,1]};C.sprites.push(sp);C.upd.push(t=>{const f=(((t*.25+i/16)%1+1)%1)*N,k=Math.min(N-1,Math.floor(f)),u=f-k,a=pts[k],b=pts[k+1];sp.c=[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u+.15,a[2]+(b[2]-a[2])*u]})}
+ /* la nuvola che piove sulla collina */const cl=new Geo();for(let k=0;k<6;k++)cl.add(PR.ico(1.8+rnd()*.8,1),T([top[0]-2+k*1.5-3,yt+9+rnd()*.8,top[1]+rr(-1,1)],0,[1,.7,1]),k%2?"#e8eef8":"#d0dae8",{smooth:true});C.items.push({m:R.mesh(cl),M:M4.id(),toon:1,noShadow:1});
+ for(let i=0;i<34;i++){const s={t:tx("snow"),c:[0,0,0],w:.07,h:.55,a:.75,tint:[.6,.8,1]};C.sprites.push(s);const ox=rr(-5,4),oz=rr(-1.6,1.6),ph=rnd();C.upd.push(t=>{const f=(t*1.2+ph)%1,x=top[0]-2+ox,z=top[1]+oz,g=Y(x,z);s.c=[x,yt+8.2-f*(yt+8.2-g),z]})}
+ /* l'acqua del laghetto evapora e sale verso la nuvola */for(let i=0;i<8;i++){const s={t:tx("puff"),c:[0,0,0],w:1,h:1,a:.4,tint:[1,1,1]};C.sprites.push(s);C.upd.push(t=>{const k=(t*.12+i/8)%1;s.c=[pond[0]+Math.sin(i*1.3)*1.6+k*7,-.2+k*(yt+8),pond[1]+Math.cos(i*2.1)*1.4];s.w=s.h=.8+k*2.6;s.a=(1-k)*.45})}
+ khSign(pond[0]-3.2,pond[1]-4.6,"↑ evaporate");khSign(top[0]-5.5,top[1]+4.2,"↓ rain",{y:Y(top[0]-5.5,top[1]+4.2)});khSign(pts[6][0],pts[6][2]-2.6,"river",{y:pts[6][1]-.1});
+ khSign(top[0]-2,top[1]-3,"cloud",{y:yt+10.4,h:0,noPost:1});
+ /* il ghiaccio che si scioglie e torna a gelare */{const q=pSide(3,5.5,1),qq=free(q[0],q[1],2)?q:pSide(3,5.5,-1),x=qq[0],z=qq[1],y=Y(x,z),G2=GG();G2.add(PR.box(1.6,.9,1.2,true),T([x,y,z],[0,qq[2],0]),"#a8743e");
+  const ice=new N3(part(PR.box(.7,.7,.7,true),"#cdeeff",null),{alpha:.85,toon:1}),pud=new N3(part(PR.cyl(.6,.6,.03,16),"#7ac8f0",null),{toon:1});ice.p=[x,y+.9,z];pud.p=[x,y+.91,z];C.dyn.push(ice,pud);
+  const sg=khSign(x,z+.9,"melt",{y:y+.9,h:1.4}),tM=sg.t,tF=texC(256,112,c=>{c.fillStyle="#2a6ab8";c.beginPath();if(c.roundRect)c.roundRect(4,4,248,104,20);else c.rect(4,4,248,104);c.fill();c.lineWidth=6;c.strokeStyle="#173c8f";c.stroke();c.fillStyle="#fff";c.font="900 54px Arial";c.textAlign="center";c.textBaseline="middle";c.fillText("freeze",128,60)});
+  C.upd.push(t=>{const k=(t*.07)%1;const m=k<.7?1-k/.7*.85:.15+(k-.7)/.3*.85;ice.s=[m,m,m];pud.s=[1.3-m*.9,1,1.3-m*.9];sg.t=k<.7?tM:tF})}
+ occ(pond[0],pond[1],5.4)}
+/* ---------- 5 · la giungla di Ta Prohm ---------- */
+function khJungle(){let s=pSide(4,10,1);if(!free(s[0],s[1],6))s=pSide(4,10,-1);taProhm(s[0],s[1]);
+ for(let i=0;i<7;i++){const a=i/7*TAU+.3,x=s[0]+Math.cos(a)*9,z=s[1]+Math.sin(a)*8;if(free(x,z,3))tree(x,z,rr(2,2.6),i%2?"round":"palm")}
+ {const mz=flatSpot([[s[0]+8,s[1]+6],[s[0]-8,s[1]-6],[24,-12]],6,2);if(mz)herd("monkey",4,mz[0],mz[1],4,1.3)}flock(5,s[0],s[1],10,12,"#e8303a");morphos(10,s[0],s[1],12);
+ {const c=flatSpot([[s[0]-6,s[1]+4],[s[0]+6,s[1]-5]],1.6,1);if(c)cobra(c[0],c[1])}
+ {const tg=flatSpot([[s[0]+6,s[1]-7],[s[0]-7,s[1]+7],[30,-8]],2.4,1);if(tg){bigCat(tg[0],tg[1],"tiger",rnd()*TAU);for(let i=0;i<5;i++){const a=i/5*TAU;bush(tg[0]+Math.cos(a)*1.9,tg[1]+Math.sin(a)*1.9,1.3,["#2f7a3a","#3f9a44","#5ab450"])}}}
+ khSign(...(()=>{const q=pSide(4,3.4,s===pSide(4,10,1)?-1:1);return [q[0],q[1]]})(),"jungle")}
+/* ---------- 6 · la porta di Angkor Thom con i quattro volti e il viale degli dei ---------- */
+function khGateThom(){const P=C.pts,j=90,a=P[j+2],b=P[j-2],dx=a[0]-b[0],dz=a[1]-b[1],L=Math.hypot(dx,dz)||1,ux=dx/L,uz=dz/L,c=P[j],rot=Math.atan2(ux,uz),y=Y(c[0],c[1])-.2,m=T([c[0],y,c[1]],[0,rot,0]),Q=(p,r,s)=>M4.mul(m,T(p,r,s));
+ const g=GG(),ST="#9a8a6a",ST2="#86765a",DK="#4a3a28",W=3.1;
+ for(const sd of [-1,1]){g.add(PR.box(4,7,4.4,true),Q([sd*(W+2),0,0]),ST);g.add(PR.box(12,4.6,2.2,true),Q([sd*(W+4+6),0,0]),ST2);for(let i=0;i<6;i++)g.add(PR.box(.8,.7,2.2,true),Q([sd*(W+4.6+i*1.9),4.6,0]),ST);
+  const p=M4.pt(m,[sd*(W+2),0,0]);khBox(p[0],p[2],4.2,4.6,15,rot);const p2=M4.pt(m,[sd*(W+10),0,0]);khBox(p2[0],p2[2],12,2.4,5.4,rot)}
+ g.add(PR.box(2*W+8,1.4,4.4,true),Q([0,5.6,0]),ST2);g.add(PR.box(5.2,4.4,4.2,true),Q([0,7,0]),ST);
+ /* i quattro volti sorridenti */for(let k=0;k<4;k++){const r=k*TAU/4,fx=Math.sin(r),fz=Math.cos(r),px=(o,u)=>M4.pt(m,[fx*(k%2?2.62:2.12)+Math.cos(r)*o,u,fz*(k%2?2.62:2.12)-Math.sin(r)*o]);
+  [-.75,.75].forEach(o=>{GN().add(PR.box(.75,.2,.06,true),M4.mul(T(px(o,9.7)),T([0,0,0],[0,rot+r,0])),DK);GN().add(PR.box(.55,.12,.06,true),M4.mul(T(px(o,10.15)),T([0,0,0],[0,rot+r,0])),DK)});
+  GN().add(PR.box(.4,1,.16,true),M4.mul(T(px(0,8.5)),T([0,0,0],[0,rot+r,0])),ST2);GN().add(PR.box(1.5,.16,.06,true),M4.mul(T(px(0,7.8)),T([0,0,0],[0,rot+r,0])),DK);GN().add(PR.box(1,.14,.06,true),M4.mul(T(px(0,7.64)),T([0,0,0],[0,rot+r,0])),"#b8a07a")}
+ {const tp=M4.pt(m,[0,11.4,0]);prang(g,tp[0],tp[1],tp[2],5,2.3,ST,ST2)}khBox(c[0],c[1],5.4,4.6,16,rot);
+ /* il viale: dei e demoni che tirano il serpente naga, cinque per lato */for(const sd of [-1,1]){const pts=[];for(let i=0;i<5;i++){const d=4+i*2.2,x=c[0]-ux*d+(-uz)*3.8*sd,z=c[1]-uz*d+ux*3.8*sd;const st=stoneNpc(x,z,rot+Math.PI-sd*.4,1.1);st.arms[0].r=[-1.2,0,-.2];st.arms[1].r=[-1.2,0,.2];st.head.r=[0,0,0];pts.push([x,Y(x,z)+1.25*1.1,z]);occ(x,z,1.1)}
+  for(let i=0;i<pts.length-1;i++)beam(GG(),pts[i],pts[i+1],.22,"#8a7a5c");const e=pts[pts.length-1],h0=[e[0]-ux*1.6,e[1]+.4,e[2]-uz*1.6];beam(GG(),e,h0,.22,"#8a7a5c");
+  for(let k=0;k<7;k++){const an=(k-3)*.3;GG().add(PR.sphere(.32,8,6),T([h0[0]+Math.cos(rot)*Math.sin(an)*.9*sd,h0[1]+.5+Math.cos(an)*.9,h0[2]-Math.sin(rot)*Math.sin(an)*.9*sd],0,[1,1.25,.7]),"#8a7a5c")}}
+ occ(c[0]+(-uz)*(W+2),c[1]+ux*(W+2),2.6);occ(c[0]-(-uz)*(W+2),c[1]-ux*(W+2),2.6);
+ /* le torri del Bayon */let n=0;for(const q of [[-20,24],[-12,30],[-24,32],[-18,20],[-8,26],[-28,26]]){if(n>=4)break;if(free(q[0],q[1],5.5)&&nearPath(q[0],q[1])[0]>9){bayonTower(q[0],q[1]);khBox(q[0],q[1],5,5,14,0);n++}}
+ khSign(...(()=>{const q=pSide(5,3.4,1);return [q[0],q[1]]})(),"stone face")}
+/* ---------- 7 · la terrazza degli elefanti ---------- */
+function khElephants(){let s=pSide(6,6.5,1);const alt=pSide(6,6.5,-1);if(!free(s[0],s[1],3)&&free(alt[0],alt[1],3))s=alt;const rot=s[2],m=T([s[0],Y(s[0],s[1])-.2,s[1]],[0,rot,0]),Q=(p,r,sc)=>M4.mul(m,T(p,r,sc)),g=GG(),ST="#9a8a6a",ST2="#86765a";
+ const side=(s===alt)?-1:1;g.add(PR.box(.1,0,.1,true),Q([0,0,0]),ST);g.add(PR.box(3.2,3,22,true),Q([side*1.6,0,0]),ST2);g.add(PR.box(3.6,.4,22.4,true),Q([side*1.6,3,0]),ST);
+ for(let i=0;i<6;i++){const zz=-9+i*3.6,fx=-side*.05;const hp=M4.pt(m,[fx,1.9,zz]);g.add(PR.sphere(.75,10,8),T(hp,[0,rot,0],[.6,1,1]),ST);for(const sd of [-1,1])g.add(PR.sphere(.55,8,6),T(M4.pt(m,[fx+side*.1,2,zz+sd*.7])),ST,{});
+  beam(g,M4.pt(m,[fx-side*.25,1.5,zz]),M4.pt(m,[fx-side*.35,.1,zz+.1]),.22,ST);for(const sd of [-1,1])beam(g,M4.pt(m,[fx-side*.3,1.4,zz+sd*.3]),M4.pt(m,[fx-side*.7,1.2,zz+sd*.35]),.06,"#c8bca0")}
+ {const sp=M4.pt(m,[side*1.6,0,0]);khBox(sp[0],sp[2],3.6,22.4,3.6,rot)}occ(s[0]+Math.sin(rot)*0,s[1],3);for(let i=-2;i<=2;i++){const q=M4.pt(m,[side*1.6,0,i*4.4]);occ(q[0],q[2],2.6)}
+ /* gli elefanti che portano i tronchi, col conducente */for(let i=0;i<2;i++){const e=ANIM.elephant();e.s=[1.35,1.35,1.35];C.dyn.push(e);if(e.head)e.head.add(new N3(part(PR.cyl(.24,.24,4.2,10),"#8a5a2c",T([.72,-.52,0],[TAU/4,0,0])),OL));
+  const mh=npc({skin:"#c08a60",hair:"#1a1a1a",top:"#e8b030",legs:"#3a3a4a",hat:"straw",s:.75});C.dyn.splice(C.dyn.indexOf(mh),1);e.kids[0].add(mh);mh.p=[.75,2.05,0];mh.r=[0,TAU/4,0];mh.legs.forEach((l,j)=>l.r=[0,0,(j?1:-1)*.8]);
+  const A=M4.pt(m,[-side*(4.2+i*2.6),0,-9]),B=M4.pt(m,[-side*(4.2+i*2.6),0,9]);C.upd.push((t,dt)=>{e.gait&&e.gait(t,1,dt||.03);const k=(t*.03+i*.5)%2,u=k<1?k:2-k,x=A[0]+(B[0]-A[0])*u,z=A[2]+(B[2]-A[2])*u;e.p=[x,Y(x,z),z];e.r=[0,-Math.atan2(B[2]-A[2],B[0]-A[0])+(k<1?0:Math.PI),0]})}
+ {const lp=M4.pt(m,[-side*1,0,-12.5]);for(let i=0;i<5;i++)GG().add(PR.cyl(.24,.24,3.6,10),T([lp[0],Y(lp[0],lp[2])+.25+(i<3?0:.42),lp[2]+(i<3?i-1:i-3.5)*.48],[0,rot,TAU/4]),"#8a5a2c");occ(lp[0],lp[2],2.4)}
+ khSign(...(()=>{const q=pSide(6,3.4,-side);return [q[0],q[1]]})(),"elephant")}
+/* ---------- 8 · il viale degli stagni di loto, l'alba ---------- */
+function khAvenue(){const G=GN();for(const sd of [-1,1]){for(let i=0;i<22;i++){const a=rnd()*TAU,r=rnd(),x=sd*10.5+Math.cos(a)*r*4.6,z=-22+Math.sin(a)*r*2.8;G.add(PR.cyl(.6,.6,.04,10),T([x,-.46,z]),"#3a9a5a");
+   if(i%3===0){for(let p=0;p<6;p++){const an=p/6*TAU;GG().add(PR.sphere(.18,8,6),T([x+Math.cos(an)*.15,-.2,z+Math.sin(an)*.15],[0,-an,.6],[1,1.6,.6]),p%2?"#ff8ac0":"#ffb8d8")}GG().add(PR.sphere(.08,6,4),T([x,-.12,z]),"#ffd040")}}
+  for(let i=0;i<3;i++){const n=townsfolk(i*4+sd+3);const x=sd*(7+i*2.6),z=-16.4;n.p=[x,Y(x,z)-.5,z];n.r=[0,Math.PI,0];C.upd.push(t=>{n.legs.forEach(l=>l.r=[-1.45,0,0]);n.arms[0].r=[-.4,0,-.1];n.arms[1].r=[-.4,0,.1];n.head.r=[.15,Math.sin(t*.4+i)*.2,0]})}}
+ {const s=flatSpot([[16,-10],[-16,-8],[18,-2]],3.4,1);if(s){const y=Y(s[0],s[1]);GG().add(PR.box(6,.25,4,true),T([s[0],y-.05,s[1]]),"#b8a684");for(let i=0;i<3;i++)apsara(s[0]-1.6+i*1.6,s[1],i);musicNotes(s[0],y+2.6,s[1],5);
+  for(let i=0;i<2;i++){const mu=npc({skin:"#c08a60",hair:"#1a1a1a",top:"#2a8a5a",legs:"#3a3a4a"});npcAt(mu,s[0]-2+i*4,s[1]+2.6,Math.PI,"play",i)}occ(s[0],s[1],3.6)}}
+ /* il sole che sorge dietro le torri */const sun=texC(128,128,c=>{const gr=c.createRadialGradient(64,64,10,64,64,62);gr.addColorStop(0,"#fff8d8");gr.addColorStop(.45,"#ffd27a");gr.addColorStop(.7,"rgba(255,170,90,.55)");gr.addColorStop(1,"rgba(255,140,80,0)");c.fillStyle=gr;c.fillRect(0,0,128,128)});
+ const S1={t:sun,c:[-22,52,-150],w:44,h:44,a:.95};C.sprites.push(S1);C.upd.push(t=>{S1.c[1]=46+Math.min(1,t/90)*10});khSign(4,-14.4,"sunrise")}
+/* ---------- 9 · la strada rialzata sul fossato ---------- */
+function khCauseway(){const g=GG(),ST="#a8987a",ST2="#968668";for(const sd of [-1,1]){for(let z=-32.6;z>=-40.6;z-=1.6)g.add(PR.box(.4,.9,.4,true),T([sd*3.2,.45,z]),ST2);beam(g,[sd*3.2,1.4,-32.4],[sd*3.2,1.4,-40.8],.2,ST);
+  /* il naga a sette teste all'ingresso */const hx=sd*3.3,hz=-31.6;g.add(PR.box(1.4,.6,1.4,true),T([hx,.4,hz]),ST);for(let k=0;k<7;k++){const an=(k-3)*.32;g.add(PR.sphere(.34,10,8),T([hx+Math.sin(an)*1.1,1.4+Math.cos(an)*1.2,hz],0,[1,1.3,.7]),ST2);GN().add(PR.sphere(.06,6,4),T([hx+Math.sin(an)*1.1,1.5+Math.cos(an)*1.2,hz+.24]),"#2a2018")}
+  beam(g,[hx,1,hz],[hx,1.4,hz-1],.3,ST2);
+  /* i leoni di pietra */const lx=sd*5.2,lz=-30.6,ly=Y(lx,lz);g.add(PR.box(1.2,.6,1.6,true),T([lx,ly-.1,lz]),ST);g.add(PR.sphere(.55,10,8),T([lx,ly+.95,lz-.1],0,[.8,1.2,1]),ST);g.add(PR.sphere(.42,10,8),T([lx,ly+1.8,lz+.25]),ST);g.add(PR.sphere(.5,10,8),T([lx,ly+1.75,lz+.12],0,[1.1,1.1,.6]),ST2);occ(lx,lz,1.2)}
+ lotusPads(46,(x,z)=>khMoat(x,z)&&Math.abs(x)>5&&z<-34);croc(-16,-36.5);croc(20,-37);
+ /* i monaci in processione verso il tempio */for(let i=0;i<6;i++){const mk=npc({skin:"#c08a60",hair:null,monk:"theravada",top:"#ff8a1a",top2:"#ff9a2a",shoes:"#c08a60"});const z0=-30.5-i*1.4;C.upd.push(t=>{const k=((t*.05+i*.05)%2),u=k<1?k:2-k,z=-30-u*15;mk.p=[-1.9,Y(-1.9,z),z];mk.r=[0,k<1?Math.PI:0,0];npcPose(mk,"walk",t*.6,i)})}
+ khSign(-5.6,-29.6,"moat")}
+/* ---------- 10 · la cinta, la porta e Angkor Wat ---------- */
+function angkorWat2(cx,cz){const ST="#9a8a6a",ST2="#86765a",RF="#6e6248",y0=Y(cx,cz)-.2,g=GG();
+ g.add(PR.box(52,1.2,30,true),T([cx,y0,cz]),ST2);gallery(cx,cz,y0+1.2,48,26,3,ST,RF);
+ g.add(PR.box(36,3.6,20,true),T([cx,y0+1.2,cz]),ST2);gallery(cx,cz,y0+4.8,32,17,2.8,ST,RF);
+ g.add(PR.box(25,5,14,true),T([cx,y0+4.8,cz]),ST2);for(let i=0;i<7;i++)g.add(PR.box(3,.42,1.1,true),T([cx,y0+4.8+i*.7,cz+7.1+(6-i)*.5]),ST);
+ gallery(cx,cz,y0+9.8,22,11,2.6,ST,RF);const yt=y0+9.8;
+ [[-11,-5.5],[11,-5.5],[-11,5.5],[11,5.5]].forEach(([dx,dz])=>prang(g,cx+dx,yt+2.4,cz+dz,10,2.3,ST,ST2));prang(g,cx,yt,cz,17.5,3.4,ST,ST2);g.add(PR.box(5,3,5,true),T([cx,yt,cz]),ST);
+ [[-24,-13],[24,-13],[-24,13],[24,13]].forEach(([dx,dz])=>prang(g,cx+dx,y0+4,cz+dz,5.4,1.5,ST,ST2));
+ /* le scalinate di fronte, al primo e al secondo piano */for(let i=0;i<3;i++)g.add(PR.box(7,.4,.9,true),T([cx,y0+i*.4,cz+15.4+(2-i)*.8]),ST);for(let i=0;i<6;i++)g.add(PR.box(4.4,.6,.7,true),T([cx,y0+1.2+i*.6,cz+10.4+(5-i)*.6]),ST);
+ for(const sd of [-1,1]){const lx=cx+sd*4.4,lz=cz+17.4,ly=Y(lx,lz);g.add(PR.box(1.2,.6,1.6,true),T([lx,ly-.1,lz]),ST);g.add(PR.sphere(.55,10,8),T([lx,ly+.95,lz-.1],0,[.8,1.2,1]),ST);g.add(PR.sphere(.42,10,8),T([lx,ly+1.8,lz+.25]),ST);g.add(PR.sphere(.5,10,8),T([lx,ly+1.75,lz+.12],0,[1.1,1.1,.6]),ST2)}
+ occ(cx,cz,30)}
+function khEnclosure(){const g=GG(),ST="#a8987a",ST2="#968668",RF="#6e6248",z0=-40.8,W=3;
+ for(const sd of [-1,1]){g.add(PR.box(31-W-4,2.6,1.2,true),T([sd*(W+4+(31-W-4)/2),.2,z0]),ST2);g.add(PR.box(1.2,2.6,45,true),T([sd*31,.2,z0-22.5]),ST2);
+  g.add(PR.box(3.6,4.6,4,true),T([sd*(W+1.8),.2,z0]),ST);khBox(sd*(W+1.8),z0,3.6,4,5,0);
+  g.add(PR.box(8,3.2,3,true),T([sd*(W+7.6),.2,z0]),ST);g.add(PR.prism(3.4,1.2,8.4),T([sd*(W+7.6),3.4,z0],[0,TAU/4,0]),RF);prang(g,sd*(W+7.6),4.4,z0,3.8,1.2,ST,ST2);khBox(sd*(W+7.6),z0,8,3,4.4,0)}
+ g.add(PR.box(2*W+7.2,1.2,4,true),T([0,4.8,z0]),ST);prang(g,0,6,z0,6.4,2.2,ST,ST2);khBox(0,z0,2*W+7.2,4,6.2,0);khBox(0,z0,4.4,4.4,12.6,0);occ(-(W+1.8),z0,2.4);occ(W+1.8,z0,2.4)}
+/* ---------- la nuova Cambogia ---------- */
+TH.cambodia.build=function(){KH_BOX=[];
+ angkorWat2(0,-68);khEnclosure();khCauseway();khAvenue();khElephants();khGateThom();khJungle();khWater();khGarden();khPaddies();khVillage();
+ scatter(70,(x,z,i)=>i%3===0?tree(x,z,rr(1.3,1.8),"palm"):i%3===1?tree(x,z,rr(1.6,2.3),"round"):bush(x,z,1.3,["#2f7a3a","#3f9a44","#5ab450"]),{clear:3.6,z0:-32});
+ scatter(26,(x,z,i)=>i%2?tree(x,z,rr(1.3,1.7),"palm"):tree(x,z,rr(1.8,2.4),"round"),{clear:4,ok:(x,z)=>khEdge(x,z)>.2});
+ flowers(36,["#ff7ab0","#ffd040","#ffffff"]);flock(6,0,-40,30,22,"#ffffff");particles("petal",24,{size:.3,fall:.8,area:30,drift:1});clouds(5,40,"#fff0e4")};
+/* il bufalo d'acqua e l'airone */
+ANIM.buffalo=lazyBuild(()=>farm({coat:"#4a4a54",hip:.95,lx:[.6,-.62],lz:.24,legR:1.15,hoof:"#2a2a30",
+ body:[[-1.0,1.2,.38,.36],[-.82,1.22,.54,.5],[-.4,1.18,.62,.54],[.15,1.16,.62,.54],[.6,1.22,.56,.48],[.85,1.3,.4,.36]],
+ nk:[.85,1.28,0],neck:[[-.05,0,.4,.36],[.15,.0,.33,.29],[.28,-.04,.28,.25]],hp:[.38,-.02,0],
+ head:[[-.14,.08,.25,.24],[.05,.04,.26,.25],[.24,-.06,.22,.22],[.38,-.12,.2,.21],[.46,-.15,.18,.2]],headF:t=>cen(t)[0]>.38?"#6a6a74":"#4a4a54",
+ ears:{t:"side",s:.1,p:[-.06,.06,.27]},horns:"buf",nostril:[.6,-.14,.07],eye:[.08,.1,.21,1.35],
+ tail:{p:[-1.02,1.32,0],pts:[[0,0,.04,.04],[-.06,-.35,.035,.035],[-.06,-.7,.03,.03]],tuft:[-.06,-.78,0],tc:"#2a2a30"}}));
+ANIM.egret=()=>bird({body:"#ffffff",beak:"#ffb030",tall:.4,s:1.25,feet:"#2a2a2a"});
+
 
 /* ================= MARE DEI PIRATI 3.0 e LO SPAZIO 3.0 ================= */
 /* ---------- PIRATI: isole più grandi, il porto dei pirati con la taverna, la ciurma, i cannoni che sparano,
