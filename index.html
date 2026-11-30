@@ -1717,6 +1717,18 @@ WORLDS.forEach(W=>W.topics.forEach(t=>t.words.forEach(fix)));try{ALLWORDS.forEac
  const ICO={temple:"@ktemple",moat:"@kmoat","stone face":"@kface",staircase:"@kstairs",grow:"@kgrow",monk:"@kmonk",melt:"@kmelt",freeze:"@kfreeze"};
  const fx=x=>{if(x&&x.w===23&&ICO[x.en])x.e=ICO[x.en]};WORLDS.forEach(W=>W.topics.forEach(t=>t.words.forEach(fx)));try{ALLWORDS.forEach(fx)}catch(e){}})();
 
+/* ================= CINA: figure delle parole più chiare =================
+   Prima: «silver» era un cartellino con la parola italiana ARGENTO (dava la risposta), «palace» un castello giapponese,
+   «emperor» un principe europeo, «Great Wall» un muro di mattoni qualsiasi. */
+(function(){const K=INK,S=`stroke="${K}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+ Object.assign(ICON_SVG,{
+  csilver:`<g ${S}><path d="M10 72l14-24h52l14 24z" fill="#d8dde8"/><path d="M10 72h80v12H10z" fill="#b8c0d0"/><path d="M30 48l8-16h24l8 16z" fill="#eef1f6"/><path d="M28 58h20M56 40h8" stroke="#ffffff" stroke-width="3"/><path d="M80 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffffff" stroke-width="2.5"/></g>`,
+  cpalace:`<g ${S}><rect x="8" y="80" width="84" height="12" fill="#e8e0d0"/><rect x="18" y="56" width="64" height="24" fill="#d8303a"/><path d="M30 80V62M42 80V62M58 80V62M70 80V62" stroke-width="3"/><path d="M4 58q46-10 92 0l-8-12q-38-8-76 0z" fill="#ffcc33"/><path d="M14 46q36-24 72 0l-6-10q-30-14-60 0z" fill="#ffcc33"/><path d="M4 58l-2-6M96 58l2-6M14 46l-3-5M86 46l3-5" /><path d="M46 92V74h8v18" fill="#8a2a2a"/></g>`,
+  cemperor:`<g ${S}><path d="M22 96q0-34 28-34t28 34z" fill="#ffcc33"/><path d="M40 70q10 8 20 0M38 82q12-6 24 0" fill="none" stroke="#d8303a" stroke-width="4"/><circle cx="50" cy="42" r="15" fill="#f2c8a0"/><path d="M33 32h34v-8H33z" fill="#2a2a34"/><path d="M28 22h44v6H28z" fill="#2a2a34"/><path d="M34 22v-6M42 22v-6M58 22v-6M66 22v-6" stroke-width="3"/><circle cx="45" cy="44" r="2.5" fill="${K}" stroke="none"/><circle cx="55" cy="44" r="2.5" fill="${K}" stroke="none"/><path d="M46 52q4 3 8 0" fill="none" stroke-width="3"/><path d="M44 56q6 8 12 0" fill="none" stroke="#2a2a34" stroke-width="3"/></g>`,
+  cwall:`<g ${S}><path d="M2 94l18-34 22 14 20-30 20 20 16-16v46z" fill="#7aa858"/><path d="M4 74l20-12 18 10 20-18 20 10 16-8v10l-16 8-20-10-20 18-18-10-20 12z" fill="#d8c8a0"/><path d="M4 74v-6M14 68v-6M24 62v-6M34 66v-6M42 72v-6M52 62v-6M62 54v-6M72 58v-6M82 64v-6M90 60v-6" stroke-width="3"/><rect x="56" y="36" width="12" height="16" fill="#d8c8a0"/><path d="M54 36h16l-8-8z" fill="#c4283a"/><rect x="18" y="48" width="10" height="14" fill="#d8c8a0"/><path d="M16 48h14l-7-7z" fill="#c4283a"/></g>`});
+ const ICO={silver:"@csilver",palace:"@cpalace",emperor:"@cemperor","Great Wall":"@cwall"};
+ const fx=x=>{if(x&&x.w===24&&ICO[x.en])x.e=ICO[x.en]};WORLDS.forEach(W=>W.topics.forEach(t=>t.words.forEach(fx)));try{ALLWORDS.forEach(fx)}catch(e){}})();
+
 /* ================= MAPPE DEI MONDI 3.0 — illustrazione "da gioco" con profondità, luce e sentieri coerenti ================= */
 /* Ogni mondo ha il SUO percorso, disegnato insieme al paesaggio (y dei livelli: 832 → 76, dal basso verso la meta) */
 const WORLD_NODES={
@@ -6053,7 +6065,7 @@ cambodia:{farH:.4,env:sky("#ff8a6a","#ffe0b0","#bfe0b0",{sun:"#ffd8a0",L:[.55,.4
   herd("elephant",3,-24,20,8,.7);herd("monkey",5,24,-2,8,1.4);herd("duck",4,20,-38,6,1);flock(6,0,-10,26,18,"#e8303a");flock(4,0,-50,30,26,"#ffffff");
   particles("petal",30,{size:.3,fall:.8,area:30,drift:1});clouds(5,40,"#ffe8d8")}},
 /* 24 — CINA IMPERIALE (dinastia Ming) */
-china:{farH:1.2,farBlend:1,farMask:(x,z)=>1-ss(64,80,x)*(1-ss(190,260,x)),env:sky("#5a9ae8","#ffe8d8","#d8e8c8",{sun:"#fff0d8",L:[.6,.6,.4]}),water:-.5,deep:"#2a6a8a",shallow:"#5ab0b8",road:["#e8d8b0","#b8202a"],roadW:1.25,leaf:["#2f7a3e","#3f9a4a","#63b85a"],dust:"#e8dcc0",rock:"#9a9a8a",
+china:{bossYaw:-.45,farH:1.2,farBlend:1,farMask:(x,z)=>1-ss(64,80,x)*(1-ss(190,260,x)),env:sky("#5a9ae8","#ffe8d8","#d8e8c8",{sun:"#fff0d8",L:[.6,.6,.4]}),water:-.5,deep:"#2a6a8a",shallow:"#5ab0b8",road:["#e8d8b0","#b8202a"],roadW:1.25,leaf:["#2f7a3e","#3f9a4a","#63b85a"],dust:"#e8dcc0",rock:"#9a9a8a",
  terrain:{h:(x,z)=>{const rz=ridgeZ(x),d=z-rz,MOD=ss(66,76,x);
    /* le due anime: a destra (fuori dall'area di gioco) la pianura di Shanghai e il fiume Huangpu, a sinistra il crinale della Muraglia */
    let h=1.2+(hills(x,z,1,.05)+16*Math.exp(-(d*d)/110)+(z<rz?ss(0,-20,d)*8:0))*(1-MOD);
