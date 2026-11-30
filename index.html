@@ -2419,7 +2419,8 @@ function srsWrong(k){S.srs[k]={b:1,d:Date.now()}}
 function srsLearn(k){if(!S.srs[k])S.srs[k]={b:2,d:Date.now()+864e5}}
 function srsRight(k){const s=S.srs[k];if(!s)return;s.b=Math.min(5,s.b+1);s.d=Date.now()+SRS_INT[s.b]*864e5}
 function srsDue(){const now=Date.now();return Object.keys(S.srs).filter(k=>S.srs[k].d<=now)}
-const levelOpen=(w,l)=>worldOpen(w)&&(S.unlockAll||l===0||starsOf(w,l-1)>0);
+/* nel Regno di Ciapin i 9 livelli si fanno in qualsiasi ordine; il finale si apre quando sono tutti fatti */
+const levelOpen=(w,l)=>worldOpen(w)&&(S.unlockAll||l===0||(w===CIAPW?(l<9||[0,1,2,3,4,5,6,7,8].every(k=>starsOf(w,k)>0)):starsOf(w,l-1)>0));
 const doneLevels=()=>Object.values(S.stars).filter(Boolean).length;
 function accOpen(id){const A=ACCS.find(a=>a[0]===id);if(!A)return false;if(S.owned&&S.owned[id])return true;const r=A[2];if(!r)return !A[3];const n=+r.slice(2);return S.unlockAll||worldDone(n-1)}
 /* ---- esperienza, livelli giocatore, monete ---- */
@@ -2675,7 +2676,7 @@ function overworld(){G=null;
 function levelName(w,l){const P=LEVEL_PLAN[l],W=WORLDS[w];if(P.k==="topic")return [W.topics[P.i].en,W.topics[P.i].it];if(P.k==="boss")return ["BOSS",W.boss[0]];return [P.t,P.ti]}
 function worldMap(w){if(typeof W3D!=="undefined"&&W3D.want())return W3D.open(w);worldMap2D(w)}
 /* richiesta di gioco di un livello (usata dalla mappa 2D e da quella 3D) */
-function askLevel(w,l){const W=WORLDS[w];if(!levelOpen(w,l)){SFX.no();tell("Prima completa il livello precedente!","sad");return}
+function askLevel(w,l){const W=WORLDS[w];if(!levelOpen(w,l)){SFX.no();tell(typeof wi!=="undefined"&&wi===CIAPW||typeof w!=="undefined"&&w===CIAPW?"Il finale con la Fenice si apre quando hai completato tutti i 9 livelli del castello, nell'ordine che vuoi!":"Prima completa il livello precedente!","sad");return}
  const [en,it]=levelName(w,l);SFX.tap();
  LVMODAL(w,l,W,en,it)}
 function worldMap2D(w){G=null;const W=WORLDS[w];const cur=[...Array(10).keys()].find(l=>levelOpen(w,l)&&!starsOf(w,l));
@@ -10320,7 +10321,7 @@ function r3GreatHall(){/* quattro tavolate lunghe, il tavolo d'onore, le candele
  {const m=rgTable(-28,-33,0,12,1.6,TAU/4,"#ffcc33");rgFood(m,12);r3Blk(-34.2,-21.8,-34.6,-31.4);GG().add(PR.box(16,.3,4,true),T([-28,0,-33]),"#a8743e");
   const wz=npc({skin:"#f2c8a0",hair:"#e8e4dc",dress:true,top:"#2a4ab8",top2:"#2a4ab8",beard:true,long:true});rgHat(wz,"wizard","#2a4ab8");rgAt(wz,-28,-34.8,.3,0,"wave",0)}
  rgFire(-43.3,-20,0,TAU/4,5);r3Blk(-44,-41.6,-24,-16);
- for(let i=0;i<46;i++){const x=rr(-42,-14),z=rr(-34,-9),y=4.2+rr(0,1.4);GN().add(PR.cyl(.06,.06,.35,6),T([x,y,z]),"#fff8e8");const s={t:tx("glow"),c:[x,y+.5,z],w:.5,h:.5,a:.9,tint:[1,.82,.45]};C.sprites.push(s);C.upd.push(t=>{s.c[1]=y+.5+Math.sin(t*1.3+i)*.12})}
+ for(let i=0;i<26;i++){const x=rr(-42,-14),z=rr(-34,-9),y=4.2+rr(0,1.4);GN().add(PR.cyl(.06,.06,.35,6),T([x,y,z]),"#fff8e8");const s={t:tx("glow"),c:[x,y+.5,z],w:.5,h:.5,a:.9,tint:[1,.82,.45]};C.sprites.push(s);C.upd.push(t=>{s.c[1]=y+.5+Math.sin(t*1.3+i)*.12})}
  {const f=npc({skin:"#f8dcc4",hair:"#ffd040",dress:true,top:"#ff9ac8",top2:"#ffffff",s:.55});rgWings(f,"#c8f0ff");C.upd.push(t=>{f.p=[-28+Math.sin(t*.5)*5,3.2+Math.sin(t*2)*.4,-20+Math.cos(t*.5)*7];f.r=[0,t*.5+Math.PI/2,0];npcPose(f,"wave",t,0)})}
  rgSign(-14,-9,0,"friend",-TAU/4)}
 function r3Kitchen(){const y=-1.8;rgFire(-43.3,6,y,TAU/4,6);r3Blk(-44,-41.6,1,11);{const sp=new N3(part(PR.cyl(.06,.06,4.4,6),"#4a4a54",T([0,0,0],[TAU/4,0,0])),{p:[-42,y+1.3,6]});sp.add(new N3(part(PR.sphere(.55,10,8),"#c8803a",T([0,0,0],0,[.8,.8,1.7])),{toon:1}));C.dyn.push(sp);C.upd.push(t=>{sp.r=[0,0,t*1.2]})}
@@ -10456,6 +10457,41 @@ function r3DecorAll(P){
   r3Hang(14,-38,26,-38,y+3.8,"herb");GG().add(PR.box(.5,1.2,.5,true),T([15,y,-56]),"#6a4022");GG().add(PR.box(1.2,.1,.9,true),T([15,y+1.25,-56],[.35,0,0]),"#6a4022");GN().add(PR.box(1.1,.06,.8,true),T([15,y+1.36,-56],[.35,0,0]),"#e8d8a0");r3Blk(14.4,15.6,-56.6,-55.4)}
  /* sala del trono: bracieri accesi, rosone sopra il trono, piante */{const y=7.8;r3Brazier(-5,-74.4,y);r3Brazier(5,-74.4,y);for(const s of [-1,1]){r3Pot(s*18.4,-62,y,"palm");r3Pot(s*18.4,-78,y,"palm")}
   const geo=new Geo();for(let k=0;k<12;k++){const a=k/12*TAU;geo.add(PR.prism(.06,2,1.1),T([Math.cos(a)*1.3,y+4.7+Math.sin(a)*1.3,-79.05],[TAU/4,0,a]),["#ff5c8a","#ffd040","#5ab8ff","#7ae86a"][k%4])}geo.add(PR.cyl(1,1,.08,18),T([0,y+4.7,-79.05],[TAU/4,0,0]),"#ffffff");geo.add(PR.torus(2.4,.25,30,5),T([0,y+4.7,-79],[TAU/4,0,0]),"#ffcc33");C.items.push({m:R.mesh(geo),M:M4.id(),emis:.5,noShadow:1})}}
+/* ================= CASTELLO: joystick, lezione dal medaglione, oggetti in più ================= */
+/* joystick in basso a sinistra (solo nel castello): Lea si muove dove spingi, rispetto alla telecamera */
+function r3Joy(){const scr=document.querySelector(".w3d");if(!scr||scr.querySelector(".r3joy"))return;const pv=scr.querySelector("#w3prev");if(pv)pv.style.display="none";
+ const j=document.createElement("div");j.className="r3joy";j.innerHTML="<i></i>";scr.appendChild(j);const knob=j.querySelector("i");let id=null,c0=null;
+ const set=(x,y)=>{const R2=46,d=Math.hypot(x,y),k=d>R2?R2/d:1;knob.style.transform=`translate(${x*k}px,${y*k}px)`;if(RGX)RGX.joy=[x*k/R2,y*k/R2]};
+ j.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();id=e.pointerId;j.setPointerCapture(id);const r=j.getBoundingClientRect();c0=[r.left+r.width/2,r.top+r.height/2];set(e.clientX-c0[0],e.clientY-c0[1]);j.classList.add("on")});
+ j.addEventListener("pointermove",e=>{if(e.pointerId!==id)return;e.preventDefault();set(e.clientX-c0[0],e.clientY-c0[1])});
+ const up=e=>{if(e.pointerId!==id)return;id=null;knob.style.transform="";j.classList.remove("on");if(RGX)RGX.joy=null};j.addEventListener("pointerup",up);j.addEventListener("pointercancel",up)}
+{const st=document.createElement("style");st.textContent=`.r3joy{position:absolute;left:14px;bottom:calc(196px + env(safe-area-inset-bottom));width:112px;height:112px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.55),rgba(255,255,255,.25));border:3px solid rgba(35,29,79,.55);touch-action:none;z-index:4;box-shadow:0 4px 0 rgba(35,29,79,.35)}
+.r3joy i{position:absolute;left:30px;top:30px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffcc33 60%,#e8a010);border:3px solid #231d4f;box-shadow:0 3px 0 #231d4f;transition:transform .08s}
+.r3joy.on i{transition:none}.w3d.cine .r3joy{opacity:0;pointer-events:none}`;document.head.appendChild(st)}
+/* oggetti in più, stanza per stanza */
+const r3Hourglass=(x,z,y,col)=>{const g=GG();g.add(PR.box(1.1,.25,1.1,true),T([x,y,z]),"#ffcc33");g.add(PR.box(1.1,.25,1.1,true),T([x,y+3,z]),"#ffcc33");for(const [a,b] of [[-1,-1],[1,-1],[-1,1],[1,1]])g.add(PR.cyl(.06,.06,2.8,6),T([x+a*.45,y+.2,z+b*.45]),"#ffcc33");
+ C.items.push({m:R.mesh(new Geo().add(PR.cyl(.05,.42,1.35,14),T([x,y+1.6,z]),"#e8f4ff").add(PR.cyl(.42,.05,1.35,14),T([x,y+.25,z]),"#e8f4ff")),M:M4.id(),alpha:.35,noShadow:1});
+ const r=hdRnd(Math.floor(x*7));for(let i=0;i<22;i++)GN().add(PR.ico(.11,0),T([x+(r()-.5)*.5,y+.32+r()*.55*(1-Math.abs(r()-.5)),z+(r()-.5)*.5]),col);r3Blk(x-.7,x+.7,z-.7,z+.7)};
+const r3Owl=(x,z,y)=>{const g=GG();g.add(PR.cyl(.06,.08,1.6,6),T([x,y,z]),"#6a4022");g.add(PR.box(.7,.08,.1,true),T([x,y+1.6,z]),"#6a4022");g.add(PR.sphere(.28,10,8),T([x,y+1.95,z],0,[1,1.2,.9]),"#c8a070");g.add(PR.sphere(.22,10,8),T([x,y+2.35,z]),"#c8a070");for(const s of [-1,1]){GN().add(PR.sphere(.09,8,6),T([x+s*.09,y+2.38,z+.17]),"#ffd040");GN().add(PR.sphere(.045,6,4),T([x+s*.09,y+2.38,z+.24]),"#1a1020")}GN().add(PR.cyl(0,.05,.1,4),T([x,y+2.27,z+.2],[TAU/4,0,0]),"#e8a030");r3Blk(x-.4,x+.4,z-.4,z+.4)};
+const r3Broom=(x,z,y,rot)=>{const g=GG();beam(g,[x,y+.2,z],[x+Math.sin(rot)*.4,y+2,z+Math.cos(rot)*.4],.05,"#8a5a2c");g.add(PR.cyl(.05,.28,.6,10),T([x,y,z]),"#d8b860")};
+const r3Mush=(x,z,y,col)=>{const g=GG();g.add(PR.cyl(.08,.1,.35,8),T([x,y,z]),"#f4ecd8");grEM(new Geo().add(PR.sphere(.24,10,8).filter(t=>t.some(q=>q[1]>0)),T([x,y+.33,z]),col),.8)};
+const r3Target=(x,z,y,rot)=>{const g=GG(),m=T([x,y,z],[0,rot,0]);for(const s of [-1,1])beam(g,M4.pt(m,[s*.5,0,-.4]),M4.pt(m,[s*.3,2,0]),.05,"#6a4022");[["#ffffff",.9],["#e5484d",.7],["#2a7de1",.5],["#ffd040",.25]].forEach(([c,r],i)=>g.add(PR.cyl(r,r,.06,20),M4.mul(m,T([0,1.6,.04+i*.02],[TAU/4,0,0])),c));r3Blk(x-.8,x+.8,z-.8,z+.8)};
+const r3Lion=(x,z,y,rot)=>{const g=GG(),m=T([x,y,z],[0,rot,0]),Q=p=>M4.mul(m,T(p));g.add(PR.box(1.2,.8,2,true),Q([0,0,0]),"#c8a040");g.add(PR.sphere(.55,10,8),M4.mul(m,T([0,1.2,-.2],0,[.9,1,1.3])),"#ffcc33");g.add(PR.sphere(.5,10,8),Q([0,1.9,.5]),"#ffcc33");g.add(PR.sphere(.62,12,8),M4.mul(m,T([0,1.9,.38],0,[1.1,1.1,.55])),"#e8a010");r3Blk(x-.8,x+.8,z-1.1,z+1.1)};
+function r3More(){
+ /* cortile: carro col fieno e i bersagli per il tiro con l'arco */r3Target(-11.6,12.6,0,Math.PI);r3Target(-14.6,12.6,0,Math.PI);{const g=GG();g.add(PR.box(2.2,.8,3.2,true),T([15,.6,11]),"#a8743e");for(const s of [-1,1])for(const z of [10,12])g.add(PR.cyl(.6,.6,.12,14),T([15+s*1.15,.6,z],[0,0,TAU/4]),"#6a4022");g.add(PR.sphere(1.2,10,8),T([15,1.6,11],0,[.9,.6,1.3]),"#e8c860");r3Blk(13.6,16.4,9.2,12.8)}
+ /* atrio: le clessidre delle quattro case */
+ /* Sala Grande: le clessidre delle case, legna accanto al camino */[["#e5484d",-42.4],["#2fb857",-40.6],["#2a7de1",-38.8],["#ffd040",-37]].forEach(([c,x])=>r3Hourglass(x,-34.9,0,c));for(let i=0;i<6;i++)GG().add(PR.cyl(.16,.16,1.2,8),T([-43,(i%3)*.32+.16,-14.6+Math.floor(i/3)*.34],[TAU/4,0,0]),"#8a5a2c");
+ /* cucine: pane nei cesti, ceppo per tagliare, legna */{const y=-1.8,g=GG();g.add(PR.cyl(.55,.45,.4,14),T([-27.4,y+1.25,6.6]),"#c8a060");for(let i=0;i<5;i++)g.add(PR.sphere(.18,8,6),T([-27.4+rr(-.3,.3),y+1.6,6.6+rr(-.3,.3)],0,[1.4,.8,.8]),"#d8984a");g.add(PR.cyl(.5,.55,.9,12),T([-32,y,11]),"#8a5a2c");g.add(PR.box(.08,.3,.6,true),T([-32,y+1,11]),"#c8ccd4");r3Blk(-32.6,-31.4,10.4,11.6);
+  for(let i=0;i<9;i++)g.add(PR.cyl(.17,.17,1.3,8),T([-43,y+(i%3)*.34+.17,-.4+Math.floor(i/3)*.36],[TAU/4,0,0]),"#8a5a2c")}
+ /* biblioteca: la civetta sul trespolo, candele sui tavoli, pianta */r3Owl(13.6,-9.2,0);for(const [x,z] of [[17,-28],[17,-12],[26,-12]])r3Candela(x+.9,z-.3,1.15,.5);r3Pot(42.4,-34,0);
+ /* sotterranei: funghi luminosi, chiavi appese */for(const [x,z] of [[21,-6.2],[21.6,-5.4],[43,4],[42.4,4.8],[33,13.4],[32.2,13]])r3Mush(x,z,-2.4,pick(["#7ad8ff","#c88aff","#7affc8"]));{const g=GN();g.add(PR.torus(.3,.04,14,4),T([20.6,-2.4+2.4,6.5],[0,TAU/4,0]),"#ffcc33");for(let k=0;k<3;k++)g.add(PR.box(.06,.4,.12,true),T([20.6,-2.4+2.05,6.3+k*.2]),"#ffcc33")}
+ /* armeria: elmi sulla mensola, spade incrociate */{const g=GG();g.add(PR.box(.5,.1,3,true),T([-11.6,2.6,-34]),"#6a4022");for(let i=0;i<3;i++)g.add(PR.sphere(.3,10,8).filter(t=>t.some(q=>q[1]>-.05)),T([-11.6,2.7,-35+i]),"#c8ccd4");for(const s of [-1,1])beam(g,[-4.6,3.4+s*.7,-37-.7],[-4.6,3.4-s*.7,-37+.7],.06,"#e8ecf4")}
+ /* dispensa: cassette di mele */for(let i=0;i<2;i++){const g=GG(),x=11,z=-38.6+i*1.3;g.add(PR.box(1,.5,1,true),T([x,0,z]),"#a8743e");for(let k=0;k<6;k++)g.add(PR.sphere(.16,8,6),T([x+rr(-.3,.3),.6,z+rr(-.3,.3)]),"#e5484d")}r3Blk(10.4,12,-39.4,-36.8);
+ /* galleria: panche di velluto */for(const s of [-1,1]){const g=GG();g.add(PR.box(2.2,.5,.7,true),T([s*5,4.2,-46]),"#8a2a5a");g.add(PR.box(2.3,.1,.8,true),T([s*5,4.7,-46]),"#ffcc33");r3Blk(s*5-1.2,s*5+1.2,-46.5,-45.5)}
+ /* stanza dei giochi: soldatini in fila, aquiloni appesi */for(let i=0;i<6;i++){const n=npc({top:i%2?"#c4283a":"#2a5ab8",legs:"#2a2a34",hat:"helmet",s:.32});rgAt(n,-34+i*.6,-36.8,4.2,Math.PI,null)}r3Blk(-34.4,-30.6,-37.3,-36.3);
+  for(let i=0;i<3;i++){const c=["#ff7ab0","#ffd040","#7ac8ff"][i],x=-36+i*8;GN().add(PR.box(1,1,.06,true),T([x,8.2,-59.1],[0,0,TAU/8]),c);beam(GN(),[x,7.6,-59.1],[x+.6,6.4,-59.1],.03,"#ffffff")}
+ /* aula delle pozioni: le scope delle streghe, la civetta, i libri */for(let i=0;i<4;i++)r3Broom(43.2,-52+i*.9,4.2,-TAU/4);r3Blk(42.4,44,-52.6,-48.6);r3Owl(14,-37.4,4.2);
+ /* sala del trono: leoni d'oro accanto al trono, cordoni rossi lungo il tappeto */r3Lion(-5.2,-77.4,7.8,0);r3Lion(5.2,-77.4,7.8,0);for(const s of [-1,1]){for(let k=0;k<4;k++){const z=-62-k*3.4;GG().add(PR.cyl(.08,.12,1,8),T([s*2.6,7.8,z]),"#ffcc33");GG().add(PR.sphere(.14,8,6),T([s*2.6,8.85,z]),"#ffcc33");if(k<3)beam(GG(),[s*2.6,8.7,z],[s*2.6,8.7,z-3.4],.05,"#c4283a");r3Blk(s*2.6-.25,s*2.6+.25,z-.25,z+.25)}}}
 function r3Shell(){const g0=C.g,n0=C.gn,s0=C.gs;const SG=new Geo(),SN=new Geo(),SS=new Geo();C.g=SG;C.gn=SN;C.gs=SS;const items=[],spr=[];
  const WALL="#fff6ee",ROOF="#3a5ad8",ROOF2="#7a4ae0",GD="#ffcc33";const flag=(x,y,z,col)=>{GG().add(PR.cyl(.08,.08,3,6),T([x,y,z]),"#c8a040");SS.add(PR.box(.06,1.2,2,true),T([x,y+1.6,z+1]),col)};
  /* tetti piani dietro i merli, come nei castelli veri */const roof=(x0,x1,z0,z1,y)=>{SN.add(PR.box(x1-x0,.3,z1-z0,true),T([(x0+x1)/2,y-.7,(z0+z1)/2]),"#7a7e8c")};
@@ -10497,7 +10533,7 @@ function r3Install(){const cv=document.querySelector(".w3dcv");if(!cv||cv.__r3)r
  cv.addEventListener("pointerdown",e=>{down=[e.clientX,e.clientY,performance.now(),0]});cv.addEventListener("pointermove",e=>{if(down)down[3]=Math.max(down[3],Math.hypot(e.clientX-down[0],e.clientY-down[1]))});
  cv.addEventListener("pointerup",e=>{const w=window.__w3;if(!down||!w||!w.ctx||w.ctx.wi!==20||!RGX)return;const d=down;down=null;if(d[3]>8||performance.now()-d[2]>500)return;
   const rc=cv.getBoundingClientRect(),x=e.clientX-rc.left,y=e.clientY-rc.top,pr=p=>w.R.project(p);const nearPx=(p,r)=>{const s=pr(p);return s&&Math.hypot(s[0]-x,s[1]-y)<r};
-  if(w.ctx.nodes.some(([nx,nz])=>nearPx([nx,(r3F(nx,nz)??0)+.6,nz],56)))return;if(w.ctx.sprites.some(s=>(s.word||s.it)&&s.c&&nearPx(s.c,46)))return;if(nearPx(V3add(w.A.root.p,[0,1.8,0]),46))return;if(w.BP&&nearPx([w.BP[0],w.BY+4,w.BP[1]],70))return;
+  {const k=w.ctx.nodes.findIndex(([nx,nz])=>nearPx([nx,(r3F(nx,nz)??0)+.6,nz],56));if(k>=0){const n=w.ctx.nodes[k];if(Math.hypot(RGX.pos[0]-n[0],RGX.pos[1]-n[1])<2.2&&levelOpen(20,k))setTimeout(()=>{try{askLevel(20,k)}catch(e){}},60);return}}if(w.ctx.sprites.some(s=>(s.word||s.it)&&s.c&&nearPx(s.c,46)))return;if(nearPx(V3add(w.A.root.p,[0,1.8,0]),46))return;if(w.BP&&nearPx([w.BP[0],w.BY+4,w.BP[1]],70))return;
   const hit=r3Ray(e.clientX,e.clientY);if(!hit)return;RGX.walk(hit,null)})}
 const V3add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
 window.__walkFix=(ps,st,dt,ctx)=>{if(!ctx||ctx.wi!==20)return;const w=window.__w3;if(!RGX||RGX.ctx!==ctx){if(!w||w.ctx!==ctx)return;
@@ -10511,7 +10547,13 @@ window.__walkFix=(ps,st,dt,ctx)=>{if(!ctx||ctx.wi!==20)return;const w=window.__w
  /* il gioco ha chiesto di andare a una tappa (tocco sul medaglione, frecce, ritorno dal livello): ci si va camminando nel castello */
  if(st.walk){let k=0;for(let i=0;i<RGX.NS.length;i++)if(Math.abs(RGX.NS[i]-st.target)<Math.abs(RGX.NS[k]-st.target))k=i;st.walk=false;st.hold=0;st.s=st.target=RGX.NS[k];st.node=k;const n=ctx.nodes[k];RGX.walk([n[0],n[1]],k)}
  {const pn=document.querySelector("#w3panel"),n=ctx.nodes[st.node];if(pn&&pn.classList.contains("on")&&!RGX.path.length&&n&&Math.hypot(RGX.pos[0]-n[0],RGX.pos[1]-n[1])>1.6)RGX.walk([n[0],n[1]],st.node)}
- /* camminata */let moving=false;if(RGX.path.length){const q=RGX.path[0],dx=q[0]-RGX.pos[0],dz=q[1]-RGX.pos[1],d=Math.hypot(dx,dz);let rem=d;for(let i=1;i<RGX.path.length;i++)rem+=Math.hypot(RGX.path[i][0]-RGX.path[i-1][0],RGX.path[i][1]-RGX.path[i-1][1]);
+ /* joystick */let moving=false;r3Joy();const jy=RGX.joy;
+ if(jy&&Math.hypot(jy[0],jy[1])>.15&&w&&w.cam){RGX.path=[];RGX.goal=null;const pn=document.querySelector("#w3panel");if(pn)pn.classList.remove("on");const yw=w.cam.yaw,fx=-Math.sin(yw),fz=-Math.cos(yw),rx=Math.cos(yw),rz=-Math.sin(yw);
+  let dx=rx*jy[0]-fx*jy[1],dz=rz*jy[0]-fz*jy[1];const m=Math.hypot(dx,dz)||1;dx/=m;dz/=m;const sp=5.4*Math.min(1,Math.hypot(jy[0],jy[1]));const nv=RGX.nav;const ok=(x,z)=>{const k=nv.cell(x,z),k0=nv.cell(RGX.pos[0],RGX.pos[1]);return k>=0&&nv.W[k]&&(k0<0||Math.abs(nv.H[k]-nv.H[k0])<.4)};
+  const nx=RGX.pos[0]+dx*sp*dt,nz=RGX.pos[1]+dz*sp*dt;if(ok(nx,nz))RGX.pos=[nx,nz];else if(ok(nx,RGX.pos[1]))RGX.pos=[nx,RGX.pos[1]];else if(ok(RGX.pos[0],nz))RGX.pos=[RGX.pos[0],nz];
+  RGX.dir=[dx,dz];RGX.v=sp;moving=true;RGX.joyOn=1}
+ else if(RGX.joyOn){RGX.joyOn=0;RGX.v=0;let k=-1,bd=1.6;ctx.nodes.forEach((n,i)=>{const dd=Math.hypot(n[0]-RGX.pos[0],n[1]-RGX.pos[1]);if(dd<bd){bd=dd;k=i}});if(k>=0&&levelOpen(20,k))RGX.arrive(k)}
+ /* camminata */if(RGX.path.length){const q=RGX.path[0],dx=q[0]-RGX.pos[0],dz=q[1]-RGX.pos[1],d=Math.hypot(dx,dz);let rem=d;for(let i=1;i<RGX.path.length;i++)rem+=Math.hypot(RGX.path[i][0]-RGX.path[i-1][0],RGX.path[i][1]-RGX.path[i-1][1]);
   const want=Math.min(5.6,rem*2+1.4);RGX.v+=(want-RGX.v)*Math.min(1,dt*6);const step=RGX.v*dt;
   if(d<=step){RGX.pos=[q[0],q[1]];RGX.path.shift()}else{RGX.pos[0]+=dx/d*step;RGX.pos[1]+=dz/d*step}if(d>1e-4)RGX.dir=[dx/d,dz/d];moving=true;
   if(!RGX.path.length){RGX.v=0;if(RGX.goal!=null)RGX.arrive(RGX.goal);else{let k=-1,bd=1.5;ctx.nodes.forEach((n,i)=>{const dd=Math.hypot(n[0]-RGX.pos[0],n[1]-RGX.pos[1]);if(dd<bd){bd=dd;k=i}});if(k>=0&&levelOpen(20,k))RGX.arrive(k)}RGX.goal=null}}
@@ -10523,7 +10565,7 @@ window.__walkFix=(ps,st,dt,ctx)=>{if(!ctx||ctx.wi!==20)return;const w=window.__w
 TH.magic.build=function(){RGX=null;R3RB.length=0;
  r3Floors();const walls=r3Walls();const d0=C.dyn.length;
  r3DecorAll(C._r3FP);r3Court();r3Hall();r3GreatHall();r3Kitchen();r3Library();r3Dungeon();r3Armory();r3Store();r3Gallery();r3Play();r3Potions();r3Throne();
- const IN=C.dyn.slice(d0).filter(d=>d.p&&r3Inside(d.p[0],d.p[2]));const shell=r3Shell();rgOutside();rgGardens();
+ const IN=C.dyn.slice(d0).filter(d=>d.p&&r3Inside(d.p[0],d.p[2]));r3More();const WD=new Set();walls.forEach(w=>{w.dec.forEach(d=>WD.add(d.s));w.spr.forEach(s=>WD.add(s))});const SPL=C.sprites.filter(s=>!WD.has(s)&&!R3FLD.includes(s)&&s.c&&r3Inside(s.c[0],s.c[2]));const shell=r3Shell();rgOutside();rgGardens();
  r3Blk(-47,-41,43,49);r3Blk(27,33,41,47);r3Blk(13,19,33,39);
  /* ogni fotogramma: tetti e torri spariscono quando sei dentro; si abbassano i muri tra la telecamera e Lea; i personaggi lontani non si disegnano */
  C.upd.push((t,dt,cam)=>{const p=RGX&&RGX.pos;if(!p)return;const ins=RGX.inside;shell.items.forEach(i=>i.hide=ins);shell.spr.forEach(s=>s.hide=ins);const ly=RGX.y+1.6,e=cam.eye;
@@ -10531,8 +10573,10 @@ TH.magic.build=function(){RGX=null;R3RB.length=0;
     if((w.pos-lv)*(ev-lv)>0&&Math.abs(ev-lv)>1e-3){const tt=(w.pos-lv)/(ev-lv);if(tt>0&&tt<1.2){const u=lu+(eu-lu)*tt;see=u>w.a-3.5&&u<w.b+3.5}}
     if(!see){/* muro vicinissimo alla telecamera: coprirebbe il primo piano */const cu=Math.max(w.a,Math.min(w.b,eu));if(Math.hypot(cu-eu,w.pos-ev)<5&&(w.pos-lv)*(ev-lv)>0)see=true}}
    w.items.forEach(i=>{i.alpha=see?.22:undefined});w.spr.forEach(s=>s.hide=see);
-   for(const d of w.dec){const s=d.s;if(see){s.hide=true;continue}if(!ins){s.hide=!d.outer;continue}const dx=s.c[0]-p[0],dz=s.c[2]-p[1];s.hide=dx*dx+dz*dz>40*40}}
-  for(const f of R3FLD)f.hide=!ins;for(const d of IN){if(!ins){d.hide=true;continue}const dx=d.p[0]-p[0],dz=d.p[2]-p[1];d.hide=dx*dx+dz*dz>34*34}})};
+   for(const d of w.dec){const s=d.s;if(see){s.hide=true;continue}if(!ins){s.hide=!d.outer;continue}const dx=s.c[0]-p[0],dz=s.c[2]-p[1];s.hide=dx*dx+dz*dz>30*30}
+   if(!see&&ins)for(const s of w.spr){const dx=s.c[0]-p[0],dz=s.c[2]-p[1];s.hide=dx*dx+dz*dz>24*24}}
+  for(const f of R3FLD)f.hide=!ins;for(const d of IN){if(!ins){d.hide=true;continue}const dx=d.p[0]-p[0],dz=d.p[2]-p[1];d.hide=dx*dx+dz*dz>28*28}
+  for(const s of SPL){if(!ins){s.hide=true;continue}const dx=s.c[0]-p[0],dz=s.c[2]-p[1];s.hide=dx*dx+dz*dz>24*24}})};
 
 
 
@@ -11844,7 +11888,7 @@ function start(wi,run,ctx,from,cur){const W=WORLDS[wi],th=ctx.th,items=ctx.items
   const bp=R.project([BP[0],BY+4,BP[1]]);if(bp&&Math.hypot(bp[0]-x,bp[1]-y)<70&&best<0){bubble(gtx(bossBeaten?BOSS_LINES[wi][1]:BOSS_LINES[wi][0]),[BP[0],BY+7.4,BP[1]],3400);bossTease=1.6;SFX.tap();return}
   for(const g of gadgets){const sp=R.project(g.c.map((v,k)=>k===1?v+.7:v));if(sp&&Math.hypot(sp[0]-x,sp[1]-y)<40){SFX.tap();if(g.has){say(g.it.en);tell(`${g.it.e.startsWith("@")?"":g.it.e} <b>${esc(g.it.en)}</b> (${esc(g.it.it)}) è nel tuo zaino!`,"happy")}else tell(`Gadget misterioso! Si vince completando il <b>livello ${g.lv+1}</b>.`,"n");return}}
   if(best>=0)goTo(best)}
- function goTo(i,auto){if(!levelOpen(wi,i)){SFX.no();tell("Prima completa il livello precedente!","sad");return}SFX.tap();if(i===st.node&&!st.walk){arrive(true);return}st.target=NS[i];st.node=i;st.walk=true;panel(null)}
+ function goTo(i,auto){if(!levelOpen(wi,i)){SFX.no();tell(typeof wi!=="undefined"&&wi===CIAPW||typeof w!=="undefined"&&w===CIAPW?"Il finale con la Fenice si apre quando hai completato tutti i 9 livelli del castello, nell'ordine che vuoi!":"Prima completa il livello precedente!","sad");return}SFX.tap();if(i===st.node&&!st.walk){arrive(true);return}st.target=NS[i];st.node=i;st.walk=true;panel(null)}
  function arrive(again){st.walk=false;if(!again)st.jumpT=0;panel(st.node);
   if(st.node===9){bossTease=2;bubble(gtx(bossBeaten?BOSS_LINES[wi][1]:BOSS_LINES[wi][0]),[BP[0],BY+7.4,BP[1]],3600)}
   else if(st.node===5&&!jrBeaten){bubble(JR[wi][1],[JP[0],JY+4.4,JP[1]],3000)}}
