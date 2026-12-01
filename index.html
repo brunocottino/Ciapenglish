@@ -5189,10 +5189,12 @@ function makeAvatar(av){const PR=PRHQ;av=Object.assign({skin:"#ffdcc4",hair:"#6b
   l.add(kn);knees.push(kn);body.add(l)});
  body.add(new N3(part(PR.cyl(.27,.32,.62,16),av.shirt,T([0,.8,0])),O));
  if(dress)body.add(new N3(part(PR.cyl(.3,.6,.62,18),av.shirt,T([0,.42,0])),O));else if(av.bottom==="skirt")body.add(new N3(part(PR.cyl(.33,.55,.42,18),av.pants,T([0,.52,0])),O));else body.add(new N3(part(PR.cyl(.33,.33,.2,16),av.pants,T([0,.78,0])),O));
- if(av.top==="hoodie")body.add(new N3(part(PR.sphere(.28,12,8),av.shirt,T([0,1.36,-.2],0,[1.1,.8,.6])),O),new N3(part(PR.box(.36,.16,.05,true),mixc(av.shirt,"#000000",.2),T([0,.92,.29])),{toon:1}));
+ /* piumino: imbottito a fasce, colletto di pelliccia, cerniera */if(av.top==="parka"){const dk=mixc(av.shirt,"#000000",.18);body.add(new N3(part(PR.cyl(.34,.38,.7,18),av.shirt,T([0,.74,0])),O));for(const yy of [.92,1.1,1.27])body.add(new N3(part(PR.torus(.36,.035,20,4),dk,T([0,yy,0],0,[1,1,1])),{toon:1}));
+  body.add(new N3(part(PR.torus(.24,.09,16,6),"#f4ece0",T([0,1.42,0])),{toon:1,out:.02}),new N3(part(PR.box(.03,.62,.04,true),"#2a2a34",T([0,.78,.36])),{toon:1}))}
+ else if(av.top==="hoodie")body.add(new N3(part(PR.sphere(.28,12,8),av.shirt,T([0,1.36,-.2],0,[1.1,.8,.6])),O),new N3(part(PR.box(.36,.16,.05,true),mixc(av.shirt,"#000000",.2),T([0,.92,.29])),{toon:1}));
  else body.add(new N3(part(PR.ico(.07,0),"#ffffff",T([0,1.15,.3])),{toon:1,emis:.4}));
  /* braccia con gomito e manine (pollice) */
- const elbows=[];const arm=sx=>{const a=new N3(null,{p:[.34*sx,1.36,0]});const ac=av.top==="hoodie"?av.shirt:av.skin;a.add(new N3(part(PR.sphere(.13,10,8),av.shirt),O),new N3(part(PR.cyl(.075,.085,.28,8),ac,T([0,-.28,0])),O));
+ const elbows=[];const arm=sx=>{const a=new N3(null,{p:[.34*sx,1.36,0]});const ac=av.top==="hoodie"||av.top==="parka"?av.shirt:av.skin;a.add(new N3(part(PR.sphere(.13,10,8),av.shirt),O),new N3(part(PR.cyl(.075,.085,.28,8),ac,T([0,-.28,0])),O));
   const el=new N3(null,{p:[0,-.27,0]});el.add(new N3(part(PR.sphere(.075,8,6),ac),O),new N3(part(PR.cyl(.07,.075,.24,8),ac,T([0,-.25,0])),O),new N3(part(PR.sphere(.105,12,10),av.skin,T([0,-.32,0],0,[1,1.08,.8])),O),new N3(part(PR.sphere(.045,8,6),av.skin,T([-.07*sx,-.27,.06],0,[1,1.3,1])),O));
   a.add(el);elbows.push(el);return a};
  const armL=arm(-1),armR=arm(1);body.add(armL,armR);
@@ -6711,101 +6713,107 @@ TH.snow.build=function(){_snowBuild2();const n=C.nodes,P=C.pts,PH=C.ph;try{evTra
  {const E=R.env;const T0=E.top.slice(),H0=E.hor.slice(),F0=E.fog.slice(),TT=hex("#0d2f8a"),HT=hex("#a8c8f4");const mx=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
   C.upd.push((t,dt,cam)=>{const k=ss(8,50,cam.at[1]);E.top=mx(T0,TT,k);E.hor=mx(H0,HT,k*.7);E.fog=mx(F0,HT,k*.7)})}};
 
-/* ================= EVEREST 4.0 — la salita epica =================
-   Un itinerario vero, a tornanti: Campo Base sulla morena (stupa, muro mani, yak, lago ghiacciato) → Cascata di ghiaccio
-   del Khumbu tra seracchi e crepacci (scale di alluminio) → Valle del Silenzio chiusa tra pareti enormi → Parete del Lhotse
-   a zig-zag con la Banda Gialla → Colle Sud ventoso → cresta affilata con le cornici e il Gradino Hillary → vetta.
-   Valanghe che scendono dai fianchi della valle, a turno. */
-const EV4N=[[-20,46],[16,32],[-12,14],[14,2],[-14,-10],[14,-20],[-12,-30],[10,-40],[-3,-50],[2,-58]];
+/* ================= EVEREST 5.0 — realistico (versante sud, via normale) =================
+   Campo Base sulla morena del Khumbu → Cascata di ghiaccio (grandi blocchi bianchi con i fianchi azzurri) → Campo 1 →
+   Valle del Silenzio (Western Cwm), conca liscia di neve chiusa da pareti di roccia scura rigate di neve → Campo 2 →
+   Parete del Lhotse risalita con lunghe diagonali e corde fisse, la Banda Gialla → Colle Sud ventoso e sassoso →
+   cresta sud-est con le cornici → Gradino Hillary → vetta. La traccia è neve battuta, non una strada. */
+const EV4N=[[-18,48],[6,36],[-4,16],[6,4],[-2,-8],[14,-20],[-10,-30],[14,-40],[2,-50],[0,-58]];
 TH.snow.nodes=()=>EV4N.map(p=>p.slice());
-/* punti di passaggio dentro ogni tratto: i tornanti */
-TH.snow.via=[[[-4,43]],[[2,28],[12,22],[-2,18]],[[0,9]],[[0,-5]],[[0,-15]],[[-2,-22.5],[9,-26.5]],[[4,-33],[-6,-36]],[[2,-45]],[]];
-const evProf=z=>1.2+1.5*ss(46,32,z)+11*ss(31,15,z)+6*ss(15,-2,z)+24*ss(-2,-38,z)+4*ss(-38,-45,z);
+TH.snow.via=[[[-6,44]],[[12,30],[0,26],[8,20]],[],[],[[6,-12]],[],[],[[10,-46]],[]];
+const evProf=z=>1.2+1.5*ss(46,34,z)+11*ss(33,15,z)+6*ss(15,-4,z)+24*ss(-4,-38,z)+4*ss(-38,-45,z);
 TH.snow.terrain.h=(x,z)=>{const ax=Math.abs(x);let h=evProf(z);
- /* cascata di ghiaccio: blocchi e gradoni caotici */const ice=ss(34,29,z)*ss(12,17,z)*ss(26,18,ax);h+=ice*(Math.abs(fbm(x*.22,z*.22)*2-1)*2.4+fbm(x*.5+7,z*.5)*1.2);
- /* morene laterali e pareti della valle, sempre più alte salendo */h+=2.4*Math.exp(-((ax-27)**2)/6)*ss(-16,-8,z);h+=ss(27,44,ax)*(10+12*ss(56,42,z))*(.85+fbm(x*.08,z*.08)*.4)*ss(-48,-30,z);
- /* Nuptse a sinistra, Lhotse a destra: picchi con le creste */h+=evRidge(x,z,-44,-30,16,26,1.1)+evRidge(x,z,40,-54,14,26,.4);
- /* cresta finale affilata: il pendio cade ai due lati */h-=ss(6,20,Math.abs(x-1))*10*ss(-43,-50,z)*ss(-72,-62,z)*ss(30,22,ax);
- /* la vetta: piramide con tre creste, la più alta di tutte */h+=evRidge(x,z,2,-61,18,20,.2);
- if(z<-62)h-=(-62-z)*1.3;h+=hills(x,z,.6,.08)*.5;
- /* lago ghiacciato in fondo alla valle */const dl=Math.hypot(x-34,z-54);h+=(.6-h)*(1-ss(7,11,dl));return h};
-TH.snow.terrain.col=(x,z,h,sl)=>{const n=fbm(x*.18,z*.18),ax=Math.abs(x),np=C.pts&&C.pts.length?nearPath(x,z)[0]:99;
- if(np<2)return n>.5?"#eef3fa":"#e4ebf6";
- if(sl>1.15)return h>40?(n>.55?"#4e546a":"#5c6278"):(n>.5?"#626880":"#70768e");
- /* Banda Gialla sulla parete del Lhotse */if(z<-6&&z>-40&&h>33&&h<36.6&&np>3)return n>.5?"#c8a868":"#b89858";
- /* ghiacciaio: azzurro, con i crepacci trasversali */if(z>-14&&ax<23&&z<44){const s=Math.sin(z*.9+fbm(x*.1,z*.1)*6+x*.05);if(Math.abs(s)>.985&&np>5)return "#6a96d0";const ice=ss(34,29,z)*ss(12,17,z);return ice>.5?(n>.55?"#a8d2f2":"#c4e2f8"):(n>.6?"#d2e6f8":"#e2eefa")}
- /* morene: sassi grigi e terra */if(z>-14&&ax>=23&&ax<31||z>=44)return n>.62?"#8a8478":n>.42?"#a8a090":"#dfe5ee";
- if(sl>.75)return fbm(x*.4,z*.4)>.5?"#d6e0ee":"#a8b4c8";return n>.62?"#ffffff":"#f2f6fc"};
-TH.snow.flat=4.4;
+ /* il gradino della cascata: ondulato, i blocchi di ghiaccio sono oggetti */h+=ss(36,31,z)*ss(12,17,z)*ss(26,18,ax)*(fbm(x*.09,z*.09)-.5)*2.2;
+ /* morene laterali e pareti della valle */h+=1.8*Math.exp(-((ax-27)**2)/9)*ss(-10,-2,z);h+=ss(26,44,ax)*(11+12*ss(56,42,z))*(.85+fbm(x*.05,z*.05)*.35)*ss(-48,-30,z);
+ /* Nuptse e Lhotse */h+=evRidge(x,z,-44,-30,16,26,1.1)+evRidge(x,z,40,-54,14,26,.4);
+ /* cresta sud-est affilata */h-=ss(6,20,Math.abs(x-1))*10*ss(-43,-50,z)*ss(-72,-62,z)*ss(30,22,ax);
+ /* piramide sommitale */h+=evRidge(x,z,1,-61,18,20,.2);if(z<-62)h-=(-62-z)*1.3;return h};
+/* colori sfumati, non a soglie: neve bianca che diventa azzurrina dove il pendio è in ombra, roccia scura solo sulle pareti ripide
+   con le colate di neve nei canali (rumore a bassa frequenza), morena di sassi in basso, la Banda Gialla sulla parete del Lhotse */
+TH.snow.terrain.col=(x,z,h,sl)=>{const n=fbm(x*.06,z*.06),ax=Math.abs(x),np=C.pts&&C.pts.length?nearPath(x,z)[0]:99;
+ let c=mixc("#f8fafd","#d2deed",Math.max(0,Math.min(1,ss(.3,.95,sl)*.8+(n-.5)*.3)));
+ const mor=Math.max(ss(39,44,z),ss(20,23,ax)*ss(32,29,ax)*ss(-6,-2,z));if(mor>0){const r=ss(.4,.62,fbm(x*.2,z*.2));c=mixc(c,mixc("#8a8379","#a1998d",fbm(x*.5,z*.5)),mor*r*.85)}
+ let rk=ss(.95,1.4,sl)*ss(2.6,5.5,np);if(rk>0){rk*=1-ss(.5,.66,fbm(x*.16+z*.04,h*.1+x*.02))*.8;const band=z<-4&&z>-40?ss(31,32.5,h)*ss(36,34.5,h):0;const base=h>40?"#3e3f4a":"#4e4d55";
+  c=mixc(c,mixc(mixc(base,"#5e5d66",fbm(x*.4,z*.4)*.7),"#9c875a",band),rk)}
+ if(np<1.3)c=mixc(c,"#dfe6f0",.6*(1-np/1.3));return c};
+TH.snow.flat=2.4;TH.snow.res=210;TH.snow.road=["#e2e8f1","#d7dfeb"];TH.snow.roadW=.72;
 ANIM.yak=()=>quad({body:"#3a2a24",head:"#2a1e1a",horn:1.2,ears:"side",snout:"#e8dcc8",len:1.5,fluffy:1,tail:"#2a1e1a"});
-function evSerac(x,z,s){const y=C.H(x,z),g=GG(),n=2+(rnd()*2|0);
- for(let i=0;i<n;i++){const h=s*rr(1.4,3)*(i?.7:1),r=s*rr(.55,.85)*(i?.75:1),m=T([x+(i?rr(-.9,.9)*s:0),y-.35,z+(i?rr(-.9,.9)*s:0)],[rr(-.35,.35),rr(0,3),rr(-.35,.35)]);
-  g.add(PR.cyl(r*rr(.15,.4),r,h,5),m,pick(["#cfefff","#a8dcf8","#bfe8ff","#9ad0f2","#e2f6ff"]));if(rnd()<.55)g.add(PR.cyl(0,r*.5,h*.22,5),M4.mul(m,T([0,h*.86,0])),"#ffffff")}
- g.add(PR.ico(s*.7,0),T([x,y-.1,z],[rnd(),rnd()*3,0],[1.4,.4,1.2]),"#ffffff");occ(x,z,1.2*s)}
-function evCrev(x,z,L,rot,y0){const y=y0??C.H(x,z)+.03,m=T([x,y,z],[0,rot,0]),P=p=>M4.mul(m,T(p)),g=GN();g.add(PR.box(L,.05,1,true),P([0,0,0]),"#1c3a7a");g.add(PR.box(L*.86,.06,.5,true),P([0,.005,0]),"#0c1c48");
- for(const s of [-1,1])g.add(PR.box(L+.3,.09,.32,true),P([0,0,s*.6]),"#c8ecff");for(const s of [-1,1])g.add(PR.box(.3,.08,1.4,true),P([s*(L/2+.1),0,0]),"#c8ecff")}
+/* colore per faccia: in alto neve, sui fianchi il colore del materiale */
+const evTop=(top,sides,k)=>t=>{const ny=t.fn[1]/(Math.hypot(t.fn[0],t.fn[1],t.fn[2])||1);if(ny>(k??.55))return top;const c=t[0];return sides[Math.abs(Math.floor(c[0]*3.1+c[2]*1.7+c[1]*2.3))%sides.length]};
+const EV_ICE=["#d6eaf7","#c3e0f3","#b0d5ee","#cfe6f6","#a3cdea"],EV_RK=["#5f5a56","#6c6661","#575350","#76706a","#4e4b49"];
+/* masso irregolare di granito, la neve solo sulle facce in alto */
+function evRock(x,z,s,snow){const y=C.H(x,z),sd=rnd()*50;const tris=PR.ico(1,1).map(t=>t.map(v=>{const k=1+(fbm(v[0]*1.6+sd,v[1]*1.6+v[2]*1.3)-.5)*.7;return [v[0]*k,v[1]*k*.72,v[2]*k]}));
+ GG().add(tris,T([x,y+s*.18,z],[rr(-.2,.2),rnd()*TAU,rr(-.2,.2)],[s*rr(1,1.4),s,s*rr(.9,1.2)]),snow===false?evTop(EV_RK[0],EV_RK,1.1):evTop("#f2f6fb",EV_RK,.62),{smooth:false});occ(x,z,s*1.1)}
+/* seracco: torre di ghiaccio a blocchi, cima di neve arrotondata e fianchi azzurri */
+function evSerac(x,z,s){const y=C.H(x,z),g=GG(),n=2+(rnd()*3|0);
+ for(let i=0;i<n;i++){const w=s*rr(1.3,2.4),d=s*rr(1.1,2),h=s*rr(1.4,3.2)*(i?.75:1),m=T([x+(i?rr(-1.2,1.2)*s:0),y-.5,z+(i?rr(-1.2,1.2)*s:0)],[rr(-.18,.18),rr(0,3),rr(-.18,.18)]);
+  g.add(PR.box(w,h,d,true),m,evTop("#f7fafd",EV_ICE));g.add(PR.sphere(1,12,6).filter(t=>t.some(q=>q[1]>0)),M4.mul(m,T([0,h-.05,0],0,[w*.52,s*.38,d*.52])),"#ffffff")}occ(x,z,1.5*s)}
+/* crepaccio: spaccatura irregolare, fondo blu scuro, labbri di neve */
+function evCrev(x,z,L,rot,y0){const g=GN(),c=Math.cos(rot),sn=-Math.sin(rot),N=6;let px=x-c*L/2,pz=z-sn*L/2;
+ for(let i=0;i<N;i++){const f=(i+.5)/N,w=.35+Math.sin(f*Math.PI)*.55,qx=x+c*L*(f-.5)+(i%2?.25:-.25)*-sn,qz=z+sn*L*(f-.5)+(i%2?.25:-.25)*c,yy=y0??C.H(qx,qz)+.03;const a=Math.atan2(-(qz-pz),qx-px),len=Math.hypot(qx-px,qz-pz)+.5;
+  g.add(PR.box(len,.05,w*2,true),T([(px+qx)/2,yy,(pz+qz)/2],[0,a,0]),"#16316e");g.add(PR.box(len,.06,w*.9,true),T([(px+qx)/2,yy+.005,(pz+qz)/2],[0,a,0]),"#0a1838");
+  for(const s of [-1,1])g.add(PR.box(len+.2,.08,.26,true),M4.mul(T([(px+qx)/2,yy,(pz+qz)/2],[0,a,0]),T([0,0,s*(w+.08)])),"#f2f8ff");px=qx;pz=qz}}
 function evLadder(i){const P=C.pts,PH=C.ph,a=P[i-1],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||1,ux=dx/L,uz=dz/L,p=P[i],y=PH[i];
  evCrev(p[0],p[1],6.4,Math.atan2(-ux,-uz),y+.23);const m=T([p[0],y+.27,p[1]],[0,Math.atan2(-uz,ux),0]),Q=q=>M4.mul(m,T(q)),g=GG();
  for(const s of [-1,1])g.add(PR.box(3.8,.07,.07,true),Q([0,0,s*.45]),"#d8dce6");for(let k=-1.75;k<=1.76;k+=.32)g.add(PR.box(.06,.05,.9,true),Q([k,.02,0]),"#b8bcc8");
- const pk=[];for(const sx of [-1,1])for(const s of [-1,1]){const q=M4.pt(m,[sx*2.4,0,s*1.7]);g.add(PR.cyl(.05,.05,1.1,6),T([q[0],q[1]-.35,q[2]]),"#e8a030");pk.push([q[0],q[1]+.7,q[2]])}
- beam(g,pk[0],pk[2],.03,"#e5484d");beam(g,pk[1],pk[3],.03,"#e5484d")}
-function evChorten(x,z){const y=C.H(x,z)-.1,g=GG();g.add(PR.box(3.2,1,3.2,true),T([x,y,z]),"#f4f0e6");g.add(PR.box(2.5,.6,2.5,true),T([x,y+1,z]),"#ece6d8");g.add(PR.sphere(1.25,16,10).filter(t=>t.some(q=>q[1]>-.05)),T([x,y+1.6,z]),"#ffffff");
- g.add(PR.box(1,.7,1,true),T([x,y+2.75,z]),"#f4f0e6");for(let k=0;k<4;k++){const a=k*TAU/4;for(const s of [-1,1])GN().add(PR.box(.2,.1,.04,true),T([x+Math.sin(a)*.52+Math.cos(a)*s*.2,y+3.15,z+Math.cos(a)*.52-Math.sin(a)*s*.2],[0,a,0]),"#2a3a8a")}
- g.add(PR.cyl(.12,.45,1.7,12),T([x,y+3.45,z]),"#ffcc33");g.add(PR.sphere(.2,10,8),T([x,y+5.3,z]),"#ffcc33");const top=[x,y+5,z],cols=["#2a7de1","#ffffff","#e5484d","#2fb857","#ffd23f"];
- for(let r=0;r<4;r++){const a=r*TAU/4+TAU/8,ex=x+Math.cos(a)*7,ez=z+Math.sin(a)*7;if(nearPath(ex,ez)[0]<3)continue;const ey=C.H(ex,ez);GG().add(PR.cyl(.05,.06,2.2,5),T([ex,ey,ez]),"#8a6a4a");
-  for(let i=1;i<10;i++){const f=i/10;GN().add(PR.box(.36,.3,.03,true),T([x+(ex-x)*f,top[1]+(ey+2.1-top[1])*f-Math.sin(f*Math.PI)*.5,z+(ez-z)*f],[0,-a,0]),cols[(i+r)%5])}}occ(x,z,2.4)}
-function evMani(x,z,rot,L){const y=C.H(x,z)-.1,m=T([x,y,z],[0,rot,0]),Q=(p,r)=>M4.mul(m,T(p,r)),g=GG();g.add(PR.box(L,.9,1.2,true),Q([0,0,0]),"#8a8478");
- for(let k=0;k<L/.55-1;k++)g.add(PR.box(.5,.2,.9,true),Q([-L/2+.4+k*.55,.9,0],[rr(-.1,.1),rr(-.2,.2),rr(-.1,.1)]),pick(["#9a948a","#7a746a","#b8b0a4","#6a8aa8"]));for(let k=0;k<L/2;k++)GN().add(PR.box(.6,.35,.03,true),Q([-L/2+1+k*2,.3,.62]),"#ffffff");
- for(let k=-L/2+.6;k<L/2;k+=1.4)occ(...M4.pt(m,[k,0,0]).filter((_,i)=>i!==1),1)}
-function evBoulder(x,z,s,col){const y=C.H(x,z);GG().add(PR.ico(s,1),T([x,y+s*.2,z],[rnd(),rnd()*3,rnd()],[1.2,.75,1]),col||pick(["#6a7088","#7a8098","#5e6478"]));GN().add(PR.sphere(s*.9,10,6).filter(t=>t.some(q=>q[1]>s*.35)),T([x,y+s*.25,z],0,[1.15,.7,1]),"#f4f8ff");occ(x,z,s*1.1)}
-/* valanga: una lingua di neve che scende dal fianco della valle, poi la nube di polvere che si posa */
+ const pk=[];for(const sx of [-1,1])for(const s of [-1,1]){const q=M4.pt(m,[sx*2.4,0,s*1.7]);g.add(PR.cyl(.035,.035,1,6),T([q[0],q[1]-.3,q[2]]),"#9aa0ac");pk.push([q[0],q[1]+.65,q[2]])}
+ beam(g,pk[0],pk[2],.025,"#e5484d");beam(g,pk[1],pk[3],.025,"#ffc933")}
+/* altare della puja: tumulo di pietre con il palo e le bandiere di preghiera a raggiera */
+function evPuja(x,z){const y=C.H(x,z)-.1,g=GG();[[3,1],[2.3,.8],[1.6,.7]].forEach(([w,h],i)=>{let yy=y;for(let k=0;k<i;k++)yy+=[1,.8][k];for(let k=0;k<7;k++)g.add(PR.box(w*rr(.3,.45),h,w*rr(.3,.45),true),T([x+rr(-.3,.3)*w,yy,z+rr(-.3,.3)*w],[0,rr(0,3),0]),pick(EV_RK));g.add(PR.box(w,h*.9,w,true),T([x,yy,z],[0,i*.4,0]),pick(EV_RK))});
+ const ty=y+2.5;g.add(PR.cyl(.07,.09,4.5,6),T([x,ty,z]),"#8a6a4a");const top=[x,ty+4.4,z],cols=["#2a7de1","#ffffff","#e5484d","#2fb857","#ffd23f"];
+ for(let r=0;r<6;r++){const a=r*TAU/6+.4,ex=x+Math.cos(a)*9,ez=z+Math.sin(a)*9;let ok=true;for(let f=.15;f<=1;f+=.15)if(nearPath(x+(ex-x)*f,z+(ez-z)*f)[0]<3.4)ok=false;if(!ok)continue;const ey=C.H(ex,ez);GG().add(PR.cyl(.05,.06,2.2,5),T([ex,ey,ez]),"#8a6a4a");
+  for(let i=1;i<13;i++){const f=i/13;GN().add(PR.box(.34,.28,.02,true),T([x+(ex-x)*f,top[1]+(ey+2.1-top[1])*f-Math.sin(f*Math.PI)*.8,z+(ez-z)*f],[0,-a,0]),cols[(i+r)%5])}}
+ for(let i=0;i<5;i++){const s={t:tx("puff"),c:[x,y,z],w:1,h:1,a:.3,tint:[.85,.85,.85]};C.sprites.push(s);C.upd.push(t=>{const k=(t*.25+i/5)%1;s.c=[x+.6+k*1.5,y+2.8+k*3,z];s.w=s.h=.6+k*2.2;s.a=(1-k)*.35})}occ(x,z,2.4)}
+function evMani(x,z,rot,L){const y=C.H(x,z)-.1,m=T([x,y,z],[0,rot,0]),Q=(p,r)=>M4.mul(m,T(p,r)),g=GG();g.add(PR.box(L,.9,1.2,true),Q([0,0,0]),"#7a746c");
+ for(let k=0;k<L/.55-1;k++)g.add(PR.box(.5,.22,.9,true),Q([-L/2+.4+k*.55,.9,0],[rr(-.1,.1),rr(-.2,.2),rr(-.1,.1)]),pick(EV_RK));for(let k=-L/2+.6;k<L/2;k+=1.4){const q=M4.pt(m,[k,0,0]);occ(q[0],q[2],1)}}
+/* valanga di polvere: scende dal fianco della valle, poi la nube si posa */
 function evAvalanche(a0,a1,off,per){const N=26,sp=[],ch=[];const len=Math.hypot(a1[0]-a0[0],a1[1]-a0[1]),nx=-(a1[1]-a0[1])/len,nz=(a1[0]-a0[0])/len;
- for(let i=0;i<N;i++){const s={t:tx("puff"),c:[a0[0],-99,a0[1]],w:1,h:1,a:0,tint:i%3?[.9,.94,1]:[.8,.86,.96]};C.sprites.push(s);sp.push({s,j:rr(-1,1),k:rr(0,1)})}
- for(let i=0;i<14;i++){const m=new N3(part(PR.ico(rr(.5,1.1),1),i%4?"#f4f8ff":"#d8e4f4"),{toon:1,out:.03});m.hide=true;C.dyn.push(m);ch.push({m,j:rr(-1,1),d:rr(0,.25)})}
- const at=(f,j,w)=>{const x=a0[0]+(a1[0]-a0[0])*f+nx*j*w,z=a0[1]+(a1[1]-a0[1])*f+nz*j*w;return [x,C.H(x,z),z]};
- const mid=[(a0[0]+a1[0])/2,(a0[1]+a1[1])/2];C.upd.push((t,dt,cam)=>{const tt=(t+off)%per,run=6.5,settle=6;
-  /* il rombo: se sei vicino la telecamera trema un poco */if(tt<run+1&&cam){const d=Math.hypot(cam.at[0]-mid[0],cam.at[2]-mid[1]);if(d<55){const k=.16*(1-d/55)*Math.min(1,tt);cam.at[0]+=rr(-1,1)*k;cam.at[1]+=rr(-1,1)*k}}if(tt>run+settle){if(sp[0].s.a){sp.forEach(o=>o.s.a=0);ch.forEach(o=>o.m.hide=true)}return}
-  const k=Math.min(1,tt/run),front=k*k,fade=tt>run?1-(tt-run)/settle:1;
-  sp.forEach(o=>{const f=Math.max(0,front-o.k*.4);if(f<=0){o.s.a=0;return}const q=at(f,o.j,2.5+f*5),sz=4+f*9+(tt>run?(tt-run)*1.8:0);o.s.c=[q[0],q[1]+sz*.3,q[2]];o.s.w=sz*1.25;o.s.h=sz;o.s.a=.95*fade});
+ for(let i=0;i<N;i++){const s={t:tx("puff"),c:[a0[0],-99,a0[1]],w:1,h:1,a:0,tint:i%3?[.92,.95,1]:[.82,.87,.95]};C.sprites.push(s);sp.push({s,j:rr(-1,1),k:rr(0,1)})}
+ for(let i=0;i<10;i++){const m=new N3(part(PR.ico(rr(.4,.9),1),"#f2f6fb"),{toon:1,out:.02});m.hide=true;C.dyn.push(m);ch.push({m,j:rr(-1,1),d:rr(0,.25)})}
+ const at=(f,j,w)=>{const x=a0[0]+(a1[0]-a0[0])*f+nx*j*w,z=a0[1]+(a1[1]-a0[1])*f+nz*j*w;return [x,C.H(x,z),z]};const mid=[(a0[0]+a1[0])/2,(a0[1]+a1[1])/2];
+ C.upd.push((t,dt,cam)=>{const tt=(t+off)%per,run=6.5,settle=6;if(tt<run+1&&cam){const d=Math.hypot(cam.at[0]-mid[0],cam.at[2]-mid[1]);if(d<55){const k=.12*(1-d/55)*Math.min(1,tt);cam.at[0]+=rr(-1,1)*k;cam.at[1]+=rr(-1,1)*k}}
+  if(tt>run+settle){if(sp[0].s.a){sp.forEach(o=>o.s.a=0);ch.forEach(o=>o.m.hide=true)}return}const k=Math.min(1,tt/run),front=k*k,fade=tt>run?1-(tt-run)/settle:1;
+  sp.forEach(o=>{const f=Math.max(0,front-o.k*.4);if(f<=0){o.s.a=0;return}const q=at(f,o.j,2.5+f*5),sz=4+f*9+(tt>run?(tt-run)*1.8:0);o.s.c=[q[0],q[1]+sz*.3,q[2]];o.s.w=sz*1.25;o.s.h=sz;o.s.a=.92*fade});
   ch.forEach((o,i)=>{const f=front-o.d;if(tt>run||f<=0){o.m.hide=true;return}o.m.hide=false;const q=at(f,o.j,1.5+f*4);o.m.p=[q[0],q[1]+.6,q[2]];o.m.r=[t*7+i,i,t*5]})})}
-function evBuild4(){const n=C.nodes,P=C.pts,PH=C.ph;try{evTrail()}catch(e){console.error("evTrail",e)}
+function evBuild5(){const n=C.nodes,P=C.pts,PH=C.ph;
+ /* la traccia: orme nella neve e le canne di bambù con la bandierina che segnano la via */{const g=new Geo(),fl=new Geo();for(let i=2;i<P.length-2;i++){const a=P[i-1],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||1,nx=-dz/L,nz=dx/L,s=i%2?1:-1,p=P[i];
+   g.add(PR.box(.2,.02,.34,true),T([p[0]+nx*.22*s,PH[i]+.23,p[1]+nz*.22*s],[0,Math.atan2(dx,dz),0]),"#c4d0e2")}
+  for(let i=6;i<P.length-4;i+=6){const a=P[i-1],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||1,s=(i/6|0)%2?1:-1;const x=P[i][0]-dz/L*1.5*s,z=P[i][1]+dx/L*1.5*s;if(C.nodes.some(q=>Math.hypot(q[0]-x,q[1]-z)<2.6))continue;const y=C.H(x,z);
+   g.add(PR.cyl(.025,.03,1.5,5),T([x,y,z]),"#c8a868");fl.add(PR.box(.02,.2,.34,true),T([x,y+1.32,z+.17]),"#e5484d")}C.items.push({m:R.mesh(g),M:M4.id(),noShadow:1});C.items.push({m:R.mesh(fl),M:M4.id(),sway:.4,noShadow:1})}
  /* cartelli con quota e nome di ogni tappa */
- n.forEach(([x0,z0],i)=>{let x,z;for(let k=0;k<16;k++){const a=k/16*TAU+(i%2?0:Math.PI);[x,z]=away(x0+Math.cos(a)*3.5,z0+Math.sin(a)*3.5,3.4);if(C.occ.every(o=>Math.hypot(x-o[0],z-o[1])>o[2]+1.2))break}occ(x,z,1.2);const y=C.H(x,z);GG().add(PR.box(.18,2.4,.18,true),T([x,y,z]),"#7a4a2a");GG().add(PR.box(1.8,.9,.12,true),T([x,y+2,z],[0,Math.atan2(-x+x0,-z+z0),0]),"#a8703e");
-  C.sprites.push({t:textSprite(EV_ALT[i][0],EV_ALT[i][1]),c:[x,y+3.6,z],w:4.6,h:1.15,a:1})});
- /* CAMPO BASE: tende colorate, la tenda mensa, lo stupa con le bandiere, il muro mani, gli yak, il lago ghiacciato */
- {const cols=["#ffc933","#e5484d","#2a7de1","#ff9d2e","#2fb857","#8a5ae0"];let k=0;for(let t=0;t<40&&k<8;t++){const x=rr(-38,-14),z=rr(48,58);if(free(x,z,2.6)){domeTent(x,z,cols[k%6]);k++}}
-  {const [x,z]=away(-31,44,5);if(free(x,z,3)){const y=C.H(x,z);GG().add(PR.box(5,2.2,3,true),T([x,y,z],[0,.3,0]),"#ffd23f");GG().add(PR.prism(5.2,1.3,3.2),T([x,y+2.2,z],[0,.3,0]),"#e5484d");occ(x,z,3)}}
-  {const [x,z]=away(-8,52,6);evChorten(x,z)}evMani(-26,38.5,.15,9);herd("yak",3,-30,50,6,.5);
-  {const g=GN(),y=.66;g.add(PR.cyl(7.6,7.6,.08,28),T([34,y-.05,54]),"#e8f4fa");grEM(new Geo().add(PR.cyl(7,7,.1,28),T([34,y,54]),"#8fd8ea"),.12);for(let i=0;i<9;i++){const a=rr(0,TAU),r=rr(1,6);beam(g,[34+Math.cos(a)*r,y+.12,54+Math.sin(a)*r],[34+Math.cos(a+rr(.6,1.4))*rr(1,6.5),y+.12,54+Math.sin(a+1)*rr(1,6.5)],.03,"#ffffff")}occ(34,54,8)}}
- /* morene: massi con la neve sopra */scatter(34,(x,z)=>evBoulder(x,z,rr(.7,1.8)),{clear:3.4,ok:(x,z)=>(Math.abs(x)>21&&Math.abs(x)<33&&z>-14)||z>40});
- /* CASCATA DI GHIACCIO: seracchi azzurri ovunque, più grandi sul gradino in alto */scatter(34,(x,z)=>evSerac(x,z,rr(.9,1.6)),{clear:3.2,ok:(x,z)=>z>13&&z<33&&Math.abs(x)<25});
- for(let i=0;i<12;i++){const x=rr(-24,24),z=rr(13,17);if(free(x,z,3.6))evSerac(x,z,rr(1.5,2.1))}scatter(12,(x,z)=>evSerac(x,z,rr(.9,1.4)),{clear:3.6,ok:(x,z)=>z>-2&&z<12&&Math.abs(x)<23});
- /* crepacci nel ghiacciaio, e due da attraversare sulle scale di alluminio */scatter(14,(x,z)=>evCrev(x,z,rr(4,8),rr(-.3,.3)),{clear:4,ok:(x,z)=>((z>34&&z<43)||(z>-1&&z<12))&&Math.abs(x)<22});
- for(const i of [1*20+13,3*20+9])if(P[i+1])evLadder(i);
- /* PARETE DEL LHOTSE e cresta: rocce scure, il Gradino Hillary, bombole d'ossigeno al Colle Sud */scatter(26,(x,z)=>evBoulder(x,z,rr(.8,1.6),pick(["#4e546a","#5c6278"])),{clear:3.4,ok:(x,z)=>z<-12&&z>-60});
- {const [x,z]=away(n[8][0]+3.6,n[8][1]+1,3.2),y=C.H(x,z);[[0,0,2.2],[1.2,.8,1.6],[-.8,1.6,1.3]].forEach(([dx,dy,s],i)=>GG().add(PR.box(s*1.4,s,s*1.2,true),T([x+dx,y+dy*.8,z+i*.4],[0,i*.6,.1]),"#4e546a"));occ(x,z,2.6)}
- {const [cx,cz]=away(n[7][0]+4,n[7][1]-3,4);for(let i=0;i<6;i++){const x=cx+rr(-1.6,1.6),z=cz+rr(-1.2,1.2),y=C.H(x,z);GN().add(PR.cyl(.18,.18,.9,10),T([x,y+.2,z],[TAU/4,rr(0,3),0]),"#ff8a2a");GN().add(PR.cyl(.08,.08,.2,6),T([x,y+.2,z],[TAU/4,0,0]),"#c8ccd8")}}
- /* cornici di neve sulla cresta finale, sporgenti sul vuoto */for(let i=7*20+6;i<P.length-3;i+=3){const a=P[i-1],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||1,x=P[i][0]-dz/L*3.8,z=P[i][1]+dx/L*3.8;if(nearPath(x,z)[0]<3.2)continue;GN().add(PR.sphere(1,12,8).filter(t=>t.some(q=>q[1]>-.2)),T([x,C.H(x,z)-.2,z],[0,Math.atan2(dx,dz),0],[1.6,.7,1.1]),"#ffffff")}
- /* i campi alti con le tende */[[2,"#ffc933"],[4,"#e5484d"],[6,"#2a7de1"],[7,"#ff9d2e"]].forEach(([k,c])=>{const [cx,cz]=away(n[k][0]+5,n[k][1]+3,6);for(let i=0;i<3;i++){const x=cx+Math.cos(i*2.1)*2.6,z=cz+Math.sin(i*2.1)*2.2;if(free(x,z,2.2))domeTent(x,z,i?c:"#ffffff")}});
- /* corde fisse dalla tappa 5 alla vetta, su paletti */{const g=new Geo();let prev=null;for(let i=4*20;i<P.length-2;i+=3){const a=P[i],b=P[Math.min(P.length-1,i+1)];const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||1;const x=a[0]-dz/L*2.3,z=a[1]+dx/L*2.3,y=PH[i];
-   const top=[x,y+1.05,z];g.add(PR.cyl(.06,.07,1.1,6),T([x,y-.05,z]),"#e8a030");if(prev&&Math.hypot(prev[0]-x,prev[2]-z)<5&&nearPath((prev[0]+x)/2,(prev[2]+z)/2)[0]>1.8)beam(g,prev,top,.035,"#e5484d");prev=top}C.items.push({m:R.mesh(g),M:M4.id(),toon:1})}
- /* alpinisti in cordata lungo il sentiero */[[1,"#e5484d",.0],[3,"#ff9d2e",.5],[5,"#2fb857",.25],[6,"#8a5ae0",.8]].forEach(([k,c,ph],j)=>{const m=climber(c);C.dyn.push(m);const i0=k*20,i1=Math.min(P.length-3,i0+18);
-  C.upd.push(t=>{const u=(Math.sin(t*.08+ph*6)+1)/2,f=i0+(i1-i0)*u,i=Math.floor(f),q=f-i;const a=P[i],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||1;const x=a[0]+dx*q-dz/L*3.1,z=a[1]+dz*q+dx/L*3.1;
-   m.p=[x,PH[i]+(PH[i+1]-PH[i])*q,z];m.r=[0,Math.atan2(dx,dz)+(Math.cos(t*.08+ph*6)>0?0:Math.PI),Math.sin(t*3+j)*.05]})});
- /* VALANGHE: scendono a turno dai fianchi della valle (mai sul sentiero) */evAvalanche([-43,5],[-25,9],0,44);evAvalanche([43,-4],[25,-1],11,44);evAvalanche([-40,-25],[-23,-21],22,44);evAvalanche([42,-34],[23,-30],33,44);
- /* elicottero di soccorso */{const h=new N3(null);const g=new Geo();g.add(PR.sphere(1.2,14,10),T([0,0,0],0,[1,.8,1.6]),"#e5484d");g.add(PR.sphere(.8,12,8),T([0,.15,1.1],0,[.9,.7,.8]),"#bfe6ff");g.add(PR.cyl(.12,.25,2.6,8),T([0,.1,-1.4],[-TAU/4,0,0]),"#e5484d");
-  [-1,1].forEach(s=>g.add(PR.box(.1,.1,2.4,true),T([s*.7,-1.1,0]),"#3a3a4a"));h.add(new N3(R.mesh(g),{toon:1,out:.04}));const rot=new N3(R.mesh(new Geo().add(PR.box(5.4,.06,.3,true),null,"#2a2a34").add(PR.box(.3,.06,5.4,true),null,"#2a2a34")),{p:[0,1.05,0]});h.add(rot);C.dyn.push(h);
-  C.upd.push(t=>{const a=t*.1;h.p=[Math.cos(a)*34,40+Math.sin(t*.7)*2,Math.sin(a)*26+6];h.r=[.1,-a,Math.sin(t*.5)*.08];rot.r=[0,t*14,0]})}
- /* VETTA: bandiera, bandiere di preghiera a raggiera, il pennacchio di neve */{const t9=n[9];const [cx,cz]=away(t9[0]-4,t9[1]-1,3.4);flagPole(cx,cz,"#e5484d",2.4,C.H(cx,cz))}
- {const t9=n[9];const [cx,cz]=away(t9[0]+4,t9[1]-2,3.2);const y=C.H(cx,cz);GG().add(PR.cyl(.1,.12,4.6,6),T([cx,y,cz]),"#c8ccd8");const cols=["#2a7de1","#ffffff","#e5484d","#2fb857","#ffd23f"];
-  for(let r=0;r<10;r++){const a=r*TAU/10+.3,ex=cx+Math.cos(a)*7,ez=cz+Math.sin(a)*7,ey=C.H(ex,ez)+.4;let ok=true;for(let f=.2;f<=1;f+=.2){const qx=cx+(ex-cx)*f,qz=cz+(ez-cz)*f;if(nearPath(qx,qz)[0]<3.2||C.occ.some(o=>o[2]>2.5&&Math.hypot(qx-o[0],qz-o[1])<o[2]+.5))ok=false}if(!ok)continue;for(let i=1;i<9;i++){const f=i/9;GN().add(PR.box(.42,.34,.04,true),T([cx+(ex-cx)*f,y+4.4+(ey-y-4.4)*f-Math.sin(f*Math.PI)*.4,cz+(ez-cz)*f],[0,-a,0]),cols[(i+r)%5])}}}
- for(const [px,pz,k0] of [[2,-58,0],[-44,-30,.4],[40,-54,.7]]){const sp=[];for(let i=0;i<12;i++){const s={t:tx("puff"),c:[0,0,0],w:2,h:2,a:.5};C.sprites.push(s);sp.push(s)}const top=[px,C.H(px,pz)+2,pz];
-  C.upd.push(t=>{sp.forEach((s,i)=>{const k=((t*.18+i/12+k0)%1);s.c=[top[0]+k*24,top[1]+k*5+Math.sin(t+i)*.6,top[2]-k*6];s.w=s.h=2+k*7;s.a=(1-k)*.42})})}
+ n.forEach(([x0,z0],i)=>{let x,z;for(let k=0;k<16;k++){const a=k/16*TAU+(i%2?0:Math.PI);[x,z]=away(x0+Math.cos(a)*3.5,z0+Math.sin(a)*3.5,3.4);if(C.occ.every(o=>Math.hypot(x-o[0],z-o[1])>o[2]+1.2))break}occ(x,z,1.2);const y=C.H(x,z);GG().add(PR.box(.14,2.2,.14,true),T([x,y,z]),"#6a4a2a");GG().add(PR.box(1.6,.8,.1,true),T([x,y+1.8,z],[0,Math.atan2(-x+x0,-z+z0),0]),"#8a5a32");
+  C.sprites.push({t:textSprite(EV_ALT[i][0],EV_ALT[i][1]),c:[x,y+3.3,z],w:4.6,h:1.15,a:1})});
+ /* CAMPO BASE sulla morena: tende gialle e arancioni, la tenda mensa, l'altare della puja, il muro mani, gli yak */
+ {const cols=["#ffc933","#ff9d2e","#ffc933","#e5484d","#ff9d2e","#ffd23f"];let k=0;for(let t=0;t<50&&k<9;t++){const x=rr(-40,-12),z=rr(47,60);if(free(x,z,2.6)){domeTent(x,z,cols[k%6]);k++}}
+  {const [x,z]=away(-32,43,5);if(free(x,z,3)){const y=C.H(x,z);GG().add(PR.box(5,2,3,true),T([x,y,z],[0,.3,0]),"#2a5ab8");GG().add(PR.prism(5.2,1.2,3.2),T([x,y+2,z],[0,.3,0]),"#2a5ab8");occ(x,z,3)}}
+  {const [x,z]=away(-6,54,6);evPuja(x,z)}evMani(-27,39,.15,9);herd("yak",3,-30,52,6,.5)}
+ /* massi sulla morena e sui fianchi */scatter(30,(x,z)=>evRock(x,z,rr(.7,1.9)),{clear:3.4,ok:(x,z)=>(Math.abs(x)>21&&Math.abs(x)<33&&z>-4)||z>40});
+ /* CASCATA DI GHIACCIO: blocchi di ghiaccio ovunque, più grandi e fitti sul gradino */scatter(34,(x,z)=>evSerac(x,z,rr(.9,1.4)),{clear:3.4,ok:(x,z)=>z>16&&z<35&&Math.abs(x)<24});
+ for(let i=0;i<16;i++){const x=rr(-24,24),z=rr(14,19);if(free(x,z,3.6))evSerac(x,z,rr(1.3,1.8))}
+ /* crepacci nella Valle del Silenzio, e due da passare sulle scale */scatter(8,(x,z)=>evCrev(x,z,rr(5,9),rr(-.25,.25)),{clear:4.5,ok:(x,z)=>z>-3&&z<13&&Math.abs(x)<21});
+ for(const i of [1*20+12,3*20+6])if(P[i+1])evLadder(i);
+ /* rocce sulla parete del Lhotse, sul Colle Sud e sulla cresta */scatter(22,(x,z)=>evRock(x,z,rr(.7,1.5)),{clear:3.4,ok:(x,z)=>z<-6&&z>-60});
+ {const [cx,cz]=away(n[7][0]-4,n[7][1]+2,4);for(let i=0;i<10;i++){const x=cx+rr(-5,5),z=cz+rr(-3,3);if(free(x,z,1.5))evRock(x,z,rr(.4,.8),false)}
+  for(let i=0;i<5;i++){const x=cx+rr(-1.6,1.6),z=cz+rr(-1.2,1.2),y=C.H(x,z);GN().add(PR.cyl(.16,.16,.85,10),T([x,y+.17,z],[TAU/4,rr(0,3),0]),"#ff8a2a")}}
+ {const [x,z]=away(n[8][0]+3.4,n[8][1]+1,3);for(const [dx,dz,s] of [[0,0,1.6],[1.1,.6,1.2],[-.7,1.2,1]])evRock(x+dx,z+dz,s,true)}
+
+ /* tende ai campi alti */[[2,"#ffc933"],[4,"#ff9d2e"],[6,"#ffc933"],[7,"#e5484d"]].forEach(([k,c])=>{const [cx,cz]=away(n[k][0]+5,n[k][1]+3,6);for(let i=0;i<3;i++){const x=cx+Math.cos(i*2.1)*2.6,z=cz+Math.sin(i*2.1)*2.2;if(free(x,z,2.2))domeTent(x,z,i?c:"#ff9d2e")}});
+ /* corde fisse dal Campo 2 alla vetta, ancorate a chiodi da ghiaccio */{const g=new Geo();let prev=null;for(let i=4*20;i<P.length-2;i+=3){const a=P[i],b=P[Math.min(P.length-1,i+1)];const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||1;const x=a[0]-dz/L*1.9,z=a[1]+dx/L*1.9,y=C.H(x,z);
+   const top=[x,y+.75,z];g.add(PR.cyl(.03,.04,.8,5),T([x,y-.05,z]),"#9aa0ac");if(prev&&Math.hypot(prev[0]-x,prev[2]-z)<5&&nearPath((prev[0]+x)/2,(prev[2]+z)/2)[0]>1.5)beam(g,prev,top,.025,"#e5484d");prev=top}C.items.push({m:R.mesh(g),M:M4.id(),toon:1})}
+ /* alpinisti in cordata: piumino, zaino, casco */[[1,"#e5484d",.0],[3,"#ffc933",.5],[5,"#2a7de1",.25],[6,"#ff9d2e",.8]].forEach(([k,c,ph],j)=>{const m=npc({top:c,legs:"#2a3348",hat:"helmet",hatC:"#f4f4f4",hair:null,s:1.15});m.body.add(new N3(part(PR.box(.5,.6,.3,true),"#3a4a6a",T([0,1.05,-.32])),{toon:1,out:.03}));C.dyn.push(m);const i0=k*20,i1=Math.min(P.length-3,i0+18);
+  C.upd.push(t=>{const u=(Math.sin(t*.06+ph*6)+1)/2,f=i0+(i1-i0)*u,i=Math.floor(f),q=f-i;const a=P[i],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||1;const x=a[0]+dx*q-dz/L*.9,z=a[1]+dz*q+dx/L*.9;
+   m.p=[x,PH[i]+(PH[i+1]-PH[i])*q,z];m.r=[0,Math.atan2(dx,dz)+(Math.cos(t*.06+ph*6)>0?0:Math.PI),0];npcPose(m,"walk",t,j,.5)})});
+ /* valanghe dai fianchi della valle, a turno, mai sul sentiero */evAvalanche([-43,6],[-25,9],0,44);evAvalanche([43,-2],[25,0],11,44);evAvalanche([-40,-24],[-24,-20],22,44);evAvalanche([42,-32],[25,-29],33,44);
+ /* VETTA: le bandiere di preghiera legate in cima, il pennacchio di neve; pennacchi anche su Nuptse e Lhotse */
+ {const t9=n[9];const [cx,cz]=away(t9[0]+3,t9[1]-1.5,2.6);const y=C.H(cx,cz);GG().add(PR.cyl(.06,.08,1.6,6),T([cx,y,cz]),"#9aa0ac");const cols=["#2a7de1","#ffffff","#e5484d","#2fb857","#ffd23f"];
+  for(let r=0;r<6;r++){const a=r*TAU/6+.3,ex=cx+Math.cos(a)*6,ez=cz+Math.sin(a)*6,ey=C.H(ex,ez)+.2;let ok=true;for(let f=.2;f<=1;f+=.2)if(nearPath(cx+(ex-cx)*f,cz+(ez-cz)*f)[0]<2.6)ok=false;if(!ok)continue;for(let i=1;i<10;i++){const f=i/10;GN().add(PR.box(.32,.26,.02,true),T([cx+(ex-cx)*f,y+1.5+(ey-y-1.5)*f-Math.sin(f*Math.PI)*.3,cz+(ez-cz)*f],[0,-a,0]),cols[(i+r)%5])}}}
+ for(const [px,pz,k0] of [[1,-58,0],[-44,-30,.4],[40,-54,.7]]){const sp=[];for(let i=0;i<12;i++){const s={t:tx("puff"),c:[0,0,0],w:2,h:2,a:.5};C.sprites.push(s);sp.push(s)}const top=[px,C.H(px,pz)+2,pz];
+  C.upd.push(t=>{sp.forEach((s,i)=>{const k=((t*.18+i/12+k0)%1);s.c=[top[0]+k*24,top[1]+k*5+Math.sin(t+i)*.6,top[2]-k*6];s.w=s.h=2+k*7;s.a=(1-k)*.4})})}
  /* mare di nuvole sotto le cime */for(let i=0;i<40;i++){const a=i/40*TAU+rnd()*.1,r=rr(74,120),x=Math.cos(a)*r,z=Math.sin(a)*r-10;const s={t:tx("puff"),c:[x,rr(24,32),z],w:rr(30,46),h:rr(10,15),a:.6};C.sprites.push(s);const ph=rnd()*9;C.upd.push(t=>{s.c[0]=x+Math.sin(t*.03+ph)*4})}
- flock(3,0,10,30,30,"#2a2a3a");particles("snow",50,{size:.25,fall:3,area:40,drift:1.2});evHimalaya();
- /* il cielo diventa più blu e profondo man mano che sali */{const E=R.env;const T0=E.top.slice(),H0=E.hor.slice(),F0=E.fog.slice(),TT=hex("#0d2f8a"),HT=hex("#a8c8f4");const mx=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+ flock(3,0,10,30,30,"#2a2a3a");particles("snow",40,{size:.22,fall:3,area:40,drift:1.4});evHimalaya();
+ {const E=R.env;const T0=E.top.slice(),H0=E.hor.slice(),F0=E.fog.slice(),TT=hex("#0d2f8a"),HT=hex("#a8c8f4");const mx=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
   C.upd.push((t,dt,cam)=>{const k=ss(10,62,cam.at[1]);E.top=mx(T0,TT,k);E.hor=mx(H0,HT,k*.7);E.fog=mx(F0,HT,k*.7)})}}
-TH.snow.build=evBuild4;
+TH.snow.build=evBuild5;
 /* ================= PARIGI, LONDRA, ISLANDA 2.0 ================= */
 /* ---------- palazzo haussmanniano vero: bugnato con negozi, balconi in ferro battuto, mansarda in zinco con abbaini e comignoli ---------- */
 function haussmann(x,z,rot,w=8,d=8,h=9){const y=footing(x,z,w,d,rot,"#d8ccb0").hi-.2,m=T([x,y,z],[0,rot,0]);const P=(p,r,s)=>M4.mul(m,T(p,r,s));const g=GG(),gn=GN();
@@ -12056,7 +12064,7 @@ function start(wi,run,ctx,from,cur){const W=WORLDS[wi],th=ctx.th,items=ctx.items
  const petI=S.av&&S.av.pet!=null&&S.av.pet!==""?+S.av.pet:(jrBeaten&&!bossBeaten?wi:null);let PM=null;const po={ph:2.1};
  if(petI!=null&&JR[petI]){PM=bossModel(petI,true);PM.base=[.62,.62,.62];PM.s=PM.base.slice();dyn.push(PM)}
  /* Lea */
- const SPC=th.spaceSuit;const A=makeAvatar(Object.assign({},S.av,{bag:Object.keys(S.bag||{}).length>0},SPC?{acc:"helmet",wing:"jetpack"}:{}));A.root.s=[1.5,1.5,1.5];dyn.push(A.root);
+ const SPC=th.spaceSuit;const A=makeAvatar(Object.assign({},S.av,{bag:Object.keys(S.bag||{}).length>0},SPC?{acc:"helmet",wing:"jetpack"}:{},th===TH.snow?{top:"parka",acc:"beanie",bottom:"trousers",shirt:"#e5484d",pants:"#2a3348",wing:null,bag:false}:{}));A.root.s=[1.5,1.5,1.5];dyn.push(A.root);
  /* nello spazio: si fluttua col jetpack acceso (fiamme e scintille che seguono la schiena) */
  const JF=[];if(SPC){for(let i=0;i<8;i++){const s={t:tx(i<4?"glow":"spark"),c:[0,-99,0],w:.6,h:.6,a:0,tint:i<4?[1,.6,.25]:[1,.85,.5]};sprites.push(s);JF.push(s)}}
  /* aura magica comprata nel negozio */
