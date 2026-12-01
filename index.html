@@ -10463,12 +10463,12 @@ function r3DecorAll(P){
   const geo=new Geo();for(let k=0;k<12;k++){const a=k/12*TAU;geo.add(PR.prism(.06,2,1.1),T([Math.cos(a)*1.3,y+4.7+Math.sin(a)*1.3,-79.05],[TAU/4,0,a]),["#ff5c8a","#ffd040","#5ab8ff","#7ae86a"][k%4])}geo.add(PR.cyl(1,1,.08,18),T([0,y+4.7,-79.05],[TAU/4,0,0]),"#ffffff");geo.add(PR.torus(2.4,.25,30,5),T([0,y+4.7,-79],[TAU/4,0,0]),"#ffcc33");C.items.push({m:R.mesh(geo),M:M4.id(),emis:.5,noShadow:1})}}
 /* ================= CASTELLO: joystick, lezione dal medaglione, oggetti in più ================= */
 /* joystick in basso a sinistra (solo nel castello): Lea si muove dove spingi, rispetto alla telecamera */
-function r3Joy(){const scr=document.querySelector(".w3d");if(!scr||scr.querySelector(".r3joy"))return;const pv=scr.querySelector("#w3prev");if(pv)pv.style.display="none";
+function r3Joy(){const scr=document.querySelector(".w3d");if(!scr||scr.querySelector(".r3joy"))return;window.__joy=null;const pv=scr.querySelector("#w3prev");if(pv){const w=window.__w3;if(w&&w.ctx&&w.ctx.wi===20)pv.style.display="none";else{pv.style.left="auto";pv.style.right="14px";pv.style.bottom="calc(272px + env(safe-area-inset-bottom))"}}
  const j=document.createElement("div");j.className="r3joy";j.innerHTML="<i></i>";scr.appendChild(j);const knob=j.querySelector("i");let id=null,c0=null;
- const set=(x,y)=>{const R2=46,d=Math.hypot(x,y),k=d>R2?R2/d:1;knob.style.transform=`translate(${x*k}px,${y*k}px)`;if(RGX)RGX.joy=[x*k/R2,y*k/R2]};
+ const set=(x,y)=>{const R2=46,d=Math.hypot(x,y),k=d>R2?R2/d:1;knob.style.transform=`translate(${x*k}px,${y*k}px)`;window.__joy=[x*k/R2,y*k/R2]};
  j.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();id=e.pointerId;j.setPointerCapture(id);const r=j.getBoundingClientRect();c0=[r.left+r.width/2,r.top+r.height/2];set(e.clientX-c0[0],e.clientY-c0[1]);j.classList.add("on")});
  j.addEventListener("pointermove",e=>{if(e.pointerId!==id)return;e.preventDefault();set(e.clientX-c0[0],e.clientY-c0[1])});
- const up=e=>{if(e.pointerId!==id)return;id=null;knob.style.transform="";j.classList.remove("on");if(RGX)RGX.joy=null};j.addEventListener("pointerup",up);j.addEventListener("pointercancel",up)}
+ const up=e=>{if(e.pointerId!==id)return;id=null;knob.style.transform="";j.classList.remove("on");window.__joy=null};j.addEventListener("pointerup",up);j.addEventListener("pointercancel",up)}
 {const st=document.createElement("style");st.textContent=`.r3joy{position:absolute;left:14px;bottom:calc(196px + env(safe-area-inset-bottom));width:112px;height:112px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.55),rgba(255,255,255,.25));border:3px solid rgba(35,29,79,.55);touch-action:none;z-index:4;box-shadow:0 4px 0 rgba(35,29,79,.35)}
 .r3joy i{position:absolute;left:30px;top:30px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffcc33 60%,#e8a010);border:3px solid #231d4f;box-shadow:0 3px 0 #231d4f;transition:transform .08s}
 .r3joy.on i{transition:none}.w3d.cine .r3joy{opacity:0;pointer-events:none}`;document.head.appendChild(st)}
@@ -10583,8 +10583,39 @@ function r3Install(){const cv=document.querySelector(".w3dcv");if(!cv||cv.__r3)r
   const rc=cv.getBoundingClientRect(),x=e.clientX-rc.left,y=e.clientY-rc.top,pr=p=>w.R.project(p);const nearPx=(p,r)=>{const s=pr(p);return s&&Math.hypot(s[0]-x,s[1]-y)<r};
   {const k=w.ctx.nodes.findIndex(([nx,nz])=>nearPx([nx,(r3F(nx,nz)??0)+.6,nz],56));if(k>=0){const n=w.ctx.nodes[k];if(Math.hypot(RGX.pos[0]-n[0],RGX.pos[1]-n[1])<2.2&&levelOpen(20,k))setTimeout(()=>{try{askLevel(20,k)}catch(e){}},60);return}}if(w.ctx.sprites.some(s=>(s.word||s.it)&&s.c&&nearPx(s.c,46)))return;if(nearPx(V3add(w.A.root.p,[0,1.8,0]),46))return;if(w.BP&&nearPx([w.BP[0],w.BY+4,w.BP[1]],70))return;
   const hit=r3Ray(e.clientX,e.clientY);if(!hit)return;RGX.walk(hit,null)})}
+/* ================= CAMMINATA LIBERA COL JOYSTICK in tutti i mondi (non nello spazio e non in casa di Ciapin) =================
+   Spingi il joystick: Lea lascia il sentiero e va dove vuoi, rispetto alla telecamera. Non entra nell'acqua, negli edifici,
+   nei monumenti e sulle pareti troppo ripide; non si allontana più di 42 m dal sentiero. Fermati su un medaglione: si apre il livello.
+   Tocca un medaglione o le frecce: Lea torna dolcemente sul sentiero e ci va camminando. */
+let FW=null;
+function fwStep(ps,st,dt,ctx){const w=window.__w3;if(!w||w.ctx!==ctx)return;const th=ctx.th;if(th.spaceSuit||th===TH.house)return;r3Joy();
+ if(!FW||FW.ctx!==ctx){const P=ctx.pts,ph=ctx.ph,PD=[0];for(let i=1;i<P.length;i++)PD.push(PD[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],ph[i]-ph[i-1]));
+  FW={ctx,P,ph,PD,NS:ctx.nodes.map((_,i)=>PD[Math.min(P.length-1,i*20)]),on:false,pos:[ps.x,ps.z],y:ps.y,v:0,bl:0,off:[0,0,0],head:0,joyOn:0,blk:(ctx.occ||[]).slice(ctx.nodes.length)}}
+ const F=FW,P=F.P;
+ const near=(x,z)=>{let bd=1e9,bi=0;for(let i=0;i<P.length;i++){const dx=P[i][0]-x,dz=P[i][1]-z,d=dx*dx+dz*dz;if(d<bd){bd=d;bi=i}}return [Math.sqrt(bd),bi]};
+ const gy=(x,z)=>{let y=ctx.H(x,z);if(th.floorAt){const f=th.floorAt(x,z);if(f!=null&&f>y)y=f}return y};
+ const ok=(x,z,y0)=>{const [dp]=near(x,z);if(dp<1.3)return true;if(dp>42)return false;const h=gy(x,z);
+  if(th.water!=null&&ctx.H(x,z)<th.water+.15&&!(th.floorAt&&th.floorAt(x,z)!=null))return false;if(Math.abs(h-y0)>.45)return false;
+  for(const o of F.blk)if(Math.hypot(x-o[0],z-o[1])<o[2]*.8)return false;if(th.camIn&&th.camIn(x,h+1.2,z))return false;return true};
+ const jy=window.__joy,act=jy&&Math.hypot(jy[0],jy[1])>.15&&!document.querySelector(".w3d.cine");
+ /* il gioco chiede di andare a una tappa mentre Lea è fuori dal sentiero: torna sul sentiero sfumando */
+ if(F.on&&st.walk&&!act){F.on=false;F.bl=1;F.off=[F.pos[0]-ps.x,F.y-ps.y,F.pos[1]-ps.z]}
+ if(F.on&&!st.walk){const pn=document.querySelector("#w3panel"),n=ctx.nodes[st.node];if(pn&&pn.classList.contains("on")&&n&&Math.hypot(F.pos[0]-n[0],F.pos[1]-n[1])>2.6){pn.classList.remove("on");const [,bi]=near(F.pos[0],F.pos[1]);st.s=F.PD[bi];st.target=F.NS[st.node];if(Math.abs(st.target-st.s)<.05)st.s+=.06;st.walk=true;F.on=false;F.bl=1;F.off=[F.pos[0]-ps.x,F.y-ps.y,F.pos[1]-ps.z]}}
+ if(act){if(!F.on){F.on=true;F.pos=[ps.x,ps.z];F.y=ps.y;F.head=st.head}if(st.walk){st.walk=false;st.hold=0}F.bl=0;const pn=document.querySelector("#w3panel");if(pn)pn.classList.remove("on");
+  const yw=w.cam.yaw,fx=-Math.sin(yw),fz=-Math.cos(yw),rx=Math.cos(yw),rz=-Math.sin(yw);let dx=rx*jy[0]-fx*jy[1],dz=rz*jy[0]-fz*jy[1];const m=Math.hypot(dx,dz)||1;dx/=m;dz/=m;
+  const sp=6.5*Math.min(1,Math.hypot(jy[0],jy[1]));F.v+=(sp-F.v)*Math.min(1,dt*8);const y0=gy(F.pos[0],F.pos[1]);const nx=F.pos[0]+dx*F.v*dt,nz=F.pos[1]+dz*F.v*dt;
+  if(ok(nx,nz,y0))F.pos=[nx,nz];else if(ok(nx,F.pos[1],y0))F.pos=[nx,F.pos[1]];else if(ok(F.pos[0],nz,y0))F.pos=[F.pos[0],nz];
+  F.head=Math.atan2(dx,dz);F.joyOn=1;const [,bi]=near(F.pos[0],F.pos[1]);st.s=st.target=F.PD[bi];if(st.node===9)st.node=8}
+ else if(F.joyOn){F.joyOn=0;F.v=0;let k=-1,bd=2.4;ctx.nodes.forEach((n,i)=>{const d=Math.hypot(n[0]-F.pos[0],n[1]-F.pos[1]);if(d<bd){bd=d;k=i}});
+  if(k>=0&&levelOpen(ctx.wi,k)){st.node=k;st.s=st.target=F.NS[k];try{w.goTo(k)}catch(e){}}}
+ else F.v=0;
+ st.camK=act?Math.max(0,-jy[1]-.2)*1.2:1;
+ if(F.on){const [dp,bi]=near(F.pos[0],F.pos[1]);const g=gy(F.pos[0],F.pos[1]),pyv=F.ph[bi],want=dp<1.3?Math.max(g,pyv):g;F.y+=(want-F.y)*Math.min(1,dt*12);
+  ps.x=F.pos[0];ps.z=F.pos[1];ps.y=F.y;ps.dx=Math.sin(F.head);ps.dz=Math.cos(F.head);st.head=F.head;if(F.v>.3){st.speed=Math.max(st.speed,F.v);st.idleT=0}}
+ else if(F.bl>0){F.bl=Math.max(0,F.bl-dt*1.4);const k=F.bl*F.bl*(3-2*F.bl);ps.x+=F.off[0]*k;ps.y+=F.off[1]*k;ps.z+=F.off[2]*k;F.pos=[ps.x,ps.z];F.y=ps.y}
+ else{F.pos=[ps.x,ps.z];F.y=ps.y}}
 const V3add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
-window.__walkFix=(ps,st,dt,ctx)=>{if(!ctx||ctx.wi!==20)return;const w=window.__w3;if(!RGX||RGX.ctx!==ctx){if(!w||w.ctx!==ctx)return;
+window.__walkFix=(ps,st,dt,ctx)=>{if(!ctx)return;if(ctx.wi!==20)return fwStep(ps,st,dt,ctx);const w=window.__w3;if(!RGX||RGX.ctx!==ctx){if(!w||w.ctx!==ctx)return;
   const P=ctx.pts,ph=ctx.ph;const PD=[0];for(let i=1;i<P.length;i++)PD.push(PD[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],ph[i]-ph[i-1]));const NS=ctx.nodes.map((_,i)=>PD[Math.min(P.length-1,i*20)]);
   const nav=r3Nav();const n0=ctx.nodes[st.node]||ctx.nodes[0];RGX=Object.assign(RGX||{},{ctx,nav,NS,pos:[n0[0],n0[1]],y:r3F(n0[0],n0[1])??0,path:[],v:0,goal:null,inside:r3Inside(n0[0],n0[1])});
   RGX.walk=(to,node)=>{const r=nav.route(RGX.pos,to);if(!r||!r.length){if(node!=null)RGX.arrive(node);return}RGX.path=r;RGX.goal=node;const pn=document.querySelector("#w3panel");if(pn)pn.classList.remove("on")};
@@ -10595,7 +10626,7 @@ window.__walkFix=(ps,st,dt,ctx)=>{if(!ctx||ctx.wi!==20)return;const w=window.__w
  /* il gioco ha chiesto di andare a una tappa (tocco sul medaglione, frecce, ritorno dal livello): ci si va camminando nel castello */
  if(st.walk){let k=0;for(let i=0;i<RGX.NS.length;i++)if(Math.abs(RGX.NS[i]-st.target)<Math.abs(RGX.NS[k]-st.target))k=i;st.walk=false;st.hold=0;st.s=st.target=RGX.NS[k];st.node=k;const n=ctx.nodes[k];RGX.walk([n[0],n[1]],k)}
  {const pn=document.querySelector("#w3panel"),n=ctx.nodes[st.node];if(pn&&pn.classList.contains("on")&&!RGX.path.length&&n&&Math.hypot(RGX.pos[0]-n[0],RGX.pos[1]-n[1])>1.6)RGX.walk([n[0],n[1]],st.node)}
- /* joystick */let moving=false;r3Joy();const jy=RGX.joy;
+ /* joystick */let moving=false;r3Joy();const jy=window.__joy;
  if(jy&&Math.hypot(jy[0],jy[1])>.15&&w&&w.cam){RGX.path=[];RGX.goal=null;const pn=document.querySelector("#w3panel");if(pn)pn.classList.remove("on");const yw=w.cam.yaw,fx=-Math.sin(yw),fz=-Math.cos(yw),rx=Math.cos(yw),rz=-Math.sin(yw);
   let dx=rx*jy[0]-fx*jy[1],dz=rz*jy[0]-fz*jy[1];const m=Math.hypot(dx,dz)||1;dx/=m;dz/=m;const sp=5.4*Math.min(1,Math.hypot(jy[0],jy[1]));const nv=RGX.nav;const ok=(x,z)=>{const k=nv.cell(x,z),k0=nv.cell(RGX.pos[0],RGX.pos[1]);return k>=0&&nv.W[k]&&(k0<0||Math.abs(nv.H[k]-nv.H[k0])<.4)};
   const nx=RGX.pos[0]+dx*sp*dt,nz=RGX.pos[1]+dz*sp*dt;if(ok(nx,nz))RGX.pos=[nx,nz];else if(ok(nx,RGX.pos[1]))RGX.pos=[nx,RGX.pos[1]];else if(ok(RGX.pos[0],nz))RGX.pos=[RGX.pos[0],nz];
