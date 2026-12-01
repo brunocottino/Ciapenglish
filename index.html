@@ -10533,17 +10533,6 @@ function r3Library(){/* scaffali alti a file, tavoli di lettura, libri che volan
  /* la libreria segreta che ruota e scopre la scala dei sotterranei */{const door=new N3(null,{p:[34,0,-7.3]});door.add(new N3(part(PR.box(4,3.6,.5,true),"#6a4022",T([2,0,0])),OL));for(let r=0;r<3;r++)for(let b2=0;b2<10;b2++)door.add(new N3(part(PR.box(.28,.75,.08,true),["#c4283a","#2a5ab8","#2a8a5a","#e8a030","#8a5ae0"][(r+b2)%5],T([.3+b2*.38,.3+r*1.15,-.3])),{toon:1}));merge(door);C.dyn.push(door);
   C.upd.push(()=>{const p=RGX&&RGX.pos;const d=p?Math.hypot(p[0]-36,p[1]+7):99;door.r=[0,d<7?-1.5:0,0]});rgSign(31,-9,0,"knock knock!",Math.PI)}
  rgSign(13.8,-24,0,"quiet",TAU/4)}
-function r3Dungeon(){const y=-2.4;for(let x=22;x<=32;x+=.5)GG().add(PR.cyl(.05,.05,3.2,5),T([x,y,9]),"#3a3a44");beam(GG(),[22,y+3.2,9],[32,y+3.2,9],.08,"#3a3a44");for(const x of [26,30])GG().add(PR.box(.2,3.6,5,true),T([x,y,11.5]),"#6a665e");r3Blk(21,33,8.6,14);
- {const sk=npc({skin:"#f4f0e6",top:"#f4f0e6",legs:"#f4f0e6",shoes:"#d8d4ca",hair:null,belt:false});rgAt(sk,24,11.5,y,Math.PI,"wave",1)}
- for(let i=0;i<3;i++){const sk=npc({skin:"#f4f0e6",top:"#f4f0e6",legs:"#f4f0e6",shoes:"#d8d4ca",hair:null,belt:false});rgAt(sk,24+i*2,0,y,Math.PI,"dance",i*1.3)}
- for(let i=0;i<2;i++)rgGhost(30+i*6,-2,y,i*2);for(let i=0;i<3;i++)rgSlime(23+i*2.4,5.5,y,["#7ae86a","#6ad8ff","#ff8ad8"][i],i);
- rgChest(42.6,-4,y,-TAU/4);rgChest(42.6,-1.6,y,-TAU/4);r3Blk(41.6,44,-5,-.6);
- {const cx=38,cz=9.6;for(let i=0;i<40;i++)GN().add(PR.cyl(.18,.18,.06,10),T([cx+rr(-2.4,2.4),y+rr(0,.5),cz+rr(-1.6,1.6)],[rr(-.5,.5),0,rr(-.5,.5)]),"#ffcc33");GG().add(PR.sphere(2.4,16,10).filter(t=>t.some(q=>q[1]>0)),T([cx,y-.2,cz],0,[1.1,.35,.8]),"#ffcc33");r3Blk(33.6,43,6.6,13.4);
-  const dr=new N3(null,{p:[cx,y+.5,cz],r:[0,Math.PI,0]});dr.add(new N3(lp([[-2.2,0,.2,.2,1.2],[-1.6,.2,.5,.5,1.4],[-.6,.5,.8,.7,.6],[.4,.6,.85,.75,-.3],[1.4,.5,.6,.55,-.6],[2,.6,.4,.4,.2]],"#6ac85a",null,{sides:14}),OL));
-  dr.add(new N3(bx([2.3,.75,.5],.5,"#7ad86a",[1.3,.9,1]),OL),new N3(bx([2.85,.65,.55],.28,"#9ae88a",[1,.7,1]),OL));for(const s of [-1,1])dr.add(new N3(bx([2.3,1,.5+s*.28],.08,"#2a3a1a",[1,.3,1],6),{}),new N3(part(PR.cyl(0,.12,.4,6),"#fff4d8",T([2.1,1.15,.5+s*.25],[0,0,-.5])),OL));
-  for(const s of [-1,1])dr.add(new N3(part(PR.prism(.08,1.4,1.8),"#ff9a5a",T([.2,1.1,s*.6],[s*.9,0,0])),{toon:1,noCull:1}));merge(dr);C.dyn.push(dr);C.upd.push(t=>{dr.s=[1,1+Math.sin(t*1.2)*.04,1]});
-  const zz=texC(64,64,c=>{c.fillStyle="#ffffff";c.font="900 40px Arial";c.textAlign="center";c.fillText("Z",32,46)});for(let i=0;i<3;i++){const s={t:zz,c:[0,0,0],w:.6,h:.6,a:1};C.sprites.push(s);C.upd.push(t=>{const k=(t*.35+i/3)%1;s.c=[cx-2.6-k*.8,y+2+k*2.4,cz-.5+Math.sin(k*6)*.3];s.w=s.h=.4+k*.6;s.a=1-k})}}
- flock(5,30,3,6,y+4.4,"#3a2a4a");rgSign(33,4,y,"lazy dragon",-TAU/4);r3Dungeon2()}
 function r3Armory(){for(let i=0;i<3;i++){const n=npc({armor:true,top:"#c8ccd4",cape:null});rgAt(n,-11,-32+i*-2.6,0,TAU/4,null);GG().add(PR.box(1,.3,1,true),T([-11,0,-32-i*2.6]),"#8a7a6a")}r3Blk(-12,-9.8,-39.4,-30.6);
  for(let i=0;i<4;i++){GG().add(PR.cyl(.55,.55,.08,14),T([-5,2.4,-32.5-i*2],[0,0,TAU/4]),["#c4283a","#2a5ab8","#2a8a4a","#e8b030"][i]);GN().add(PR.ico(.18,0),T([-4.9,2.4,-32.5-i*2]),"#ffcc33")}
  for(let i=0;i<5;i++)beam(GG(),[-5.2,0,-33+i*-1.2],[-5.2,2,-33.2+i*-1.2],.06,"#9aa2b8");rgSign(-8,-38.6,0,"sword",0)}
@@ -10712,21 +10701,45 @@ function r3Potions2(){const y=4.2;
  for(const [x,z] of [[20,-47],[34,-47],[27,-41]]){const g=GN();beam(g,[x,y+5,z],[x,y+4,z],.03,"#3a3a44");g.add(PR.cyl(.22,.22,.45,6),T([x,y+3.55,z]),"#3a3a44");grEM(new Geo().add(PR.cyl(.17,.17,.36,6),T([x,y+3.6,z]),"#9aff8a"),.9)}
  {const bk=[];for(let i=0;i<3;i++){const n=new N3(null);n.add(new N3(part(PR.box(.7,.14,.5,true),["#8a2a3a","#2a5ab8","#c87a1a"][i],T([0,0,0])),{toon:1,out:.02}));n.add(new N3(part(PR.box(.66,.1,.46,true),"#f4ecd8",T([.03,.02,0])),{toon:1}));C.dyn.push(n);bk.push(n)}
   C.upd.push(t=>bk.forEach((n,i)=>{const a=t*.5+i*TAU/3;n.p=[27+Math.cos(a)*3.2,y+4.4+Math.sin(t*1.5+i)*.3,-47+Math.sin(a)*2.2];n.r=[Math.sin(t*2+i)*.2,-a,Math.sin(t*3+i)*.15]}))}}
+function r3Dungeon(){/* ===== LE SEGRETE: tre celle con sbarre, lucchetti e numeri; prigionieri che parlano; guardie (una fa la ronda); il tavolo del carceriere ===== */
+ const y=-2.4,IR="#3a3a44",ST="#6a665e",zf=8.4;
+ /* pilastri di pietra tra le celle e architrave sopra le sbarre */for(const x of [27,34])GG().add(PR.box(.9,4.6,14.4-zf,true),T([x,y,(zf+14.4)/2]),ST);GG().add(PR.box(24.6,.8,.8,true),T([32.2,y+3.8,zf]),ST);
+ /* sbarre di ferro con le fasce, porte con il lucchetto d'oro */for(let x=20.7;x<44.2;x+=.36){if(Math.abs(x-27)<.55||Math.abs(x-34)<.55)continue;GG().add(PR.cyl(.045,.045,3.8,6),T([x,y,zf]),IR)}
+ for(const [a,b] of [[20.4,26.5],[27.5,33.5],[34.5,44.3]])for(const h of [.35,1.9,3.5])beam(GG(),[a,y+h,zf],[b,y+h,zf],.06,IR);
+ for(const dx of [24,31,39]){for(const s of [-1,1])GG().add(PR.box(.12,3.8,.14,true),T([dx+s*.8,y,zf]),IR);GN().add(PR.box(.36,.44,.2,true),T([dx+.62,y+1.6,zf-.1]),"#ffcc33");GN().add(PR.torus(.12,.03,10,4),T([dx+.62,y+2.1,zf-.1],[TAU/4,0,0]),"#ffcc33")}
+ ["I","II","III"].forEach((n,i)=>{const x=[23.6,30.6,39.2][i];const d=decalQ(textSprite(n,""),[x,y+3.85,zf-.42],[0,1,0],[0,0,-1],1.6,.42,null);d.po=8});
+ r3Blk(20,44.6,7.9,14.6);
+ /* paglia, secchio, catene sul fondo delle celle */for(const cx of [23.5,30.5]){for(let i=0;i<8;i++)GN().add(PR.sphere(.45,8,6),T([cx+rr(-1.8,1.8),y,12+rr(-1.4,1.6)],0,[1.4,.25,1]),pick(["#e8c860","#d8b850","#c8a840"]));
+  for(const s of [-1,1]){for(let k=0;k<5;k++)GN().add(PR.torus(.09,.025,8,4),T([cx+s*1.2,y+2.4-k*.16,14.1],[k%2?TAU/4:0,0,0]),"#5a5a64");GN().add(PR.torus(.16,.045,10,4),T([cx+s*1.2,y+1.5,14.1],[0,TAU/4,0]),"#5a5a64")}}
+ GG().add(PR.cyl(.3,.24,.5,10),T([21.4,y,13.2]),"#8a5a2c");
+ /* CELLA I: il goblin ladro che si aggrappa alle sbarre */{const m=rgMon("#5ab85a",{eyes:2,s:.8,horns:1});rgAt(m,23.4,9.3,y,0);rgBounce(m,1,.1,1);m.talk=[["Let me out, please!","Fammi uscire, per favore!"],["I didn't steal the cookies!","Non li ho rubati io i biscotti!"],["The key is on the guard's table!","La chiave è sul tavolo della guardia!"]]}
+ /* CELLA II: il pirata seduto sulla panca */{const g=GG();g.add(PR.box(3,.5,.8,true),T([30.5,y,13.4]),"#6a4022");const p=npc({top:"#f4f4f4",legs:"#2a2a5a",hair:"#2a1a10",beard:true,hat:"cap",hatC:"#c4283a",s:1});rgAt(p,30.5,10.2,y,Math.PI,"wave",1);p.talkR=4.6;
+  p.talk=[["Arr! I want my ship back!","Arr! Rivoglio la mia nave!"],["Shh... the guard is coming!","Shh... arriva la guardia!"],["Do you have a map?","Hai una mappa?"]]}
+ /* CELLA III, la più grande: il drago pigro che dorme sul suo tesoro */{const cx=39.2,cz=11.6;for(let i=0;i<40;i++)GN().add(PR.cyl(.18,.18,.06,10),T([cx+rr(-2.4,2.4),y+rr(0,.5),cz+rr(-1.6,1.6)],[rr(-.5,.5),0,rr(-.5,.5)]),"#ffcc33");GG().add(PR.sphere(2.4,16,10).filter(t=>t.some(q=>q[1]>0)),T([cx,y-.2,cz],0,[1.1,.35,.75]),"#ffcc33");
+  const dr=new N3(null,{p:[cx,y+.5,cz],r:[0,Math.PI,0]});dr.add(new N3(lp([[-2.2,0,.2,.2,1.2],[-1.6,.2,.5,.5,1.4],[-.6,.5,.8,.7,.6],[.4,.6,.85,.75,-.3],[1.4,.5,.6,.55,-.6],[2,.6,.4,.4,.2]],"#6ac85a",null,{sides:14}),OL));
+  dr.add(new N3(bx([2.3,.75,.5],.5,"#7ad86a",[1.3,.9,1]),OL),new N3(bx([2.85,.65,.55],.28,"#9ae88a",[1,.7,1]),OL));for(const s of [-1,1])dr.add(new N3(bx([2.3,1,.5+s*.28],.08,"#2a3a1a",[1,.3,1],6),{}),new N3(part(PR.cyl(0,.12,.4,6),"#fff4d8",T([2.1,1.15,.5+s*.25],[0,0,-.5])),OL));
+  for(const s of [-1,1])dr.add(new N3(part(PR.prism(.08,1.4,1.8),"#ff9a5a",T([.2,1.1,s*.6],[s*.9,0,0])),{toon:1,noCull:1}));merge(dr);C.dyn.push(dr);C.upd.push(t=>{dr.s=[1,1+Math.sin(t*1.2)*.04,1]});dr.talk=[["Zzz... five more minutes...","Zzz... altri cinque minuti..."],["Zzz... my gold... my treasure...","Zzz... il mio oro... il mio tesoro..."]];dr.talkH=3;dr.talkR=6;
+  const zz=texC(64,64,c=>{c.fillStyle="#ffffff";c.font="900 40px Arial";c.textAlign="center";c.fillText("Z",32,46)});for(let i=0;i<3;i++){const s={t:zz,c:[0,0,0],w:.6,h:.6,a:1};C.sprites.push(s);C.upd.push(t=>{const k=(t*.35+i/3)%1;s.c=[cx-2.6-k*.8,y+2+k*2.4,cz-.5+Math.sin(k*6)*.3];s.w=s.h=.4+k*.6;s.a=1-k})}}
+ /* LE GUARDIE: una fa la ronda davanti alle celle con l'alabarda, una sta al tavolo del carceriere */
+ const halberd=n=>{const h=new N3(null,{p:[0,-.55,.12]});h.add(new N3(part(PR.cyl(.04,.04,3.2,6),"#6a4022",T([0,-1,0])),{toon:1}),new N3(part(PR.box(.5,.45,.06,true),"#c8ccd4",T([.18,1.8,0])),{toon:1,out:.02}),new N3(part(PR.cyl(0,.07,.4,6),"#c8ccd4",T([0,2.2,0])),{toon:1}));n.arms[1].add(h)};
+ {const g=npc({armor:true,top:"#c8ccd4",cape:"#2a5ab8",hat:"helmet",s:1.05});halberd(g);g.p=[22,y,5.9];C.dyn.push(g);let x=22,dir=1;
+  C.upd.push((t,dt)=>{x+=dir*1.1*(dt||.016);if(x>42){x=42;dir=-1}if(x<22){x=22;dir=1}g.p=[x,y,5.9];g.r=[0,dir>0?TAU/4:-TAU/4,0];npcPose(g,"walk",t,0,.6)});
+  g.talk=[["Halt! Who goes there?","Alt! Chi va là?"],["No one escapes from here!","Da qui non scappa nessuno!"],["Good evening, Princess Lea!","Buonasera, principessa Lea!"]]}
+ {r3Table(41.6,2,y,1.8,1.2,"#5a3418");r3Blk(40.6,42.6,1.3,2.7);r3Skull(41.2,2.1,y+1.02,-1);r3Candela(42,1.8,y+1.02,.5);GN().add(PR.torus(.22,.04,12,4),T([41.5,y+1.06,2.3],[TAU/4,0,0]),"#ffcc33");for(let k=0;k<3;k++)GN().add(PR.box(.05,.22,.08,true),T([41.35+k*.12,y+1.04,2.45]),"#ffcc33");
+  GG().add(PR.cyl(.12,.1,.3,8),T([40.9,y+1.02,1.7]),"#a8743e");const g=npc({armor:true,top:"#c8ccd4",cape:"#c4283a",hat:"helmet",s:1.05});halberd(g);rgAt(g,43.4,2,y,-TAU/4,null);r3Blk(42.8,44,1.4,2.6);
+  g.talk=[["Shh... I'm on duty.","Shh... sono di guardia."],["Have you seen my keys?","Hai visto le mie chiavi?"]]}
+ rgChest(42.6,-4.6,y,-TAU/4);rgChest(42.6,-2.4,y,-TAU/4);r3Blk(41.6,44,-5.6,-1.4);
+ /* manifesti WANTED sul muro */{const W=(face,col)=>texC(128,160,c=>{c.fillStyle="#efe0b8";c.fillRect(0,0,128,160);c.strokeStyle="#8a6a3a";c.lineWidth=6;c.strokeRect(3,3,122,154);c.fillStyle="#5a2a10";c.font="900 22px Arial";c.textAlign="center";c.fillText("WANTED",64,30);
+   c.fillStyle=col;c.beginPath();c.arc(64,82,30,0,TAU);c.fill();c.fillStyle="#1a1a1a";c.beginPath();c.arc(54,76,5,0,TAU);c.arc(74,76,5,0,TAU);c.fill();c.fillRect(52,94,24,4);c.fillStyle="#5a2a10";c.font="900 16px Arial";c.fillText(face,64,140)});
+  [["GOBLIN","#5ab85a",23.5],["PIRATE","#f2c8a0",26],["DRAGON","#6ac85a",28.5]].forEach(([n,c,x])=>{const d=decalQ(W(n,c),[x,y+1.8,-6.5],[0,1,0],[0,0,1],1.3,1.6,null);d.po=8})}
+ rgSign(35.2,6.6,y,"lazy dragon",-TAU/4);r3Dungeon2()}
 function r3Dungeon2(){const y=-2.4;
- /* colonne di pietra scura */for(const [x,z] of [[25,-4.6],[40,3.6]]){rgPillar(x,z,y,4.2,"#6a665e");r3Blk(x-.6,x+.6,z-.6,z+.6)}
- /* il pozzo verde che gorgoglia */{const x=31,z=-4.4,g=GG();g.add(PR.cyl(1.05,1.1,.85,16),T([x,y,z]),"#6a665e");GN().add(PR.torus(1.05,.12,18,4),T([x,y+.85,z]),"#8a8478");grEM(new Geo().add(PR.cyl(.88,.88,.04,16),T([x,y+.6,z]),"#6aff7a"),.9);
-  for(const s of [-1,1])g.add(PR.box(.14,1.9,.14,true),T([x+s*1,y+.8,z]),"#5a3418");beam(g,[x-1,y+2.6,z],[x+1,y+2.6,z],.07,"#5a3418");GN().add(PR.cyl(.22,.18,.32,8),T([x,y+1.6,z]),"#8a5a2c");beam(GN(),[x,y+2.6,z],[x,y+1.92,z],.02,"#d8c8a0");
-  for(let i=0;i<4;i++){const s={t:tx("glow"),c:[x,y+.7,z],w:.4,h:.4,a:.8,tint:[.4,1,.5]};C.sprites.push(s);C.upd.push(t=>{const k=(t*.5+i/4)%1;s.c=[x+Math.sin(i*2.1)*.4,y+.7+k*1.4,z+Math.cos(i*2.1)*.4];s.a=(1-k)*.8})}r3Blk(x-1.3,x+1.3,z-1.3,z+1.3)}
- /* paglia, secchio e panca nelle celle */for(const cx of [23.6,28,31.6]){for(let i=0;i<7;i++)GN().add(PR.sphere(.42,8,6),T([cx+rr(-.8,.8),y,12.4+rr(-.6,.6)],0,[1.4,.25,1]),pick(["#e8c860","#d8b850","#c8a840"]))}
- {const g=GG();g.add(PR.cyl(.28,.22,.45,10),T([29.2,y,10]),"#8a5a2c");g.add(PR.box(2,.12,.6,true),T([31.6,y+.5,13.2]),"#6a4022");for(const s of [-1,1])g.add(PR.box(.12,.5,.5,true),T([31.6+s*.8,y,13.2]),"#5a3418")}
- /* una cella aperta: la porta a sbarre è spalancata */{const g=GG(),x0=30.2;for(let k=0;k<4;k++)g.add(PR.cyl(.05,.05,3,5),T([x0+.05,y,8.7-k*.45]),"#3a3a44");beam(g,[x0+.05,y+3,8.7],[x0+.05,y+3,7.3],.07,"#3a3a44");beam(g,[x0+.05,y+1.5,8.7],[x0+.05,y+1.5,7.3],.06,"#3a3a44");r3Blk(29.9,30.4,7.2,8.8)}
- /* la gabbia appesa con un mostriciattolo dentro, che dondola */{const cg=new N3(null,{p:[36,y+5.6,0]});const bars=new Geo();for(let i=0;i<10;i++){const a=i/10*TAU;bars.add(PR.cyl(.03,.03,1.8,4),T([Math.cos(a)*.7,-2.2,Math.sin(a)*.7]),"#3a3a44")}bars.add(PR.cyl(.75,.75,.08,14),T([0,-2.25,0]),"#3a3a44").add(PR.cyl(0,.75,.4,14),T([0,-.4,0]),"#3a3a44").add(PR.cyl(.02,.02,1,4),T([0,-.1,0]),"#3a3a44");
-  cg.add(new N3(R.mesh(bars),{toon:1}));const m=rgMon("#ff9a3a",{s:.45,eyes:1});m.p=[0,-2.2,0];cg.add(m);C.dyn.push(cg);C.upd.push(t=>{cg.r=[Math.sin(t*1.3)*.08,0,Math.sin(t*1.1)*.1]})}
- /* pozzanghere e topolini che corrono lungo il muro */for(const [x,z,r] of [[24.4,4.6,.9],[38.4,-2.4,.7],[33.4,1.2,.6]])GN().add(PR.cyl(r,r,.02,16),T([x,y+.02,z],0,[1,1,.6]),"#3a4a6a");
- for(let i=0;i<3;i++){const n=new N3(null);n.add(new N3(part(PR.sphere(.22,8,6),"#8a8a94",T([0,.16,0],0,[1,.8,1.6])),{toon:1,out:.02}));n.add(new N3(part(PR.sphere(.07,6,4),"#ffaab4",T([0,.3,.3])),{toon:1}));beam(GN(),[0,0,0],[0,0,0],.01,"#000");
-  n.add(new N3(part(PR.cyl(.02,.02,.5,4),"#ffaab4",T([0,.1,-.3],[TAU/4,0,0])),{toon:1}));C.dyn.push(n);C.upd.push(t=>{const k=(t*.25+i/3)%1,u=k<.5?k*2:2-k*2;n.p=[43.4,y,-0.2+u*5.4];n.r=[0,k<.5?0:Math.PI,0]})}
- /* bauli e casse in più, ragnatele, le chiavi del carceriere sul tavolino */{r3Table(41.6,4.4,y,1.8,1.2,"#5a3418");r3Blk(40.6,42.6,3.7,5.1);r3Skull(41.2,4.4,y+1.02,-1);r3Candela(42,4.4,y+1.02,.5);for(let i=0;i<2;i++)GG().add(PR.box(1,1,1,true),T([21.4,y+i,1.4]),"#a8743e");r3Blk(20.8,22,.8,2)}
- for(const [x,z] of [[33,8.8],[20.8,13.4]])r3Web(x,y+3.4,z,1.4)}
+ /* la gabbia appesa con un mostriciattolo prigioniero che dondola */{const cg=new N3(null,{p:[24.5,y+6,1.5]});const bars=new Geo();for(let i=0;i<10;i++){const a=i/10*TAU;bars.add(PR.cyl(.03,.03,1.8,4),T([Math.cos(a)*.7,-2.2,Math.sin(a)*.7]),"#3a3a44")}bars.add(PR.cyl(.75,.75,.08,14),T([0,-2.25,0]),"#3a3a44").add(PR.cyl(0,.75,.4,14),T([0,-.4,0]),"#3a3a44").add(PR.cyl(.02,.02,6,4),T([0,-.1,0]),"#3a3a44");
+  cg.add(new N3(R.mesh(bars),{toon:1}));const m=rgMon("#ff9a3a",{s:.45,eyes:1});m.p=[0,-2.2,0];m.isMon=0;cg.add(m);C.dyn.push(cg);C.upd.push(t=>{cg.r=[Math.sin(t*1.3)*.08,0,Math.sin(t*1.1)*.1]});cg.talk=[["Help! I'm up here!","Aiuto! Sono quassù!"],["I only ate one cake!","Ho mangiato solo una torta!"]];cg.talkY=y;cg.talkH=-1.6}
+ /* pozzanghere e topolini che corrono lungo il muro */for(const [x,z,r] of [[26,3.6,.9],[37,-3,.7],[33.4,1,.6]])GN().add(PR.cyl(r,r,.02,16),T([x,y+.02,z],0,[1,1,.6]),"#3a4a6a");
+ for(let i=0;i<3;i++){const n=new N3(null);n.add(new N3(part(PR.sphere(.22,8,6),"#8a8a94",T([0,.16,0],0,[1,.8,1.6])),{toon:1,out:.02}));n.add(new N3(part(PR.sphere(.07,6,4),"#ffaab4",T([0,.3,.3])),{toon:1}));
+  n.add(new N3(part(PR.cyl(.02,.02,.5,4),"#ffaab4",T([0,.1,-.3],[TAU/4,0,0])),{toon:1}));C.dyn.push(n);C.upd.push(t=>{const k=(t*.25+i/3)%1,u=k<.5?k*2:2-k*2;n.p=[20.7,y,-1+u*6.6];n.r=[0,k<.5?0:Math.PI,0]})}
+ for(const [x,z] of [[33,8.8],[20.8,13.4],[43.6,13.6]])r3Web(x,y+3.4,z,1.4)}
 function r3Shell(){const g0=C.g,n0=C.gn,s0=C.gs;const SG=new Geo(),SN=new Geo(),SS=new Geo();C.g=SG;C.gn=SN;C.gs=SS;const items=[],spr=[];
  const WALL="#fff6ee",ROOF="#3a5ad8",ROOF2="#7a4ae0",GD="#ffcc33";const flag=(x,y,z,col)=>{GG().add(PR.cyl(.08,.08,3,6),T([x,y,z]),"#c8a040");SS.add(PR.box(.06,1.2,2,true),T([x,y+1.6,z+1]),col)};
  /* tetti piani dietro i merli, come nei castelli veri */const roof=(x0,x1,z0,z1,y)=>{SN.add(PR.box(x1-x0,.3,z1-z0,true),T([(x0+x1)/2,y-.7,(z0+z1)/2]),"#b8ac98")};
@@ -10885,12 +10898,12 @@ window.__walkFix=(ps,st,dt,ctx)=>{if(!ctx)return;if(ctx.wi!==20)return fwStep(ps
    I mostriciattoli del castello dicono una frase in inglese (con la traduzione) e la pronunciano. */
 const R3TALK=[["Hello, Lea!","Ciao, Lea!"],["Welcome to the castle!","Benvenuta al castello!"],["Can you help me, please?","Mi aiuti, per favore?"],["I'm so hungry!","Ho tanta fame!"],["Let's play together!","Giochiamo insieme!"],["Good luck with the Phoenix!","Buona fortuna con la Fenice!"],
  ["Where is the library?","Dov'è la biblioteca?"],["I like your hat!","Mi piace il tuo cappello!"],["Be careful on the stairs!","Attenta sulle scale!"],["Have you found the magic words?","Hai trovato le parole magiche?"],["I'm not scary, I'm friendly!","Non faccio paura, sono simpatico!"],["What a big castle!","Che castello grande!"]];
-function r3Talk(){const T2=[];for(const d of C.dyn){if(d.guard!=null)T2.push({n:d,g:d.guard,h:5.2,cd:0});else if(d.isMon&&d.p&&r3Inside(d.p[0],d.p[2]))T2.push({n:d,h:2.4*(d.s?d.s[0]:1),cd:0})}
+function r3Talk(){const T2=[];for(const d of C.dyn){if(d.guard!=null)T2.push({n:d,g:d.guard,h:5.2,cd:0});else if(d.talk&&d.p)T2.push({n:d,h:d.talkH??3.4,cd:0,L:d.talk,k:0,ty:d.talkY,R:d.talkR});else if(d.isMon&&d.p&&r3Inside(d.p[0],d.p[2]))T2.push({n:d,h:2.4*(d.s?d.s[0]:1),cd:0})}
  let last=-99,ln=0;C.upd.push(t=>{const w=window.__w3;if(!RGX||!RGX.pos||!w||!w.bubble||t-last<4.5)return;const p=RGX.pos;
-  let best=null,bd=3.4;for(const o of T2){if(t<o.cd)continue;const q=o.n.p;if(!q||Math.abs(q[1]-RGX.y)>2.2)continue;const d=Math.hypot(q[0]-p[0],q[2]-p[1]);if(d<bd){bd=d;best=o}}
+  let best=null,bd=9;for(const o of T2){if(t<o.cd)continue;const q=o.n.p;if(!q||Math.abs((o.ty??q[1])-RGX.y)>2.2)continue;const d=Math.hypot(q[0]-p[0],q[2]-p[1])-((o.R||3.4)-3.4);if(d<3.4&&d<bd){bd=d;best=o}}
   if(!best)return;last=t;best.cd=t+20;const q=best.n.p;let txt;
   if(best.g!=null){const g=best.g,bt=typeof starsOf==="function"&&starsOf(g,9)>0;const gt=x=>String(x).replace(/\{([^{}|]*)\|([^{}|]*)\}/g,(m,f,mm)=>S.gender==="m"?mm:f);txt=`<b>${esc((BOSS_INFO[g]||{}).ep||"Guardiano")}</b>: ${gt(BOSS_LINES[g][bt?1:0])}`}
-  else{const L=R3TALK[ln++%R3TALK.length];txt=`<b>${L[0]}</b><br><small>${L[1]}</small>`;try{say(L[0])}catch(e){}}
+  else{const L=best.L?best.L[best.k++%best.L.length]:R3TALK[ln++%R3TALK.length];txt=`<b>${L[0]}</b><br><small>${L[1]}</small>`;try{say(L[0])}catch(e){}}
   w.bubble(txt,[q[0],q[1]+best.h,q[2]],3600)})}
 TH.magic.build=function(){RGX=null;R3RB.length=0;
  r3Floors();const walls=r3Walls();const d0=C.dyn.length;
