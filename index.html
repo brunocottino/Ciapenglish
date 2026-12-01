@@ -10571,15 +10571,22 @@ function r3Play(){/* ===== LA SALA DEI GIOCHI del castello: scacchiera gigante, 
  rgChand(-28,-48,y+8);rgSign(-13.6,-55,y,"exciting!",-TAU/4)}
 function r3Potions(){/* ===== L'AULA DI POZIONI: la tribuna di legno a gradoni con i banchi, gli studenti, la maestra alla cattedra, il grande calderone ===== */
  const y=4.2,P=C._r3FP,WD="#6a4022",W2="#8a5a32",W3="#a8743e";
- /* la tribuna: tre file a gradoni che salgono verso il fondo, più la balconata */{const xa=18.6,xb=40.6,g=GG();const rows=[[-47.4,-44.8,.45],[-44.8,-42.2,.9],[-42.2,-39.6,1.35],[-39.6,-36.4,1.8]];
-  rows.forEach(([z0,z1,h],k)=>{g.add(PR.box(xb-xa,h,z1-z0,true),T([(xa+xb)/2,y,(z0+z1)/2]),k%2?W2:W3);GN().add(PR.box(xb-xa,.1,.12,true),T([(xa+xb)/2,y+h,z0]),"#4a2a14");
-   if(k<3){g.add(PR.box(xb-xa-1,.12,.7,true),T([(xa+xb)/2,y+h+.9,z0+.55],[.22,0,0]),WD);for(let x=xa+1;x<xb-.5;x+=3.6)g.add(PR.box(.12,.9,.5,true),T([x,y+h,z0+.5]),WD);g.add(PR.box(xb-xa-1,.5,.5,true),T([(xa+xb)/2,y+h,z1-.4]),"#5a3418")}});
-  /* scalette laterali */for(const x of [xa-.6,xb+.6]){for(let k=0;k<4;k++)g.add(PR.box(1.1,.45*(k+1),.65,true),T([x,y,-47.4+k*.65+.33]),W3)}
-  r3Blk(xa-1.2,xb+1.2,-47.6,-36);
-  /* gli studenti seduti, con la boccetta sul banco */for(let k=0;k<3;k++)for(let i=0;i<4;i++){const x=xa+2.6+i*5.4+(k%2)*1.6,z=-47.4+k*2.6+1.65,h=.45+k*.45;const m=rgMon(["#8a5ae0","#2fb857","#ffb030","#2a9ad8","#e5484d","#ff7ab0"][(k*4+i)%6],{s:.62,eyes:(k+i)%2+1});rgAt(m,x,z,y+h,Math.PI);rgBounce(m,k+i,.04);
-   r3Bottle(x+.5,z-1.1,y+h+.98,["#7aff6a","#ff7ad8","#7ad8ff"][(k+i)%3],.34);if((k+i)%3===0)r3Book(x-.5,z-1.1,y+h+1,.2,["#2a5ab8","#8a2a3a","#2a8a5a"][i%3])}}
+ /* la tribuna a semicerchio intorno al calderone, come i teatri delle università antiche: gradoni di legno con il bordo scuro,
+    banchi con il piano inclinato e le fiancate, panche, ringhiera in cima; gli studenti guardano tutti il calderone */
+ {const cx=28,cz=-52.4,a0=.5,a1=Math.PI-.5,rows=[[6,8.2,.45],[8.2,10.4,.9],[10.4,12.6,1.35],[12.6,14.2,1.8]],g=GG(),gn=GN();
+  const seg=(r0,r1,h,a,da,col)=>{const rm=(r0+r1)/2,x=cx+Math.cos(a)*rm,z=cz+Math.sin(a)*rm,w=da*r1+.06;g.add(PR.box(w,h,r1-r0,true),T([x,y,z],[0,-a+TAU/4,0]),col);return [x,z]};
+  rows.forEach(([r0,r1,h],k)=>{const n=Math.ceil((a1-a0)*r1/1.3),da=(a1-a0)/n;for(let i=0;i<n;i++){const a=a0+(i+.5)*da;const [x,z]=seg(r0,r1,h,a,da,(i+k)%2?"#8a5a32":"#9a6a3c");
+    /* bordo scuro del gradino e fascia di legno davanti */const fx=cx+Math.cos(a)*(r0+.04),fz=cz+Math.sin(a)*(r0+.04);gn.add(PR.box(da*r0+.06,.1,.1,true),T([fx,y+h,fz],[0,-a+TAU/4,0]),"#4a2a14");gn.add(PR.box(da*r0+.04,h*.7,.04,true),T([fx,y+h*.15,fz-.0],[0,-a+TAU/4,0]),"#5a3418");
+    const xs=[x-Math.cos(a)*1.4,x+Math.cos(a)*1.4],zs=[z-Math.sin(a)*1.4,z+Math.sin(a)*1.4];r3Blk(Math.min(...xs)-.7,Math.max(...xs)+.7,Math.min(...zs)-.7,Math.max(...zs)+.7);
+    if(k<3){/* banco inclinato con le fiancate, e la panca dietro */const dr=r0+.5,dx=cx+Math.cos(a)*dr,dz=cz+Math.sin(a)*dr;g.add(PR.box(da*dr+.02,.08,.7,true),T([dx,y+h+.92,dz],[-.25,-a+TAU/4,0].map((v,j)=>j===0?0:v)),"#6a4022");
+     g.add(PR.box(da*dr*.98,.8,.08,true),T([cx+Math.cos(a)*(r0+.18),y+h,cz+Math.sin(a)*(r0+.18)],[0,-a+TAU/4,0]),"#5a3418");
+     const br=r1-.45,bx=cx+Math.cos(a)*br,bz=cz+Math.sin(a)*br;g.add(PR.box(da*br+.02,.1,.5,true),T([bx,y+h+.45,bz],[0,-a+TAU/4,0]),"#6a4022");g.add(PR.box(da*br*.95,.45,.4,true),T([bx,y+h,bz],[0,-a+TAU/4,0]),"#4a2a14")}
+    else{/* ringhiera in cima */const rr2=r1-.15,px=cx+Math.cos(a)*rr2,pz=cz+Math.sin(a)*rr2;g.add(PR.cyl(.06,.06,1.1,6),T([px,y+h,pz]),"#4a2a14");const q2=[cx+Math.cos(a+da)*rr2,y+h+1.1,cz+Math.sin(a+da)*rr2];if(i<n-1)beam(gn,[px,y+h+1.1,pz],q2,.06,"#c8a040")}}});
+  /* gli studenti, seduti sulle panche e rivolti al calderone */const cols=["#8a5ae0","#2fb857","#ffb030","#2a9ad8","#e5484d","#ff7ab0"];let q=0;
+  rows.slice(0,3).forEach(([r0,r1,h],k)=>{const N=4+k;for(let i=0;i<N;i++){const a=a0+.25+(i+.5)*(a1-a0-.5)/N,rs=r1-.55,x=cx+Math.cos(a)*rs,z=cz+Math.sin(a)*rs;const m=rgMon(cols[q++%6],{s:.6,eyes:(k+i)%2+1});rgAt(m,x,z,y+h+.4,Math.atan2(cx-x,cz-z));rgBounce(m,k+i,.035);
+   const dr=r0+.5;r3Bottle(cx+Math.cos(a)*dr,cz+Math.sin(a)*dr,y+h+.98,["#7aff6a","#ff7ad8","#7ad8ff"][(k+i)%3],.32)}})}
  /* la zona della maestra: tappeto, lavagna, cattedra, calderone */
- if(P)r3Carpet(P.cPurple,20,36,-58.6,-49,y);r3Board(28,-59.05,y+2.6,0,["POTIONS 101","melt · mix · freeze","be careful!"]);
+ if(P)r3Carpet(P.cPurple,22,34,-58.6,-50.2,y);r3Board(28,-59.05,y+2.6,0,["POTIONS 101","melt · mix · freeze","be careful!"]);
  {r3Table(28,-56.4,y,4.2,1.6,WD);r3Blk(25.7,30.3,-57.4,-55.4);r3Book(26.6,-56.2,y+1.02,.2,"#8a2a3a");r3Book(26.7,-56.25,y+1.14,-.1,"#2a5ab8");r3Bottle(29.6,-56,y+1.02,"#7aff6a",.4);r3Skull(30.4,-56.6,y+1.02,.3);
   const w=npc({skin:"#9ad87a",hair:"#3a2a4a",dress:true,top:"#4a2a6a",top2:"#3a1a5a",long:true});rgHat(w,"witch","#2a1a3a");rgAt(w,28,-58,y,0,"wave",0);w.arms[1].add(new N3(part(PR.cyl(.05,.05,1.6,6),"#8a5a2c",T([0,-1.2,.3])),{toon:1}));
   w.talk=[["Welcome to Potions class!","Benvenuta a lezione di pozioni!"],["Stir slowly, three times!","Mescola piano, tre volte!"],["Don't drink it!","Non berla!"]];r3Blk(27.3,28.7,-58.7,-57.3)}
@@ -10591,11 +10598,11 @@ function r3Potions(){/* ===== L'AULA DI POZIONI: la tribuna di legno a gradoni c
  r3Shelf(12.95,-55,y,TAU/4,4,["jar","jar","book","jar"]);r3Blk(12.4,13.6,-57,-53);r3Shelf(43.05,-55,y,TAU/4,4,["jar","book","jar","jar"]);r3Blk(42.4,44,-57,-53);
  for(let i=0;i<6;i++){const x=15+i*2.8;if(x>24&&x<32)continue;GG().add(PR.box(2.4,.12,.6,true),T([x,y+2.4,-59.3]),WD);for(let k=0;k<3;k++)GG().add(PR.cyl(.18,.2,.5,8),T([x-.7+k*.7,y+2.52,-59.3]),["#7ad8ff","#ff7ad8","#7aff6a"][(i+k)%3])}
  r3Hang(14,-49.5,14,-58,y+4,"herb");r3Hang(43.5,-49.5,43.5,-58,y+4,"herb");
- {const x=39,z=-50.6;r3Table(x,z,y,3,1.4,WD);r3Blk(x-1.6,x+1.6,z-.8,z+.8);const yt=y+1.02;C.items.push({m:R.mesh(new Geo().add(PR.sphere(.42,12,10),T([x-.8,yt+.55,z]),"#bfe8ff").add(PR.sphere(.3,12,10),T([x+.9,yt+.36,z]),"#bfe8ff")),M:M4.id(),alpha:.45,noShadow:1});
+ {const x=38.4,z=-57.4;r3Table(x,z,y,3,1.4,WD);r3Blk(x-1.6,x+1.6,z-.8,z+.8);const yt=y+1.02;C.items.push({m:R.mesh(new Geo().add(PR.sphere(.42,12,10),T([x-.8,yt+.55,z]),"#bfe8ff").add(PR.sphere(.3,12,10),T([x+.9,yt+.36,z]),"#bfe8ff")),M:M4.id(),alpha:.45,noShadow:1});
   grEM(new Geo().add(PR.sphere(.32,10,8).filter(t=>t.some(q=>q[1]<.05)),T([x-.8,yt+.5,z]),"#7aff6a").add(PR.sphere(.22,10,8).filter(t=>t.some(q=>q[1]<0)),T([x+.9,yt+.3,z]),"#ff7ad8"),.8);const g=GG();beam(g,[x-.8,yt+.95,z],[x+.1,yt+1.2,z],.05,"#c8a040");for(let k=0;k<5;k++)g.add(PR.torus(.18,.035,10,4),T([x+.25,yt+1.1-k*.13,z]),"#c8a040");beam(g,[x+.25,yt+.5,z],[x+.9,yt+.62,z],.05,"#c8a040")}
  {const x=33.6,z=-57.2,g=GG();g.add(PR.cyl(.25,.4,1.1,10),T([x,y,z]),"#4a2a6a");g.add(PR.cyl(.32,.22,.18,10),T([x,y+1.1,z]),"#ffcc33");grEM(new Geo().add(PR.sphere(.42,14,10),T([x,y+1.62,z]),"#9ad8ff"),.7);r3Blk(x-.6,x+.6,z-.6,z+.6)}
- for(const [x,z] of [[16.4,-58.4],[18,-58.4],[41.4,-48.4]]){const g=GG();g.add(PR.cyl(.4,.3,.6,12),T([x,y,z]),"#b8643a");g.add(PR.sphere(.28,10,8),T([x,y+.72,z]),"#d8b890");for(const s of [-1,1])GN().add(PR.sphere(.04,6,4),T([x+s*.09,y+.78,z+.25]),"#2a2030");for(let k=0;k<5;k++)GS().add(PR.sphere(.16,6,4),T([x+Math.cos(k*1.26)*.18,y+1.08,z+Math.sin(k*1.26)*.18],0,[.5,1.4,.5]),"#4aa84a");r3Blk(x-.5,x+.5,z-.5,z+.5)}
- for(let i=0;i<4;i++)r3Broom(43.2,-45+i*.9,y,-TAU/4);r3Blk(42.4,44,-45.6,-41.6);r3Owl(14.4,-41,y);
+ for(const [x,z] of [[16.4,-58.4],[18,-58.4],[41.4,-58.4]]){const g=GG();g.add(PR.cyl(.4,.3,.6,12),T([x,y,z]),"#b8643a");g.add(PR.sphere(.28,10,8),T([x,y+.72,z]),"#d8b890");for(const s of [-1,1])GN().add(PR.sphere(.04,6,4),T([x+s*.09,y+.78,z+.25]),"#2a2030");for(let k=0;k<5;k++)GS().add(PR.sphere(.16,6,4),T([x+Math.cos(k*1.26)*.18,y+1.08,z+Math.sin(k*1.26)*.18],0,[.5,1.4,.5]),"#4aa84a");r3Blk(x-.5,x+.5,z-.5,z+.5)}
+ for(let i=0;i<4;i++)r3Broom(43.2,-40+i*.9,y,-TAU/4);r3Blk(42.4,44,-40.6,-36.6);r3Owl(14.4,-41,y);
  rgChand(28,-52,y+8);rgSign(15,-38,y,"potion",Math.PI)}
 function r3Throne(){const y=7.8;for(const s of [-1,1])for(let k=0;k<4;k++){const z=-64-k*4.2;rgPillar(s*11,z,y,6.2,"#fbf4fa");r3Blk(s*11-.6,s*11+.6,z-.6,z+.6)}
  {const cx=0,cz=-77.4,g=GG();for(let i=0;i<3;i++)g.add(PR.box(7-i*1.4,.4,3.6-i*.6,true),T([cx,y+i*.4,cz+.4]),i%2?"#ffcc33":"#c4283a");g.add(PR.box(2.4,.6,1.6,true),T([cx,y+1.2,cz]),"#c4283a");g.add(PR.box(2.6,3.6,.5,true),T([cx,y+1.2,cz-.8]),"#ffcc33");
@@ -10731,9 +10738,15 @@ function r3Dungeon(){/* ===== LE SEGRETE: tre celle con sbarre, lucchetti e nume
   GG().add(PR.cyl(.12,.1,.3,8),T([40.9,y+1.02,1.7]),"#a8743e");const g=npc({armor:true,top:"#c8ccd4",cape:"#c4283a",hat:"helmet",s:1.05});halberd(g);rgAt(g,43.4,2,y,-TAU/4,null);r3Blk(42.8,44,1.4,2.6);
   g.talk=[["Shh... I'm on duty.","Shh... sono di guardia."],["Have you seen my keys?","Hai visto le mie chiavi?"]]}
  rgChest(42.6,-4.6,y,-TAU/4);rgChest(42.6,-2.4,y,-TAU/4);r3Blk(41.6,44,-5.6,-1.4);
- /* manifesti WANTED sul muro */{const W=(face,col)=>texC(128,160,c=>{c.fillStyle="#efe0b8";c.fillRect(0,0,128,160);c.strokeStyle="#8a6a3a";c.lineWidth=6;c.strokeRect(3,3,122,154);c.fillStyle="#5a2a10";c.font="900 22px Arial";c.textAlign="center";c.fillText("WANTED",64,30);
-   c.fillStyle=col;c.beginPath();c.arc(64,82,30,0,TAU);c.fill();c.fillStyle="#1a1a1a";c.beginPath();c.arc(54,76,5,0,TAU);c.arc(74,76,5,0,TAU);c.fill();c.fillRect(52,94,24,4);c.fillStyle="#5a2a10";c.font="900 16px Arial";c.fillText(face,64,140)});
-  [["GOBLIN","#5ab85a",23.5],["PIRATE","#f2c8a0",26],["DRAGON","#6ac85a",28.5]].forEach(([n,c,x])=>{const d=decalQ(W(n,c),[x,y+1.8,-6.5],[0,1,0],[0,0,1],1.3,1.6,null);d.po=8})}
+ /* manifesti WANTED su una tavola di legno, tra le torce: carta ingiallita, ritratto, ricompensa */
+ {const W=k=>texC(160,200,c=>{c.fillStyle="#f2e2b8";c.fillRect(0,0,160,200);c.fillStyle="rgba(120,80,30,.18)";for(let i=0;i<40;i++)c.fillRect(Math.random()*160,Math.random()*200,3,3);c.strokeStyle="#8a6a3a";c.lineWidth=5;c.strokeRect(6,6,148,188);
+   c.fillStyle="#5a2a10";c.textAlign="center";c.font="900 30px Georgia,serif";c.fillText("WANTED",80,40);c.fillStyle="#fff8e8";c.fillRect(30,52,100,90);c.strokeStyle="#5a2a10";c.lineWidth=3;c.strokeRect(30,52,100,90);
+   if(k===0){c.fillStyle="#5ab85a";c.beginPath();c.arc(80,102,30,0,TAU);c.fill();c.beginPath();c.moveTo(50,95);c.lineTo(34,80);c.lineTo(56,88);c.moveTo(110,95);c.lineTo(126,80);c.lineTo(104,88);c.fill();c.fillStyle="#fff";c.beginPath();c.arc(70,96,7,0,TAU);c.arc(90,96,7,0,TAU);c.fill();c.fillStyle="#1a1a1a";c.beginPath();c.arc(71,97,3.5,0,TAU);c.arc(91,97,3.5,0,TAU);c.fill();c.fillRect(70,114,20,3)}
+   else if(k===1){c.fillStyle="#f2c8a0";c.beginPath();c.arc(80,104,28,0,TAU);c.fill();c.fillStyle="#2a1a10";c.beginPath();c.arc(80,120,22,0,Math.PI);c.fill();c.fillStyle="#c4283a";c.beginPath();c.ellipse(80,80,40,12,0,0,TAU);c.fill();c.fillRect(56,64,48,18);c.fillStyle="#1a1a1a";c.fillRect(62,94,14,10);c.fillRect(56,96,48,2);c.beginPath();c.arc(90,99,3.5,0,TAU);c.fill()}
+   else{c.fillStyle="#6ac85a";c.beginPath();c.ellipse(80,108,36,26,0,0,TAU);c.fill();c.beginPath();c.moveTo(56,86);c.lineTo(52,62);c.lineTo(66,82);c.moveTo(104,86);c.lineTo(108,62);c.lineTo(94,82);c.fill();c.fillStyle="#2a3a1a";c.fillRect(64,100,10,3);c.fillRect(86,100,10,3);c.fillStyle="#ff9a5a";c.beginPath();c.arc(70,122,3,0,TAU);c.arc(90,122,3,0,TAU);c.fill()}
+   c.fillStyle="#5a2a10";c.font="900 18px Georgia,serif";c.fillText(["GOBLIN","PIRATE","DRAGON"][k],80,164);c.font="700 13px Georgia,serif";c.fillText(["reward: 10 coins","reward: 50 coins","reward: 100 coins"][k],80,184)});
+  {const g=GG();g.add(PR.box(5.2,2.6,.12,true),T([27,y+.9,-6.5]),"#6a4022");for(const yy of [.95,3.45])GN().add(PR.box(5.3,.1,.16,true),T([27,y+yy,-6.5]),"#4a2a14")}
+  [25.3,27,28.7].forEach((x,k)=>{const d=decalQ(W(k),[x,y+1.05,-6.42],[0,1,0],[0,0,1],1.5,1.9,null);d.po=10;GN().add(PR.sphere(.05,6,4),T([x,y+2.88,-6.38]),"#c8ccd4")})}
  rgSign(35.2,6.6,y,"lazy dragon",-TAU/4);r3Dungeon2()}
 function r3Dungeon2(){const y=-2.4;
  /* la gabbia appesa con un mostriciattolo prigioniero che dondola */{const cg=new N3(null,{p:[24.5,y+6,1.5]});const bars=new Geo();for(let i=0;i<10;i++){const a=i/10*TAU;bars.add(PR.cyl(.03,.03,1.8,4),T([Math.cos(a)*.7,-2.2,Math.sin(a)*.7]),"#3a3a44")}bars.add(PR.cyl(.75,.75,.08,14),T([0,-2.25,0]),"#3a3a44").add(PR.cyl(0,.75,.4,14),T([0,-.4,0]),"#3a3a44").add(PR.cyl(.02,.02,6,4),T([0,-.1,0]),"#3a3a44");
