@@ -10267,7 +10267,7 @@ function r3Walls(){const out=[];const TX2=r3Tex();const COL="#d8ccb6",ST2="#b8ac
   for(const [g0,g1,gt,ri] of gaps){const r=(g1-g0)/2,cx=(g0+g1)/2,ys=gt-ri,ek=ri/r;box(g0,g1,gt,top,th,COL);
    const N=14;for(let k=0;k<N;k++){const u0=-r+2*r*k/N,u1=u0+2*r/N,um=(u0+u1)/2,yc=ys+ek*Math.sqrt(Math.max(0,r*r-um*um));box(cx+u0,cx+u1,yc,gt+.01,th,COL)}
    for(const sg of [-1,1]){const fl=Math.max(fAt(cx,sg)??-2.5,-2.5);const ring=PR.torus(r+.22,.2,24,6).filter(t2=>t2.every(q=>q[1]>-.02));
-    const m=isX?T([cx,ys,pos+sg*(th/2+.05)],[TAU/4,0,0]):T([pos+sg*(th/2+.05),ys,cx],[TAU/4,0,TAU/4]);geo.add(ring.map(t2=>t2.map(q=>[q[0],q[2]*ek,q[1]])),isX?T([cx,ys,pos+sg*(th/2+.05)]):T([pos+sg*(th/2+.05),ys,cx],[0,TAU/4,0]),ST2);
+    const m=isX?T([cx,ys,pos+sg*(th/2+.05)],[TAU/4,0,0]):T([pos+sg*(th/2+.05),ys,cx],[TAU/4,0,TAU/4]);geo.add(ring.map(t2=>t2.map(q=>[q[0],q[2]*ek,q[1]])).filter(t2=>t2.every(q=>q[1]>-.03)),isX?T([cx,ys,pos+sg*(th/2+.05)]):T([pos+sg*(th/2+.05),ys,cx],[0,TAU/4,0]),ST2);
     for(const e of [g0-.22,g1+.22])box(e-.22,e+.22,fl,ys,.44,ST2,sg*(th/2+.05));box(cx-.25,cx+.25,ys+ri-.05,ys+ri+.6,.5,GOLD,sg*(th/2+.08))}
    /* i battenti di legno, aperti e appoggiati al muro dal lato della stanza */
    if(kind!=="o"){const sg=fAt(cx,1)!=null?1:-1,fl=fAt(cx,sg);if(fl!=null){const wl=Math.min(r,1.8),hh=ys+ri*.55-fl;for(const [e0,e1] of [[g0-.5-wl,g0-.5],[g1+.5,g1+.5+wl]]){if(e0<a+.3||e1>b-.3||gaps.some(q=>q!==null&&e1>q[0]-.3&&e0<q[1]+.3))continue;
