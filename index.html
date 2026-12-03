@@ -11490,7 +11490,8 @@ TH.magic.build=function(){r3Load(R3CASTLE);RGX=null;R3RB.length=0;
  r3Frame(walls,shell,IN,SPL)};
 function r3Frame(walls,shell,IN,SPL){
  /* ogni fotogramma: tetti e torri spariscono quando sei dentro; si abbassano i muri tra la telecamera e Lea; i personaggi lontani non si disegnano */
- C.upd.push((t,dt,cam)=>{const p=RGX&&RGX.pos;if(!p)return;const ins=RGX.inside;shell.items.forEach(i=>i.hide=ins);shell.spr.forEach(s=>s.hide=ins);const ly=RGX.y+1.6,e=cam.eye;
+ C.upd.push((t,dt,cam)=>{const cc=C.cineCam;let p=RGX&&RGX.pos;if(!p)return;let ins=RGX.inside;
+  /* volo d'apertura: dentro o fuori lo decide la telecamera (la casa si vede intera da fuori, si apre quando la telecamera entra) */if(cc){const e0=cc.eye;ins=r3Inside(e0[0],e0[2])&&(C.th!==TH.house||e0[1]<h3Roof(e0[2],e0[0]));p=[cc.at[0],cc.at[2]]}shell.items.forEach(i=>i.hide=ins);shell.spr.forEach(s=>s.hide=ins);const ly=RGX.y+1.6,e=cam.eye;
   for(const w of walls){let see=false;const on=(w.f||0)>.5,mg=on?5:3.5;if(ins){/* il muro taglia la linea tra la telecamera e Lea? allora sfuma (con un margine, così non lampeggia) */const isX=w.ax==="x",lu=isX?p[0]:p[1],lv=isX?p[1]:p[0],eu=isX?e[0]:e[2],ev=isX?e[2]:e[0];
     if((w.pos-lv)*(ev-lv)>0&&Math.abs(ev-lv)>1e-3){const tt=(w.pos-lv)/(ev-lv);if(tt>0&&tt<(on?1.4:1.2)){const u=lu+(eu-lu)*tt;see=u>w.a-mg&&u<w.b+mg}}
     if(!see){/* muro vicinissimo alla telecamera: coprirebbe il primo piano */const cu=Math.max(w.a,Math.min(w.b,eu));if(Math.hypot(cu-eu,w.pos-ev)<5&&(w.pos-lv)*(ev-lv)>0)see=true}}
@@ -12882,7 +12883,11 @@ TH.house={_r3:1,_cu:1,farH:.5,farBlend:1,farCol:"#9cc8a0",flat:0,stones:false,no
  keep:(x,z)=>H3IN(x,z)||(Math.abs(x)<42&&z>9&&z<52)||(Math.abs(x)<47&&z<-68&&z>-131)||(x<-29&&x>-47&&z<13&&z>-73),
  camIn:(x,y,z)=>{if(!C||C.th!==TH.house||!RGX||RGX.inside)return false;return (H3IN(x,z)&&y<h3Roof(z,x))||(x>35.5&&x<50.5&&z>-6.5&&z<10.5&&y<11.6)},
  cine:{kicker:"Vigevano",title:"La Casa di Ciapin",sub:"Una villa da esplorare, stanza per stanza",keys:[
-  {t:0,at:[0,16,-30],yaw:.65,pitch:.32,dist:118,fov:.82},{t:4.5,at:[0,16,-30],yaw:-.45,pitch:.26,dist:96,fov:.84},{t:8.5,at:[0,7,8],yaw:-.15,pitch:.2,dist:58,fov:.9},{t:11.5,at:[0,3,40],yaw:0,pitch:.42,dist:30,fov:1}]},
+  /* fuori: la villa intera col tetto, dal giardino davanti */{t:0,at:[0,9,-6],yaw:.42,pitch:.2,dist:78,fov:.8},{t:3.6,at:[0,7,2],yaw:-.22,pitch:.13,dist:46,fov:.82},
+  /* dentro dalla porta d'ingresso, su per le scale fino alla galleria */{t:6.4,at:[0,3.4,2],yaw:0,pitch:.06,dist:15,fov:.9},{t:8.6,at:[0,3.6,-12],yaw:0,pitch:.08,dist:8,fov:.95},
+  {t:10.6,at:[0,8,-33],yaw:0,pitch:.08,dist:8,fov:.95},{t:12.6,at:[0,12,-58],yaw:0,pitch:.06,dist:8,fov:.95},
+  /* fuori dalla porta sul retro, sopra il ponte, e poi il giardino dietro con la casa alle spalle */{t:14.4,at:[0,11.4,-80],yaw:0,pitch:.04,dist:7,fov:.95},
+  {t:17.4,at:[0,6,-92],yaw:2.5,pitch:.3,dist:44,fov:.88},{t:20.4,at:[6,8,-66],yaw:2.75,pitch:.34,dist:70,fov:.86}]},
  build:function(){r3Load(R3HOUSE);RGX=null;R3RB.length=0;
   h3Floors();const walls=r3Walls();const d0=C.dyn.length;
   h3Hall();h3Living();h3Kitchen();h3Dining();h3Landing();h3Bedroom();h3Bath();h3Gallery();h3Study();h3Attic();h3More();h3Labels();
@@ -13463,10 +13468,10 @@ function start(wi,run,ctx,from,cur){const W=WORLDS[wi],th=ctx.th,items=ctx.items
    camPull+=(fa-camPull)*Math.min(1,dt*(fa<camPull?10:1.5));if(camPull<.999)cam.eye=V3.add(cam.at,V3.sc(V3.sub(cam.eye,cam.at),camPull))}
   const gy=Math.max(ctx.H(cam.eye[0],cam.eye[2]),th.water??-99,th.floorAt?(th.floorAt(cam.eye[0],cam.eye[2])??-99):-99)+2.2;if(cam.eye[1]<gy)cam.eye[1]+=(gy-cam.eye[1])*Math.min(1,dt*12);
   list.length=0;for(const i of items)list.push(i);for(const d of dyn)d.collect(M4.id(),list);
-  if(cine){cine.t=window.__cineT??cine.t+dt;const c=cineCam(cine),b=ss(cine.dur,cine.dur+cine.out,cine.t);const e0=cam.eye,a0=cam.at,f0=cam.fov;cam.eye=V3.lerp(c.eye,e0,b);cam.at=V3.lerp(c.at,a0,b);cam.fov=c.fov+(f0-c.fov)*b;
+  if(cine){cine.t=window.__cineT??cine.t+dt;const c=cineCam(cine),b=ss(cine.dur,cine.dur+cine.out,cine.t);const e0=cam.eye,a0=cam.at,f0=cam.fov;cam.eye=V3.lerp(c.eye,e0,b);cam.at=V3.lerp(c.at,a0,b);cam.fov=c.fov+(f0-c.fov)*b;ctx.cineCam=b<.5?{at:c.at,eye:c.eye}:null;
    R.draw(cam,list,sprites,t);cam.eye=e0;cam.at=a0;cam.fov=f0;
    if(cine.t>cine.dur-.9&&cine.el&&!cine.off){cine.off=1;const C0=cine;C0.el.classList.add("off");C0.scr.classList.remove("cine");C0.scr.classList.add("cineout");setTimeout(()=>{C0.el.remove();C0.scr.classList.remove("cineout")},1500)}
-   if(b>=1)cine=null}
+   if(b>=1){cine=null;ctx.cineCam=null}}
   else R.draw(cam,list,sprites,t);
   if(bubAt){const b=bub(),s=R.project(bubAt);if(b&&s)b.style.transform=`translate(${s[0]|0}px,${s[1]|0}px)`}}
  requestAnimationFrame(frame);window.__w3={st,cam,goal,goTo,ctx,R,BM,JM,BP,JP,BY,JY,A,bubble}}
