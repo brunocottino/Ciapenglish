@@ -4771,14 +4771,16 @@ class R3{
  /* misura della tela tenuta in cache (ResizeObserver): leggere clientWidth a ogni fotogramma può forzare un ricalcolo del layout */
  cssSize(){const cv=this.cv;if(this._ro===undefined){this._ro=null;try{if(window.ResizeObserver){this._ro=new ResizeObserver(es=>{for(const e of es){const r=e.contentRect;this._cw=r.width;this._ch=r.height}});this._ro.observe(cv)}}catch(e){this._ro=null}}
   if(!this._ro||!this._cw||!this._ch){this._cw=cv.clientWidth;this._ch=cv.clientHeight}return [this._cw||1,this._ch||1]}
- resize(){const [w,h]=this.cssSize();/* nitido (fino a ~3,4 milioni di pixel) ma senza esagerare sugli schermi grandi */const d=Math.max(.5,Math.min(this.dpr*this.quality,Math.sqrt((this.mob?1.5e6:2.2e6)/(w*h))));const W=Math.round(w*d),H=Math.round(h*d);if(this.cv.width!==W||this.cv.height!==H){this.cv.width=W;this.cv.height=H}return w/h}
+ resize(){const [w,h]=this.cssSize();/* nitido (fino a ~3,4 milioni di pixel) ma senza esagerare sugli schermi grandi */const d=Math.max(.5,Math.min(this.dpr*this.quality,Math.sqrt((this.mob?2.1e6:2.6e6)/(w*h))));const W=Math.round(w*d),H=Math.round(h*d);if(this.cv.width!==W||this.cv.height!==H){this.cv.width=W;this.cv.height=H}return w/h}
  /* qualità adattiva: misura il tempo reale tra i fotogrammi e abbassa subito i pixel se il telefono fatica */
- adapt(){const A=this.aq,now=performance.now(),d=now-A.t;A.t=now;if(window.__lockQ)return;if(d>1500||d<=0){A.warm=now+700;A.n=0;A.acc=0;return}if(now<A.warm)return;
+ adapt(){const A=this.aq,now=performance.now(),d=now-A.t;A.t=now;if(window.__lockQ)return;if(d>1500||d<=0){A.warm=now+700;A.n=0;A.acc=0;A.chk=null;A.fl=0;return}if(now<A.warm)return;
   A.n++;A.acc+=d;if(A.acc<700)return;const fps=A.n*1000/A.acc;A.n=0;A.acc=0;
-  /* sotto 50 fps si abbassa la risoluzione; se ancora non basta (telefoni lenti) si scende fino a .4 e si tolgono i contorni */
-  if(fps<50&&this.quality>.5){this.quality=Math.max(.5,this.quality-(fps<34?.2:.1));A.up=0}
-  else if(fps<36&&this.quality>.4){this.quality=Math.max(.4,this.quality-.05);A.up=0}
-  else if(fps>58&&this.quality<1&&++A.up>2){this.quality=Math.min(1,this.quality+.08);A.up=0}}
+  /* sotto 45 fps si prova ad abbassare la risoluzione, ma poi si controlla se è servito: se il telefono fatica per la geometria
+     e non per i pixel, togliere pixel rende solo tutto sfocato. Allora si torna nitidi e quella diventa la soglia minima. */
+  if(A.chk){const c=A.chk;A.chk=null;A.up=0;if(fps<c.fps*1.08){this.quality=c.q;A.fl=Math.max(A.fl||.55,c.q)}return}
+  const fl=A.fl||.55;
+  if(fps<45&&this.quality>fl+.01){const q=this.quality;this.quality=Math.max(fl,q-(fps<32?.15:.08));A.chk={q,fps};A.up=0}
+  else if(fps>56&&this.quality<1&&++A.up>2){this.quality=Math.min(1,this.quality+.08);A.up=0}}
  bindMesh(P,m,full){const gl=this.gl;if(m.V){if(this._bv!==m.V){this.vao.bindVertexArrayOES(m.V);this._bv=m.V}return}const at=full?[["aP",m.P],["aN",m.N],["aC",m.C],["aS",m.S]]:[["aP",m.P]];at.forEach(([k,b])=>{const l=P.a[k];if(l==null||l<0)return;gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,0,0)})}
  /* items: {m,M,toon,out,alpha,tint,emis,wave,sway,noCull,noShadow} · sprites: {t,c,w,h,a,tint} */
  draw(cam,items,sprites,time){const gl=this.gl,E=this.env;this.adapt();const as=this.resize();
@@ -4789,16 +4791,16 @@ class R3{
   for(const it of items){if(it.hide)continue;const ms=it.m;if(ms.bc&&!it.noFC){const M=it.M,b=ms.bc;const cx=M[0]*b[0]+M[4]*b[1]+M[8]*b[2]+M[12],cy=M[1]*b[0]+M[5]*b[1]+M[9]*b[2]+M[13],cz=M[2]*b[0]+M[6]*b[1]+M[10]*b[2]+M[14];
     const sc=Math.sqrt(Math.max(M[0]*M[0]+M[1]*M[1]+M[2]*M[2],M[4]*M[4]+M[5]*M[5]+M[6]*M[6],M[8]*M[8]+M[9]*M[9]+M[10]*M[10]));const rad=ms.br*sc+.5;const cc=it._cc||(it._cc=[0,0,0]);cc[0]=cx;cc[1]=cy;cc[2]=cz;it._c=cc;it._r=rad;
     it._in=true;for(const q of pl){if(q[0]*cx+q[1]*cy+q[2]*cz+q[3]<-rad){it._in=false;break}}
-    const dd=Math.hypot(cx-ce0[0],cy-ce0[1],cz-ce0[2]);it._far=dd-rad>(E.fogF||300)*.42||rad/Math.max(1,dd)<.006}else{it._in=true;it._far=false;it._c=null}
+    const dd=Math.hypot(cx-ce0[0],cy-ce0[1],cz-ce0[2]);it._far=dd-rad>(E.fogF||300)*.42||rad/Math.max(1,dd)<.006;if(rad/Math.max(1,dd)<.0016)it._in=false}else{it._in=true;it._far=false;it._c=null}
    vis.push(it)}
   this.stat={all:vis.length,drawn:0,tris:0};
   /* 1) ombre dal sole (finestra che segue la camera, agganciata alla griglia per non tremolare) */
-  const shOn=this.shOK&&this.quality>.55&&!E.noShadow;let LVP=M4.id();
+  const shOn=this.shOK&&this.quality>.5&&!E.noShadow;let LVP=M4.id();
   if(shOn){const span=E.shSpan||(cam.dist<30?36:cam.dist<60?60:90),tx=Math.round(cam.at[0]/2)*2,tz=Math.round(cam.at[2]/2)*2,tc=[tx,cam.at[1],tz];const le=V3.add(tc,V3.sc(E.L,120));LVP=M4.mul(M4.ortho(-span,span,-span,span,1,300),M4.look(le,tc,Math.abs(E.L[1])>.98?[0,0,1]:[0,1,0]));
    /* la mappa delle ombre si ridisegna a fotogrammi alterni (o subito se la finestra si sposta): metà lavoro, stessa resa */
    const shK=span+","+tx+","+tz+","+(tc[1]*4|0)+","+E.L.join(",")+","+this.shSz;const shRedo=shK!==this.shKey||(++this.shN&1);this.shKey=shK;if(shRedo){
    const D=this.DP;gl.bindFramebuffer(gl.FRAMEBUFFER,this.shF);gl.disable(gl.BLEND);gl.depthMask(true);gl.enable(gl.DEPTH_TEST);gl.viewport(0,0,this.shSz,this.shSz);gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(D.p);gl.uniformMatrix4fv(D.u.uLVP,false,LVP);gl.uniform1f(D.u.uTime,time);gl.disable(gl.CULL_FACE);
-   let dSw=-1;for(const it of vis){if(it.noShadow||(it.alpha??1)<1)continue;if(it._c){const c=it._c;if(Math.abs(c[0]-tc[0])>span*1.5+it._r||Math.abs(c[2]-tc[2])>span*1.5+it._r)continue}this.bindMesh(D,it.m,false);gl.uniformMatrix4fv(D.u.uM,false,it.M);const sw=it.sway||0;if(sw!==dSw){dSw=sw;gl.uniform1f(D.u.uSway,sw)}gl.drawArrays(gl.TRIANGLES,0,it.m.n)}
+   let dSw=-1;for(const it of vis){if(it.noShadow||it._far||(it.alpha??1)<1)continue;if(it._c){const c=it._c;if(Math.abs(c[0]-tc[0])>span*1.5+it._r||Math.abs(c[2]-tc[2])>span*1.5+it._r)continue}this.bindMesh(D,it.m,false);gl.uniformMatrix4fv(D.u.uM,false,it.M);const sw=it.sway||0;if(sw!==dSw){dSw=sw;gl.uniform1f(D.u.uSway,sw)}gl.drawArrays(gl.TRIANGLES,0,it.m.n)}
    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.enable(gl.CULL_FACE)}}
   gl.viewport(0,0,this.cv.width,this.cv.height);gl.clearColor(E.hor[0],E.hor[1],E.hor[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   /* 2) cielo */
@@ -13413,7 +13415,7 @@ function start(wi,run,ctx,from,cur){const W=WORLDS[wi],th=ctx.th,items=ctx.items
  function frame(now){if(run!==RUN||!document.body.contains(CV))return;requestAnimationFrame(frame);if(document.hidden)return;
   const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=Math.max(last,now);const t=(now-T0)/1000;
   /* qualità adattiva: se il dispositivo fatica, meno pixel e ombre più leggere */
-  if(R.quality<.7&&R.shSz>1024)R.setShadow(1024);
+  if(R.quality<.62&&R.shSz>1024)R.setShadow(1024);else if(R.quality>.92&&!R.mob&&R.shSz<2048)R.setShadow(2048);
   if(st.walk){const dir=Math.sign(st.target-st.s),rem=Math.abs(st.target-st.s);const want=Math.min(9,rem*2.2+1.6);st.speed+=(want-st.speed)*Math.min(1,dt*5);st.s+=dir*st.speed*dt;if(st.hold){let k=0;NS.forEach((v,j)=>{if(Math.abs(v-st.s)<Math.abs(NS[k]-st.s))k=j});st.node=k}
    if((st.target-st.s)*dir<=0){st.s=st.target;st.hold=0;arrive();sparkle(A.root.p,14)}}
   else st.speed+=(0-st.speed)*Math.min(1,dt*8);
