@@ -9388,7 +9388,7 @@ const CN_PIT={x0:-59.65,x1:-36.81,z0:41.23,z1:53.69,y:1.6,f:-.25};
 TH.china.nodes=()=>CN_N.map(p=>p.slice());
 TH.china.via=[[[CN_GN.c[0]-CN_GN.n[0]*7,CN_GN.c[1]-CN_GN.n[1]*7],[CN_GN.c[0]+CN_GN.n[0]*7,CN_GN.c[1]+CN_GN.n[1]*7]],[[44,-8],[46,-1]],[],[[36,32],[25,32],[16,33.4]],[],[],[],[],[]];
 WORLD_NODES.china=CN_N.map(([x,z])=>[Math.round(180+x*2.55),Math.round(559+z*5.36)]);
-TH.china.pathHide=(x,z)=>x>CN_CT.x0-1&&x<CN_CT.x1&&z>CN_CT.z0-1&&z<CN_CT.z1;
+TH.china.pathHide=()=>true;
 TH.china.floorAt=(x,z)=>cnFloor(x,z);TH.china.camLiftOK=1;
 {const tr=TH.china.terrain,h0=tr.h,c0=tr.col,k0=TH.china.keep;
  tr.h=(x,z)=>{let h=h0(x,z);
