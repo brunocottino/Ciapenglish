@@ -7682,7 +7682,7 @@ function duomoFacade(cx,cz){const g=GG(),gn=GN(),ST="#f4dcb2",ST2="#e2bf8c",WH="
  for(let i=0;i<N;i+=2){const am=((i+.5)/N-.5)*span*2;const cen=Math.abs(i-N/2+.5)<4;if(cen)continue;const x=cx+Math.sin(am)*R0,z=cz-R0+Math.cos(am)*R0;g.add(PR.box(.6,.9,.6,true),T([x,14.5,z+.3]),ST2);g.add(PR.cyl(.22,.28,1.3,8),T([x,15.4,z+.3]),WH);g.add(PR.sphere(.22,8,6),T([x,16.9,z+.3]),WH)}
  /* cupola e campanile del Duomo, dietro */g.add(PR.cyl(5,5,4,20),T([cx+6,13,cz-14]),ST2);g.add(PR.sphere(5,20,12).filter(t=>t.some(q=>q[1]>0)),T([cx+6,17,cz-14],0,[1,.85,1]),"#c8a888");g.add(PR.cyl(.8,1,2.6,10),T([cx+6,21.2,cz-14]),ST);occ(cx,cz-6,12)}
 /* il Castello Sforzesco dietro la Torre, in mattoni con merli */
-function castleBack(x,z,L){const g=GG(),BR="#c06a48",BR2="#a8583a";g.add(PR.box(L,13,10,true),T([x,0,z],[0,TAU/4,0]),BR);for(let i=0;i<L/1.6;i++)g.add(PR.box(.9,1.2,10.4,true),T([x,13,z-L/2+.8+i*1.6],[0,0,0]),BR2);for(let i=0;i<L/4;i++)GN().add(PR.box(.08,1.4,.9,true),T([x-5.06,7,z-L/2+2+i*4]),"#3a2a22")}
+function castleBack(x,z,L,sd=1){const g=GG(),BR="#c06a48",BR2="#a8583a";g.add(PR.box(L,13,10,true),T([x,0,z],[0,TAU/4,0]),BR);for(let i=0;i<L/1.6;i++)g.add(PR.box(.9,1.2,10.4,true),T([x,13,z-L/2+.8+i*1.6],[0,0,0]),BR2);for(let i=0;i<L/4;i++)GN().add(PR.box(.08,1.4,.9,true),T([x-5.06*sd,7,z-L/2+2+i*4]),"#3a2a22")}
 /* Duomo 2.0: facciata CONCAVA vera (le ali vengono avanti verso la piazza), due ordini di semicolonne, trabeazione,
    balaustra con statue, ordine superiore centrale con finestrone, ali a volute e timpano triangolare con la croce */
 function duomoFacade2(cx,cz){const g=new Geo(),gn=GN(),ST="#f6dcae",ST2="#e8c48e",WH="#fff4e0",DK="#d8b07a";const R0=40,N=24,span=.55,ctr=cz+R0;
@@ -11619,43 +11619,73 @@ function porticoRow3(x0,z0,x1,z1,face,seed){const L=Math.hypot(x1-x0,z1-z0),ux=(
 function pz3Lamp(x,z){const y=C.H(x,z),g=GG(),K="#25262c";g.add(PR.cyl(.32,.38,.5,8),T([x,y,z]),K);g.add(PR.cyl(.2,.3,.6,8),T([x,y+.5,z]),K);g.add(PR.cyl(.07,.11,3.4,10),T([x,y+1.1,z]),K);for(let k=0;k<3;k++)g.add(PR.torus(.1,.03,10,4),T([x,y+1.4+k*1.1,z]),K);
  g.add(PR.cyl(.16,.08,.4,8),T([x,y+4.5,z]),K);g.add(PR.cyl(.3,.18,.18,8),T([x,y+4.9,z]),K);C.items.push({m:R.mesh(new Geo().add(PR.cyl(.24,.16,.7,6),T([x,y+5.08,z]),"#fff0b8")),M:M4.id(),emis:.95,noShadow:1});
  g.add(PR.cyl(0,.36,.42,6),T([x,y+5.78,z]),K);g.add(PR.sphere(.07,6,5),T([x,y+6.25,z]),K);C.sprites.push({t:tx("glow"),c:[x,y+4.95,z],w:1.6,h:1.6,a:.35,tint:[1,.85,.5]});occ(x,z,.8)}
-/* ---------- facciata concava del Duomo (Caramuel, 1673-84) in alta definizione ---------- */
-function duomoFacade3(cx,cz){const g=new Geo(),gn=new Geo(),gw=new Geo(),ST="#f3ddb0",ST2="#e6c58f",WH="#fbf2df",DK="#cfa874",SH="#7a5a3e";const R0=40,N=44,span=.56,ctr=cz+R0;
- const at=(am,off,y)=>[cx+Math.sin(am)*(R0-off),y,ctr-Math.cos(am)*(R0-off)];const B=(geo,w,h,d,am,off,y,col)=>{const q=at(am,off,y);geo.add(PR.box(w,h,d,true),T(q,[0,-am,0]),col)};
- const statue=(am,off,y,sc,pose)=>{const q=at(am,off,y),m=T(q,[0,-am,0]);const SM={smooth:true},SC="#f6f0e2",SF="#ddd2bc";const A=(t,mm,col,o)=>g.add(t,M4.mul(m,mm||T([0,0,0])),col,o);
-  /* santo barocco: piedistallo modanato, tunica a pieghe, mantello di traverso, testa e braccia morbide, attributo (croce o libro) */
-  A(PR.box(1.05*sc,.55*sc,1.05*sc,true),null,ST2);A(PR.box(1.2*sc,.14*sc,1.2*sc,true),T([0,.55*sc,0]),WH);
+/* ---------- facciata concava del Duomo (Caramuel, 1680) rifatta dalle foto ----------
+   Ordine inferiore: QUATTRO campate con grandi arconi ciechi, portali con timpano spezzato e cartiglio ovale; al centro della
+   piazza cade un pilastro, non una porta (il trucco di Caramuel per nascondere la chiesa storta). Ordine superiore: corpo
+   centrale con due finestroni ad arco a vetri piombati e nicchie tra le lesene, ali a grandi volute concave con il ricciolo
+   e gli obelischi agli estremi; in cima un timpano curvo con il grande cartiglio e tre statue. Dietro: la cupola verde e,
+   a destra, il campanile in mattoni con la cella delle campane e i merli. */
+function duomoFacade3(cx,cz){const g=new Geo(),gn=new Geo(),gw=new Geo(),WA="#ecdab4",WA2="#e0c99c",PI="#f7eedb",WH="#fbf5e8",DK="#cdb48a",RC="#e3d0a6",DOOR="#5a3a26";
+ const R0=40,ctr=cz+R0,HW=21.2;const at=(s,off,y)=>{const am=s/R0;return [cx+Math.sin(am)*(R0-off),y,ctr-Math.cos(am)*(R0-off)]};
+ const M=(s,off,y,rz=0,sc)=>T(at(s,off,y),[0,-s/R0,rz],sc);const B=(geo,w,h,d,s,off,y,col,rz)=>geo.add(PR.box(w,h,d,true),M(s,off,y,rz),col);
+ const half=(geo,r,th,s,off,y,col)=>geo.add(PR.cyl(r,r,th,20).filter(t=>t.some(v=>v[2]<0)),M4.mul(M(s,off,y),T([0,0,0],[TAU/4,0,0])),col);
+ const arcR=(geo,r,tk,s,off,y,col)=>geo.add(PR.torus(r,tk,22,5).filter(t=>t.every(v=>v[2]<.02)),M4.mul(M(s,off,y),T([0,0,0],[TAU/4,0,0])),col);
+ const oval=(geo,rx,ry,s,off,y,col,th=.14)=>geo.add(PR.cyl(1,1,th,22),M4.mul(M(s,off,y),T([0,0,0],[TAU/4,0,0],[rx,1,ry])),col);
+ const ring=(geo,rx,ry,tk,s,off,y,col)=>geo.add(PR.torus(1,tk,24,5),M4.mul(M(s,off,y),T([0,0,0],[TAU/4,0,0],[rx,1,ry])),col);
+ const statue=(s,off,y,sc,pose)=>{const m=M(s,off,y);const SM={smooth:true},SC="#f6f0e2",SF="#ddd2bc";const A=(t,mm,col,o)=>g.add(t,M4.mul(m,mm||T([0,0,0])),col,o);
+  A(PR.box(1.05*sc,.55*sc,1.05*sc,true),null,WA2);A(PR.box(1.2*sc,.14*sc,1.2*sc,true),T([0,.55*sc,0]),WH);
   A(PR.cyl(.34*sc,.56*sc,1.75*sc,14),T([0,.69*sc,0]),SC,SM);for(let k=0;k<5;k++){const a=(k/5-.4)*2.2;A(PR.cyl(.05*sc,.09*sc,1.6*sc,6),T([Math.sin(a)*.47*sc,.7*sc,Math.cos(a)*.47*sc],[0,0,Math.sin(a)*.05]),SF)}
   A(PR.cyl(.27*sc,.36*sc,.8*sc,12),T([0,2.4*sc,0]),SC,SM);A(PR.box(.85*sc,.24*sc,.62*sc,true),T([0,2.45*sc,.02*sc],[0,0,pose===2?-.55:.55]),SF);
   A(PR.sphere(.25*sc,14,10),T([0,3.47*sc,.02*sc],0,[1,1.12,1]),SC,SM);A(PR.cyl(.12*sc,.14*sc,.2*sc,8),T([0,3.15*sc,0]),SC);
   const up=pose===1;A(PR.cyl(.075*sc,.1*sc,.95*sc,8),T([.36*sc,2.55*sc,.05*sc],[0,0,up?-2.5:-.35]),SC,SM);A(PR.cyl(.075*sc,.1*sc,.85*sc,8),T([-.36*sc,2.6*sc,.12*sc],[-.6,0,.5]),SC,SM);
   if(up){A(PR.cyl(.035*sc,.035*sc,1.9*sc,6),T([.62*sc,2.55*sc,.08*sc]),"#e8d8b8");A(PR.box(.6*sc,.07*sc,.07*sc,true),T([.62*sc,4.05*sc,.08*sc]),"#e8d8b8")}
   else A(PR.box(.42*sc,.52*sc,.12*sc,true),T([-.55*sc,2.75*sc,.42*sc],[-.4,0,.3]),"#e8d8b8")};
- for(let i=0;i<N;i++){const a0=(i/N-.5)*span*2,a1=((i+1)/N-.5)*span*2,am=(a0+a1)/2;const w=2*R0*Math.sin((a1-a0)/2)+.06;const cen=Math.abs(am)<.12;
-  B(gw,w,cen?22.6:13,1.6,am,0,0,ST);B(gw,w,1.05,.55,am,.95,0,DK);B(gw,w,.45,.6,am,1.0,1.05,ST2);
-  /* trabeazione: architrave, fregio, cornice con dentelli */B(gw,w,.45,.5,am,.95,10.95,ST2);B(gw,w,.65,.45,am,.9,11.4,ST);B(gn,w+.04,.3,1.05,am,1.2,12.05,WH);if(i%1===0){for(let k=0;k<2;k++){const q=at(am+(k-.5)*(a1-a0)/2,1.22,11.85);gn.add(PR.box(.16,.2,.2,true),T(q,[0,-am,0]),WH)}}B(gn,w+.06,.22,1.25,am,1.3,12.35,WH);
-  if(cen){B(gn,w,.9,.5,am,.95,20.6,ST2);B(gn,w+.04,.3,.95,am,1.15,21.5,WH)}else{B(gw,w,.25,.7,am,.9,12.6,WH);for(let k=0;k<3;k++){const q=at(am+(k-1)*(a1-a0)/3.2,1,12.85);gn.add(PR.cyl(.11,.17,.85,8),T(q),WH);gn.add(PR.sphere(.13,6,5),T([q[0],q[1]+.45,q[2]]),WH)}B(gw,w,.2,.75,am,.9,13.7,WH)}}
- /* ordine inferiore: coppie di semicolonne con base attica e capitello corinzio */
- for(let i=0;i<=N;i+=4){const am0=(i/N-.5)*span*2;for(const dd of [-.012,.012]){const am=am0+dd;if(Math.abs(am)>span)continue;const q=at(am,.9,0);g.add(PR.box(1.1,1.1,1.1,true),T(q,[0,-am,0]),DK);g.add(PR.torus(.5,.1,16,5),T([q[0],1.2,q[2]]),WH);
-  g.add(PR.cyl(.43,.5,8.9,16),T([q[0],1.3,q[2]]),WH);g.add(PR.cyl(.6,.44,.75,16),T([q[0],10.2,q[2]]),WH);for(let k=0;k<8;k++){const a=k/8*TAU;g.add(PR.box(.2,.45,.08,true),T([q[0]+Math.cos(a)*.5,10.22,q[2]+Math.sin(a)*.5],[0,-a+TAU/4,.3]),ST2)}g.add(PR.box(1.25,.2,1.25,true),T([q[0],10.92,q[2]],[0,-am,0]),WH)}
-  if(Math.abs(am0)>.13&&Math.abs(am0)<span)statue(am0,1,13.9,1,i%3)}
- /* ordine superiore centrale */for(const am of [-.115,-.045,.045,.115]){const q=at(am,.9,13);g.add(PR.box(.95,7.4,.55,true),T(q,[0,-am,0]),WH);g.add(PR.box(1.15,.35,.7,true),T([q[0],20.1,q[2]],[0,-am,0]),ST2)}
- {const q=at(0,.85,14.2);gn.add(PR.box(3.3,4.6,.14,true),T(q),"#4b6684");gn.add(PR.cyl(1.65,1.65,.15,20).filter(t=>t.some(v=>v[2]<0)),T([q[0],18.8,q[2]],[TAU/4,0,0]),"#4b6684");for(let k=0;k<3;k++)gn.add(PR.box(.07,6.2,.18,true),T([q[0]-1.1+k*1.1,14.2,q[2]+.08]),"#e8dcc0");gn.add(PR.box(3.3,.07,.18,true),T([q[0],16.6,q[2]+.08]),"#e8dcc0");
-  g.add(PR.torus(1.85,.2,24,6).filter(t=>t.every(v=>v[2]<.05)),T([q[0],18.8,q[2]+.18],[TAU/4,0,0]),WH);g.add(PR.box(4.2,.5,.65,true),T([q[0],13.95,q[2]+.12]),WH);
-  for(const s of [-1,1]){const n=at(s*.08,.85,14.6);gn.add(PR.box(1.35,3.5,.12,true),T(n,[0,-s*.08,0]),SH);gn.add(PR.cyl(.68,.68,.13,14).filter(t=>t.some(v=>v[2]<0)),T([n[0],18.1,n[2]],[TAU/4,-s*.08,0]),SH);statue(s*.08,1.25,14.65,.95,s>0?1:2)}}
- /* volute di raccordo: profilo curvo a "S" (non più cunei) */for(const s of [-1,1]){const am=s*.128,q=at(am,.8,13.1),mv=T(q,[0,-am,0]);for(let k=0;k<12;k++){const u=k/12,u2=(k+1)/12,h0=4.4*(1-Math.pow(u,.7)),h1=4.4*(1-Math.pow(u2,.7));const xx=s*(.15+u*3.2);gw.add(PR.box(3.3/12+.04,(h0+h1)/2,1.25,true),M4.mul(mv,T([xx,0,0])),ST);gn.add(PR.box(3.3/12+.06,.22,1.4,true),M4.mul(mv,T([xx,(h0+h1)/2,0],[0,0,-s*Math.atan2(h0-h1,3.3/12)])),WH)}const v=at(s*.2,1,13.95);g.add(PR.torus(.95,.32,16,6),T(v,[0,-s*.2+TAU/4,0]),WH);g.add(PR.sphere(.46,10,8),T(v),WH);const v2=at(s*.14,1,16.6);g.add(PR.torus(.55,.22,14,6),T(v2,[0,-s*.14+TAU/4,0]),WH)}
- /* timpano con croce e statue */{const q=at(0,.8,22);g.add(PR.prism(9.6,3,1.6),T([q[0],21.8,q[2]]),ST);gn.add(PR.prism(10.6,3.4,.4),T([q[0],21.8,q[2]+.95]),WH);gn.add(PR.cyl(.8,.8,.12,16),T([q[0],22.95,q[2]+1.2],[TAU/4,0,0]),DK);gn.add(PR.cyl(.55,.55,.13,16),T([q[0],22.95,q[2]+1.22],[TAU/4,0,0]),"#e9c26a");
-  g.add(PR.cyl(.1,.12,2.4,6),T([q[0],24.8,q[2]]),"#e0b860");g.add(PR.box(1.2,.16,.16,true),T([q[0],26.3,q[2]]),"#e0b860");for(const s of [-1,1])statue(s*.112,.8,22.2,.82,s>0?2:1)}
- /* portali: il centrale con timpano spezzato; i due esterni sono passaggi aperti verso le vie */
- [-.42,-.21,0,.21,.42].forEach((am,k)=>{const big=k===2,open=k===0||k===4,bw=big?3.7:2.7,bh=big?6.5:5.2;const q=at(am,.82,0),m=T(q,[0,-am,0]);const A=(geo,t,mm,col)=>geo.add(t,M4.mul(m,mm||T([0,0,0])),col);
-  A(gn,PR.box(bw,bh,open?1.5:.14,true),open?T([0,0,-.6]):null,open?"#2a2420":"#5a3a26");A(gn,PR.cyl(bw/2,bw/2,open?1.5:.15,18).filter(t=>t.some(v=>v[2]<0)),open?T([0,bh,-.6],[TAU/4,0,0]):T([0,bh,0],[TAU/4,0,0]),open?"#2a2420":"#5a3a26");
-  if(!open){for(let r=0;r<2;r++)for(let c2=0;c2<2;c2++)A(gn,PR.box(bw*.36,bh*.36,.05,true),T([(c2-.5)*bw*.45,.5+r*bh*.45,.08]),"#6a4630")}
-  A(gn,PR.torus(bw/2+.25,.18,20,5).filter(t=>t.every(v=>v[2]<.02)),T([0,bh,.12],[TAU/4,0,0]),WH);for(const s of [-1,1])A(gn,PR.box(.45,bh,.32,true),T([s*(bw/2+.3),0,.12]),WH);
-  A(gn,PR.box(bw+1.2,.45,.55,true),T([0,bh+bw/2+.35,.12]),WH);if(big){for(const s of [-1,1])A(gn,PR.prism(1.6,1.1,.55),T([s*1.35,bh+bw/2+.8,.12],[0,0,s*.0]),WH);A(gn,PR.cyl(.5,.5,.12,14),T([0,bh+bw/2+1.4,.3],[TAU/4,0,0]),"#e9c26a")}else A(gn,PR.prism(bw+1.5,1.1,.55),T([0,bh+bw/2+.8,.12]),WH);
-  if(!big){A(gn,PR.cyl(.72,.72,.12,16),T([0,9.4,.13],[TAU/4,0,0],[1,1,1.3]),"#4b6684");A(gn,PR.torus(.78,.1,16,4),T([0,9.4,.16],[TAU/4,0,0],[1,1.3,1]),WH)}});
+ /* profili: corpo centrale fino a 22, ali fino a 13.7 con la voluta concava sopra */
+ const UB=12.4,VO=19.8,vol=s=>{const u=Math.min(1,Math.max(0,(Math.abs(s)-UB)/(VO-UB)));return 13.7+8.3*(1-Math.sqrt(Math.max(0,1-(1-u)*(1-u))))};
+ const N=56;for(let i=0;i<N;i++){const s0=-HW+i*2*HW/N,s1=s0+2*HW/N,s=(s0+s1)/2,w=s1-s0+.05,a=Math.abs(s);
+  const top=a<UB?22:a<VO?vol(s):13.7;B(gw,w,top,1.6,s,0,0,WA);B(gw,w,1.0,.5,s,.95,0,DK);B(gw,w,.35,.55,s,1.0,1.0,WA2);
+  /* trabeazione inferiore: architrave, fregio, cornice con dentelli */B(gw,w,.45,.45,s,.95,10.4,PI);B(gw,w,.5,.4,s,.92,10.85,WA2);B(gn,w+.04,.28,1.0,s,1.15,11.35,WH);B(gn,w+.05,.2,1.2,s,1.25,11.63,WH);
+  for(let k=0;k<2;k++)B(gn,.16,.18,.2,s+(k-.5)*w/2,1.2,11.17,WH);
+  /* basamento dell'ordine superiore */B(gw,w,.3,.55,s,.9,11.83,PI);B(gw,w,.3,.5,s,.9,13.4,PI);
+  if(a<UB){B(gw,w,.4,.4,s,.92,21.0,PI);B(gn,w+.04,.26,.9,s,1.1,21.4,WH);B(gn,w+.05,.2,1.15,s,1.2,21.66,WH)}
+  else if(a<VO){const h0=vol(s0),h1=vol(s1);B(gn,w+.08,.3,1.15,s,1.0,(h0+h1)/2-.1,WH,Math.atan2(h1-h0,s1-s0))}
+  else B(gn,w+.04,.28,1.1,s,1.0,13.7,WH)}
+ /* ordine inferiore: lesene binate con capitello, quattro arconi, portali */
+ for(let k=-2;k<=2;k++){const sk=k*10.2;for(const d of (Math.abs(k)===2?[-k/2*.75]:[-.75,.75])){const s=sk+d;B(g,.85,1.1,.5,s,.98,0,DK);B(g,.72,8.9,.32,s,.95,1.1,PI);B(g,.95,.45,.45,s,1.0,9.95,WH);B(g,.85,.3,.4,s,1.0,9.7,WA2)}}
+ [-15.3,-5.1,5.1,15.3].forEach((c,k)=>{/* arcone cieco su piedritti */for(const d of [-3.75,3.75]){B(g,.55,6.6,.25,c+d,.93,0,PI);B(g,.75,.3,.35,c+d,.98,6.4,WH)}
+  B(gn,7.0,6.6,.06,c,.82,0,RC);half(gn,3.5,.06,c,.82,6.6,RC);arcR(gn,3.75,.2,c,.95,6.7,PI);B(gn,.6,.8,.3,c,1.02,9.75,WH);
+  /* portale: stipiti, porta a riquadri, timpano curvo spezzato e cartiglio ovale con lo stemma */B(gn,2.5,4.5,.08,c,.88,0,DOOR);for(let r=0;r<3;r++)for(let q=0;q<2;q++)B(gn,.95,1.2,.05,c+(q-.5)*1.15,.93,.35+r*1.4,"#6e4a32");
+  for(const d of [-1.5,1.5])B(gn,.4,4.7,.25,c+d,.95,0,WH);B(gn,3.6,.35,.35,c,1.0,4.6,WH);B(gn,3.9,.22,.5,c,1.05,4.95,WH);
+  for(const d of [-1,1])B(gn,1.3,.3,.45,c+d*1.25,1.05,5.35,WH,-d*.42);for(const d of [-1,1])ring(gn,.28,.28,.09,c+d*1.95,1.12,5.2,WH);
+  ring(gn,.85,.62,.13,c,1.05,6.55,WH);oval(gn,.6,.45,c,1.0,6.55,["#b65a4c","#5a78a4","#b65a4c","#5a78a4"][k]);for(const d of [-1,1])ring(gn,.22,.3,.08,c+d*.95,1.08,6.55,WH);B(gn,.5,.35,.25,c,1.02,7.2,WH)});
+ /* ordine superiore: lesene binate con nicchie, due finestroni ad arco a vetri piombati */
+ for(const sk of [-11.3,0,11.3]){for(const d of [-1.05,1.05]){const s=sk+d;B(g,.95,.6,.45,s,.95,12.1,PI);B(g,.75,7.8,.3,s,.95,12.7,PI);B(g,.95,.4,.42,s,1.0,20.5,WH)}
+  B(gn,.85,3.4,.06,sk,.83,14.2,DK);half(gn,.42,.06,sk,.83,17.6,DK);arcR(gn,.52,.09,sk,.9,17.6,WH);B(gn,1.1,.18,.3,sk,.95,14.05,WH)}
+ for(const s of [-8.7,8.7]){B(gn,.75,3,.06,s,.83,14.6,DK);half(gn,.37,.06,s,.83,17.6,DK);arcR(gn,.45,.08,s,.9,17.6,WH)}
+ for(const c of [-5.4,5.4]){const wv=2.9,y0=14.3,yh=4.4;B(gn,wv,yh,.06,c,.85,y0,"#3e4e5e");half(gn,wv/2,.06,c,.85,y0+yh,"#3e4e5e");
+  for(let q=1;q<6;q++)B(gn,.05,yh+wv/2*Math.sin(Math.acos(Math.abs(q/6*2-1)))-.05,.06,c-wv/2+q*wv/6,.9,y0,"#d9d2c0");for(let r=1;r<9;r++){const y=y0+r*(yh+wv/2)/9;const hw=y<y0+yh?wv/2:Math.sqrt(Math.max(0,(wv/2)**2-(y-y0-yh)**2));if(hw>.1)B(gn,hw*2,.05,.06,c,.9,y,"#d9d2c0")}
+  for(const d of [-1,1])B(gn,.32,yh,.2,c+d*(wv/2+.16),.92,y0,WH);arcR(gn,wv/2+.16,.16,c,.92,y0+yh,WH);B(gn,wv+1,.25,.35,c,.95,y0-.25,WH);B(gn,wv+1.2,.3,.4,c,.96,y0+yh+wv/2+.3,WH);
+  B(gn,3.6,.6,.06,c,.85,12.4,WA2);for(let q=0;q<5;q++)B(gn,.18,.5,.12,c-1.4+q*.7,.9,12.45,PI)}
+ /* timpano curvo con il grande cartiglio */const RT=UB+.2,RS=4.8,RP=(RT*RT+RS*RS)/(2*RS),ped=s=>Math.sqrt(Math.max(0,RP*RP-s*s))-(RP-RS);
+ for(let i=0;i<36;i++){const s0=-RT+i*2*RT/36,s1=s0+2*RT/36,s=(s0+s1)/2,w=s1-s0+.05;const h=ped(s),h0=ped(s0),h1=ped(s1);B(gw,w,h+.1,1.3,s,0,21.86,WA2);B(gn,w+.08,.3,1.2,s,1.0,21.86+(h0+h1)/2,WH,Math.atan2(h1-h0,s1-s0));B(gn,w+.08,.18,1.0,s,.95,21.86+(h0+h1)/2-.3,PI,Math.atan2(h1-h0,s1-s0))}
+ oval(gn,2.6,1.75,0,.75,24.4,PI,.2);ring(gn,2.65,1.8,.2,0,.85,24.4,WH);oval(gn,1.9,1.2,0,.82,24.4,"#f1dfb8",.1);for(const d of [-1,1]){ring(gn,.5,.6,.16,d*3.05,.85,24.1,WH);ring(gn,.35,.35,.13,d*1.4,.88,26.1,WH);B(gn,1.4,.22,.3,d*2.5,.9,22.9,WH,d*.3)}
+ statue(0,.4,21.86+RS-.1,1.1,1);for(const d of [-1,1])statue(d*(RT-.4),.6,22.1,.9,d>0?2:1);
+ /* ricciolo in fondo alle volute e obelischi agli estremi */for(const d of [-1,1]){const s=d*18.6;ring(gn,.85,.85,.3,s,1.05,14.9,WH);oval(gn,.55,.55,s,1.1,14.9,PI,.3);
+  const so=d*20.5;B(g,1.2,1.2,1.2,so,.9,13.9,PI);B(g,1.35,.2,1.35,so,.9,15.1,WH);g.add(PR.pyr(.8,5,.8),M(so,.9,15.3),PI);g.add(PR.sphere(.28,8,6),M(so,.9,20.4),WH)}
  C.items.push({m:R.mesh(g),M:M4.id(),out:.04,emis:.12});C.items.push({m:R.mesh(gn),M:M4.id(),emis:.12});C.items.push({m:R.mesh(gw),M:M4.id(),emis:.12});
- /* cupola e campanile dietro */const g2=GG();g2.add(PR.cyl(5,5,5,24),T([cx+7,14,cz-16]),ST2);g2.add(PR.sphere(5,24,14).filter(t=>t.some(q=>q[1]>0)),T([cx+7,19,cz-16],0,[1,.85,1]),"#b89a7a");g2.add(PR.cyl(.8,1,2.6,12),T([cx+7,23.2,cz-16]),ST);g2.add(PR.ico(.3,1),T([cx+7,26,cz-16]),"#e0b860");
- g2.add(PR.box(4,30,4,true),T([cx-14,0,cz-12]),"#c8875a");g2.add(PR.pyr(4.6,4,4.6),T([cx-14,30,cz-12]),"#b0563a");g2.add(PR.box(4.4,.5,4.4,true),T([cx-14,29.6,cz-12]),"#f1dfbd");for(const yy of [21,25.5])for(let k=0;k<4;k++){const r=k*TAU/4;arcWin(cx-14+Math.sin(r)*2.03,yy,cz-12+Math.cos(r)*2.03,.8,2.2,r,"#3a2a2a")}occ(cx,cz-4,12)}
+ /* la cupola verde dietro il timpano */{const g2=GG(),dx=cx-3,dz=cz-21,CU="#7fae98";g2.add(PR.cyl(6,6,12.4,24),T([dx,18,dz]),WA2);g2.add(PR.cyl(6.4,6.4,.5,24),T([dx,30.3,dz]),PI);for(let k=0;k<12;k++){const r=k*TAU/12;arcWin(dx+Math.sin(r)*6.02,24.6,dz+Math.cos(r)*6.02,1,2.6,r,"#3a3a44")}
+  g2.add(PR.sphere(5.8,24,14).filter(t=>t.some(q=>q[1]>0)),T([dx,30.6,dz],0,[1,.82,1]),CU);
+  g2.add(PR.cyl(1.2,1.3,3,12),T([dx,35.0,dz]),WH);for(let k=0;k<8;k++){const r=k*TAU/8;arcWin(dx+Math.sin(r)*1.22,35.5,dz+Math.cos(r)*1.22,.45,1.4,r,"#2a2a30")}
+  g2.add(PR.sphere(1.45,14,8).filter(t=>t.some(q=>q[1]>0)),T([dx,38.0,dz],0,[1,.9,1]),CU);g2.add(PR.cyl(.08,.08,2.2,6),T([dx,39.2,dz]),"#3a3a3a");g2.add(PR.box(.9,.12,.12,true),T([dx,40.6,dz]),"#3a3a3a");g2.add(PR.sphere(.22,8,6),T([dx,39.4,dz]),"#e8c040")}
+ /* il campanile in mattoni a destra: fusto, riquadri intonacati, cella campanaria ad arco con la campana, merli e croce */
+ {const g3=GG(),gn3=GN(),tx0=cx+19,tz0=cz-9,TW=6.4,BR="#b5643e",BRD="#9c5232",IN="#ead6b0";g3.add(PR.box(TW,36,TW,true),T([tx0,0,tz0]),BR);
+  for(const y of [13,24.5,26.2,33.2])g3.add(PR.box(TW+.35,.35,TW+.35,true),T([tx0,y,tz0]),IN);
+  for(let k=0;k<4;k++){const r=k*TAU/4,fx=Math.sin(r),fz=Math.cos(r);const P=(y,w,h)=>gn3.add(PR.box(w,h,.06,true),T([tx0+fx*(TW/2+.03),y,tz0+fz*(TW/2+.03)],[0,r,0]),IN);
+   P(14.2,3.8,4.6);P(20,3.8,3.2);arcWin(tx0+fx*(TW/2+.06),9,tz0+fz*(TW/2+.06),.5,1.3,r,"#2a1e1a");
+   arcWin(tx0+fx*(TW/2+.05),27,tz0+fz*(TW/2+.05),2.6,3.6,r,"#1e1614");gn3.add(PR.torus(1.45,.14,16,4).filter(t=>t.every(v=>v[2]<.02)),M4.mul(T([tx0+fx*(TW/2+.1),30.6,tz0+fz*(TW/2+.1)],[0,r,0]),T([0,0,0],[TAU/4,0,0])),IN);
+   const rx=Math.cos(r),rz=-Math.sin(r);for(let i=-2;i<=2;i++)g3.add(PR.box(.85,1.1,.5,true),T([tx0+fx*(TW/2-.25)+rx*i*1.4,36,tz0+fz*(TW/2-.25)+rz*i*1.4],[0,r,0]),BR)}
+  g3.add(PR.cyl(1.1,.4,1.5,12),T([tx0,27.6,tz0]),"#c9a04a");g3.add(PR.box(TW+.5,.4,TW+.5,true),T([tx0,35.6,tz0]),BRD);g3.add(PR.cyl(.07,.07,3,6),T([tx0,36,tz0]),"#3a3a3a");g3.add(PR.box(1.1,.12,.12,true),T([tx0,38.3,tz0]),"#3a3a3a");occ(tx0,tz0,4)}
+ occ(cx,cz-4,12)}
 /* ---------- il tema ---------- */
 TH.piazza.road=["#d4cec2","#a8a296"];
 TH.piazza.build=function(){
@@ -11665,7 +11695,7 @@ TH.piazza.build=function(){
  /* via del Popolo: stemma sopra l'arco centrale e San Giovanni Nepomuceno */decalWall(PZ3T.stemma,0,7.55,68.2-.06,2.6,2.6,0,-1);pz4Nepo(0,60.5);
  /* sotto i portici la camera si abbassa e si avvicina, così si guarda attraverso gli archi */{let sv=null;C.upd.push(()=>{const w=window.__w3;if(!w||w.ctx!==C||!w.A)return;const q=w.A.root.p,under=Math.abs(q[0])>24.3||q[2]>68.5;if(under&&!sv)sv=[w.goal.pitch,w.goal.dist];if(under){w.goal.pitch=Math.min(w.goal.pitch,.1);w.goal.dist=Math.min(w.goal.dist,7.5)}else if(sv){w.goal.pitch=sv[0];w.goal.dist=sv[1];sv=null}})}
  /* il Duomo con la facciata concava */duomoFacade3(0,-50);
- /* la Torre del Bramante dietro il lato sud, a metà piazza, con il Castello */placeScaled(()=>bramante(0,0),-37,8,1.75,0);occ(-37,8,5);castleBack(-53,8,46);
+ /* la Torre del Bramante dietro il lato sud (a destra guardando il Duomo), a metà piazza, con il Castello */placeScaled(()=>bramante(0,0),37,8,1.75,0);occ(37,8,5);castleBack(53,8,46,-1);
  /* caffè con tavolini e ombrelloni a gruppi davanti ai portici (tra un gruppo e l'altro si passa sotto gli archi) */for(const sx of [-1,1])for(const z of (sx<0?[-30,-23,40,47]:[-16,-9,30,37])){const x=sx*19.6;if(nearPath(x,z)[0]<4.2||!free(x,z,2.2))continue;GG().add(PR.cyl(.07,.07,2.6,6),T([x,0,z]),"#3a3a4a");GG().add(PR.cyl(0,2.2,.7,16),T([x,2.4,z]),(z/8|0)%2?"#f2e8d2":"#8e2f3a");
   GG().add(PR.cyl(.72,.72,.06,16),T([x,.95,z]),"#f4f0e6");GG().add(PR.cyl(.06,.06,.95,6),T([x,0,z]),"#2a2a34");for(const a of [-1.3,1.3]){GG().add(PR.box(.5,.08,.5,true),T([x+a,.5,z]),"#2a2a34");GG().add(PR.box(.5,.6,.06,true),T([x+a+(a>0?.22:-.22),.5,z],[0,TAU/4,0]),"#2a2a34")}occ(x,z,2)}
  /* vita in piazza: passanti, piccioni, rondini */for(let i=0;i<6;i++){const p=townsfolk(i+3);const xs=(i%2?1:-1)*rr(9,16);npcWalk(p,[[xs,rr(-30,-10)],[xs+rr(-3,3),rr(20,50)]],rr(.9,1.3),i*.3,2)}
@@ -11677,11 +11707,11 @@ TH.piazza.env=sky("#3a6fc0","#ffdcae","#ead2aa",{Lraw:1,L:[.6,.34,.72],sun:[1.5,
 TH.piazza.cine={kicker:"Vigevano · 1494",title:"Piazza Ducale",sub:"Il salotto di Ludovico il Moro",keys:[
  {t:0,at:[0,9,-46],yaw:.25,pitch:.05,dist:26,fov:.78},
  {t:3.4,at:[0,5,-10],yaw:-.5,pitch:.1,dist:34,fov:.85},
- {t:6.4,at:[-30,14,8],yaw:1.3,pitch:.18,dist:40,fov:.9},
+ {t:6.4,at:[30,14,8],yaw:-1.3,pitch:.18,dist:40,fov:.9},
  {t:9,at:[0,2,10],yaw:.3,pitch:.6,dist:95,fov:1.05}]};
 /* ---------- la città intorno: isolati di case con tetti in coppi (solo per le viste dall'alto) ---------- */
 function pz3Town(){const g=GG(),rnd=pz3Rnd(909),PL=["#e2c48e","#d9a777","#e8d2a6","#cf9a7a","#e6b98a","#d8bfa0","#c98f6a","#efdcb4"],RF=["#a8543a","#b4603e","#9a4a32","#ba6a48"];
- const bad=(x,z)=>(x<-27&&x>-66&&z>-20&&z<36)||(Math.abs(x)<31&&z>-58&&z<75)||(Math.abs(x)<16&&z<-58&&z>-80);
+ const bad=(x,z)=>(x>27&&x<66&&z>-20&&z<36)||(Math.abs(x)<31&&z>-58&&z<75)||(Math.abs(x)<16&&z<-58&&z>-80);
  const house=(x,z,w,d,rot)=>{if(bad(x,z))return;const h=6+rnd()*6;g.add(PR.box(w,h,d,true),T([x,0,z],[0,rot,0]),PL[(rnd()*PL.length)|0]);
   g.add(PR.prism(w+.6,1.8+rnd()*.8,d+.6),T([x,h,z],[0,rot+TAU/4,0]),RF[(rnd()*RF.length)|0]);occ(x,z,Math.max(w,d)*.6)};
  /* isolati: case a schiera lungo vie parallele alla piazza */
