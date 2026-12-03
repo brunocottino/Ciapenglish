@@ -11453,7 +11453,8 @@ function nsRestV67(){scatter(8,(x,z,i)=>{const y=C.H(x,z);GG().add(PR.box(2.6,1.
 /* ================= DECALCOMANIE HD =================
    Pannelli piatti orientati nel mondo (facciate affrescate, pavimentazioni), con texture ad alta risoluzione,
    mipmap, illuminazione del sole e ombre come il resto della scena. */
-function texHD(w,h,fn,rep){const c=document.createElement("canvas");c.width=w;c.height=h;fn(c.getContext("2d",{willReadFrequently:true}),w,h);const gl=R.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+function texHD(w,h,fn,rep,bleed){const c=document.createElement("canvas");c.width=w;c.height=h;const cx2=c.getContext("2d",{willReadFrequently:true});fn(cx2,w,h);const gl=R.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+ /* bleed: i pixel trasparenti prendono un colore neutro, così le mipmap non fanno i bordi neri sui disegni ritagliati */if(bleed){const id=cx2.getImageData(0,0,w,h),d=id.data;for(let i=0;i<d.length;i+=4)if(d[i+3]===0){d[i]=bleed[0];d[i+1]=bleed[1];d[i+2]=bleed[2]}gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,id)}else
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);const pot=!(w&(w-1))&&!(h&(h-1));const wr=rep&&pot?gl.REPEAT:gl.CLAMP_TO_EDGE;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wr);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wr);
  if(pot){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);/* estensione e limite letti una volta sola: ogni getParameter aspetta la GPU (era un blocco di secondi all'apertura dei mondi) */if(R._an===undefined){const an=gl.getExtension("EXT_texture_filter_anisotropic")||gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");R._an=an?[an.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT))]:null}if(R._an)gl.texParameterf(gl.TEXTURE_2D,R._an[0],R._an[1])}
  else gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);R.texs.push(t);return t}
@@ -11694,44 +11695,55 @@ function pz3Town(){const g=GG(),rnd=pz3Rnd(909),PL=["#e2c48e","#d9a777","#e8d2a6
    (indicano gli sbocchi delle vie nascoste dai portici), due grandi rosoni di anelli concentrici con una fascia di stelle
    a otto punte in ciottoli bianchi, e i «soli» raggiati di ciottoli bianchi alla base dei lampioni a cinque globi.
    Sul lato corto, davanti all'arco di via del Popolo, la statua di San Giovanni Nepomuceno con i paracarri. */
-function pz4CobTex(){return texHD(512,512,(c,W,H)=>{const rnd=pz3Rnd(1911);c.fillStyle="#4a4743";c.fillRect(0,0,W,H);
- const pal=["#6d6862","#5a5650","#7a756d","#64605a","#827c72","#57534e","#8d877c","#706a62","#9a948a","#4f4c48"];
+function pz4CobTex(){return texHD(512,512,(c,W,H)=>{const rnd=pz3Rnd(1911);c.fillStyle="#56524c";c.fillRect(0,0,W,H);
+ const pal=["#76716a","#635f58","#837e75","#6d6962","#8b857b","#605c56","#958f84","#79736a","#a29c91","#58554f"];
  const peb=(x,y,r,e,a,col)=>{for(const ox of [-W,0,W])for(const oy of [-H,0,H]){const px=x+ox,py=y+oy;if(px<-8||px>W+8||py<-8||py>H+8)continue;
   c.fillStyle="rgba(20,18,16,.55)";c.beginPath();c.ellipse(px+.7,py+.9,r,r*e,a,0,TAU);c.fill();c.fillStyle=col;c.beginPath();c.ellipse(px,py,r,r*e,a,0,TAU);c.fill();
   c.fillStyle="rgba(255,255,255,.2)";c.beginPath();c.ellipse(px-r*.25,py-r*.3,r*.42,r*.26,a,0,TAU);c.fill()}};
  for(let y=0;y<H;y+=6.4)for(let x=(Math.round(y/6.4)%2)*3.2;x<W;x+=6.4)peb(x+(rnd()-.5)*2.4,y+(rnd()-.5)*2.4,2.7+rnd()*1.1,.6+rnd()*.32,rnd()*3.14,pal[rnd()*pal.length|0])},true)}
 let PZ4_SUNS=[];
-/* riempie le forme già disegnate con una trama di ciottoli bianchi (o di lastre di serizzo) */
+/* riempie le forme già disegnate con una trama: ciottoli bianchi (w), ciottoli ocra (o) o lastre di serizzo (s) */
 function pz4Fill(c,W,H,kind,seed){const rnd=pz3Rnd(seed);c.save();c.globalCompositeOperation="source-atop";
- if(kind==="w"){c.fillStyle="#9c958a";c.fillRect(0,0,W,H);const pal=["#f4efe4","#e8e2d4","#fbf8f0","#ddd6c6","#efe8da"];for(let y=0;y<H;y+=5.6)for(let x=(Math.round(y/5.6)%2)*2.8;x<W;x+=5.6){const r=2.3+rnd()*.9;c.fillStyle=pal[rnd()*pal.length|0];c.beginPath();c.ellipse(x+(rnd()-.5)*1.8,y+(rnd()-.5)*1.8,r,r*(.62+rnd()*.3),rnd()*3.1,0,TAU);c.fill()}}
- else{c.fillStyle="#d4cfc4";c.fillRect(0,0,W,H);for(let i=0;i<W*H/30;i++){c.fillStyle=rnd()<.5?"rgba(70,70,70,.16)":"rgba(255,255,255,.22)";c.fillRect(rnd()*W,rnd()*H,1.6,1.6)}}
+ if(kind==="w"||kind==="o"){c.fillStyle=kind==="w"?"#9c958a":"#a88f5c";c.fillRect(0,0,W,H);const pal=kind==="w"?["#f4efe4","#e8e2d4","#fbf8f0","#ddd6c6","#efe8da"]:["#efd48e","#e4c478","#dab868","#f4dea4","#e8cb82","#d0ac62"];
+  for(let y=0;y<H;y+=5.6)for(let x=(Math.round(y/5.6)%2)*2.8;x<W;x+=5.6){const r=2.3+rnd()*.9;c.fillStyle=pal[rnd()*pal.length|0];c.beginPath();c.ellipse(x+(rnd()-.5)*1.8,y+(rnd()-.5)*1.8,r,r*(.62+rnd()*.3),rnd()*3.1,0,TAU);c.fill()}}
+ else{c.fillStyle="#d8d4ca";c.fillRect(0,0,W,H);for(let i=0;i<W*H/30;i++){c.fillStyle=rnd()<.5?"rgba(70,70,70,.15)":"rgba(255,255,255,.22)";c.fillRect(rnd()*W,rnd()*H,1.6,1.6)}}
  c.restore()}
-function pz4RosTex(){return texHD(1024,1024,(c,W,H)=>{const R=14.7,k=W/(2*R),cx=W/2,cy=H/2;
- /* 1) ciottoli bianchi: stelle a otto punte, cerchi sottili, raggi e punti */const A=document.createElement("canvas");A.width=W;A.height=H;const a=A.getContext("2d");a.strokeStyle="#fff";a.fillStyle="#fff";a.lineJoin="round";
- const circ=(r,w)=>{a.lineWidth=w*k;a.beginPath();a.arc(cx,cy,r*k,0,TAU);a.stroke()};circ(2.2,.24);circ(5.9,.22);circ(8.9,.26);circ(12,.26);
- for(let i=0;i<24;i++){const t=i/24*TAU;a.lineWidth=.2*k;a.beginPath();a.moveTo(cx+Math.cos(t)*4.3*k,cy+Math.sin(t)*4.3*k);a.lineTo(cx+Math.cos(t)*5.6*k,cy+Math.sin(t)*5.6*k);a.stroke()}
- const NS=18;for(let i=0;i<NS;i++){const t=i/NS*TAU,sx=cx+Math.cos(t)*10.45*k,sy=cy+Math.sin(t)*10.45*k;a.lineWidth=.22*k;a.beginPath();for(let j=0;j<=16;j++){const u=t+j/16*TAU,r=(j%2?.78:1.28)*k;a.lineTo(sx+Math.cos(u)*r,sy+Math.sin(u)*r)}a.closePath();a.stroke();
-  a.beginPath();a.arc(sx,sy,.18*k,0,TAU);a.fill();const t2=(i+.5)/NS*TAU;a.beginPath();a.arc(cx+Math.cos(t2)*10.45*k,cy+Math.sin(t2)*10.45*k,.2*k,0,TAU);a.fill()}
- pz4Fill(a,W,H,"w",31);c.drawImage(A,0,0);
- /* 2) anelli di lastre di serizzo con i giunti */const B=document.createElement("canvas");B.width=W;B.height=H;const b=B.getContext("2d");b.strokeStyle="#fff";
- const sl=(r,w)=>{b.lineWidth=w*k;b.beginPath();b.arc(cx,cy,r*k,0,TAU);b.stroke()};sl(3.9,.5);sl(7.9,.6);sl(13.05,.6);sl(14.25,.6);pz4Fill(b,W,H,"s",57);
- b.strokeStyle="rgba(90,86,80,.55)";b.lineWidth=1.6;for(const [r,w] of [[3.9,.5],[7.9,.6],[13.05,.6],[14.25,.6]]){const n=Math.round(TAU*r/1.1);for(let i=0;i<n;i++){const t=i/n*TAU;b.beginPath();b.moveTo(cx+Math.cos(t)*(r-w/2)*k,cy+Math.sin(t)*(r-w/2)*k);b.lineTo(cx+Math.cos(t)*(r+w/2)*k,cy+Math.sin(t)*(r+w/2)*k);b.stroke()}}
- c.drawImage(B,0,0)})}
-function pz4SunTex(){return texHD(256,256,(c,W,H)=>{const k=W/7.4,cx=W/2,cy=H/2;c.fillStyle="#fff";c.beginPath();c.arc(cx,cy,1.1*k,0,TAU);c.fill();c.strokeStyle="#fff";c.lineWidth=.2*k;c.beginPath();c.arc(cx,cy,1.32*k,0,TAU);c.stroke();
- for(let i=0;i<16;i++){const t=i/16*TAU,L=(i%2?2.4:3.6)*k,b=.16;c.beginPath();c.moveTo(cx+Math.cos(t-b)*1.5*k,cy+Math.sin(t-b)*1.5*k);c.quadraticCurveTo(cx+Math.cos(t-.05)*L*.7,cy+Math.sin(t-.05)*L*.7,cx+Math.cos(t+.16)*L,cy+Math.sin(t+.16)*L);c.quadraticCurveTo(cx+Math.cos(t+.12)*L*.7,cy+Math.sin(t+.12)*L*.7,cx+Math.cos(t+b)*1.5*k,cy+Math.sin(t+b)*1.5*k);c.closePath();c.fill()}
- pz4Fill(c,W,H,"w",91)})}
-function pz4BandTex(){return texHD(128,128,(c,W,H)=>{const k=W/2.2;c.fillStyle="#fff";for(const s of [-.78,.78])c.fillRect(W/2+(s-.31)*k,0,.62*k,H);pz4Fill(c,W,H,"s",13);
- c.fillStyle="rgba(90,86,80,.6)";for(const s of [-.78,.78])for(const y of [0,H/2])c.fillRect(W/2+(s-.31)*k,y,.62*k,1.6)},true)}
-function pz4Pave(){const y=C.H(0,0)+.045,T4={ros:pz4RosTex(),sun:pz4SunTex(),band:pz4BandTex()};
- const flat=(t,x,z,w,h,ux,uz,uv)=>C.sprites.push({t,c:[x,y,z],w,h,a:1,R:[-uz,0,ux],U:[ux,0,uz],N:[0,1,0],uv:uv||null,solid:true,po:4});
- const clip=(x0,z0,x1,z1)=>{let t0=0,t1=1;const dx=x1-x0,dz=z1-z0;for(const [p,q] of [[-dx,x0+22.6],[dx,22.6-x0],[-dz,z0+45.5],[dz,67.6-z0]]){if(p===0){if(q<0)return null}else{const r=q/p;if(p<0)t0=Math.max(t0,r);else t1=Math.min(t1,r)}}return t0<t1?[x0+dx*t0,z0+dz*t0,x0+dx*t1,z0+dz*t1]:null};
- /* doppia guida di serizzo */const dbl=(x0,z0,x1,z1)=>{const q=clip(x0,z0,x1,z1);if(!q)return;const L=Math.hypot(q[2]-q[0],q[3]-q[1]);flat(T4.band,q[0],q[1],2.2,L,(q[2]-q[0])/L,(q[3]-q[1])/L,[1,L/2.2])};
- const RA=[0,32],RB=[0,-12],RR=14.7;
- dbl(0,68,0,RA[1]+14);dbl(0,RA[1]-14,0,RB[1]+14);dbl(0,RB[1]-14,0,-50);
- for(const R of [RA,RB])for(const s of [-1,1]){const a=s*.9;dbl(R[0]-Math.cos(a)*60,R[1]-Math.sin(a)*60,R[0]+Math.cos(a)*60,R[1]+Math.sin(a)*60)}
- for(const s of [-1,1]){const a0=Math.atan2(-46.5-RB[1],s*16.3-RB[0]);dbl(RB[0]+Math.cos(a0)*14,RB[1]+Math.sin(a0)*14,s*16.3,-46.5)}
- for(const R of [RA,RB])flat(T4.ros,R[0],R[1]+RR,2*RR,2*RR,0,-1);
- PZ4_SUNS=[];for(const sx of [-1,1])for(const z of [-36,-4,24,54]){let x=sx*17.6;if(nearPath(x,z)[0]<3.4)x=sx*19.4;PZ4_SUNS.push([x,z]);flat(T4.sun,x,z+3.7,7.4,7.4,0,-1)}
+/* il disegno di tutta la piazza (48 x 120 m), come nelle foto dall'alto:
+   la doppia linea dell'asse, le due «rotaie» lungo i lati che si chiudono a punta verso il Duomo e verso via del Popolo,
+   il grande arco davanti a via del Popolo, i mezzi cerchi a metà dei portici, la stella a sei punte davanti al Duomo */
+const PZ4_PL={x0:-24,x1:24,z0:-52,z1:68};
+function pz4PlanTex(){return texHD(1024,2048,(c,W,H)=>{const kx=W/48,kz=H/120,X=x=>(x+24)*kx,Z=z=>(z+52)*kz;
+ const A=document.createElement("canvas");A.width=W;A.height=H;const a=A.getContext("2d");const tmp=document.createElement("canvas");tmp.width=W;tmp.height=H;const t=tmp.getContext("2d");
+ /* doppia linea: due fasce di serizzo larghe 0,62 m con 0,96 m di ciottoli in mezzo (traccia larga, poi si toglie il centro) */
+ const dbl=path=>{t.clearRect(0,0,W,H);t.save();t.lineCap="butt";t.lineJoin="round";t.strokeStyle="#fff";t.beginPath();path(t);t.lineWidth=2.2*kx;t.stroke();t.globalCompositeOperation="destination-out";t.lineWidth=.96*kx;t.stroke();t.restore();a.drawImage(tmp,0,0)};
+ const M=(p,x,z)=>p.moveTo(X(x),Z(z)),L=(p,x,z)=>p.lineTo(X(x),Z(z)),Q=(p,cx,cz,x,z)=>p.quadraticCurveTo(X(cx),Z(cz),X(x),Z(z));
+ /* l'asse */dbl(p=>{M(p,0,56);L(p,0,-44)});
+ /* le rotaie */for(const s of [-1,1])dbl(p=>{M(p,0,56);Q(p,s*17,55,s*17,38);L(p,s*17,-14);Q(p,s*17,-37,0,-44.5)});
+ /* il grande arco davanti a via del Popolo (centro oltre il portico) */dbl(p=>{p.save();p.translate(X(0),Z(80));p.scale(kx,kz);p.arc(0,0,30,Math.PI/2-.95,Math.PI/2+.95);p.restore()});
+ /* mezzi cerchi a metà dei lati lunghi */for(const s of [-1,1])dbl(p=>{p.save();p.translate(X(s*24),Z(11));p.scale(kx,kz);p.arc(0,0,4.4,s>0?Math.PI/2:-Math.PI/2,s>0?Math.PI*1.5:Math.PI/2);p.restore()});
+ /* la stella a sei punte davanti al Duomo */a.save();a.strokeStyle="#fff";a.lineWidth=.42*kx;for(const r0 of [0,Math.PI]){a.beginPath();for(let k=0;k<=3;k++){const an=r0+k/3*TAU-Math.PI/2;const x=Math.cos(an)*2.8,z=-38-Math.sin(an)*2.8;k?a.lineTo(X(x),Z(z)):a.moveTo(X(x),Z(z))}a.stroke()}a.restore();
+ pz4Fill(a,W,H,"s",57);c.drawImage(A,0,0)},false,[118,113,106])}
+/* il rosone centrale: anelli di serizzo, la fascia di ciottoli ocra con i fiori e le stelle, il disco centrale */
+function pz4RosTex(){return texHD(1024,1024,(c,W,H)=>{const R=13.3,k=W/(2*R),cx=W/2,cy=H/2;
+ const O=document.createElement("canvas");O.width=W;O.height=H;const o=O.getContext("2d");o.fillStyle="#fff";o.beginPath();o.arc(cx,cy,11.05*k,0,TAU);o.arc(cx,cy,7.5*k,0,TAU,true);o.fill();
+ o.beginPath();o.arc(cx,cy,.8*k,0,TAU);o.fill();pz4Fill(o,W,H,"o",77);
+ /* ornamenti in ciottoli scuri dentro la fascia ocra */o.save();o.globalCompositeOperation="source-atop";o.strokeStyle="#5d574e";o.fillStyle="#5d574e";o.lineWidth=.2*k;
+ const NF=22;for(let i=0;i<NF;i++){const an=i/NF*TAU,fx=cx+Math.cos(an)*9.3*k,fy=cy+Math.sin(an)*9.3*k;o.beginPath();o.arc(fx,fy,.95*k,0,TAU);o.stroke();for(let p=0;p<6;p++){const b=p/6*TAU+an;o.beginPath();o.ellipse(fx+Math.cos(b)*.48*k,fy+Math.sin(b)*.48*k,.34*k,.16*k,b,0,TAU);o.fill()}
+  const an2=(i+.5)/NF*TAU,sx=cx+Math.cos(an2)*9.3*k,sy=cy+Math.sin(an2)*9.3*k;o.beginPath();for(let p=0;p<8;p++){const b=an2+p/8*TAU,r=(p%2?.22:.6)*k;o.lineTo(sx+Math.cos(b)*r,sy+Math.sin(b)*r)}o.closePath();o.fill()}
+ o.lineWidth=.16*k;for(const r of [7.9,10.65]){o.beginPath();o.arc(cx,cy,r*k,0,TAU);o.stroke()}o.restore();c.drawImage(O,0,0);
+ const B=document.createElement("canvas");B.width=W;B.height=H;const b=B.getContext("2d");b.strokeStyle="#fff";const sl=(r,w)=>{b.lineWidth=w*k;b.beginPath();b.arc(cx,cy,r*k,0,TAU);b.stroke()};
+ sl(12.95,.62);sl(11.8,.62);sl(7.15,.5);sl(5.6,.6);sl(2.9,.5);pz4Fill(b,W,H,"s",57);
+ b.strokeStyle="rgba(90,86,80,.5)";b.lineWidth=1.5;for(const [r,w] of [[12.95,.62],[11.8,.62],[5.6,.6]]){const n=Math.round(TAU*r/1.1);for(let i=0;i<n;i++){const t=i/n*TAU;b.beginPath();b.moveTo(cx+Math.cos(t)*(r-w/2)*k,cy+Math.sin(t)*(r-w/2)*k);b.lineTo(cx+Math.cos(t)*(r+w/2)*k,cy+Math.sin(t)*(r+w/2)*k);b.stroke()}}
+ c.drawImage(B,0,0)},false,[118,113,106])}
+/* i soli raggiati di ciottoli ocra sotto i lampioni */
+function pz4SunTex(){return texHD(256,256,(c,W,H)=>{const k=W/7.4,cx=W/2,cy=H/2;c.fillStyle="#fff";c.beginPath();c.arc(cx,cy,1.05*k,0,TAU);c.fill();
+ for(let i=0;i<16;i++){const t=i/16*TAU,L=(i%2?2.5:3.65)*k,b=.17;c.beginPath();c.moveTo(cx+Math.cos(t-b)*1.1*k,cy+Math.sin(t-b)*1.1*k);c.quadraticCurveTo(cx+Math.cos(t-.06)*L*.65,cy+Math.sin(t-.06)*L*.65,cx+Math.cos(t+.14)*L,cy+Math.sin(t+.14)*L);c.quadraticCurveTo(cx+Math.cos(t+.12)*L*.65,cy+Math.sin(t+.12)*L*.65,cx+Math.cos(t+b)*1.1*k,cy+Math.sin(t+b)*1.1*k);c.closePath();c.fill()}
+ pz4Fill(c,W,H,"o",91)},false,[118,113,106])}
+function pz4Pave(){const y=C.H(0,0)+.045,T4={plan:pz4PlanTex(),ros:pz4RosTex(),sun:pz4SunTex()};
+ const flat=(t,x,z,w,h,po)=>C.sprites.push({t,c:[x,y,z],w,h,a:1,R:[1,0,0],U:[0,0,-1],N:[0,1,0],uv:null,solid:true,po});
+ flat(T4.plan,0,PZ4_PL.z1,48,120,4);flat(T4.ros,0,11+13.3,26.6,26.6,6);
+ /* soli piccoli dentro i mezzi cerchi dei lati */for(const s of [-1,1])flat(T4.sun,s*22.4,11+1.9,3.8,3.8,6);
+ PZ4_SUNS=[];for(const sx of [-1,1])for(const z of [53,23,-3.5,-32]){let x=sx*11.5;if(nearPath(x,z)[0]<3.2)x=sx*9.5;PZ4_SUNS.push([x,z]);flat(T4.sun,x,z+3.7,7.4,7.4,6)}
  for(const [x,z] of PZ4_SUNS)pz4Lamp(x,z)}
 /* lampione in ghisa a cinque globi bianchi (come quelli veri della piazza) */
 function pz4Lamp(x,z){const y=C.H(x,z),g=GG(),K="#34363c",gl=new Geo();
