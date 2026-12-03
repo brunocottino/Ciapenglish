@@ -12412,6 +12412,8 @@ TH.house.cine={kicker:"Vigevano",title:"La Casa di Ciapin",sub:"Dove abita il tu
  {t:0,at:[0,6,24],yaw:.02,pitch:.1,dist:46,fov:.66},{t:3.4,at:[-18,6,22],yaw:.55,pitch:.16,dist:34,fov:.76},
  {t:6.6,at:[0,8,4],yaw:1.6,pitch:.55,dist:52,fov:.86},{t:9.6,at:[0,4,-30],yaw:2.9,pitch:.42,dist:36,fov:.86},{t:12.4,at:[0,2,-10],yaw:3.3,pitch:.62,dist:92,fov:1.05}]};
 TH.house.pathHide=(x,z)=>x>-30.6&&x<30.6&&z>-12.6&&z<31.6;
+// mondi lastricati o cittadini: niente nastro-strada, bastano i livelli
+for(const k of ["piazza","market","city","germany","france","rome"])if(TH[k])TH[k].pathHide=()=>true;
 TH.space.starTrail=()=>{};
 const CINE_AUTO={sicily:["Sicilia · la fattoria","Sicilia","Tra limoni e l'Etna",.8],castle:["Milano · 1450","Castello Sforzesco","La corte degli Sforza",.7],germany:["Baviera · dicembre","Germania","Il villaggio del mercatino",.5],river:["Vigevano · La Sforzesca","Leonardo e il Ticino","L'acqua che fa girare i mulini",.7],iceland:["Islanda · notte polare","Islanda","Sotto l'aurora boreale",0],market:["Vigevano · giorno di mercato","Il Mercato","Frutta, pane e formaggio",.7],france:["Parigi · Belle Époque","Francia","Sotto la Torre Eiffel",.7],
  sea:["Oceano · 1715","Mare dei Pirati","A caccia del tesoro",.7],house:["Vigevano","La Casa di Ciapin","Dove abita il tuo folletto",.7,1],jungle:["Amazzonia","La Giungla","Nel cuore della foresta",.5],
