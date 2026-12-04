@@ -2258,7 +2258,7 @@ Object.assign(WORLD_NODES,{
 });
 Object.assign(WART_Y,{greece:0,rome:0,cambodia:0,china:0,house:0});
 /* la villa di Ciapin: la mappa 2D segue la stessa pianta del 3D (le tappe sono le stesse stanze) */
-WORLD_NODES.house=[[-15,-4],[0,-5],[-16,-34],[0,-60],[-18,-59],[16,-57],[26,-110],[6,-107],[-18,-100],[0,-87]].map(([x,z])=>[Math.round(x*5+180),Math.round(880+(z+4)*7.6)]);
+WORLD_NODES.house=[[0,22],[0,-5],[-16,-34],[0,-60],[-18,-59],[16,-57],[26,-110],[6,-107],[-18,-100],[0,-87]].map(([x,z])=>[Math.round(x*4.4+180),Math.round(z*5.5+560)]);
 const eColumn=(x,y,h,s=1,c="#f4ecd8")=>`<g transform="translate(${x} ${y}) scale(${f1(s)})">${shadowE(0,1,8,2)}<path d="M-5 0V-${h}h10V0Z" fill="${c}"/><path d="M-2 0V-${h}M2 0V-${h}" stroke="#d8ccb0" stroke-width="1"/><path d="M-7 -${h}h14v-3h-14Z M-7 0h14v-3h-14Z" fill="#e4d8bc"/></g>`;
 const eOlive=(x,y,s)=>eTree(x,y,s,["#5a7a4a","#6a8a5a","#8aa870","#a8c088"]);
 const eCypress=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${f1(s)})">${shadowE(3,0,10,3)}<path d="M-1.5 0v-6h3v6Z" fill="#5a3a22"/><path d="M0 -60Q-10 -30 -8 -6H8Q10 -30 0 -60Z" fill="#2a5a3a"/><path d="M0 -60Q4 -30 8 -6H2Q4 -30 0 -60Z" fill="#3a7a4a"/></g>`;
@@ -12851,7 +12851,7 @@ function autoCineKeys(posAt,NS){const p=i=>posAt(NS[Math.max(0,Math.min(NS.lengt
    Davanti: il giardino all'italiana con il cancello, la fontana, le aiuole, l'altalena e la cuccia. */
 /* le tappe hanno un senso: 1 oggetti (soggiorno), 2 stanze (ingresso), 3 la mia giornata (camera), 4 i giorni (galleria col calendario),
    5-6 spelling (cameretta, soffitta), 7-9 giardino dietro (altalene, tappeto elastico, piscina), 10 il Gufo nella casa sull'albero */
-const H3N2=[[-15,-4],[0,-5],[-16,-34],[0,-60],[-18,-59],[16,-57],[26,-110],[6,-107],[-18,-100],[0,-87]];
+const H3N2=[[0,22],[0,-5],[-16,-34],[0,-60],[-18,-59],[16,-57],[26,-110],[6,-107],[-18,-100],[0,-87]];
 const R3HOUSE={N:H3N2,
  Z:[[-4,4,-24,-14,(x,z)=>4.2*(-14-z)/10,"stair1"],[-4,4,-48,-38,(x,z)=>4.2+4.2*(-38-z)/10,"stair2"],[-10,10,10,16,.15,"porch"],
   [-8,8,-14,10,0,"hall"],[-8,-4,-24,-14,0,"hall"],[4,8,-24,-14,0,"hall"],[-30,-8,-24,10,0,"living"],[8,30,-6,10,0,"kitchen"],[8,30,-24,-6,0,"dining"],
@@ -12889,7 +12889,8 @@ TH.house={_r3:1,_cu:1,farH:.5,farBlend:1,farCol:"#9cc8a0",flat:0,stones:false,no
   /* dentro dalla porta d'ingresso, su per le scale fino alla galleria */{t:6.4,at:[0,3.4,2],yaw:0,pitch:.06,dist:15,fov:.9},{t:8.6,at:[0,3.6,-12],yaw:0,pitch:.08,dist:8,fov:.95},
   {t:10.6,at:[0,8,-33],yaw:0,pitch:.08,dist:8,fov:.95},{t:12.6,at:[0,12,-58],yaw:0,pitch:.06,dist:8,fov:.95},
   /* fuori dalla porta sul retro, sopra il ponte, e poi il giardino dietro con la casa alle spalle */{t:14.4,at:[0,11.4,-80],yaw:0,pitch:.04,dist:7,fov:.95},
-  {t:17.4,at:[0,6,-92],yaw:2.5,pitch:.3,dist:44,fov:.88},{t:20.4,at:[6,8,-66],yaw:2.75,pitch:.34,dist:70,fov:.86}]},
+  {t:17.4,at:[0,6,-92],yaw:2.5,pitch:.3,dist:44,fov:.88},{t:20.4,at:[6,8,-66],yaw:2.75,pitch:.34,dist:70,fov:.86},
+  /* e poi intorno alla villa, di lato, fino al cortile davanti dove aspetta Lea al livello 1 */{t:23,at:[4,6,-24],yaw:1.5,pitch:.4,dist:72,fov:.86},{t:25.4,at:[0,4,18],yaw:.2,pitch:.42,dist:48,fov:.9}]},
  build:function(){r3Load(R3HOUSE);RGX=null;R3RB.length=0;
   h3Floors();const walls=r3Walls();const d0=C.dyn.length;
   h3Hall();h3Living();h3Kitchen();h3Dining();h3Landing();h3Bedroom();h3Bath();h3Gallery();h3Study();h3Attic();h3More();h3Labels();
