@@ -12658,68 +12658,143 @@ function titleScene(host,par){if(!want())return false;try{ensure()}catch(e){retu
  try{return titleScene2(host,par||{x:0,y:0})}catch(err){console.error("title3d",err);return false}}
 function titleScene2(host,par){const run=++RUN;TRUN=run;R.free();for(const kk in TX)delete TX[kk];SEED=4242;
  const CZ=-10;
- /* il "cammino dei mondi": un sentiero dorato con le tappe, come nella mappa del gioco */
- const ROUTE=[[0,4],[12,9],[17,-2],[28,-12],[20,-24],[8,-30],[-6,-34],[-18,-30],[-22,-16],[-34,-4],[-22,4],[-14,12],[-12,20]];
- const RS=[];for(let i=0;i<ROUTE.length-1;i++){const [a,b]=[ROUTE[i],ROUTE[i+1]];const L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let k=0;k<L;k+=1){const u=k/L,w=Math.sin(u*Math.PI)*1.6*(i%2?1:-1);const nx=-(b[1]-a[1])/L,nz=(b[0]-a[0])/L;RS.push([a[0]+(b[0]-a[0])*u+nx*w,a[1]+(b[1]-a[1])*u+nz*w])}}RS.push(ROUTE[ROUTE.length-1]);
- const pd=(x,z)=>{let m=1e9;for(const q of RS){const d=(q[0]-x)**2+(q[1]-z)**2;if(d<m)m=d}return Math.sqrt(m)};
- const DES=[7,23,15];/* il deserto delle piramidi (ellisse sulla costa sud) */
- const ISL=[[-58,32,7],[62,-42,6],[50,46,5],[-62,-46,5]];
- const hI=(x,z)=>{const m=islandMask(x,z-CZ,58,64,56);let h=-7+m*8.6+(fbm(x*.07,z*.07)-.5)*2.4*m;
+ /* ===== ISOLA 2.0: tutti i 25 mondi, ognuno con il suo monumento preso dal mondo vero, in regioni coerenti =====
+    Vigevano al centro; a ovest l'Europa; a est l'Asia; a sud deserto, savana e giungla; a nord le montagne;
+    il Ticino scende dall'Everest e sfocia nel mare a est; il Regno di Ciapin e l'Islanda sono isolotti. */
+ const RIV=[[-4,-47],[5,-35],[13,-23],[22,-13],[34,-7],[46,-3],[66,0]];
+ const rivD=(x,z)=>{let m=1e9;for(let i=0;i<RIV.length-1;i++){const a=RIV[i],b=RIV[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L=dx*dx+dz*dz,u=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/L));m=Math.min(m,Math.hypot(x-a[0]-dx*u,z-a[1]-dz*u))}return m};
+ const DES=[5,23,14];/* deserto delle piramidi */
+ /* colline e rupi [x,z,raggio,altezza,anche in mare] */
+ const HILLS=[[-36,-44,9,6],[-50,-22,6,6.5],[24,-50,8,8],[31,-58,6,13],[-30,34,8,8.5],[-46,14,7,3.6],[41,31,4.2,11,1],[14,-46,5,4],[24,-45,5,5],[34,-48,5,5.5],[45,-44,5,4.5]];
+ /* spiazzi in piano [x,z,raggio,quota] dove posano i monumenti */
+ const PADS=[[-10,-20,6.5,1.7],[22,-25,3.6,1.6],[-12,3,5.5,1.6],[-16,26,6.5,1.6],[-46,-6,7,1.7],[-32,-24,5.5,1.7],[-28,10,7.5,1.6],[48,-18,6,1.5],[32,6,7,1.6],[34,-34,6.5,1.8],[45,16,4.5,1.6],[27,33,9,1.5]];
+ const ISL=[[-60,34,9,"magic"],[-63,-42,8,"ice"],[53,-31.5,3.2,"lh"],[62,40,5],[-20,54,5]];
+ const hI=(x,z)=>{const m=islandMask(x,z-CZ,60,66,58);let h=-7+m*8.6+(fbm(x*.07,z*.07)-.5)*2.4*m;
   const dm=Math.hypot(x+16,z+58);h+=28*Math.exp(-dm*dm/260)*m+9*Math.exp(-((x-6)**2+(z+62)**2)/120)*m;
-  const dp=Math.hypot(x,z+6);if(dp<13)h+=(1.6-h)*ss(13,8,dp);
+  for(const [hx,hz,r,H,sea] of HILLS){const d=Math.hypot(x-hx,z-hz);if(d<r*2.2)h+=H*Math.exp(-d*d/(r*r))*(sea?1:m)}
+  /* l'Etna: cono con il cratere */{const d=Math.hypot(x+30,z-34);if(d<2.2)h-=(2.2-d)*1.1}
   {const dd=Math.hypot((x-DES[0])/1.25,z-DES[1]);if(dd<DES[2])h+=(1.5+Math.sin(x*.5+z*.2)*.15-h)*ss(DES[2],DES[2]-6,dd)}
-  for(const [ix,iz,r] of ISL){const d=Math.hypot(x-ix,z-iz);if(d<r*1.6)h=Math.max(h,-2.5+3.6*ss(r*1.5,r*.35,d)+(fbm(x*.3,z*.3)-.5)*.6)}return h};
- const col=(x,z,h,sl)=>{const dp=Math.hypot(x,z+6);if(h<.55)return "#f2d9a2";if(h>16)return sl>1.6?"#b9c2d0":"#f6f9ff";if(sl>1.1)return "#9a8f7c";if(dp<9.5)return ((Math.floor(x/1.6)+Math.floor(z/1.6))&1)?"#ecd2a8":"#e2c393";
+  if(m>.2){const d=rivD(x,z);if(d<3.4)h+=(-.9-h)*ss(3.4,1.3,d)*Math.min(1,m*2)}
+  const dp=Math.hypot(x,z+6);if(dp<13)h+=(1.6-h)*ss(13,8,dp);
+  for(const [px,pz,r,H] of PADS){const d=Math.hypot(x-px,z-pz);if(d<r)h+=(H-h)*ss(r,r*.6,d)}
+  for(const [ix,iz,r] of ISL){const d=Math.hypot(x-ix,z-iz);if(d<r*1.6)h=Math.max(h,-2.5+(r>7?4.4:3.6)*ss(r*1.5,r*.35,d)+(fbm(x*.3,z*.3)-.5)*.6)}return h};
+ const reg=(x,z,cx,cz,r)=>Math.hypot(x-cx,z-cz)<r+(fbm(x*.15,z*.15)-.5)*4;
+ const col=(x,z,h,sl)=>{const dp=Math.hypot(x,z+6);if(h<.55)return reg(x,z,-63,-42,9)?"#3a3a40":"#f2d9a2";if(h>15)return sl>1.6?"#b9c2d0":"#f6f9ff";
+  if(reg(x,z,-63,-42,9))return h>2.6?"#eef3f8":sl>.8?"#4a4a52":"#6a8a6a";if(sl>1.1)return reg(x,z,41,31,5)?"#8a8270":"#9a8f7c";
+  if(dp<9.5)return ((Math.floor(x/1.6)+Math.floor(z/1.6))&1)?"#ecd2a8":"#e2c393";
   {const dd=Math.hypot((x-DES[0])/1.25,z-DES[1]);if(dd<DES[2]-2&&h>.55)return Math.sin(x*.9+z*.35+fbm(x*.2,z*.2)*4)>.55?"#e6c27e":"#efd295"}
-  if(h>1&&h<12){const q=pd(x,z);if(q<1.5)return "#f9e7b4";if(q<2.2)return "#d6b072"}
+  if(Math.hypot(x+30,z-34)<4.5&&h>5)return "#5a4a44";if(reg(x,z,-30,34,9))return h>4?"#8a7a5a":fbm(x*.3,z*.3)>.5?"#a8c25a":"#98b84e";
+  if(reg(x,z,27,33,10))return fbm(x*.25,z*.25)>.5?"#d8c26a":"#c8b45a";if(reg(x,z,-16,27,9)||reg(x,z,32,6,9))return fbm(x*.2,z*.2)>.5?"#2f8a3e":"#3a9a48";
+  if(reg(x,z,-50,-22,8))return "#4f7040";if(reg(x,z,24,-50,8)&&h>3)return (Math.floor(h*1.6)&1)?"#8ab85a":"#6a9a48";
+  if(reg(x,z,34,-34,5.5))return "#e8dcc4";if(reg(x,z,-10,-20,5))return "#d8c8a8";if(reg(x,z,48,-18,5))return (Math.floor(x)+Math.floor(z))&1?"#d8d0c0":"#ccc4b4";
   const v=fbm(x*.2,z*.2);return v>.62?"#8fd16a":v<.38?"#62b24a":"#78c25a"};
  C={wi:-1,k:"title",th:{water:0,deep:"#1c62b8",shallow:"#4fd6e2",terrain:{h:hI,col},res:96},items:[],dyn:[],sprites:[],upd:[],g:new Geo(),gs:new Geo(),gn:new Geo(),nodes:[],pts:[],occ:[]};
- C.rawH=hI;C.H=hI;C.pts=RS;
- const E=R.env;Object.assign(E,{haze:0,sunF:null,L:V3.norm([.62,.5,-.42]),sun:hex("#ffe9c8"),top:hex("#4f86e6"),hor:hex("#ffd2a6"),bot:hex("#f2b48a"),sunC:hex("#fff1c8"),fog:hex("#ffd2a6"),fogN:150,fogF:360,stars:0,aur:0,noShadow:false,shSpan:82});
+ C.rawH=hI;C.H=hI;C.pts=[[0,0],[1,0]];
+ const E=R.env;Object.assign(E,{haze:0,sunF:null,L:V3.norm([.62,.5,-.42]),sun:hex("#ffe9c8"),top:hex("#4f86e6"),hor:hex("#ffd2a6"),bot:hex("#f2b48a"),sunC:hex("#fff1c8"),fog:hex("#ffd2a6"),fogN:150,fogF:380,stars:0,aur:0,noShadow:false,shSpan:86});
  E.sky=mixc(E.top,"#ffffff",.45);E.ground=hex("#8a7a5a");
  makeTerrain();makeWater();
  const taken=[];C.occ=taken;const own=(x,z,r)=>taken.push([x,z,r]);const isFree=(x,z,r)=>taken.every(([a,b,q])=>Math.hypot(x-a,z-b)>q+r);
- /* posa un monumento costruito nell'origine, poi lo scala e lo ruota sull'isola */
- const place=(fn,x,z,s,rot,r)=>{const g0=C.g,gs0=C.gs,gn0=C.gn,H0=C.H,d0=C.dyn.length;C.g=new Geo();C.gs=new Geo();C.gn=new Geo();C.H=()=>0;
-  try{fn()}catch(e){console.error("title place",e)}C.H=H0;
-  const M=T([x,hI(x,z)-.15,z],[0,rot||0,0],[s,s,s]);
+ /* posa un monumento costruito nell'origine, poi lo scala e lo ruota sull'isola: geometrie, oggetti, animati e sagome seguono tutti la stessa matrice */
+ const LM={};const place=(fn,x,z,s,rot,r,key,y0)=>{const g0=C.g,gs0=C.gs,gn0=C.gn,H0=C.H,d0=C.dyn.length,i0=C.items.length,s0=C.sprites.length;C.g=new Geo();C.gs=new Geo();C.gn=new Geo();C.H=()=>0;
+  try{fn()}catch(e){console.error("title place",key,e)}C.H=H0;const y=y0??hI(x,z)-.15;
+  const M=T([x,y,z],[0,rot||0,0],[s,s,s]);let top=0;for(const G of [C.g,C.gs,C.gn]){const P=G.p;for(let i=1;i<P.length;i+=3)if(P[i]>top)top=P[i]}
+  for(const it of C.items.slice(i0)){it.M=M4.mul(M,it.M||M4.id());if(it.out)it.out=it.out/s}
+  for(const sp of C.sprites.slice(s0)){if(sp.c)sp.c=M4.pt(M,sp.c);sp.w*=s;sp.h*=s}
   if(C.g.size)C.items.push({m:R.mesh(C.g),M,out:.045/s});if(C.gs.size)C.items.push({m:R.mesh(C.gs),M,out:.04/s,sway:1});if(C.gn.size)C.items.push({m:R.mesh(C.gn),M});
-  C.g=g0;C.gs=gs0;C.gn=gn0;const kids=C.dyn.splice(d0);if(kids.length){const p=new N3(null,{p:[x,hI(x,z)-.15,z],r:[0,rot||0,0],s:[s,s,s]});p.kids=kids;C.dyn.push(p)}own(x,z,r||8*s)};
- /* Vigevano al centro: Torre del Bramante sulla piazza */
- place(()=>bramante(0,0),0,-8,1.12,.3,5);
+  C.g=g0;C.gs=gs0;C.gn=gn0;const kids=C.dyn.splice(d0);if(kids.length){const p=new N3(null,{p:[x,y,z],r:[0,rot||0,0],s:[s,s,s]});p.kids=kids;C.dyn.push(p)}own(x,z,r||8*s);
+  if(key!=null)LM[key]={x,z,y:y+top*s};return LM[key]};
+ /* ---- 0 Vigevano: Torre del Bramante e la piazza con la fontana; 3 il mercato; 1 il Castello; 5 la casa di Ciapin ---- */
+ place(()=>bramante(0,0),0,-8,1.05,.3,5,0);
  place(()=>{for(let i=0;i<4;i++){const a=i*TAU/4+.4;lamp(Math.cos(a)*6.5,Math.sin(a)*6.5)}fountain(0,0)},0,-1.5,.8,0,4);
- place(()=>eiffel(0,0,0,.8),-31,-26,1,.5,9);
- place(()=>pagoda(0,0),27,-35,1.1,.6,6);
- place(()=>colosseum(0,0),31,7,.5,.2,10);
- place(()=>parthenon(0,0,0),-32,10,.5,-.35,8);
- place(()=>bigBen(0,0),-42,-11,.78,.4,4);
- /* Giza: tre piramidi in diagonale (Cheope, Chefren, Micerino) e la Sfinge davanti, tutte sulla sabbia */
- const PYR=[[0,16,5],[12,22,4.3],[21,28,2.8]];
+ [["#e5484d",9,-3,.3],["#2a7de1",12.5,-7,-.4],["#ffcc33",8,-10.5,.9]].forEach(([c,x,z,r],i)=>place(()=>stripedTent(0,0,c,0),x,z,.75,r,2.2,i?null:3));
+ /* il Castello Sforzesco in miniatura: mura di mattoni merlate, torrioni tondi agli angoli e la Torre del Filarete sulla facciata */
+ place(()=>{const g=GG(),gn=GN(),B="#c06a46",B2="#a85a3a",S="#e8dcc4",W=6.2,D=5.2,H=2.4;
+  for(const [x0,z0,x1,z1] of [[-W,-D,W,-D],[-W,D,W,D],[-W,-D,-W,D],[W,-D,W,D]]){const L=Math.hypot(x1-x0,z1-z0),cx=(x0+x1)/2,cz=(z0+z1)/2,rx=x0===x1;
+   g.add(PR.box(rx?.9:L,H,rx?L:.9,true),T([cx,0,cz]),B);for(let u=-L/2+.4;u<L/2-.2;u+=.8)gn.add(PR.box(rx?1:.42,.5,rx?.42:1,true),T([cx+(rx?0:u),H,cz+(rx?u:0)]),B2);gn.add(PR.box(rx?1.05:L,.14,rx?L:1.05,true),T([cx,H-.5,cz]),S)}
+  for(const [x,z] of [[-W,-D],[W,-D],[-W,D],[W,D]]){g.add(PR.cyl(1.35,1.5,H+.8,16),T([x,0,z]),B);gn.add(PR.cyl(1.5,1.5,.18,16),T([x,H+.3,z]),S);for(let k=0;k<10;k++){const a=k*TAU/10;gn.add(PR.box(.36,.45,.3,true),T([x+Math.cos(a)*1.35,H+.8,z+Math.sin(a)*1.35],[0,-a,0]),B2)}}
+  g.add(PR.box(5,.12,4,true),T([0,.05,0]),"#7cc25a");g.add(PR.box(3.4,1.8,.25,true),T([-2,0,-D+.6]),B2);
+  CS.y=0;try{const g0=C.g,gn0=C.gn,mg=new Geo(),mn=new Geo();C.g=mg;C.gn=mn;csFilarete(0,0);C.g=g0;C.gn=gn0;const M=T([0,0,D+.2],0,[.42,.42,.42]);
+   const add=(src,dst)=>{const P=src.p;for(let i=0;i<P.length;i+=3){const q=M4.pt(M,[P[i],P[i+1],P[i+2]]);P[i]=q[0];P[i+1]=q[1];P[i+2]=q[2]}dst.p.push(...P);dst.n.push(...src.n);dst.c.push(...src.c);dst.s.push(...src.s)};add(mg,g);add(mn,gn)}finally{delete CS.y}},-10,-20,.62,.25,6,1);
+ place(()=>owlTreeHouse(0,0,0),-12,3,.3,.6,5,5);
+ /* ---- 2 Leonardo sul Ticino: la vite aerea e una ruota del mulino sul fiume ---- */
+ place(()=>aerialScrew(0,0),22,-25,1.15,.4,3,2);
+ {const g=new Geo(),x=12.2,z=-25,y=.3;for(let k=0;k<8;k++){const a=k*TAU/8;g.add(PR.box(.22,2.8,.62,true),T([0,0,0],[a,0,0]),"#8a5a2c")}g.add(PR.cyl(1.3,1.3,.3,14),T([-.15,0,0],[0,0,TAU/4]),"#6a4022");
+  const wh=new N3(R.mesh(g),{toon:1,out:.04,p:[x,y,z]});C.dyn.push(wh);C.upd.push(t=>{wh.p=[x,y,z];wh.r=[t*.9,-.95,0]});
+  GG().add(PR.box(2.4,2.6,2.2,true),T([x+1.7,hI(x+2.6,z)-.2,z+1.3],[0,-.95,0]),"#d8c8a8");GG().add(PR.prism(2.7,1.1,2.5),T([x+1.7,hI(x+2.6,z)+2.4,z+1.3],[0,-.95,0]),"#b8502e");own(x,z,2)}
+ /* ---- Europa a ovest ---- */
+ place(()=>eiffel(0,0,0,.8),-32,-24,.95,.5,6,14);
+ place(()=>bigBen(0,0),-46,-6,.4,.5,7,7);
+ /* il Colosseo in miniatura: tre ordini di arcate su un anello ellittico, l'anello esterno crollato da un lato, le gradinate dentro (leggero) */
+ place(()=>{const g=GG(),gn=GN(),ST="#d8c49a",ST2="#c4ae84",N=30,RX=6.2,RZ=5,TH=1.55;
+  for(let i=0;i<N;i++){const a0=i/N*TAU,a1=(i+1)/N*TAU,am=(a0+a1)/2,x=Math.cos(am)*RX,z=Math.sin(am)*RZ,L=Math.hypot(Math.cos(a1)*RX-Math.cos(a0)*RX,Math.sin(a1)*RZ-Math.sin(a0)*RZ),rot=-Math.atan2(Math.cos(am)*RZ,-Math.sin(am)*RX);
+   const ruin=am>3.6&&am<5.2,tiers=ruin?2+(i%2):4;
+   for(let k=0;k<tiers;k++){const y=k*TH,h=k===3?TH*.8:TH;g.add(PR.box(.34,h,.7,true),T([x,y,z],[0,rot,0],[1,1,1]),k%2?ST2:ST);gn.add(PR.box(L+.04,.22,.74,true),T([x,y+h-.11,z],[0,rot,0]),ST2);if(k<3)gn.add(PR.box(L*.66,.06,.1,true),T([x*1.002,y+h*.42,z*1.002],[0,rot,0]),"#8a7a5a")}
+   for(let k=0;k<tiers;k++)g.add(PR.box(L*.5,.1,.62,true),T([x,k*TH,z],[0,rot,0]),ST2)}
+  g.add(PR.cyl(RX-.6,RX-.6,.3,30),T([0,0,0],0,[1,1,RZ/RX]),"#c8b084");{const hh=TH*2.6;gn.add(PR.cyl(RX-.5,2.6,hh,30).filter(t=>!t.every(v=>v[1]>hh-.01)&&!t.every(v=>v[1]<.01)).map(t=>[t[0],t[2],t[1]]),T([0,.3,0],0,[1,1,RZ/RX]),"#bfa77c")}gn.add(PR.cyl(2.7,2.7,.12,24),T([0,.32,0],0,[1,1,RZ/RX]),"#e2cfa0")},-28,10,.95,.2,7,22);
+ place(()=>parthenon(0,0,0),-46,14,.36,-.35,6,21);
+ place(()=>neuschwanstein(0,0,0),-36,-44,.3,.3,7,12);
+ place(()=>bran(0,0),-50,-22,.34,.9,5,19);
+ /* Sicilia: l'Etna che fuma e i limoni in basso */{const top=hI(-30,34);LM[11]={x:-30,z:34,y:top+1};own(-30,34,8);
+  const sm=[];for(let i=0;i<8;i++){const s={t:tx("puff"),c:[-30,top,34],w:2,h:2,a:0,tint:[.92,.9,.92]};C.sprites.push(s);sm.push(s)}
+  C.upd.push(t=>sm.forEach((s,i)=>{const k=(t*.12+i/8)%1;s.c=[-30+k*4+Math.sin(i)*.6,top+.5+k*9,34-k*2];s.w=s.h=1.6+k*5;s.a=Math.sin(k*Math.PI)*.75}));
+  [[-38,30],[-37,36],[-23,40],[-22,30],[-34,41]].forEach(([x,z])=>{if(hI(x,z)>.8&&hI(x,z)<5){tree(x,z,.8,"lemon");own(x,z,1.4)}})}
+ /* Islanda: l'isolotto vulcanico con la Hallgrímskirkja e il geyser */
+ place(()=>hallgrim(0,0),-64,-40,.3,.4,4,13);
+ {const x=-59.5,z=-44,y=hI(x,z);GN().add(PR.cyl(1.3,1.5,.12,16),T([x,y-.05,z]),"#7ad8e8");const sp=[];for(let i=0;i<10;i++){const s={t:tx("puff"),c:[x,y,z],w:1,h:1,a:0,tint:[1,1,1]};C.sprites.push(s);sp.push(s)}
+  C.upd.push(t=>{const c=t%6;sp.forEach((s,i)=>{const k=Math.min(1,c/1.6),on=c<2.4;s.c=[x+Math.sin(i*2.3)*.3*k,y+k*(5+i*.4),z+Math.cos(i*2.3)*.3*k];s.w=s.h=.8+k*1.4;s.a=on?(1-c/2.4)*.9:0})});own(x,z,2)}
+ /* ---- Asia a est ---- */
+ place(()=>templeOfHeaven(0,0),34,-34,.42,.2,6,24);
+ /* la Grande Muraglia sul crinale, con le torri */{const P=[[10,-47],[17,-45],[24,-44.5],[30,-46.5],[36,-48],[42,-45.5],[49,-43]];const g=new Geo(),gn=new Geo();
+  for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),rot=-Math.atan2(dz,dx);const n=Math.ceil(L/1.2);
+   for(let k=0;k<n;k++){const u=(k+.5)/n,x=a[0]+dx*u,z=a[1]+dz*u,y=hI(x,z);g.add(PR.box(L/n+.05,1.5,1.1,true),T([x,y-.4,z],[0,rot,0]),"#b8a890");
+    const nx=-dz/L,nz=dx/L;for(const sd of [-1,1])gn.add(PR.box(.36,.4,.2,true),T([x+nx*.45*sd,y+1.1,z+nz*.45*sd],[0,rot,0]),"#a89880")}
+   own(a[0],a[1],1.6)}
+  P.forEach(([x,z],i)=>{if(i%2)return;const y=hI(x,z);g.add(PR.box(2,2.6,2,true),T([x,y-.4,z]),"#c8b8a0");gn.add(PR.box(2.3,.3,2.3,true),T([x,y+2.2,z]),"#a89880");g.add(PR.pyr(2.6,1,2.6),T([x,y+2.5,z]),"#7a5a3a")});
+  C.items.push({m:R.mesh(g),M:M4.id(),out:.045});C.items.push({m:R.mesh(gn),M:M4.id()})}
+ place(()=>kinkakuji(0,0),48,-18,.62,-.5,5,16);
+ place(()=>torii(0,0,0,0,1),55,-23,.9,-.4,2,null,-.1);
+ [[43,-13],[52,-12],[44,-24]].forEach(([x,z])=>{if(hI(x,z)>.8&&isFree(x,z,1.5)){place(()=>bigSakura(0,0,1),x,z,.55,rr(0,6),1.6)}});
+ /* Angkor: le cinque torri a fior di loto sulla terrazza, con il fossato (leggero: alla distanza dell'isola il tempio intero sarebbe solo peso) */
+ place(()=>{const g=GG();g.add(PR.box(20,1.2,20,true),T([0,0,0]),"#9a8a6a");g.add(PR.box(18,1.2,18,true),T([0,1.2,0]),"#86765a");g.add(PR.box(3,.4,9,true),T([0,0,12]),"#9a8a6a");
+  GN().add(PR.box(24,.1,24,true),T([0,-.05,0]),"#5ab8c8");g.add(PR.box(16,1,16,true),T([0,2.4,0]),"#9a8a6a");g.add(PR.box(6.4,1.6,6.4,true),T([0,3.4,0]),"#86765a");
+  C.H=()=>5.2;bayonTower(0,0);C.H=()=>3.6;for(const [x,z] of [[-5.4,-5.4],[5.4,-5.4],[-5.4,5.4],[5.4,5.4]])bayonTower(x,z);C.H=()=>0},32,6,.5,0,7,23);
+ /* ---- le Ande: Machu Picchu sulle terrazze, con lo Huayna Picchu dietro e i lama ---- */
+ place(()=>sunTemple(0,0),24,-50,.75,.3,3,18);
+ {const g=new Geo();for(let k=0;k<5;k++){const r=4.2+k*.9,y=hI(24,-50)-.8-k*1.05;g.add(PR.cyl(r,r+.25,.5,22),T([24,y,-50]),k%2?"#7aa850":"#8ab85a")}C.items.push({m:R.mesh(g),M:M4.id(),out:.04})}
+ [[20.5,-47],[27.5,-53],[21,-53.5]].forEach(([x,z],i)=>place(()=>{const g=GG();g.add(PR.box(2.2,1.3,1.6,true),T([0,0,0]),"#9a8e78");g.add(PR.prism(2.5,1,1.9),T([0,1.3,0]),"#c8a050")},x,z,.7,i*.7,1.4));
+ /* ---- il Sud: Egitto, savana africana, giungla, Brasile ---- */
+ const PYR=[[0,17,4.6],[10,22,3.9],[17,27,2.6]];
  {const g=new Geo(),gn=new Geo();PYR.forEach(([x,z,s],i)=>{const y=hI(x,z)-.25,hh=s*1.27;g.add(PR.pyr(s*2,hh,s*2),T([x,y,z],[0,.25,0]),"#e2bd7a");
    for(let k=1;k<6;k++){const f=k/6;gn.add(PR.box(s*2*(1-f)+.05,.07,s*2*(1-f)+.05,true),T([x,y+hh*f,z],[0,.25,0]),"#c99f5e")}
    if(i===1)g.add(PR.pyr(s*2*.22,hh*.22,s*2*.22),T([x,y+hh*.78,z],[0,.25,0]),"#f4ead4");else gn.add(PR.pyr(s*2*.08,hh*.08,s*2*.08),T([x,y+hh*.92,z],[0,.25,0]),"#ffd23f");own(x,z,s*1.3)});
-  C.items.push({m:R.mesh(g),M:M4.id(),out:.045});C.items.push({m:R.mesh(gn),M:M4.id()})}
- place(()=>sphinx(0,0,0),-4,27,.42,.5,4.5);
- /* palme e una piccola carovana al bordo del deserto */[[-9,32],[24,17],[-1,33]].forEach(([x,z])=>{if(hI(x,z)>.8){tree(x,z,.9,"palm");own(x,z,1.5)}});
- place(()=>lighthouse(0,0),48,20,.75,0,4);
- /* razzo sulla rampa (verso lo Spazio) */
+  C.items.push({m:R.mesh(g),M:M4.id(),out:.045});C.items.push({m:R.mesh(gn),M:M4.id()});LM[9]={x:0,z:17,y:hI(0,17)+4.6*1.27}}
+ place(()=>sphinx(0,0,0),-7,25,.38,.5,4);
+ [[-9,31],[22,17],[-2,32]].forEach(([x,z])=>{if(hI(x,z)>.8&&isFree(x,z,1.5)){tree(x,z,.9,"palm");own(x,z,1.5)}});
+ place(()=>afAcacia(0,0,1),24,31,.85,.4,3,15);place(()=>afAcacia(0,0,1),31,36,.7,1.9,3);place(()=>baobab(0,0,1),30,29,.9,.8,2.2);
+ place(()=>lostTemple(0,0),-16,26,.3,.3,6,6);
+ [[-23,21],[-10,32],[-21,31]].forEach(([x,z])=>{if(isFree(x,z,2.5))place(()=>kapok(0,0,1),x,z,.28,rr(0,6),2.5)});
+ place(()=>cristo(0,0,0,0),41,31,.32,-.6,3,17,hI(41,31)-.4);
+ /* ---- 4 il mare dei pirati: faro e porticciolo; 10 lo Spazio: il razzo sul promontorio ---- */
+ place(()=>lighthouse(0,0),53,-31.5,.7,0,3,4);
  place(()=>{const g=GG();g.add(PR.cyl(3,3.4,.8,12),T([0,0,0]),"#7a7f8c");g.add(PR.cyl(1.25,1.25,9,16),T([0,.8,0]),"#f4f4f8");g.add(PR.cyl(0,1.25,3.4,16),T([0,9.8,0]),"#e5484d");
   for(let i=0;i<3;i++){const a=i*TAU/3;g.add(PR.box(.25,3,1.6,true),T([Math.cos(a)*1.4,.8,Math.sin(a)*1.4],[0,-a,0]),"#2a7de1")}
   GN().add(PR.cyl(.7,.7,.12,16),T([0,6.6,1.18],[TAU/4,0,0]),"#5ab8ff");GN().add(PR.torus(.7,.12,16,4),T([0,6.6,1.22],[TAU/4,0,0]),"#c8ccd8");
-  g.add(PR.box(.6,13,.6,true),T([3.2,.8,0]),"#e8a030");for(let k=0;k<4;k++)g.add(PR.box(1.8,.25,.25,true),T([2.4,3+k*2.6,0]),"#e8a030")},40,-16,.9,.8,5);
- /* l'Everest dietro: bandierine di preghiera */
- place(()=>{const g=GG();g.add(PR.cyl(.08,.08,4,6),T([0,0,0]),"#4a3a2a");GS().add(PR.box(.08,1.4,2.2,true),T([0,2.6,1.1]),"#e5484d")},-16,-58,1,0,2);
- /* tappe del cammino: dischi rosa con il numero */
- {const g=new Geo(),gn=new Geo();ROUTE.forEach(([x,z],i)=>{if(!i)return;const y=hI(x,z);g.add(PR.cyl(1.25,1.4,.45,18),T([x,y-.1,z]),i===ROUTE.length-1?"#ffcc33":"#ff5a9a");gn.add(PR.torus(1.05,.13,18,4),T([x,y+.36,z]),"#ffffff");
-  C.sprites.push({t:letterTex(String(i),"#ffffff"),c:[x,y+2.2,z],w:2,h:2,a:1})});C.items.push({m:R.mesh(g),M:M4.id(),out:.045});C.items.push({m:R.mesh(gn),M:M4.id()})}
- /* isolotti con le palme */ISL.forEach(([x,z,r],i)=>{tree(x,z,1.1,"palm");if(r>5)tree(x+2.2,z-1.4,.9,"palm");rock(x-1.8,z+1.6,.8)});
- /* porticciolo con barchette */{const g=new Geo();for(let k=0;k<6;k++)g.add(PR.box(1.6,.3,2.6,true),T([43+k*1.7,.55,-2]),k%2?"#b8804c":"#a8703e");for(let k=0;k<4;k++)g.add(PR.cyl(.18,.18,2.2,6),T([44+k*2.8,-1.2,-.7]),"#7a4a2a");C.items.push({m:R.mesh(g),M:M4.id(),out:.045});own(48,-2,4);
-  [[50,1.6,"#e5484d"],[53,-5.4,"#2a7de1"]].forEach(([x,z,c],i)=>{const bg=new Geo();bg.add(PR.prism(1.6,.8,3.6),T([0,.2,0],[TAU/2,0,0]),c);bg.add(PR.box(1.5,.12,3.4,true),T([0,.2,0]),"#f4ead4");bg.add(PR.box(.1,2.6,.1,true),T([0,.2,.2]),"#6a4630");bg.add(PR.prism(.08,2,1.4),T([0,.6,.9],[0,TAU/4,0]),"#ffffff");
+  g.add(PR.box(.6,13,.6,true),T([3.2,.8,0]),"#e8a030");for(let k=0;k<4;k++)g.add(PR.box(1.8,.25,.25,true),T([2.4,3+k*2.6,0]),"#e8a030")},45,16,.72,.8,4,10);
+ /* ---- 8 l'Everest con le bandierine ---- */
+ place(()=>{const g=GG();g.add(PR.cyl(.08,.08,4,6),T([0,0,0]),"#4a3a2a");GS().add(PR.box(.08,1.4,2.2,true),T([0,2.6,1.1]),"#e5484d")},-16,-58,1,0,2);LM[8]={x:-16,z:-58,y:hI(-16,-58)+2};
+ /* ---- 20 il Regno di Ciapin: il palazzo sull'isolotto, con l'arcobaleno ---- */
+ place(()=>palace(0,0),-60,34,.2,.7,8,20);
+ {const g=new Geo(),cs=["#ff5a6e","#ffa23f","#ffe45c","#4fd06a","#3fb6ff","#8a5cf6"];cs.forEach((c,i)=>g.add(PR.torus(15-i*.7,.32,40,4).filter(t=>t.some(v=>v[1]>.3)),T([-49,0,28],[TAU/4,.9,0]),c));C.items.push({m:R.mesh(g),M:M4.id(),emis:.35,noShadow:1})}
+ /* porticciolo con barchette (sotto il faro) */{const g=new Geo();for(let k=0;k<5;k++)g.add(PR.box(1.6,.3,2.6,true),T([46+k*1.7,.55,-27]),k%2?"#b8804c":"#a8703e");C.items.push({m:R.mesh(g),M:M4.id(),out:.045});
+  [[50,-23.5,"#e5484d"],[54,-26,"#2a7de1"]].forEach(([x,z,c],i)=>{const bg=new Geo();bg.add(PR.prism(1.6,.8,3.6),T([0,.2,0],[TAU/2,0,0]),c);bg.add(PR.box(1.5,.12,3.4,true),T([0,.2,0]),"#f4ead4");bg.add(PR.box(.1,2.6,.1,true),T([0,.2,.2]),"#6a4630");bg.add(PR.prism(.08,2,1.4),T([0,.6,.9],[0,TAU/4,0]),"#ffffff");
    const b=new N3(R.mesh(bg),{toon:1,out:.05});C.dyn.push(b);C.upd.push(t=>{b.p=[x,Math.sin(t*1.2+i)*.15-.1,z];b.r=[Math.sin(t*1.1+i)*.06,.3+i,Math.cos(t*.9+i)*.05]})})}
- /* animali: cammelli alle piramidi, mucche verso Vigevano */herd("camel",2,-14,30,3,.5);herd("cow",3,12,-14,4,.5);
- /* alberi e cespugli */
- for(let i=0,n=0;i<900&&n<70;i++){const x=rr(-54,54),z=rr(-70,40);const h=hI(x,z);if(h<1.1||h>11)continue;if(Math.hypot(x,z+6)<12||!isFree(x,z,2.2)||pd(x,z)<3.2)continue;n++;own(x,z,1.6);
-  if(rnd()<.75)tree(x,z,rr(.7,1.2),z<-40?"pine":(rnd()<.2?"birch":undefined));else bush(x,z,rr(.8,1.2))}
+ /* isolotti con le palme */ISL.forEach(([x,z,r,k])=>{if(k)return;tree(x,z,1.1,"palm");tree(x+2.2,z-1.4,.9,"palm");rock(x-1.8,z+1.6,.8)});
+ /* ponticelli sul Ticino */[[17.5,-18,.75],[40,-5,1.4]].forEach(([x,z,r])=>bridge(x,z,r,7,1.3,"#b88a5a"));
+ /* animali dei loro mondi */herd("camel",2,-12,22,3,.5);herd("cow",2,8,-18,3,.5);herd("giraffe",1,28,35,3,.5);herd("elephant",1,24,38,2,.45);herd("llama",1,26,-46,2,.45);herd("zebra",1,22,30,2,.45);
+ /* alberi per regione: pini a nord, betulle in Europa, palme al sud */
+ for(let i=0,n=0;i<1400&&n<90;i++){const x=rr(-56,56),z=rr(-72,44);const h=hI(x,z);if(h<1.1||h>12)continue;if(Math.hypot(x,z+6)<13||!isFree(x,z,2)||rivD(x,z)<3.6)continue;
+  if(reg(x,z,27,33,10)||Math.hypot((x-DES[0])/1.25,z-DES[1])<DES[2])continue;n++;own(x,z,1.5);
+  const north=z<-38||reg(x,z,-50,-22,8);if(reg(x,z,-16,27,9)||reg(x,z,32,6,9))tree(x,z,rr(.8,1.1),"palm");else if(rnd()<.8)tree(x,z,rr(.6,1.05),north?"pine":undefined);else bush(x,z,rr(.7,1.1))}
  /* navi pirata che girano intorno all'isola */
  for(let i=0;i<2;i++){const sh=pirateShip(i?{s:1,hull:"#7a3a2a",sail:"#f4ead4"}:{s:1.2,sail:"#2a2a34",band:"#e8303a"});C.dyn.push(sh);const ph=i*Math.PI+.6,sp=i?.045:.035;
   C.upd.push(t=>{const a=ph+t*sp;sh.p=[Math.cos(a)*76,Math.sin(t*1.3+i)*.15-.1,Math.sin(a)*70+CZ];sh.r=[Math.sin(t*1.1+i)*.03,Math.atan2(-Math.sin(a)*76,Math.cos(a)*70),Math.sin(t*.9+i)*.05];if(sh.flag)sh.flag.r=[0,0,Math.sin(t*4+i)*.15]})}
@@ -12749,26 +12824,28 @@ function titleScene2(host,par){const run=++RUN;TRUN=run;R.free();for(const kk in
   if(++frames===2)host.classList.add("on");pinsUpd(el,frames)}
  /* l'isola si tocca: sopra ogni monumento una targhetta con il suo mondo (numero, nome, stelle); toccandola si apre la scheda del mondo */
  const INTRO=!window.__t3intro&&!matchMedia("(prefers-reduced-motion: reduce)").matches;window.__t3intro=1;
- const PINS=[[0,0,-8,21],[14,-31,-26,26],[16,27,-35,15],[22,31,7,7],[21,-32,10,7.5],[7,-42,-11,19],[9,0,16,9],[10,40,-16,16],[8,-16,-58,3.5],[4,48,20,11]];
+ const PINS=Object.keys(LM).map(k=>[+k,LM[k].x,LM[k].z,LM[k].y]);
  const scr=host.parentNode&&host.parentNode.querySelector(".tpage3");let lay=null,pins=[],bx=[],hidAll=true;
  if(scr&&typeof WORLDS!=="undefined"){lay=document.createElement("div");lay.className="t3pins";scr.prepend(lay);const stt=S.started;
   pins=PINS.filter(q=>WORLDS[q[0]]).map(([w,x,z,hy],i)=>{const W=WORLDS[w],open=!stt||worldOpen(w),dn=stt&&worldDone(w),b=document.createElement("button");
    b.className="t3pin"+(open?"":" lock")+(dn?" done":"");b.style.setProperty("--c",STAGES[W.st].c);b.style.setProperty("--d",(i*.07).toFixed(2)+"s");b.setAttribute("aria-label","Mondo "+(wpos(w)+1)+": "+W.n);
    b.innerHTML=`<i>${open?wpos(w)+1:"🔒"}</i><span>${esc(W.n.replace(/^(La |Il |Lo |Le |I )/,""))}</span>${dn?"<em>★</em>":""}`;
-   b.onclick=e=>{e.stopPropagation();try{SFX.unlock();SFX.tap&&SFX.tap()}catch(_){}worldPeek(w)};lay.appendChild(b);return {b,p:[x,hI(x,z)+hy,z],v:-1}})}
+   b.onclick=e=>{e.stopPropagation();try{SFX.unlock();SFX.tap&&SFX.tap()}catch(_){}worldPeek(w)};lay.appendChild(b);
+   /* precedenza: il mondo dove si gioca adesso, poi i mondi aperti nell'ordine del percorso, poi quelli chiusi */
+   const nx=stt&&typeof nextLevelAction==="function"?nextLevelAction():null;const pr=(nx&&nx.world===w?-100:0)+(open?0:100)+wpos(w);return {b,p:[x,hy+1.2,z],v:-1,pr}}).sort((a,b)=>a.pr-b.pr)}
  function pinsUpd(el,fr){if(!lay)return;if(!lay.isConnected){lay=null;return}
   if(fr%20===1){bx=[...scr.querySelectorAll(".logo3,.tag3,.tciap,#go,.dock3,.tbar3,.tcue3")].map(e=>{const r=e.getBoundingClientRect();return [r.left-8,r.top-8,r.right+8,r.bottom+8]})}
   const show=el>(INTRO?2.6:.8)&&(par.z||0)<.12;if(!show){if(!hidAll){pins.forEach(q=>{q.b.style.opacity=0;q.b.style.pointerEvents="none";q.v=0});hidAll=true}return}hidAll=false;
   const cr=CV.getBoundingClientRect(),W=innerWidth,H=innerHeight;
-  for(const q of pins){const sp=R.project(q.p);let v=0,X=0,Y=0;if(sp){X=sp[0]+cr.left;Y=sp[1]+cr.top;v=X>30&&X<W-30&&Y>20&&Y<H-20&&!bx.some(r=>X>r[0]&&X<r[2]&&Y>r[1]&&Y<r[3])?1:0}
+  /* le targhette troppo vicine tra loro si diradano: resta quella con la precedenza (le altre ricompaiono quando l'isola gira) */
+  const acc=[],gap=W<600?40:46,MAXP=W<600?11:14;
+  for(const q of pins){const sp=R.project(q.p);let v=0,X=0,Y=0;if(sp){X=sp[0]+cr.left;Y=sp[1]+cr.top;v=X>30&&X<W-30&&Y>20&&Y<H-20&&!bx.some(r=>X>r[0]&&X<r[2]&&Y>r[1]&&Y<r[3])&&acc.length<MAXP&&acc.every(a=>Math.abs(a[0]-X)>gap||Math.abs(a[1]-Y)>gap*.8)?1:0;if(v)acc.push([X,Y]);q.X=X;q.Y=Y}
    if(v)q.b.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`;if(v!==q.v){q.v=v;q.b.style.opacity=v;q.b.style.pointerEvents=v?"auto":"none"}}
   /* sui telefoni le targhette sono pallini col numero e il nome si accende su un mondo alla volta, a giro; sugli schermi larghi si vedono tutti */
-  const wide=W>=900,vis=pins.filter(q=>q.v);const k=Math.floor(el/2.6);const on=vis.length?vis[k%vis.length]:null;
-  for(const q of pins){const o=wide||q===on;if(o!==q.on){q.on=o;q.b.classList.toggle("on",o)}}}
- const bad=[];[[0,-8,4],[31,7,9.5],[-31,-26,6],[27,-35,4.5],[-32,10,7],[-42,-11,3],[40,-16,3.5],[-4,27,4.5],...PYR.map(([x,z,s])=>[x,z,s*1.2])].forEach(([x,z,r])=>{for(let k=0;k<24;k++){const a=k/24*TAU;if(hI(x+Math.cos(a)*r,z+Math.sin(a)*r)<.7){bad.push([x,z,r]);break}}});
- const MON=[[0,-8,3],[31,7,9.5],[-31,-26,6],[27,-35,4.5],[-32,10,7],[-42,-11,3],[40,-16,3.5],[-4,27,4.5],...PYR.map(([x,z,s])=>[x,z,s*1.2])];
- RS.forEach(([x,z])=>{if(hI(x,z)<.9)bad.push(["route-water",x|0,z|0]);MON.forEach(([a,b,r])=>{if(Math.hypot(x-a,z-b)<r+1.2)bad.push(["route-mon",x|0,z|0,a,b])})});
- MON.forEach((A,i)=>MON.forEach((B,j)=>{if(j>i&&Math.hypot(A[0]-B[0],A[1]-B[1])<A[2]+B[2])bad.push(["mon-mon",A,B])}));
+  const wide=false,vo=pins.filter(q=>q.v),vop=vo.filter(q=>!q.b.classList.contains("lock")),vis=vop.length?vop:vo;const k=Math.floor(el/2.6);const on=vis.length?vis[k%vis.length]:null;
+  for(const q of pins){const o=wide||q===on;if(o!==q.on){q.on=o;q.b.classList.toggle("on",o)}
+   /* chi sta sotto il nome acceso si fa da parte finché il nome è acceso */const sh=!!on&&q!==on&&q.v&&Math.abs(q.X-on.X)<78&&Math.abs(q.Y-on.Y)<28;if(sh!==!!q.sh){q.sh=sh;q.b.style.visibility=sh?"hidden":""}}}
+ const bad=[];Object.keys(LM).forEach(k=>{const q=LM[k];if(hI(q.x,q.z)<.4)bad.push(['in-water',k])});
  requestAnimationFrame(fr);window.__t3={cam,par,bad};return true}
 function titleStop(){if(TRUN===RUN)RUN++}
 /* banco di prova per i modelli (usato dai test visivi) */
