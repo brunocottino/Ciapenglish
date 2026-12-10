@@ -14997,7 +14997,12 @@ const CITY={
 .certin h2{font-size:30px;color:#8a5cf6}.certin small{letter-spacing:2px;font-weight:900;font-size:11px;color:#a08a40}.certin p{margin:0;font-size:15px}
 .certin .cn{font-family:var(--title);font-size:26px;font-weight:400}.csk{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.csk span{background:#f3ecd8;border-radius:99px;padding:2px 8px;font-size:12px}
 .certin .cd{font-size:13px;color:#6c6590}.certin .cdis{letter-spacing:0;font-weight:700;color:#8a8070;font-size:11px}
-@media print{body *{visibility:hidden}.certp,.certp *{visibility:visible}.certp{position:fixed;left:0;top:0;width:100%;border-width:6px}.modal{background:#fff}}
+.prtc{position:fixed;inset:0;z-index:9999;background:#fff;color:#222;overflow:auto;padding:12px 16px 30px;font-family:inherit}
+.prbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;background:#fff;padding:6px 0;z-index:1}.prbar select{font:inherit;font-weight:800;padding:8px;border-radius:12px;border:3px solid var(--line)}.prbar label{font-weight:800;display:flex;gap:4px;align-items:center}
+.prh{font-size:18px;margin:8px 0}.prg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.prcd{border:2px dashed #888;border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;break-inside:avoid;page-break-inside:avoid}.prcd img{width:96px;height:96px;object-fit:contain}.prcd b{font-size:22px}.prcd small{font-size:14px;color:#666}.prtc.noit .prcd small{display:none}.prn{font-size:13px;color:#666}
+@media print{body.prt>*:not(.prtc){display:none!important}body.prt *{visibility:hidden}body.prt .prtc,body.prt .prtc *{visibility:visible}body.prt .prtc{position:absolute;overflow:visible}body.prt .prbar{display:none}.prg{grid-template-columns:repeat(3,1fr)}}
+@media print{body:not(.prt) *{visibility:hidden}body:not(.prt) .certp,body:not(.prt) .certp *{visibility:visible}.certp{position:fixed;left:0;top:0;width:100%;border-width:6px}.modal{background:#fff}}
 .cx{position:fixed;inset:0;overflow-y:auto;background:radial-gradient(120% 60% at 50% 0%,#1d2466,#0b1030 60%,#070a20);color:#fff;-webkit-overflow-scrolling:touch}
 .cxc{max-width:520px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
 .cxtop{display:flex;align-items:center;gap:10px}.cxtop>div{flex:1;min-width:0}.cxtop small{display:block;color:#3cf0c5;font-weight:900;font-size:11px;letter-spacing:1.5px}.cxtop b{font-family:var(--title);font-weight:400;font-size:22px}
@@ -16309,6 +16314,16 @@ function missionIntro(id){const M=CITY[id],l=cxLine(id),n=CX_ORDER.indexOf(id)+1
   <p class="muted" style="margin:0">⏱ circa ${M.min} minuti · ${M.tasks.length} prove · per passare serve il 55%${bp?` · record ${bp}% (voto ${kxGrade(bp)||"–"})`:""}</p></div>
   <div class="row" style="justify-content:center"><button class="btn w" data-close>Non ora</button><button class="btn" id="mgo">Inizia ▶</button></div>`,m=>m.querySelector("#mgo").onclick=()=>{closeModal();if(!cefr().cav)kxLook(()=>mission(id));else mission(id)})}
 
+/* ---------- flashcard da stampare (idea dai siti per bambini: schede da ritagliare per giocare lontano dallo schermo) ---------- */
+function printCards(wi){const list=WORLDS.map((W,i)=>[W,i]).filter(([W,i])=>W.st<=2&&i!==CIAPW);if(wi==null)wi=list.some(([W,i])=>i===S.world)?S.world:list[0][1];
+ const W=WORLDS[wi],ws=allWorld(W).filter(x=>x.e&&x.en.length<16);
+ const ov=document.createElement("div");ov.className="prtc";ov.innerHTML=`<div class="prbar"><select id="prw" aria-label="Mondo">${list.map(([X,i])=>`<option value="${i}"${i===wi?" selected":""}>${esc(X.n)}</option>`).join("")}</select><label><input type="checkbox" id="prit" checked> italiano</label><button class="btn" id="prgo">🖨️ Stampa</button><button class="btn w" id="prx">Chiudi</button></div>
+  <h2 class="prh">${esc(W.n)} · ${ws.length} parole · Ciap English</h2><div class="prg">${ws.map(x=>`<div class="prcd"><img src="${pixURL(x.e)}" alt=""><b>${esc(x.en)}</b><small>${esc(x.it)}</small></div>`).join("")}</div>
+  <p class="prn">Ritagliate le carte: memory, «dimmi la parola», caccia al tesoro in casa. Senza schermo si impara benissimo.</p>`;
+ document.body.appendChild(ov);document.body.classList.add("prt");const close=()=>{ov.remove();document.body.classList.remove("prt")};
+ ov.querySelector("#prx").onclick=close;ov.querySelector("#prw").onchange=e=>{close();printCards(+e.target.value)};
+ ov.querySelector("#prit").onchange=e=>ov.classList.toggle("noit",!e.target.checked);
+ ov.querySelector("#prgo").onclick=()=>{const ims=[...ov.querySelectorAll("img")];Promise.all(ims.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,4000)}))).then(()=>window.print())}}
 /* ---------- agganci al gioco ---------- */
 {const st0=start;start=function(){let many=false;try{many=profData().list.length>1}catch(e){}if(S.started||many){try{bgStars()}catch(e){}whoScreen()}else st0.apply(this,arguments)}}
 {const t0=title;title=function(){const r=t0.apply(this,arguments);try{if(S.started){const bar=app.querySelector(".tbar3");if(bar&&!bar.querySelector("#hubb")){const b=document.createElement("button");b.className="tback";b.id="hubb";b.setAttribute("aria-label","Torna ai 4 mondi");b.title="Torna ai 4 mondi A1 → B2";b.innerHTML="<b>←</b><small>4 MONDI</small>";bar.insertBefore(b,bar.firstChild);b.onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}pathHub()}}}}catch(e){}return r}}
@@ -16679,7 +16694,7 @@ function adReport(st){const w=adWeek();return [`Ciap English · ${S.name} · ${p
   ${d.list.length>1?`<div class="adwho">${d.list.map(p=>`<button data-pid="${p.id}" class="${p.id===d.cur?"on":""}">${esc(p.name)}</button>`).join("")}</div>`:""}
   ${adTabs([["🧭","Percorso"],["🎯","Abilità"],["🏠","A casa"],["⚙️","Regole"]],AD_PT)}
   <div data-adp="0"><div class="adc"><h3>Il viaggio</h3>${adJourney(st)}<p class="adnote">Quattro mondi, quattro livelli del quadro europeo. ${nm} è ${st.lv==="Pre-A1"?"all'inizio del viaggio":`a livello <b>${st.lv}</b>`}${st.pass?` e ha il grado <b>${st.stops[1].m.split(" · ")[1]||""}</b> in Ciap City`:""}.</p></div>
-   ${adNextHTML(st)}${adWeekHTML()}<div class="adrow"><button class="adbtn w" id="adcopy">📋 Copia il resoconto</button></div></div>
+   ${adNextHTML(st)}${adWeekHTML()}<div class="adrow"><button class="adbtn w" id="adcopy">📋 Copia il resoconto</button><button class="adbtn w" id="adprint">🖨️ Flashcard da stampare</button></div></div>
   <div data-adp="1">${adSkillsHTML(st)}${adCanHTML(st)}<details class="adc addet"><summary><h3>L'isola nel dettaglio</h3><small>test di livello, grafico, parole, costanza</small></summary><div id="addet"></div></details></div>
   <div data-adp="2">${adHomeHTML(st)}</div>
   <div data-adp="3">${adAccessHTML(st)}<div id="adrules"></div></div>
@@ -16687,7 +16702,7 @@ function adReport(st){const w=adWeek();return [`Ciap English · ${S.name} · ${p
  const dd=$("#addet");detail.forEach(p=>dd.appendChild(p));const rr=$("#adrules");rules.forEach(p=>rr.appendChild(p));
  const root=app.querySelector(".adpar");adBindTabs(root,i=>AD_PT=i);root.querySelectorAll("[data-adp]").forEach(p=>p.hidden=+p.dataset.adp!==AD_PT);adSayBind(root);
  const on=(id,f)=>{const b=$("#"+id);if(b)b.onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}f()}};
- on("adback",()=>{SCR="";home()});on("adprova",provaIntro);on("adtest",levelTestIntro);on("adprof",()=>profManage(parentPanel));
+ on("adback",()=>{SCR="";home()});on("adprova",provaIntro);on("adprint",printCards);on("adtest",levelTestIntro);on("adprof",()=>profManage(parentPanel));
  on("adcopy",()=>{const t=adReport(st);try{navigator.clipboard.writeText(t).then(()=>toastTop("📋 Resoconto copiato: incollalo dove vuoi."),()=>modal(`<textarea class="tnames" rows="7">${esc(t)}</textarea><button class="btn" data-close>Ok</button>`))}catch(e){modal(`<textarea class="tnames" rows="7">${esc(t)}</textarea><button class="btn" data-close>Ok</button>`)}});
  on("adopenA2",()=>modal(`<h2 style="margin:0;font-size:20px">🏙️ Aprire Ciap City?</h2><p style="margin:0;text-align:left">Consigliato solo se ${nm} ha già un livello A1 sicuro. Le missioni di Ciap City sono in inglese vero, da A2. Potete richiuderla quando volete.</p><div class="row" style="justify-content:center"><button class="btn w" data-close>No</button><button class="btn" id="y">Sì, apri</button></div>`,m=>m.querySelector("#y").onclick=()=>{const c=cefr();c.A1={pass:true,pct:0,sk:[0,0,0,0],d:today(),n:0,skip:1};c.trk="A2";save();closeModal();toastTop("🏙️ Ciap City è aperta.");parentPanel()}));
  on("adcloseA2",()=>{const c=cefr();delete c.A1;c.trk="A1";save();toastTop("Ciap City richiusa: si apre con la Prova A1.");parentPanel()});
