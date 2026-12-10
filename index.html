@@ -14176,7 +14176,7 @@ function profImport(o){let list=[];if(o&&o.kind==="profiles"&&Array.isArray(o.pr
  const T0=title;title=function(){const r=T0.apply(this,arguments);try{
    const bar=app.querySelector(".tbar3");if(bar&&!bar.querySelector("#pswap")){const me=bar.querySelector("#me");const b=document.createElement("button");b.className="tsnd pswap";b.id="pswap";b.setAttribute("aria-label","Cambia giocatore");b.innerHTML="👥";
     if(me)me.after(b);else bar.insertBefore(b,bar.firstChild.nextSibling);b.onclick=()=>profPicker(false)}
-   if(!asked){asked=true;if(profData().list.length>1)setTimeout(()=>{if(!document.querySelector(".modal")&&!G)profPicker(true)},700)}}catch(e){}return r};
+   if(!asked&&!window.__profAsked){asked=true;window.__profAsked=1;if(profData().list.length>1)setTimeout(()=>{if(!document.querySelector(".modal")&&!G)profPicker(true)},700)}}catch(e){}return r};
  if(typeof teacherSetup==="function"){const TS=teacherSetup;teacherSetup=function(){const r=TS.apply(this,arguments);try{const h=app.querySelector(".teach .hud");if(h&&!app.querySelector("#tprof")){h.insertAdjacentHTML("afterend",`<div class="row" style="width:100%;max-width:760px;justify-content:center;grid-column:1/-1;justify-self:center"><button class="btn sm b" id="tprof">👥 Profili, classi e percorsi</button><button class="btn sm w" id="tgram">📘 Guida di grammatica</button></div>`);$("#tprof").onclick=()=>profManage(teacherSetup);$("#tgram").onclick=()=>gGuide(teacherSetup)}}catch(e){}return r}}
  const PP=parentPanel;parentPanel=function(){const r=PP.apply(this,arguments);try{const rs=$("#rs");if(rs&&!$("#pman")){const w=document.createElement("div");w.className="row";w.innerHTML=`<button class="btn sm b" id="pman">👥 Profili e percorsi (${profData().list.length})</button>`;rs.parentNode.insertBefore(w,rs);$("#pman").onclick=()=>profManage(parentPanel)}}catch(e){}return r};
  const st=document.createElement("style");st.textContent=`
@@ -14414,6 +14414,471 @@ function immDecorate(){const sc=app.querySelector(".screen.lv,.screen.tturn");if
 })();
 
 /* ================= AVVIO (ultimo file: tutte le costanti sono già pronte) ================= */
+/* ================= PERCORSO CEFR: A1 (isola) → A2 (Ciap City) → B1 → B2 ================= */
+/* ---------- Ciap City (A2) · quartiere 1: 9 missioni di vita reale su 3 linee della metro ----------
+   passi: npc (battuta del personaggio) · pick (scegli la risposta: reply=la dici tu, quiz=domanda di comprensione)
+          listen (ascolta un annuncio e rispondi) · read (leggi un messaggio/cartello e rispondi)
+          order (componi la frase: scrittura) · speak (dillo al microfono)
+   opzioni: [testo, giusta?, spiegazione]: la prima elencata è sempre quella giusta (vengono mescolate) */
+const CITY_LINES=[
+ {k:"sp",n:"Speaking",it:"Parlare",c:"#3cf0c5",m:["food","dirs","shop"]},
+ {k:"li",n:"Listening",it:"Ascoltare",c:"#ff5c8a",m:["station","voice","tickets"]},
+ {k:"rw",n:"Reading & Writing",it:"Leggere e scrivere",c:"#ffd23f",m:["chat","email","signs"]}];
+const CX_ORDER=["food","station","chat","dirs","voice","email","shop","tickets","signs"];
+const CITY={
+ food:{t:"Ordina il pranzo al food truck",st:"Food truck",min:3,npc:{e:"🧑‍🍳",n:"Sam"},
+  brief:"Sei a Londra con la classe, è ora di pranzo. Al food truck di Camden ordini da mangiare e da bere e paghi.",
+  can:"So ordinare da mangiare e chiedere il prezzo.",keys:["Can I have…, please?","Can I pay by card?","Here you are."],
+  steps:[
+   {t:"npc",en:"Hi there! What can I get you?",it:"Ciao! Cosa ti preparo?"},
+   {t:"pick",k:"reply",q:"Ordina un wrap vegetariano, in modo gentile.",o:[["Can I have a veggie wrap, please?",1,"Perfetto: «Can I have…, please?» è il modo gentile e naturale per ordinare."],["I want wrap.",0,"Manca «a» (a wrap) e senza «please» suona brusco."],["Give me the wrap now.",0,"Grammaticalmente va, ma sembra un ordine: molto scortese."]]},
+   {t:"speak",en:"Can I have a veggie wrap, please?"},
+   {t:"npc",en:"Sure. Would you like something to drink?",it:"Certo. Vuoi qualcosa da bere?"},
+   {t:"pick",k:"reply",q:"Prendi una limonata.",o:[["Yes, a lemonade, please.",1,"Ottimo: breve e gentile."],["Yes, I would like drink lemonade.",0,"Si dice «I'd like a lemonade» oppure «I'd like to drink…»."],["Yes, I am a lemonade.",0,"«I am a lemonade» vuol dire «io sono una limonata»! 😄"]]},
+   {t:"npc",en:"That's eight pounds fifty, please.",it:"Sono otto sterline e cinquanta."},
+   {t:"pick",k:"quiz",q:"Quanto devi pagare?",o:[["£8.50",1,"Eight = 8, fifty = 50."],["£18.50",0,"Eighteen = 18: qui ha detto eight = 8."],["£8.15",0,"Fifty = 50, fifteen = 15: attenzione alla fine della parola!"]]},
+   {t:"pick",k:"reply",q:"Chiedi se puoi pagare con la carta.",o:[["Can I pay by card?",1,"Esatto: «pay by card» = pagare con la carta."],["Can I pay with the paper?",0,"«Paper» è la carta da scrivere: per pagare si dice «card»."],["Is possible card?",0,"Manca il soggetto: «Is it possible to pay by card?»"]]},
+   {t:"npc",en:"Of course. Here you are. Enjoy!",it:"Certo. Ecco a te. Buon appetito!"},
+   {t:"pick",k:"reply",q:"Ringrazia e saluta.",o:[["Thanks, have a nice day!",1,"Perfetto per salutare un negoziante."],["Please, goodbye.",0,"«Please» serve per chiedere, non per ringraziare."],["Thanks, you too enjoy!",0,"Non si dice: basta «Thanks!» o «Thank you, you too!»."]]}]},
+ dirs:{t:"Chiedi la strada per il museo",st:"Strada",min:3,npc:{e:"👩",n:"Passante"},
+  brief:"Devi raggiungere lo Science Museum ma il telefono è scarico. Fermi una signora per strada e chiedi la strada.",
+  can:"So chiedere e capire indicazioni semplici per la strada.",keys:["Excuse me, where is…?","Go straight on.","How long does it take?"],
+  steps:[
+   {t:"pick",k:"reply",q:"Ferma la signora con gentilezza e chiedi dov'è lo Science Museum.",o:[["Excuse me, where is the Science Museum?",1,"«Excuse me» serve per attirare l'attenzione con gentilezza."],["Sorry, where museum?",0,"Manca il verbo: «Where is the museum?»"],["Hey you, the museum!",0,"Troppo brusco con una persona che non conosci."]]},
+   {t:"speak",en:"Excuse me, where is the Science Museum?"},
+   {t:"npc",en:"Go straight on, then take the second street on the left.",it:"Vai dritto, poi prendi la seconda strada a sinistra."},
+   {t:"pick",k:"quiz",q:"Quale strada devi prendere?",o:[["La seconda a sinistra",1,"Second = seconda, left = sinistra."],["La seconda a destra",0,"Left = sinistra, right = destra."],["La prima a sinistra",0,"Ha detto «second» = seconda."]]},
+   {t:"npc",en:"The museum is opposite the park, next to a big bank.",it:"Il museo è di fronte al parco, accanto a una grande banca."},
+   {t:"pick",k:"quiz",q:"Che cosa vuol dire «opposite the park»?",o:[["di fronte al parco",1,"Opposite = di fronte."],["dietro il parco",0,"Dietro = behind."],["dentro il parco",0,"Dentro = in oppure inside."]]},
+   {t:"pick",k:"reply",q:"Chiedi quanto ci vuole a piedi.",o:[["How long does it take to walk there?",1,"«How long does it take…?» = quanto tempo ci vuole?"],["How much is it walking?",0,"«How much» si usa per prezzi e quantità, non per il tempo."],["How long it takes to walk?",0,"Nelle domande serve «does»: How long does it take?"]]},
+   {t:"npc",en:"About ten minutes. You can't miss it!",it:"Circa dieci minuti. Non puoi sbagliare!"},
+   {t:"order",en:"Thank you very much for your help",it:"Grazie mille per l'aiuto"}]},
+ shop:{t:"Compra una felpa",st:"Negozio",min:3,npc:{e:"🧑‍💼",n:"Commessa"},
+  brief:"In un negozio di Oxford Street vuoi comprare una felpa con il cappuccio. Taglia, colore, prova e prezzo.",
+  can:"So comprare un capo d'abbigliamento: taglia, colore, prova e prezzo.",keys:["I'm looking for…","What size are you?","Can I try it on?"],
+  steps:[
+   {t:"npc",en:"Hi! Can I help you?",it:"Ciao! Posso aiutarti?"},
+   {t:"pick",k:"reply",q:"Di' che cerchi una felpa con cappuccio (hoodie).",o:[["Yes, I'm looking for a hoodie.",1,"«I'm looking for…» = sto cercando…"],["Yes, I search a hoodie.",0,"Si dice «I'm looking for». «Search» si usa per cercare in internet o frugare in un posto."],["Yes, I look a hoodie.",0,"Manca «for»: look for = cercare."]]},
+   {t:"npc",en:"What size are you?",it:"Che taglia porti?"},
+   {t:"pick",k:"reply",q:"Rispondi: porti la media.",o:[["I'm a medium.",1,"Le taglie: small, medium, large."],["I have medium years.",0,"«Size» è la taglia, non l'età."],["My size is middle.",0,"La taglia media è «medium», non «middle»."]]},
+   {t:"npc",en:"We've got this one in blue and in black.",it:"Questa ce l'abbiamo in blu e in nero."},
+   {t:"pick",k:"quiz",q:"Di che colori ce l'hanno?",o:[["blu e nero",1,"Blue = blu, black = nero."],["blu e marrone",0,"Black = nero, brown = marrone."],["solo blu",0,"Ha detto «in blue and in black»."]]},
+   {t:"pick",k:"reply",q:"Chiedi se puoi provarla.",o:[["Can I try it on?",1,"«Try on» = provare un vestito."],["Can I prove it?",0,"Falso amico! «Prove» vuol dire dimostrare."],["Can I test it on me?",0,"Per i vestiti si dice «try on»."]]},
+   {t:"speak",en:"Can I try it on?"},
+   {t:"npc",en:"Sure, the changing rooms are over there. It's twenty-five pounds.",it:"Certo, i camerini sono là. Costa venticinque sterline."},
+   {t:"pick",k:"quiz",q:"Quanto costa la felpa?",o:[["£25",1,"Twenty-five = 25."],["£35",0,"Thirty-five = 35, twenty-five = 25."],["£52",0,"Fifty-two = 52."]]}]},
+ station:{t:"Annunci in stazione",st:"Stazione",min:3,npc:{e:"📢",n:"Annuncio"},
+  brief:"Alla stazione di Victoria devi prendere il treno per Brighton. Ascolta gli annunci: binario, orario, ritardi.",
+  can:"Capisco annunci brevi: binario, orario e ritardi.",keys:["platform","delayed","Is this the train to…?"],
+  steps:[
+   {t:"listen",en:"The next train to Brighton will depart from platform four at ten fifteen.",q:"Da quale binario parte il treno per Brighton?",o:[["4",1,"Four = 4."],["14",0,"Fourteen = 14: ha detto four = 4."],["10",0,"Le 10:15 sono l'orario, non il binario."]]},
+   {t:"pick",k:"quiz",q:"A che ora parte?",o:[["10:15",1,"Ten fifteen = 10:15."],["10:50",0,"Fifteen = 15, fifty = 50."],["4:15",0,"Four è il binario."]]},
+   {t:"listen",en:"We are sorry to announce that the eleven thirty train to Oxford is delayed by twenty minutes.",q:"Che cosa succede al treno per Oxford?",o:[["È in ritardo di 20 minuti",1,"Delayed = in ritardo."],["È cancellato",0,"Cancellato = cancelled. Qui ha detto «delayed»."],["Parte 20 minuti prima",0,"«Delayed» = in ritardo, non in anticipo."]]},
+   {t:"pick",k:"quiz",q:"Allora, a che ora partirà?",o:[["11:50",1,"11:30 + 20 minuti = 11:50."],["11:30",0,"Era l'orario previsto, ma è in ritardo."],["12:30",0,"20 minuti dopo le 11:30 sono le 11:50."]]},
+   {t:"listen",en:"Please mind the gap between the train and the platform.",q:"Che cosa ti chiedono?",o:[["Di fare attenzione allo spazio tra treno e banchina",1,"Mind = fai attenzione, gap = spazio vuoto."],["Di convalidare il biglietto",0,"Biglietto = ticket: non l'ha nominato."],["Di non mangiare sul treno",0,"Non ha parlato di cibo."]]},
+   {t:"pick",k:"reply",q:"Chiedi a un controllore se questo è il treno per Brighton.",o:[["Excuse me, is this the train to Brighton?",1,"«The train to…» = il treno per…"],["Excuse me, is this the train of Brighton?",0,"Si dice «to Brighton», non «of»."],["Excuse me, this train goes Brighton?",0,"Manca «to», e per chiedere meglio «Is this the train to…?»"]]},
+   {t:"speak",en:"Excuse me, is this the train to Brighton?"}]},
+ voice:{t:"Il messaggio vocale di Jake",st:"Messaggio",min:3,npc:{e:"🧑",n:"Jake"},
+  brief:"Il tuo amico inglese Jake ti ha lasciato un messaggio vocale con un programma per il weekend. Ascolta e rispondi.",
+  can:"Capisco un messaggio vocale con un programma: dove, quando, cosa portare.",keys:["Sounds great!","See you on Saturday.","bus stop"],
+  steps:[
+   {t:"listen",en:"Hi, it's Jake! Do you want to come to the beach on Saturday? We're meeting at the bus stop at nine. Bring a towel and some sandwiches. Call me back!",q:"Dove vuole andare Jake?",o:[["In spiaggia",1,"Beach = spiaggia."],["In piscina",0,"Piscina = swimming pool."],["Al parco",0,"Parco = park: non l'ha detto."]]},
+   {t:"pick",k:"quiz",q:"Quando?",o:[["Sabato",1,"Saturday = sabato."],["Domenica",0,"Domenica = Sunday."],["Venerdì",0,"Venerdì = Friday."]]},
+   {t:"pick",k:"quiz",q:"Dove e a che ora vi trovate?",o:[["Alla fermata del bus alle 9",1,"Bus stop = fermata dell'autobus, nine = 9."],["In stazione alle 9",0,"Bus stop = fermata dell'autobus."],["Alla fermata del bus alle 5",0,"Nine = 9, five = 5."]]},
+   {t:"pick",k:"quiz",q:"Che cosa devi portare?",o:[["Un asciugamano e dei panini",1,"Towel = asciugamano, sandwiches = panini."],["Un pallone e l'acqua",0,"Riascolta: towel and sandwiches."],["Un ombrello e dei panini",0,"Towel = asciugamano; ombrello = umbrella."]]},
+   {t:"pick",k:"reply",q:"Scrivi a Jake che ci stai.",o:[["Sounds great! See you on Saturday.",1,"«Sounds great!» = ottima idea. «See you on Saturday» = ci vediamo sabato."],["It sounds great, I see you Saturday.",0,"Per un appuntamento: «See you on Saturday»."],["Great sound! Saturday we see.",0,"Ordine delle parole all'italiana: in inglese non funziona."]]},
+   {t:"order",en:"I can bring some drinks too",it:"Posso portare anche delle bibite"}]},
+ tickets:{t:"Biglietti per il concerto",st:"Biglietti",min:3,npc:{e:"🎟️",n:"Biglietteria"},
+  brief:"Vuoi andare al concerto di sabato con un amico. Ascolta il messaggio della biglietteria, poi compra i biglietti.",
+  can:"Capisco prezzi e orari e so comprare un biglietto.",keys:["student tickets","Here you are.","doors open at…"],
+  steps:[
+   {t:"listen",en:"Welcome to the City Arena box office. Tickets for Saturday's concert cost thirty pounds. Students pay twenty-two pounds. The doors open at seven p.m.",q:"Quanto paga uno studente?",o:[["£22",1,"Students pay twenty-two pounds."],["£30",0,"£30 è il prezzo normale."],["£32",0,"Twenty-two = 22."]]},
+   {t:"pick",k:"quiz",q:"A che ora aprono le porte?",o:[["Alle 19",1,"Seven p.m. = le 7 di sera."],["Alle 17",0,"Seven = 7, non 5."],["Alle 7 di mattina",0,"p.m. = pomeriggio e sera; a.m. = mattina."]]},
+   {t:"npc",en:"Hello! How many tickets would you like?",it:"Ciao! Quanti biglietti vuoi?"},
+   {t:"pick",k:"reply",q:"Chiedi due biglietti per studenti.",o:[["Two student tickets, please.",1,"Perfetto: «student» sta davanti e non va al plurale."],["Two tickets of students, please.",0,"In inglese si dice «student tickets»."],["Two students ticket, please.",0,"Al plurale va «tickets», mentre «student» resta singolare."]]},
+   {t:"speak",en:"Two student tickets, please."},
+   {t:"npc",en:"Can I see your student cards, please?",it:"Posso vedere le vostre tessere studenti?"},
+   {t:"pick",k:"quiz",q:"Che cosa ti chiede?",o:[["La tessera studenti",1,"Student card = tessera da studente."],["Il biglietto del bus",0,"Non ha parlato di bus."],["Il numero di telefono",0,"Telefono = phone number."]]},
+   {t:"pick",k:"reply",q:"Dagliele.",o:[["Yes, here you are.",1,"«Here you are» = ecco a lei, quando porgi qualcosa."],["Yes, here you go are.",0,"Mix di due espressioni: «Here you are» oppure «Here you go»."],["Yes, take.",0,"Troppo brusco: «Here you are»."]]}]},
+ chat:{t:"Chat con lo studente in scambio",st:"Chat",min:4,npc:{e:"👧",n:"Emma"},
+  brief:"Emma, 13 anni, di Manchester, verrà a stare dalla tua famiglia il mese prossimo. Ti scrive in chat: leggi e rispondi.",
+  can:"So scambiare messaggi: presentarmi, la famiglia, la scuola, il tempo libero.",keys:["I like playing…","I've got a sister.","I'm so excited!"],
+  steps:[
+   {t:"read",kind:"chat",en:"Hi! I'm Emma, I'm 13 and I live in Manchester. I'm going to stay with your family next month! What do you like doing in your free time?",q:"Che cosa ti chiede Emma?",o:[["Che cosa ti piace fare nel tempo libero",1,"Free time = tempo libero."],["Quanti anni hai",0,"L'età te la dice lei, non la chiede."],["Dove abiti",0,"Dice dove abita lei."]]},
+   {t:"pick",k:"reply",q:"Rispondi: ti piace giocare a calcio e disegnare.",o:[["I like playing football and drawing.",1,"Dopo «like» il verbo va con -ing: playing, drawing."],["I like play football and draw.",0,"Dopo «like» serve -ing: playing, drawing."],["I am liking football and drawing.",0,"«Like» non si usa al -ing in questo senso."]]},
+   {t:"read",kind:"chat",en:"Cool! I love football too 😄 Do you have any brothers or sisters? I've got one brother, Tom. He's 16.",q:"Quanti anni ha Tom?",o:[["16",1,"Sixteen = 16."],["13",0,"13 anni li ha Emma."],["6",0,"Six = 6, sixteen = 16."]]},
+   {t:"pick",k:"reply",q:"Rispondi: hai una sorella di 9 anni.",o:[["I've got a sister. She's nine.",1,"«I've got» = ho; l'età si dice con «be»: she's nine."],["I have a sister. She has nine years.",0,"L'età in inglese si dice con «be»: She's nine (years old)."],["I've got one sister, she is nine years.",0,"Manca «old»: nine years old, oppure solo «nine»."]]},
+   {t:"read",kind:"chat",en:"What's your school like? At my school we wear a uniform and lessons start at 8:45.",q:"Che cosa indossano a scuola di Emma?",o:[["L'uniforme",1,"Uniform = divisa, uniforme."],["La tuta",0,"Tuta = tracksuit."],["Il cappello",0,"Cappello = hat."]]},
+   {t:"order",en:"We don't wear a uniform at my school",it:"Nella mia scuola non portiamo l'uniforme"},
+   {t:"read",kind:"chat",en:"I'm so excited to meet you! 🎉",q:"Che cosa vuol dire Emma?",o:[["Non vedo l'ora di conoscerti!",1,"«Excited» = entusiasta, emozionata in senso positivo."],["Sono agitata all'idea di conoscerti",0,"Falso amico: «excited» è entusiasmo, non agitazione."],["Sono stanca di aspettarti",0,"Stanca = tired."]]}]},
+ email:{t:"Email alla famiglia che ti ospita",st:"Email",min:4,npc:{e:"👩‍🦰",n:"Sarah"},
+  brief:"Andrai in vacanza studio in Inghilterra. Sarah, la mamma della famiglia che ti ospita, ti ha scritto. Leggi e prepara la risposta.",
+  can:"So leggere e scrivere una breve email: saluti, informazioni e domande.",keys:["Dear…,","I'm allergic to…","Best wishes,"],
+  steps:[
+   {t:"read",kind:"mail",en:"Dear {N},\nWe are very happy you are coming to stay with us! Your flight arrives at 3 p.m. on Friday. We'll meet you at the airport. Do you have any food allergies?\nBest wishes,\nSarah",q:"Quando arriva il tuo volo?",o:[["Venerdì alle 15",1,"3 p.m. on Friday = venerdì alle 15."],["Venerdì alle 3 di notte",0,"p.m. = pomeriggio."],["Sabato alle 15",0,"Friday = venerdì."]]},
+   {t:"pick",k:"quiz",q:"Che cosa ti chiede Sarah?",o:[["Se hai allergie alimentari",1,"Food allergies = allergie alimentari."],["Se hai fame",0,"Avere fame = to be hungry."],["Che cibo ti piace",0,"Ti chiede delle allergie."]]},
+   {t:"pick",k:"reply",q:"Come inizi la risposta?",o:[["Dear Sarah,",1,"Per una email cortese: «Dear…» (o «Hi…» se siete in confidenza)."],["Hello Mrs Sarah,",0,"«Mrs» va col cognome (Mrs Smith), non col nome."],["Caro Sarah,",0,"Ricordati di scrivere in inglese 😉"]]},
+   {t:"order",en:"Thank you for your email",it:"Grazie per la tua email"},
+   {t:"pick",k:"reply",q:"Scrivi che sei allergico alle noci.",o:[["I'm allergic to nuts.",1,"Allergic to + cosa."],["I have allergy at nuts.",0,"Si dice «I'm allergic to» oppure «I have an allergy to»."],["I'm allergic of nuts.",0,"La preposizione giusta è «to»."]]},
+   {t:"order",en:"I am looking forward to meeting you",it:"Non vedo l'ora di conoscervi"},
+   {t:"pick",k:"reply",q:"Come chiudi l'email?",o:[["Best wishes, {N}",1,"Chiusura cordiale e semplice."],["Kisses and hugs, {N}",0,"Troppo confidenziale per una famiglia che non conosci ancora."],["Goodbye forever, {N}",0,"😄 Un po' drammatico!"]]}]},
+ signs:{t:"Cartelli e orari",st:"Cartelli",min:3,npc:{e:"🪧",n:"Cartello"},
+  brief:"Giornata libera in città: per organizzarti devi capire cartelli e orari del museo e del bus.",
+  can:"Capisco cartelli, orari e informazioni pratiche.",keys:["last entry","free for under 16s","no service"],
+  steps:[
+   {t:"read",kind:"sign",en:"SCIENCE MUSEUM\nOpen daily 10:00–18:00\nLast entry 17:15\nFree for under 16s\nNo food or drinks in the galleries",q:"Fino a che ora puoi entrare?",o:[["17:15",1,"Last entry = ultimo ingresso."],["18:00",0,"Alle 18 chiude: l'ultimo ingresso è prima."],["10:00",0,"Alle 10 apre."]]},
+   {t:"pick",k:"quiz",q:"Quanto paghi se hai 13 anni?",o:[["Niente, è gratis",1,"Free for under 16s = gratis sotto i 16 anni."],["Metà prezzo",0,"Metà prezzo = half price."],["16 sterline",0,"16 è il limite di età, non il prezzo."]]},
+   {t:"pick",k:"quiz",q:"Puoi mangiare nelle sale?",o:[["No",1,"No food or drinks = niente cibo né bevande."],["Sì",0,"Rileggi l'ultima riga."],["Solo bere",0,"Niente cibo e niente bevande."]]},
+   {t:"read",kind:"sign",en:"BUS 24 → CITY CENTRE\nMonday–Friday: every 10 minutes\nSaturday: every 20 minutes\nSunday: no service",q:"La domenica come passa il bus 24?",o:[["Non passa",1,"No service = nessun servizio."],["Ogni 20 minuti",0,"Ogni 20 minuti passa il sabato."],["Ogni 10 minuti",0,"Ogni 10 minuti dal lunedì al venerdì."]]},
+   {t:"read",kind:"sign",en:"WET PAINT\nDO NOT TOUCH",q:"Che cosa vuol dire il cartello?",o:[["Vernice fresca, non toccare",1,"Wet paint = vernice fresca."],["Pavimento bagnato",0,"Pavimento bagnato = wet floor."],["Quadri in vendita",0,"In vendita = for sale."]]},
+   {t:"order",en:"What time does the museum close",it:"A che ora chiude il museo?"}]}};
+
+{const css=`
+.hub{position:fixed;inset:0;display:flex;justify-content:center;background:#151a4a;overflow:hidden}
+.hub.teen{background:#090d26}
+.hubc{position:relative;width:100%;max-width:480px;height:100%;overflow:hidden}
+.hubsc{position:absolute;inset:0;width:100%;height:100%}
+.hbfloat{animation:hbfl 6s ease-in-out infinite}@keyframes hbfl{50%{transform:translateY(-4px)}}
+.hbwheel{animation:hbsp 18s linear infinite;transform-origin:0 0}@keyframes hbsp{to{transform:rotate(360deg)}}
+.hbstar{animation:hbtw 3s ease-in-out infinite}@keyframes hbtw{50%{opacity:.25}}
+.hbpath{animation:hbdash 3s linear infinite}@keyframes hbdash{to{stroke-dashoffset:-22}}
+.hbcl{animation:hbcl 40s ease-in-out infinite alternate}@keyframes hbcl{to{transform:translateX(14px)}}
+.hubtop{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 12px 0;display:flex;align-items:center;gap:6px;z-index:3}
+.hubtop .grow{flex:1}
+.hchip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.94);border:3px solid var(--line);border-radius:999px;padding:3px 12px 3px 4px;box-shadow:0 3px 0 var(--line);font-weight:900;font-size:15px;color:var(--ink);white-space:nowrap}
+.hchip.s{padding:5px 10px}.hchip b{max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.hchip svg{border-radius:50%;background:#ffe9b8}
+.hub.teen .hchip{background:rgba(20,26,70,.85);border-color:rgba(255,255,255,.25);box-shadow:none;color:#fff}
+.hub.teen .hchip svg{background:#2a3277}
+.hubh{position:absolute;left:0;right:0;top:calc(62px + env(safe-area-inset-top));text-align:center;z-index:2;color:#fff;pointer-events:none}
+.hubh small{display:block;font-weight:900;letter-spacing:2px;font-size:12px;opacity:.85}
+.hubh b{font-family:var(--title);font-weight:400;font-size:22px;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.hubh.k b{font-size:19px}
+.hub.teen .hubh small{color:#3cf0c5}.hub.teen .hubh b{font-size:30px}
+.htags{position:absolute;inset:0;z-index:2;pointer-events:none}
+.htag{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;background:#fff;border:3px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:900;font-size:14px;color:var(--ink);box-shadow:0 3px 0 var(--line);white-space:nowrap}
+.htag.on{background:var(--sun);animation:htp 2.4s ease-in-out infinite}@keyframes htp{50%{transform:translate(-50%,-50%) scale(1.06)}}
+.htag.lk{background:rgba(255,255,255,.82);color:#5a5378}
+.hub.teen .htag{background:rgba(20,26,70,.9);border-color:rgba(255,255,255,.3);color:#fff;box-shadow:none}
+.hub.teen .htag.on{background:#3cf0c5;color:#0e1330;border-color:#3cf0c5}
+.hub.teen .htag.lk{color:#aab0d8}
+.hpin{position:absolute;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 4px 0 rgba(0,0,0,.3));animation:hpb 1.6s ease-in-out infinite}
+.hpin svg{background:#fff;border:3px solid var(--line);border-radius:50%}
+@keyframes hpb{50%{margin-top:-6px}}
+.hgo{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;background:var(--panel);border:3px solid var(--line);border-radius:24px;box-shadow:0 6px 0 var(--line);padding:10px;display:flex;flex-direction:column;gap:8px}
+.hrow{display:flex;align-items:center;gap:12px;text-align:left;background:linear-gradient(#4fd776,var(--leaf));border:3px solid var(--line);border-radius:18px;padding:10px 12px;color:#fff;box-shadow:inset 0 -4px 0 var(--leaf-d);width:100%}
+.hrow:active{transform:translateY(2px)}
+.hpl{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--leaf);display:grid;place-items:center;font-size:20px;border:3px solid var(--line)}
+.htx{display:flex;flex-direction:column;min-width:0}.htx small{font-weight:900;font-size:12px;letter-spacing:1px;opacity:.9}
+.htx b{font-family:var(--title);font-weight:400;font-size:19px;line-height:1.1;text-shadow:0 2px 0 rgba(0,0,0,.25);overflow:hidden;text-overflow:ellipsis}.htx em{font-style:normal;font-size:14px;opacity:.95}
+.hprova{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900;flex-wrap:wrap}
+.hprova>span:first-child{flex:none}.hprova button{margin-left:auto;background:var(--sun);border:3px solid var(--line);border-radius:999px;padding:5px 12px;font-weight:900;font-size:14px;box-shadow:0 3px 0 var(--line)}
+.hbar{flex:1;min-width:60px;height:12px;border:2px solid var(--line);border-radius:99px;background:#eee6d2;overflow:hidden;display:block}
+.hbar u{display:block;height:100%;background:linear-gradient(90deg,#ffc933,#ff8a3d);text-decoration:none}
+.hpn{color:#6c6590;font-size:13px}
+.hmini{display:flex;gap:6px}.hmini button{flex:1;background:#f4eedd;border:2px solid #d9cfb4;border-radius:14px;padding:7px 4px;font-weight:900;font-size:13px;color:var(--ink);white-space:nowrap}
+.hgo.t{background:rgba(14,19,48,.94);border-color:rgba(255,255,255,.2);box-shadow:none;color:#fff}
+.hgo.t .hrow{background:linear-gradient(135deg,#3cf0c5,#2fb3e0);color:#0e1330;box-shadow:none;border-color:transparent}
+.hgo.t .hrow .htx b{text-shadow:none}.hgo.t .hpl{background:#0e1330;color:#3cf0c5;border-color:#0e1330}
+.hstat{display:flex;gap:6px}.hstat div{flex:1;background:rgba(255,255,255,.07);border-radius:12px;padding:6px;text-align:center;font-size:12px;color:#aab0d8;font-weight:800}.hstat b{display:block;color:#fff;font-size:16px}
+.hgo.t .hmini button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+@media (max-height:640px){.hubh{display:none}.hmini{display:none}}
+.hub.wide .hubh.k{display:none}
+.res .prow{display:flex;align-items:center;gap:8px;font-size:16px}.res .prow span{width:120px;text-align:left}.res .prow i{flex:1;height:14px;border:2px solid var(--line);border-radius:99px;background:#eee6d2;overflow:hidden}.res .prow u{display:block;height:100%;text-decoration:none}.res .prow b{width:46px;text-align:right}
+.certp{background:#fffaf0;border:3px solid #c9a227;border-radius:10px;padding:6px;width:100%}
+.certin{border:2px dashed #c9a227;border-radius:6px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.certin h2{font-size:30px;color:#8a5cf6}.certin small{letter-spacing:2px;font-weight:900;font-size:11px;color:#a08a40}.certin p{margin:0;font-size:15px}
+.certin .cn{font-family:var(--title);font-size:26px;font-weight:400}.csk{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.csk span{background:#f3ecd8;border-radius:99px;padding:2px 8px;font-size:12px}
+.certin .cd{font-size:13px;color:#6c6590}.certin .cdis{letter-spacing:0;font-weight:700;color:#8a8070;font-size:11px}
+@media print{body *{visibility:hidden}.certp,.certp *{visibility:visible}.certp{position:fixed;left:0;top:0;width:100%;border-width:6px}.modal{background:#fff}}
+.cx{position:fixed;inset:0;overflow-y:auto;background:radial-gradient(120% 60% at 50% 0%,#1d2466,#0b1030 60%,#070a20);color:#fff;-webkit-overflow-scrolling:touch}
+.cxc{max-width:520px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.cxtop{display:flex;align-items:center;gap:10px}.cxtop>div{flex:1;min-width:0}.cxtop small{display:block;color:#3cf0c5;font-weight:900;font-size:11px;letter-spacing:1.5px}.cxtop b{font-family:var(--title);font-weight:400;font-size:22px}
+.cxb{flex:none;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);color:#fff;font-size:20px;font-weight:900}
+.cxpill{background:#3cf0c5;color:#0e1330;border-radius:99px;padding:4px 10px;font-weight:900;font-size:14px}
+.cxmap{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:10px}
+.cxmap svg{width:100%;display:block;overflow:visible}
+.cxs text{fill:#cfd3f5;font-size:11.5px;font-weight:800;font-family:var(--body)}.cxs text.cur{fill:#fff;font-size:13px}
+.cxs{cursor:pointer}.cxs.lk text{fill:#6b72a8}
+.cxpulse{animation:cxp 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes cxp{from{transform:scale(.7);opacity:1}to{transform:scale(1.5);opacity:0}}
+.cxlg{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;font-size:12px;color:#aab0d8;font-weight:800}.cxlg i,.cxln h3 i{display:inline-block;width:14px;height:6px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.cxln{display:flex;flex-direction:column;gap:6px}.cxln h3{font-family:var(--body);font-weight:900;font-size:16px}.cxln h3 small{color:#8f96c8;font-weight:700;font-size:13px}
+.cxm{display:flex;align-items:center;gap:10px;text-align:left;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.1);border-radius:16px;padding:9px 10px;color:#fff;width:100%}
+.cxm.nx{border-color:#3cf0c5;background:rgba(60,240,197,.1)}.cxm.lk{opacity:.5}
+.cxe{font-size:26px;flex:none;width:36px;text-align:center}.cxt{flex:1;min-width:0;display:flex;flex-direction:column}.cxt b{font-size:15px}.cxt small{font-size:12.5px;color:#aab0d8;font-weight:700}
+.cxr{flex:none;color:#ffd23f;font-size:15px;letter-spacing:1px}
+.cxcan{background:rgba(60,240,197,.07);border:1px solid rgba(60,240,197,.3);border-radius:16px;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:4px}.cxcan h3{font-family:var(--body);font-weight:900;font-size:15px;color:#3cf0c5}.muted2{color:#aab0d8}
+.mxin{display:flex;flex-direction:column;gap:8px;align-items:center}.mxin h2{font-size:22px}.mxin p{margin:0;font-size:16px}
+.mxlnp{color:#0e1330;font-weight:900;font-size:12px;border-radius:99px;padding:2px 10px}
+.mxcd{background:#e8fbf5;border:2px solid #3cc9a3;border-radius:14px;padding:6px 10px;display:flex;flex-direction:column;font-size:15px}.mxcd small{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#1f8f71;font-weight:900}
+.mx{overflow:hidden}.mxc{height:100%;padding-bottom:0;gap:8px}
+.mxtop{display:flex;align-items:center;gap:10px;flex:none}.mxt{flex:1;min-width:0}.mxt small{display:block;font-weight:900;font-size:11px;letter-spacing:1.2px}.mxt b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mxbar{height:6px;background:rgba(255,255,255,.12);border-radius:3px;margin-top:4px;overflow:hidden}.mxbar i{display:block;height:100%;width:0;background:#3cf0c5;transition:width .4s}
+.mxlog{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px 8px}
+.mxbrief{font-size:13.5px;color:#aab0d8;background:rgba(255,255,255,.05);border-radius:12px;padding:8px 10px;font-weight:700}
+.mb{max-width:84%;border-radius:18px;padding:8px 12px;font-size:16px;animation:mbin .25s ease-out}@keyframes mbin{from{opacity:0;transform:translateY(8px)}}
+.mb p{margin:0}.mb .who{display:block;font-size:11.5px;font-weight:900;opacity:.75;margin-bottom:2px}
+.mb.them{align-self:flex-start;background:#fff;color:#0e1330;border-bottom-left-radius:6px}
+.mb.me{align-self:flex-end;background:#3cf0c5;color:#0e1330;border-bottom-right-radius:6px}
+.mbt{display:flex;gap:6px;margin-top:4px}.mbs,.mbi{background:#eef0fb;border-radius:99px;padding:1px 8px;font-size:13px;font-weight:900;color:#3a4290}
+.mbit{display:none;font-size:13.5px;color:#5c638f;margin-top:3px}.mb.tr .mbit{display:block}.mb.tr .mbi{background:#3a4290;color:#fff}
+.doc{align-self:stretch;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.35;animation:mbin .25s}
+.doc.mail{background:#fff;color:#222;border-top:6px solid #2fb3e0;font-family:Georgia,serif}
+.doc.sign{background:#ffd23f;color:#111;border:3px solid #111;text-align:center;font-weight:900;text-transform:none;font-size:16px}
+.mxact{flex:none;background:#141a46;border-top:1px solid rgba(255,255,255,.14);margin:0 -14px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;max-height:58%;overflow-y:auto}
+.mxact.in{animation:mbin .25s}
+.mxq{font-weight:900;font-size:15.5px;color:#ffd23f}
+.mxopts{display:flex;flex-direction:column;gap:6px}
+.mxo{text-align:left;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 12px;color:#fff;font-size:16px;font-weight:800}
+.mxo.ok{background:#1f8f71;border-color:#3cf0c5}.mxo.no{background:rgba(229,72,77,.25);border-color:#e5484d;opacity:.7}.mxo:disabled{cursor:default}
+.mxfb p{margin:0;font-size:14.5px;font-weight:800}.mxfb .ok{color:#3cf0c5}.mxfb .no{color:#ff8a8f}.mxfb{display:flex;flex-direction:column;gap:8px}
+.mxbtn{background:#3cf0c5;color:#0e1330;border-radius:14px;padding:11px;font-weight:900;font-size:17px;width:100%}.mxbtn.w{background:rgba(255,255,255,.12);color:#fff}.mxbtn:disabled{opacity:.4}
+.mxlink{color:#aab0d8;text-decoration:underline;font-size:13.5px;font-weight:800;align-self:center}
+.mxplay{display:flex;align-items:center;gap:12px}.mxpl{background:#ff5c8a;color:#fff;border-radius:99px;padding:8px 16px;font-weight:900;font-size:16px}
+.mxwait{display:flex;gap:5px;padding:8px 0;justify-content:center}.mxwait i{width:8px;height:8px;border-radius:50%;background:#aab0d8;animation:mxw 1s infinite}.mxwait i:nth-child(2){animation-delay:.15s}.mxwait i:nth-child(3){animation-delay:.3s}@keyframes mxw{50%{opacity:.2;transform:translateY(-3px)}}
+.mxans{min-height:48px;border:2px dashed rgba(255,255,255,.3);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mxans .ph{color:#6b72a8;font-size:14px;padding-left:4px}
+.mxpool{display:flex;flex-wrap:wrap;gap:6px}
+.tl{background:#fff;color:#0e1330;border-radius:10px;padding:7px 10px;font-weight:900;font-size:16px;box-shadow:0 3px 0 #8f96c8}.tl:disabled{opacity:.25}
+.mxans .tl{background:#ffd23f}
+.mxsay{font-size:18px;font-weight:900;text-align:center}
+.mxmic{align-self:center;width:72px;height:72px;border-radius:50%;background:#ff5c8a;font-size:32px;box-shadow:0 0 0 6px rgba(255,92,138,.25)}.mxmic.rec{animation:mxr 1s infinite}@keyframes mxr{50%{box-shadow:0 0 0 14px rgba(255,92,138,.1)}}
+.mxst{text-align:center;font-size:14px;color:#cfd3f5;font-weight:800}.mxheard{text-align:center;font-size:16px}
+.mxend{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}.mxend h2{font-size:24px}.mxend p{margin:0;font-size:15px}
+.mxstars span{font-size:40px;color:#3a4280;margin:0 2px}.mxstars span.on{color:#ffd23f}
+.mxend .mxcd{background:rgba(60,240,197,.12);border-color:#3cf0c5;color:#fff}.mxend .mxcd small{color:#3cf0c5}
+.mxkeys{display:flex;flex-direction:column;gap:4px;width:100%}.mxkeys small{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#aab0d8;font-weight:900}.mxk{background:rgba(255,255,255,.08);border-radius:10px;padding:6px 10px;color:#fff;font-weight:800;font-size:14.5px;text-align:left}
+.mxrow{display:flex;gap:8px;width:100%}
+.ptrk{font-size:11px;font-weight:900;border-radius:99px;padding:1px 8px;margin-top:2px}.ptrk.tA1{background:#ffe7a3;color:#7a5600}.ptrk.tA2{background:#3cf0c5;color:#0e1330}
+`;const st=document.createElement("style");st.textContent=css;document.head.appendChild(st)}
+
+function cefr(){if(!S.cefr||typeof S.cefr!=="object")S.cefr={};const c=S.cefr;if(!c.city||typeof c.city!=="object")c.city={};return c}
+const cxDone=id=>(cefr().city[id]||0)>0;
+const cxLine=id=>CITY_LINES.find(l=>l.m.includes(id));
+function cxOpen(id){const l=cxLine(id),i=l.m.indexOf(id);return i===0||cxDone(l.m[i-1])}
+function cxNext(){return CX_ORDER.find(id=>!cxDone(id)&&cxOpen(id))||null}
+function wDoneN(){let n=0;WORLDS.forEach((W,i)=>{if(i!==CIAPW&&worldDone(i))n++});return n}
+function provaReady(){const c=cefr();if(c.A1)return true;const t=lastTest();return wDoneN()>=20||(S.age||0)>=11||!!(t&&t.sc>=2.5)}
+function hubTrack(){const c=cefr();return c.trk==="A2"&&c.A1&&c.A1.pass?"A2":"A1"}
+function home(){if(S.started)pathHub();else title()}
+const fillN=s=>String(s).replace(/\{N\}/g,S.name||"Lea");
+
+/* ---------- la scena: isole volanti, dal basso verso l'alto A1 → A2 → B1 → B2 ---------- */
+const HUB_WORLD=`
+ <g transform="translate(262,150)">
+  <ellipse cx="0" cy="34" rx="62" ry="15" fill="#fff" opacity=".9"/><path d="M-52 22 Q0 80 52 22 Z" fill="url(#hbrock)"/><ellipse cx="0" cy="20" rx="56" ry="13" fill="#8fd16a"/>
+  <rect x="-16" y="-70" width="32" height="90" rx="4" fill="#f4efe6" stroke="#21123f" stroke-width="2.5"/><rect x="-22" y="-80" width="44" height="14" rx="3" fill="#e5484d" stroke="#21123f" stroke-width="2.5"/>
+  <path d="M-26 -80 L0 -104 L26 -80 Z" fill="#21123f"/><rect x="-1.5" y="-122" width="3" height="20" fill="#21123f"/><path d="M1 -122 L20 -116 L1 -110 Z" fill="#ffd23f"/>
+  <g fill="#8fb4ff" stroke="#21123f" stroke-width="1.5"><rect x="-8" y="-56" width="16" height="12" rx="6"/><rect x="-8" y="-34" width="16" height="12" rx="6"/></g><rect x="-7" y="2" width="14" height="18" rx="7" fill="#21123f"/><circle cx="0" cy="-87" r="5" fill="#ffd23f"/>
+ </g>
+ <g transform="translate(118,268)">
+  <path d="M-74 14 Q-10 92 74 14 Z" fill="url(#hbrock)"/><ellipse cx="0" cy="12" rx="78" ry="16" fill="#7cc25a"/>
+  <path d="M-60 12 L-30 -40 L-4 12 Z" fill="#7d8aa6"/><path d="M-38 -26 L-30 -40 L-22 -26 Z" fill="#fff"/><path d="M-20 12 L12 -54 L44 12 Z" fill="#8f9bb8"/><path d="M2 -34 L12 -54 L22 -34 Z" fill="#fff"/>
+  <circle cx="48" cy="-6" r="17" fill="#2fb3e0" stroke="#21123f" stroke-width="2.5"/><path d="M38 -14 q6 4 2 10 q8 2 6 10 M54 -20 q-4 8 4 12" fill="none" stroke="#41c06b" stroke-width="5" stroke-linecap="round"/><rect x="46" y="11" width="4" height="6" fill="#21123f"/>
+  <g transform="translate(-52,-70)"><path d="M0 -18 C-15 -18 -17 -2 -9 8 L-5 14 H5 L9 8 C17 -2 15 -18 0 -18 Z" fill="#ff5c8a" stroke="#21123f" stroke-width="2"/><path d="M0 -18 C-5 -10 -5 4 -3 14 M0 -18 C5 -10 5 4 3 14" fill="none" stroke="#ffd23f" stroke-width="2"/><path d="M-5 14 L-4 20 M5 14 L4 20" stroke="#21123f" stroke-width="1.5"/><rect x="-5" y="20" width="10" height="7" rx="1.5" fill="#8a5a32" stroke="#21123f" stroke-width="1.5"/></g>
+ </g>
+ <g transform="translate(262,402)">
+  <path d="M-96 12 Q0 96 96 12 Z" fill="url(#hbrock)"/><ellipse cx="0" cy="10" rx="100" ry="19" fill="#9ccf6e"/>
+  <g stroke="#21123f" stroke-width="2"><rect x="-80" y="-34" width="26" height="44" fill="#ffb347"/><rect x="-52" y="-66" width="30" height="76" fill="#2fb3e0"/><rect x="-20" y="-46" width="24" height="56" fill="#ff5c8a"/><rect x="6" y="-82" width="28" height="92" fill="#8a5cf6"/><rect x="36" y="-40" width="24" height="50" fill="#ffd23f"/></g>
+  <g fill="#fff8c8" class="hbwin"><rect x="-46" y="-58" width="6" height="6"/><rect x="-34" y="-58" width="6" height="6"/><rect x="-46" y="-44" width="6" height="6"/><rect x="-34" y="-30" width="6" height="6"/><rect x="12" y="-74" width="6" height="6"/><rect x="22" y="-74" width="6" height="6"/><rect x="12" y="-58" width="6" height="6"/><rect x="22" y="-44" width="6" height="6"/><rect x="12" y="-30" width="6" height="6"/><rect x="-14" y="-38" width="5" height="5"/><rect x="-74" y="-24" width="5" height="5"/><rect x="42" y="-32" width="5" height="5"/></g>
+  <g transform="translate(76,-22)"><g class="hbwheel"><circle r="24" fill="none" stroke="#21123f" stroke-width="2.5"/><path d="M-24 0 H24 M0 -24 V24 M-17 -17 L17 17 M17 -17 L-17 17" stroke="#21123f" stroke-width="1.5"/><g fill="#ff5c8a" stroke="#21123f" stroke-width="1.2"><circle cx="0" cy="-24" r="4"/><circle cx="24" cy="0" r="4"/><circle cx="0" cy="24" r="4"/><circle cx="-24" cy="0" r="4"/></g></g><path d="M-8 32 L0 0 L8 32" fill="none" stroke="#21123f" stroke-width="2.5"/></g>
+  <rect x="-90" y="6" width="190" height="5" rx="2" fill="#5b5f7a" opacity=".6"/>
+ </g>
+ <g transform="translate(176,566)">
+  <ellipse cx="0" cy="18" rx="168" ry="34" fill="#f2d9a2"/><ellipse cx="0" cy="8" rx="150" ry="28" fill="#6fc35a"/>
+  <g stroke="#21123f" stroke-width="2.2"><rect x="-40" y="-52" width="80" height="58" fill="#f4e7d0"/><rect x="-62" y="-78" width="26" height="84" fill="#f4e7d0"/><rect x="36" y="-78" width="26" height="84" fill="#f4e7d0"/><rect x="-12" y="-98" width="24" height="60" fill="#f4e7d0"/>
+   <path d="M-66 -78 L-49 -110 L-32 -78 Z" fill="#ff7aa8"/><path d="M32 -78 L49 -110 L66 -78 Z" fill="#ff7aa8"/><path d="M-16 -98 L0 -132 L16 -98 Z" fill="#6d55d8"/><rect x="-10" y="-18" width="20" height="24" rx="10" fill="#8a5a32"/></g>
+  <path d="M0 -132 V-150" stroke="#21123f" stroke-width="2.5"/><path d="M0 -150 L18 -144 L0 -138 Z" fill="#e5484d"/>
+  <g fill="#8fb4ff" stroke="#21123f" stroke-width="1.5"><rect x="-54" y="-60" width="10" height="12" rx="5"/><rect x="44" y="-60" width="10" height="12" rx="5"/><rect x="-5" y="-82" width="10" height="12" rx="5"/></g>
+  <g transform="translate(-118,-8)"><path d="M0 0 Q2 -26 6 -40" stroke="#8a5a32" stroke-width="5" fill="none"/><g fill="#41c06b"><path d="M6 -40 q-22 -8 -30 6 q16 -6 30 -6Z"/><path d="M6 -40 q22 -8 30 6 q-16 -6 -30 -6Z"/><path d="M6 -40 q-6 -18 8 -24 q-4 12 -8 24Z"/></g></g>
+  <g transform="translate(112,-4)"><path d="M0 0 Q-2 -24 -6 -36" stroke="#8a5a32" stroke-width="5" fill="none"/><g fill="#41c06b"><path d="M-6 -36 q-22 -8 -30 6 q16 -6 30 -6Z"/><path d="M-6 -36 q22 -8 30 6 q-16 -6 -30 -6Z"/></g></g>
+  <g fill="#fff" stroke="#21123f" stroke-width="1.5"><rect x="78" y="-8" width="16" height="14"/><rect x="-96" y="-4" width="16" height="12"/></g><path d="M76 -8 L86 -18 L96 -8 Z M-98 -4 L-88 -14 L-78 -4 Z" fill="#e5484d" stroke="#21123f" stroke-width="1.5"/>
+ </g>
+ <path d="M206 520 C 300 500, 320 470, 290 430 M232 372 C 200 330, 170 320, 150 300 M140 258 C 170 220, 220 210, 250 188" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" class="hbpath"/>`;
+function hubScene(teen){
+ const defs=`<defs><linearGradient id="hbsky" x1="0" y1="0" x2="0" y2="1">${teen?`<stop offset="0" stop-color="#090d26"/><stop offset=".5" stop-color="#1d2466"/><stop offset=".85" stop-color="#6a3f8a"/><stop offset="1" stop-color="#e0708a"/>`:`<stop offset="0" stop-color="#3b3fa8"/><stop offset=".45" stop-color="#8fa6ee"/><stop offset=".78" stop-color="#ffd2a6"/><stop offset="1" stop-color="#ffb38a"/>`}</linearGradient>
+  <linearGradient id="hbsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a7ac8"/><stop offset="1" stop-color="#174f96"/></linearGradient>
+  <linearGradient id="hbrock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b07a4a"/><stop offset="1" stop-color="#5a3a2a"/></linearGradient>
+  <linearGradient id="hbfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090d26" stop-opacity=".95"/><stop offset=".6" stop-color="#090d26" stop-opacity=".5"/><stop offset="1" stop-color="#090d26" stop-opacity="0"/></linearGradient>
+  <radialGradient id="hbglow"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+  <g id="hbcloud"><ellipse cx="0" cy="0" rx="34" ry="11" fill="#fff"/><ellipse cx="-14" cy="-6" rx="14" ry="10" fill="#fff"/><ellipse cx="10" cy="-8" rx="16" ry="12" fill="#fff"/></g></defs>`;
+ if(teen)return defs+`<rect width="390" height="844" fill="url(#hbsky)"/><g fill="#fff">${[[40,90],[120,60],[210,110],[330,70],[360,160],[80,190],[280,30],[20,300],[370,260]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${1+i%3*.3}" class="hbstar" style="animation-delay:${i*.4}s"/>`).join("")}</g>
+  <circle cx="300" cy="140" r="26" fill="#fff4d8"/><circle cx="312" cy="132" r="24" fill="#1a2160"/><rect y="760" width="390" height="84" fill="#10204a"/>
+  <g class="hbfloat"><g id="hbw" transform="translate(-172,-203) scale(1.4)">${HUB_WORLD}</g></g><rect width="390" height="240" fill="url(#hbfade)"/>`;
+ return defs+`<rect width="390" height="844" fill="url(#hbsky)"/><circle cx="320" cy="250" r="120" fill="url(#hbglow)"/>
+  <g class="hbcl"><use href="#hbcloud" transform="translate(60,200) scale(.9)" opacity=".85"/><use href="#hbcloud" transform="translate(340,320) scale(.7)" opacity=".8"/><use href="#hbcloud" transform="translate(70,420) scale(.6)" opacity=".7"/></g>
+  <rect y="650" width="390" height="194" fill="url(#hbsea)"/><g fill="#fff" opacity=".5"><rect x="40" y="700" width="30" height="3" rx="1.5"/><rect x="300" y="690" width="40" height="3" rx="1.5"/><rect x="200" y="720" width="24" height="3" rx="1.5"/></g>
+  <g class="hbfloat"><g id="hbw" transform="translate(0,62)">${HUB_WORLD}</g></g>`}
+
+/* ---------- "Il tuo percorso": la nuova pagina iniziale ---------- */
+function pathHub(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel()}catch(e){}
+ const c=cefr(),trk=hubTrack(),teen=trk!=="A1",pass=!!(c.A1&&c.A1.pass),ready=provaReady(),wd=wDoneN();
+ const nx=nextLevelAction(),cx=cxNext(),nDone=CX_ORDER.filter(cxDone).length;
+ /* le etichette delle isole: punto nella scena (coordinate del mondo), testo, stato */
+ const tags=teen?[["A2",259,441,"● "+(cx?CITY[cx].st+" · missione "+(CX_ORDER.indexOf(cx)+1):"Quartiere 1 completato"),"on"],["B1",205,305,"🔒 B1 · Ciap World","lk"]]
+  :[["B2",286,124,"🔒 B2 · Exam Room","lk"],["B1",88,198,"🔒 B1 · Ciap World","lk"],["A2",262,334,(pass?"A2 · Ciap City ▶":"🔒 A2 · Ciap City"),pass?"":"lk"],["A1",118,468,"A1 · L'isola di Ciapin","on"]];
+ const pin=teen?[196,412]:[252,538];
+ const card=teen?`<div class="hgo t"><button class="hrow" id="hgo"><span class="hpl">▶</span><span class="htx"><small>${cx?"Missione del giorno":"Quartiere 1 completato"}</small><b>${cx?esc(CITY[cx].t):"Hai finito tutte le missioni!"}</b><em>${cx?`${cxLine(cx).n} · ${CITY[cx].min} minuti`:"Rifalle per prendere 3 stelle · Prova A2 in arrivo"}</em></span></button>
+   <div class="hstat"><div>Quartiere 1<b>${nDone} / 9</b></div><div>Can do<b>${nDone} / 9</b></div><div>Prova A2<b>presto</b></div></div>
+   <div class="hmini"><button id="hmap">🗺️ Mappa della città</button><button id="h3d">🏝️ Isola A1</button></div></div>`
+  :`<div class="hgo"><button class="hrow" id="hgo"><span class="hpl">${nx?"▶":"🏆"}</span><span class="htx"><small>${nx?`CONTINUA · MONDO ${wpos(nx.world)+1}`:"HAI FINITO TUTTI I MONDI"}</small><b>${nx?esc(WORLDS[nx.world].n):"Rigioca i mondi"}</b><em>${nx?`Livello ${nx.level+1}${nx.level===9?" · BOSS":" · "+esc(levelName(nx.world,nx.level)[1])}`:"caccia alle 3 stelle"}</em></span></button>
+   <div class="hprova">${pass?`<span>✓ Prova A1 superata · ${c.A1.pct}%</span><button id="hcity">Ciap City ▶</button>`:ready?`<span>🎓 La Prova A1 è aperta!</span><button id="hprova">Fai la prova</button>`:`<span>🎓 Prova A1</span><i class="hbar"><u style="width:${Math.min(100,wd/20*100)}%"></u></i><span class="hpn">${wd}/20 mondi</span>`}</div>
+   <div class="hmini"><button id="h3d">🏝️ Isola 3D</button><button id="htest">🎯 Test di livello</button>${pass||ready?"":`<button id="hprova2">🎓 Prova A1</button>`}</div></div>`;
+ app.innerHTML=`<div class="hub ${teen?"teen":""}"><div class="hubc">
+  <svg class="hubsc" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${hubScene(teen)}</svg>
+  <div class="hubtop"><button class="hchip" id="hme">${avatarImg(S.av,30)}<b>${esc(S.name)} · ${trk}</b></button><span class="grow"></span><span class="hchip s">⭐ ${totalStars()}</span>${S.streak&&S.streak.n?`<span class="hchip s">🔥 ${S.streak.n}</span>`:""}<button class="hchip s" id="hsnd" aria-label="Suoni">${S.sfx?"🔊":"🔇"}</button><button class="hchip s" id="hpar" aria-label="Genitori">👪</button></div>
+  ${teen?`<div class="hubh"><small>CIAP ENGLISH · A2</small><b>Ciap City</b></div>`:`<div class="hubh k"><small>IL TUO PERCORSO</small><b>Dal primo «Hello» all'esame B2</b></div>`}
+  <div class="htags">${tags.map(([k,x,y,l,s])=>`<button class="htag ${s}" data-k="${k}" data-x="${x}" data-y="${y}">${l}</button>`).join("")}<div class="hpin" data-x="${pin[0]}" data-y="${pin[1]}">${avatarImg(S.av,34)}</div></div>
+  ${card}</div></div>`;
+ hubPlace();
+ const on=(id,f)=>{const b=$("#"+id);if(b)b.onclick=()=>{try{SFX.unlock();SFX.tap&&SFX.tap()}catch(e){}f()}};
+ on("hme",()=>profPicker(false));on("hpar",parents);on("h3d",title);on("htest",levelTestIntro);on("hmap",cityMap);on("hcity",cityMap);on("hprova",provaIntro);on("hprova2",provaIntro);
+ $("#hsnd").onclick=()=>{S.sfx=!S.sfx;save();try{musicSync()}catch(e){}$("#hsnd").textContent=S.sfx?"🔊":"🔇"};
+ on("hgo",()=>{if(teen){if(cx)missionIntro(cx);else cityMap();return}say("Welcome back, "+S.name+"!");if(nx){S.world=nx.world;save();worldMap(nx.world)}else overworld()});
+ app.querySelectorAll(".htag").forEach(b=>b.onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}const k=b.dataset.k;
+  if(k==="A1")return title();if(k==="A2")return pass?(teen&&cx?missionIntro(cx):cityMap()):provaIntro();soon(k)});
+ if(!window.__profAsked){window.__profAsked=1;try{if(profData().list.length>1)setTimeout(()=>{if(!document.querySelector(".modal")&&!G&&app.querySelector(".hub"))profPicker(true)},700)}catch(e){}}
+ scrollTo(0,0)}
+/* le etichette seguono la scena (che si adatta allo schermo): ogni punto del mondo diventa un punto sullo schermo */
+function hubPlace(){const w=document.getElementById("hbw"),box=app.querySelector(".hubc");if(!w||!box)return;const m=w.getScreenCTM(),r=box.getBoundingClientRect(),sv=w.ownerSVGElement;if(!m||!sv)return;box.parentNode.classList.toggle("wide",r.width/r.height>.52);
+ app.querySelectorAll(".htag,.hpin").forEach(e=>{const p=sv.createSVGPoint();p.x=+e.dataset.x;p.y=+e.dataset.y;const q=p.matrixTransform(m);e.style.left=(q.x-r.left)+"px";e.style.top=(q.y-r.top)+"px"})}
+addEventListener("resize",()=>{if(app&&app.querySelector(".hub"))hubPlace()});
+function soon(k){const t={B1:["Ciap World","Viaggi, podcast, interviste e dibattiti con l'AI. Si apre dopo Ciap City (A2)."],B2:["Exam Room","Simulazioni d'esame a tempo con le 4 abilità e il livello stimato. Si apre dopo il B1."]}[k];
+ modal(`<h2 style="margin:0">🔒 ${k} · ${t[0]}</h2><p style="margin:0;font-size:16px">${t[1]}</p><p class="muted" style="margin:0">In costruzione: arriva nei prossimi aggiornamenti.</p><div class="row" style="justify-content:center"><button class="btn" data-close>Ok</button></div>`)}
+
+/* ---------- Prova A1: 4 abilità, 20 domande ---------- */
+const PROVA_SK=[["🎧","Ascolto"],["📖","Lettura"],["✍️","Scrittura"],["🗣️","Parlato"]];
+function provaIntro(){const c=cefr();
+ if(!provaReady()){modal(`${ciapImg(70,"talk")}<h2 style="margin:0">🎓 Prova A1</h2><p style="margin:0;font-size:16px;text-align:left">La prova si apre quando hai completato <b>20 mondi</b> dell'isola (adesso: <b>${wDoneN()}</b>).<br><br>Se sai già un po' di inglese, fai il <b>test di livello</b>: con un buon risultato la prova si apre subito.</p><div class="row" style="justify-content:center"><button class="btn w" data-close>Più tardi</button><button class="btn" id="pt">🎯 Test di livello</button></div>`,m=>m.querySelector("#pt").onclick=()=>{closeModal();levelTestIntro()});return}
+ modal(`${ciapImg(70,"talk")}<h2 style="margin:0">🎓 Prova A1</h2><p style="margin:0;font-size:16px;text-align:left">20 domande in 4 parti, circa 12 minuti:<br>🎧 ascolto · 📖 lettura · ✍️ scrittura · 🗣️ parlato.<br><br><b>Per superarla</b> serve almeno il 60% in totale e almeno metà giusta in ogni parte. Niente aiuti: va bene sbagliare. Serve l'audio acceso e, per il parlato, il microfono.</p>${c.A1?`<p class="muted" style="margin:0">Ultimo tentativo: ${c.A1.pct}%${c.A1.pass?" · superata ✓":""}</p>`:""}<div class="row" style="justify-content:center"><button class="btn w" data-close>Non ora</button><button class="btn" id="pgo">Inizia ▶</button></div>`,
+  m=>m.querySelector("#pgo").onclick=()=>{closeModal();provaA1()})}
+function provaA1(){SCR="";const ws=WORLDS.map((W,i)=>[W,i]).filter(([W,i])=>W.st<=2&&i!==CIAPW);
+ const words=shuffle(ws.flatMap(([W])=>allWorld(W).filter(w=>!/[ -]/.test(w.en)&&w.en.length>=3&&w.en.length<11)));
+ const sents=shuffle(ws.flatMap(([W])=>(W.s||[]).filter(s=>s&&s.en&&s.a&&s.d&&s.d.length&&s.en.split(" ").length<=8)));
+ let a=0,b=0;const nw=()=>words[a++],ns=()=>sents[b++],P=w=>allWorld(WORLDS[w.w]);const Q=[];
+ const part=(k,qs)=>qs.forEach((q,j)=>{q.tst=k;if(j===0)q.psec=k;Q.push(q)});
+ const w=()=>{const x=nw();return [x,P(x)]};
+ part(0,[...[0,1,2].map(()=>{const [x,p]=w();return mkQ("listen",x,p,2)}),sQ("lsent",ns(),2),sQ("lsent",ns(),2)]);
+ part(1,[...[0,1,2].map(()=>{const [x,p]=w();return mkQ("read",x,p,2)}),sQ("fillc",ns(),2),sQ("fillc",ns(),2)]);
+ part(2,[...[0,1,2].map(()=>{const [x,p]=w();return mkQ("type",x,p,2)}),sQ("order",ns(),1),sQ("order",ns(),1)]);
+ part(3,[...[0,1,2].map(()=>{const [x,p]=w();return mkQ("speak",x,p,2)}),sQ("speaks",ns(),2),sQ("speaks",ns(),2)]);
+ G={w:S.world||0,l:-1,W:WORLDS[S.world||0],st:2,Q,i:0,miss:0,boss:false,t0:Date.now(),newW:[],review:true,test:true,prova:true,tr:[[0,0],[0,0],[0,0],[0,0]]};
+ toastTop("🎧 Parte 1 di 4: Ascolto");Q[0].pshown=1;renderQ()}
+function provaDone(){const c=cefr(),tr=G.tr,sk=tr.map(([o,n])=>n?Math.round(o/n*100):0),O=tr.reduce((s,x)=>s+x[0],0),N=tr.reduce((s,x)=>s+x[1],0),pct=N?Math.round(O/N*100):0;
+ const ok=pct>=60&&sk.every(x=>x>=50),prev=c.A1,mic=!!SRec&&MIC_STATE!=="blocked";
+ c.A1={pass:ok||!!(prev&&prev.pass),pct:prev&&prev.pass&&prev.pct>pct&&!ok?prev.pct:pct,sk:prev&&prev.pass&&!ok?prev.sk:sk,d:today(),n:((prev&&prev.n)||0)+1,mic};save();G=null;
+ if(ok){SFX.win();confetti()}else{try{SFX.no()}catch(e){}}
+ app.innerHTML=T(`<div class="screen center res" style="gap:14px"><div class="duo">${avatarImg(S.av,96,ok?"m-happy":"")}${ciapImg(96,ok?"happy":"talk")}</div>
+  <h1 style="font-size:30px;color:var(--sun);text-shadow:0 4px 0 var(--berry-d),0 8px 0 var(--ink)">${ok?"PROVA A1 SUPERATA!":"QUASI!"}</h1>
+  <div class="panel pres" style="width:100%;max-width:460px"><span class="lbl">Risultato · ${pct}%</span>
+   ${PROVA_SK.map(([e,n],i)=>`<div class="prow"><span>${e} ${n}</span><i><u style="width:${sk[i]}%;background:${sk[i]>=50?"#41c06b":"#e5484d"}"></u></i><b>${sk[i]}%</b></div>`).join("")}
+   <p style="margin:6px 0 0;font-size:15px">${ok?`Bravissim{a|o}! Si apre <b>Ciap City</b>: missioni di vita vera, per livello A2.`:`Servono il 60% in totale e almeno metà in ogni parte. ${sk.map((x,i)=>x<50?PROVA_SK[i][1]:"").filter(Boolean).join(", ")||"Ancora un po' di allenamento"}: allenati sull'isola e riprova!`}</p>
+   ${mic?"":`<p class="muted" style="margin:4px 0 0;font-size:13px">Il microfono non era disponibile: il parlato è stato auto-valutato.</p>`}</div>
+  <div class="row" style="justify-content:center">${ok?`<button class="btn y" id="pcert">📜 Attestato</button><button class="btn" id="pcity">Ciap City ▶</button>`:`<button class="btn" id="pagain">Riprova</button>`}<button class="btn w" id="phub">Il mio percorso</button></div></div>`);
+ const on=(id,f)=>{const e=$("#"+id);if(e)e.onclick=f};on("pcert",certA1);on("pcity",cityMap);on("pagain",provaIntro);on("phub",pathHub)}
+function certA1(){const c=cefr().A1;if(!c)return;const d=new Date(c.d||Date.now()).toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
+ modal(`<div class="certp"><div class="certin"><small>CIAP ENGLISH</small><h2>Attestato</h2><p>Si attesta che</p><b class="cn">${esc(S.name)}</b><p>ha superato la <b>Prova A1</b> del percorso Ciap English<br>con il <b>${c.pct}%</b></p>
+  <div class="csk">${PROVA_SK.map(([e,n],i)=>`<span>${e} ${n} ${c.sk[i]}%</span>`).join("")}</div><p class="cd">${d}</p><small class="cdis">Livello stimato dal gioco: non è una certificazione ufficiale.</small></div></div>
+  <div class="row" style="justify-content:center"><button class="btn w" data-close>Chiudi</button><button class="btn" id="cpr">🖨️ Stampa</button></div>`,m=>m.querySelector("#cpr").onclick=()=>{try{window.print()}catch(e){}})}
+
+/* ---------- Ciap City: la mappa della metro ---------- */
+const CX_ST={food:[36,64,0,-16,"middle"],dirs:[150,64,-10,-10,"end"],shop:[330,128,0,26,"middle"],station:[60,252,14,5,"start"],voice:[180,190,0,26,"middle"],tickets:[300,48,-14,5,"end"],chat:[24,170,-12,26,"start"],email:[110,170,-8,-10,"end"],signs:[172,24,14,5,"start"]};
+const CX_PATH={sp:"M36 64 H150 L214 128 H330",li:"M60 252 L122 190 H236 L300 126 V48",rw:"M24 170 H110 L172 108 V24"};
+function cityMap(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel()}catch(e){}const c=cefr();if(c.trk!=="A2"){c.trk="A2";save()}
+ const nxt=cxNext(),nDone=CX_ORDER.filter(cxDone).length;
+ const stn=id=>{const [x,y,dx,dy,an]=CX_ST[id],l=cxLine(id),dn=cxDone(id),op=cxOpen(id),cur=id===nxt;
+  return `<g class="cxs ${dn?"dn":op?"op":"lk"}" data-m="${id}">${cur?`<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="${l.c}" stroke-opacity=".4" stroke-width="3" class="cxpulse"/>`:""}
+   <circle cx="${x}" cy="${y}" r="${cur?11:8}" fill="${dn?l.c:"#0e1330"}" stroke="${op||dn?l.c:"#4a5490"}" stroke-width="4"/>${dn?`<path d="M${x-4} ${y} l3 3 l5 -6" stroke="#0e1330" stroke-width="2.5" fill="none" stroke-linecap="round"/>`:""}
+   <text x="${x+dx}" y="${y+dy}" text-anchor="${an}" class="${cur?"cur":""}">${CITY[id].st}${op||dn?"":" 🔒"}</text><circle cx="${x}" cy="${y}" r="22" fill="transparent"/></g>`};
+ app.innerHTML=`<div class="cx"><div class="cxc">
+  <div class="cxtop"><button class="cxb" id="cxback" aria-label="Indietro">←</button><div><small>CIAP CITY · A2 · QUARTIERE 1</small><b>La metro delle missioni</b></div><span class="cxpill">${nDone}/9</span></div>
+  <div class="cxmap"><svg viewBox="0 0 362 280">${CITY_LINES.map(l=>`<path d="${CX_PATH[l.k]}" fill="none" stroke="${l.c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`).join("")}${CX_ORDER.map(stn).join("")}</svg>
+   <div class="cxlg">${CITY_LINES.map(l=>`<span><i style="background:${l.c}"></i>${l.n}</span>`).join("")}</div></div>
+  ${CITY_LINES.map(l=>`<div class="cxln"><h3><i style="background:${l.c}"></i>${l.n} <small>${l.it}</small></h3>${l.m.map(id=>{const M=CITY[id],dn=cxDone(id),op=cxOpen(id),s=cefr().city[id]||0;
+   return `<button class="cxm ${op?"":"lk"} ${id===nxt?"nx":""}" data-m="${id}"><span class="cxe">${M.npc.e}</span><span class="cxt"><b>${esc(M.t)}</b><small>${op?esc(M.can):"Si apre dopo la missione prima"}</small></span><span class="cxr">${dn?"★".repeat(s)+"☆".repeat(3-s):op?"▶":"🔒"}</span></button>`}).join("")}</div>`).join("")}
+  <div class="cxcan"><h3>✓ Cosa so fare</h3>${nDone?CX_ORDER.filter(cxDone).map(id=>`<div>✓ ${esc(CITY[id].can)}</div>`).join(""):`<div class="muted2">Ogni missione completata aggiunge una cosa che sai fare in inglese, come nei descrittori del livello A2.</div>`}</div>
+  ${nDone===9?`<div class="cxcan"><h3>🎓 Prova A2</h3><div>Hai completato il quartiere 1! La Prova A2 arriva con il prossimo quartiere.</div></div>`:""}
+ </div></div>`;
+ $("#cxback").onclick=pathHub;
+ app.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.m;if(!cxOpen(id)){try{SFX.no()}catch(e){}toastTop("🔒 Prima completa la missione precedente di questa linea");return}try{SFX.tap&&SFX.tap()}catch(e){}missionIntro(id)}));
+ scrollTo(0,0)}
+function missionIntro(id){const M=CITY[id],l=cxLine(id),s=cefr().city[id]||0;
+ modal(`<div class="mxin"><span class="mxlnp" style="background:${l.c}">${l.n}</span><h2>${M.npc.e} ${esc(M.t)}</h2><p>${esc(M.brief)}</p><div class="mxcd"><small>Alla fine saprai</small><b>${esc(M.can)}</b></div><p class="muted" style="margin:0">⏱ ${M.min} minuti${s?` · record ${"★".repeat(s)}`:""}</p></div>
+  <div class="row" style="justify-content:center"><button class="btn w" data-close>Non ora</button><button class="btn" id="mgo">Inizia ▶</button></div>`,m=>m.querySelector("#mgo").onclick=()=>{closeModal();mission(id)})}
+
+/* ---------- il motore delle missioni ---------- */
+let MX=null;
+function mission(id){const M=CITY[id];if(!M)return;G=null;try{closeModal()}catch(e){}
+ MX={id,M,i:-1,ok:0,n:0,tok:0};const l=cxLine(id);
+ app.innerHTML=`<div class="cx mx"><div class="cxc mxc">
+  <div class="mxtop"><button class="cxb" id="mxx" aria-label="Esci">✕</button><div class="mxt"><small style="color:${l.c}">${l.n.toUpperCase()} · ${esc(M.st)}</small><b>${esc(M.t)}</b><div class="mxbar"><i id="mxbar"></i></div></div></div>
+  <div class="mxlog" id="mxlog"><div class="mxbrief">${esc(M.brief)}</div></div>
+  <div class="mxact" id="mxact"></div></div></div>`;
+ $("#mxx").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}MX=null;cityMap()};mxNext()}
+function mxNext(){if(!MX)return;MX.i++;MX.tok++;const st=MX.M.steps[MX.i],bar=$("#mxbar");if(bar)bar.style.width=(MX.i/MX.M.steps.length*100)+"%";if(!st)return mxEnd();
+ const tok=MX.tok,done=r=>{if(!MX||MX.tok!==tok)return;MX.tok++;if(r!==null){MX.n++;if(r)MX.ok++}mxNext()};
+ ({npc:mxNpc,pick:mxPick,listen:mxListen,read:mxRead,order:mxOrder,speak:mxSpeak})[st.t](st,done)}
+function mxAct(h){const a=$("#mxact");if(a){a.innerHTML=T(h);a.classList.remove("in");void a.offsetWidth;a.classList.add("in")}}
+function mxLog(h){const L=$("#mxlog");if(!L)return;L.insertAdjacentHTML("beforeend",T(h));const e=L.lastElementChild;requestAnimationFrame(()=>e&&e.scrollIntoView({behavior:"smooth",block:"end"}))}
+function mxThem(en,it){const n=MX.M.npc;mxLog(`<div class="mb them"><span class="who">${n.e} ${esc(n.n)}</span><p>${esc(fillN(en)).replace(/\n/g,"<br>")}</p><div class="mbt"><button class="mbs" data-say="${esc(fillN(en))}">🔊</button>${it?`<button class="mbi">IT</button>`:""}</div>${it?`<em class="mbit">${esc(it)}</em>`:""}</div>`);mxBind()}
+function mxMe(en,ic){mxLog(`<div class="mb me">${ic?`<span class="who">${ic}</span>`:""}<p>${esc(fillN(en))}</p></div>`)}
+function mxBind(){app.querySelectorAll(".mbs:not([data-b])").forEach(b=>{b.dataset.b=1;b.onclick=()=>say(b.dataset.say,.9)});app.querySelectorAll(".mbi:not([data-b])").forEach(b=>{b.dataset.b=1;b.onclick=()=>b.closest(".mb").classList.toggle("tr")})}
+function mxNpc(st,done){mxThem(st.en,st.it);mxAct(`<div class="mxwait"><i></i><i></i><i></i></div>`);say(fillN(st.en),.92);setTimeout(()=>done(null),Math.min(2600,900+st.en.length*18))}
+function mxGo(done,res,fb){const f=$("#mxfb");if(f)f.insertAdjacentHTML("beforeend",`<button class="mxbtn" id="mxgo">Avanti ▶</button>`);const g=$("#mxgo");if(g){g.onclick=()=>done(res);g.focus({preventScroll:true})}}
+function mxPick(st,done,pre,onOk){const opts=shuffle(st.o.slice());let missed=false;
+ mxAct(`${pre||""}<div class="mxq">${esc(st.q)}</div><div class="mxopts">${opts.map((o,k)=>`<button class="mxo" data-k="${k}">${esc(fillN(o[0]))}</button>`).join("")}</div><div class="mxfb" id="mxfb"></div>`);
+ app.querySelectorAll(".mxo").forEach(b=>b.onclick=()=>{if(b.disabled)return;const o=opts[+b.dataset.k],fb=$("#mxfb");
+  if(o[1]){try{SFX.ok()}catch(e){}haptic(20);b.classList.add("ok");app.querySelectorAll(".mxo").forEach(x=>x.disabled=true);fb.innerHTML=T(`<p class="ok">✓ ${esc(o[2]||"Giusto!")}</p>`);
+   if(st.k==="reply"){mxMe(o[0]);say(fillN(o[0]),.92)}if(onOk)onOk();mxGo(done,!missed)}
+  else{try{SFX.no()}catch(e){}haptic([30,40,30]);missed=true;b.classList.add("no");b.disabled=true;fb.innerHTML=T(`<p class="no">✗ ${esc(o[2]||"Non è questa: riprova!")}</p>`)}})}
+function mxListen(st,done){const n=MX.M.npc,play=r=>say(st.en,r);
+ mxPick(st,done,`<div class="mxplay"><button class="mxpl" id="mxpl">🔊 Ascolta</button><button class="mxlink" id="mxsl">🐢 Più lento</button></div>`,()=>mxThem(st.en));
+ $("#mxpl").onclick=()=>play(.92);$("#mxsl").onclick=()=>play(.72);setTimeout(()=>{if($("#mxpl"))play(.92)},450)}
+function mxRead(st,done){if(st.kind==="chat")mxThem(st.en);else mxLog(`<div class="doc ${st.kind}">${esc(fillN(st.en)).replace(/\n/g,"<br>")}</div>`);mxPick(st,done)}
+function mxOrder(st,done){const words=st.en.split(" "),pool=shuffle(words.map((w,i)=>({w,i}))),ans=[];let tries=0;
+ const draw=()=>{const A=$("#mxans"),P=$("#mxpool");if(!A)return;A.innerHTML=ans.map((c,k)=>`<button class="tl" data-a="${k}">${esc(c.w)}</button>`).join("")||`<span class="ph">tocca le parole in ordine</span>`;
+  P.innerHTML=pool.map((c,k)=>`<button class="tl" data-p="${k}" ${ans.includes(c)?"disabled":""}>${esc(c.w)}</button>`).join("");$("#mxchk").disabled=ans.length!==words.length;
+  A.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{ans.splice(+b.dataset.a,1);draw()});P.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const c=pool[+b.dataset.p];if(!ans.includes(c)){ans.push(c);try{SFX.tap&&SFX.tap()}catch(e){}draw()}})};
+ mxAct(`<div class="mxq">✍️ Scrivi in inglese: «${esc(st.it)}»</div><div class="mxans" id="mxans"></div><div class="mxpool" id="mxpool"></div><button class="mxbtn" id="mxchk" disabled>Controlla</button><div class="mxfb" id="mxfb"></div>`);draw();
+ $("#mxchk").onclick=()=>{const got=ans.map(c=>c.w).join(" "),fb=$("#mxfb");tries++;
+  if(got.toLowerCase()===st.en.toLowerCase()){try{SFX.ok()}catch(e){}$("#mxchk").remove();app.querySelectorAll(".mxpool .tl,.mxans .tl").forEach(b=>b.disabled=true);fb.innerHTML=`<p class="ok">✓ Perfetto!</p>`;mxMe(st.en,"✍️");say(st.en,.9);mxGo(done,tries===1);return}
+  try{SFX.no()}catch(e){}if(tries<2){fb.innerHTML=`<p class="no">✗ Non ancora: controlla l'ordine e riprova.</p>`;return}
+  $("#mxchk").remove();app.querySelectorAll(".mxpool .tl,.mxans .tl").forEach(b=>b.disabled=true);fb.innerHTML=`<p class="no">La frase giusta è: <b>${esc(st.en)}</b></p>`;say(st.en,.85);mxGo(done,false)}}
+function mxSpeak(st,done){const tgt=st.en,can=!!SRec&&MIC_STATE!=="blocked";
+ mxAct(`<div class="mxq">🗣️ Adesso dillo tu, ad alta voce</div><div class="mxsay">«${esc(tgt)}» <button class="mbs" id="mxl">🔊</button></div>
+  ${can?`<button class="mxmic" id="mxmic" aria-label="Parla">🎤</button><div class="mxst" id="mxst">Tocca il microfono e parla</div><div class="mxheard" id="mxh"></div><button class="mxlink" id="mxskip">Non posso parlare adesso</button>`
+  :`<div class="mxst">Ascolta 🔊, ripeti ad alta voce e poi tocca «Fatto».</div><button class="mxbtn" id="mxself">Fatto ✓</button>`}<div class="mxfb" id="mxfb"></div>`);
+ $("#mxl").onclick=()=>say(tgt,.85);if(!can){$("#mxself").onclick=()=>{mxMe(tgt,"🗣️");done(null)};return}
+ let tries=0,rec=null,busy=false,over=false;const end=r=>{if(over)return;over=true;try{rec&&rec.abort()}catch(e){}done(r)};
+ $("#mxskip").onclick=()=>end(null);
+ $("#mxmic").onclick=()=>{if(over)return;if(busy){try{rec.stop()}catch(e){}return}try{speechSynthesis.cancel()}catch(e){}
+  try{rec=new SRec()}catch(e){MIC_STATE="blocked";return end(null)}busy=true;rec.lang="en-GB";rec.interimResults=true;rec.maxAlternatives=6;let best=0,bt="";
+  const mb=$("#mxmic");mb.classList.add("rec");$("#mxst").textContent="Ti ascolto… (tocca di nuovo quando hai finito)";
+  rec.onresult=ev=>{for(let i=ev.resultIndex;i<ev.results.length;i++)for(const a of ev.results[i]){const s=simScore(a.transcript,tgt);if(s>best||!bt){best=Math.max(best,s);bt=a.transcript}}const h=$("#mxh");if(h)h.innerHTML=wordMarks(bt,tgt);if(best>=.8)try{rec.stop()}catch(e){}};
+  rec.onerror=ev=>{if(["not-allowed","service-not-allowed","audio-capture"].includes(ev.error)){MIC_STATE="blocked";busy=false;mxMe(tgt,"🗣️");end(null)}};
+  rec.onend=()=>{busy=false;if(over)return;const b=$("#mxmic");if(b)b.classList.remove("rec");tries++;const s=$("#mxst");
+   if(best>=.6){MIC_STATE="ok";try{SFX.ok()}catch(e){}if(s)s.innerHTML="✅ Detto bene!";mxMe(tgt,"🗣️");over=true;setTimeout(()=>done(tries===1),700);return}
+   if(s)s.textContent=bt?"Quasi! Le parole in rosso: ascolta 🔊 e riprova.":"Non ti ho sentito: parla forte e vicino al telefono.";if(bt)say(tgt,.8);
+   if(tries>=3&&!$("#mxgo")){const f=$("#mxfb");if(f)f.innerHTML=`<button class="mxbtn w" id="mxgo">Vai avanti</button>`;$("#mxgo").onclick=()=>end(false)}};
+  try{rec.start()}catch(e){busy=false;MIC_STATE="blocked";return end(null)}setTimeout(()=>{if(busy)try{rec.stop()}catch(e){}},9000)}}
+function mxEnd(){const c=cefr(),id=MX.id,M=MX.M,r=MX.n?MX.ok/MX.n:1,stars=r>=.9?3:r>=.7?2:r>=.5?1:0,prev=c.city[id]||0,first=!prev&&stars>0;
+ if(stars>prev)c.city[id]=stars;if(stars){S.coins=(S.coins||0)+stars*10}save();const nx=cxNext();
+ if(stars){try{SFX.win();confetti()}catch(e){}}
+ mxAct(`<div class="mxend"><div class="mxstars">${[0,1,2].map(i=>`<span class="${i<stars?"on":""}">★</span>`).join("")}</div><h2>${stars?"Missione compiuta!":"Quasi!"}</h2><p>${MX.ok}/${MX.n} giuste al primo colpo${stars?` · +${stars*10} 🪙`:""}</p>
+  ${stars?`<div class="mxcd"><small>${first?"Nuovo «so fare»":"So fare"}</small><b>✓ ${esc(M.can)}</b></div>`:`<p>Serve almeno metà delle risposte giuste al primo colpo. Riprova: adesso le conosci!</p>`}
+  <div class="mxkeys"><small>Frasi chiave da ricordare</small>${M.keys.map(k=>`<button class="mxk" data-say="${esc(k)}">🔊 ${esc(k)}</button>`).join("")}</div>
+  <div class="mxrow"><button class="mxbtn w" id="mxre">Rifai</button><button class="mxbtn" id="mxmap">${stars&&nx&&nx!==id?"Prossima missione ▶":"Mappa ▶"}</button></div></div>`);
+ const bar=$("#mxbar");if(bar)bar.style.width="100%";
+ app.querySelectorAll(".mxk").forEach(b=>b.onclick=()=>say(b.dataset.say.replace(/…/g,""),.9));
+ $("#mxre").onclick=()=>mission(id);$("#mxmap").onclick=()=>{MX=null;if(stars&&nx&&nx!==id)missionIntro(nx);else cityMap()}}
+
+/* ---------- agganci al gioco ---------- */
+{const st0=start;start=function(){if(S.started){try{bgStars()}catch(e){}pathHub()}else st0.apply(this,arguments)}}
+{const t0=title;title=function(){const r=t0.apply(this,arguments);try{if(S.started){const bar=app.querySelector(".tbar3");if(bar&&!bar.querySelector("#hubb")){const b=document.createElement("button");b.className="tsnd";b.id="hubb";b.setAttribute("aria-label","Il tuo percorso");b.title="Il tuo percorso A1 → B2";b.textContent="🧭";bar.insertBefore(b,bar.querySelector("#snd"));b.onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}pathHub()}}}}catch(e){}return r}}
+{const ps0=profSwitch;profSwitch=function(id,go){ps0.call(this,id,false);if(go!==false)home()}}
+{const pp0=profPicker;profPicker=function(){const r=pp0.apply(this,arguments);try{const cur=profData().cur;document.querySelectorAll(".pcard[data-pid]").forEach(b=>{const s=b.dataset.pid===cur?S:profRead(b.dataset.pid),c=s.cefr||{},t=c.trk==="A2"&&c.A1&&c.A1.pass?"A2":"A1";if(!b.querySelector(".ptrk"))b.insertAdjacentHTML("beforeend",`<span class="ptrk t${t}">${t}</span>`)})}catch(e){}return r}}
+{const f0=finish;finish=function(){if(G&&G.prova)return provaDone();return f0.apply(this,arguments)}}
+{const r0=renderQ;renderQ=function(){try{const q=G&&G.prova&&G.Q[G.i];if(q&&q.psec!=null&&!q.pshown){q.pshown=1;toastTop(`${PROVA_SK[q.psec][0]} Parte ${q.psec+1} di 4: ${PROVA_SK[q.psec][1]}`)}}catch(e){}return r0.apply(this,arguments)}}
+
 window.claude?.hot?.ready?window.claude.hot.ready(start):start();
 initCloud();
 
