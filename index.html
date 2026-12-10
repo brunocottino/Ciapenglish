@@ -14484,7 +14484,7 @@ const CITY_LINES=[
 const CX_ORDER=["food","station","chat","dirs","voice","email","shop","tickets","signs"];
 const CITY={
  food:{t:"Pranzo a Camden Market",st:"Food truck",min:10,scene:"food",focus:"some / any · much / many · a few / a little",
-  npc:{n:"Sam",role:"food truck",look:{sk:"#e0a882",h:"cap",hc:"#3a2418",top:"#e0344a",cap:"#22e1ff",o:"apron",a2:"#f4efe2"}},
+  npc:{n:"Sam",role:"food truck",look:{sk:"#e0a882",h:"cap",hc:"#3a2418",top:"#e0344a",cap:"#22e1ff",o:"apron",a2:"#f4efe2",eye:"alm",mo:"open",br:"up",bd:1,no:"wide"}},
   brief:"Primo giorno a Londra. A Camden Market devi ordinare, capire offerte e prezzi, e raccontare a Emma come va.",
   can:"So ordinare e gestire un imprevisto in un locale, capire prezzi e offerte, e raccontare cosa ho fatto.",keys:["Could I have…, please?","We haven't got any… left.","I'll have… then."],
   tasks:[
@@ -14506,7 +14506,7 @@ const CITY={
     pts:[["Dove sei",["camden","market","here"]],["Cosa hai mangiato",["ate","had","eaten","tried","wrap","burrito","curry"]],["Domanda sull'orario",["what time","when"]],["Punto di domanda",["?"]]],
     model:"Hi Emma! I'm at Camden Market with my class. I've just had a veggie wrap and it was delicious, although the sauce was really hot! What time are we meeting tonight? See you soon!"}]},
  station:{t:"Il treno per Brighton",st:"Stazione",min:10,scene:"station",focus:"will · going to · present continuous per i programmi",
-  npc:{n:"Mr Patel",role:"biglietteria",look:{sk:"#b97a56",h:"short",hc:"#1a1410",top:"#24306e",o:"uniform",a2:"#e0344a",g:1,ms:1}},
+  npc:{n:"Mr Patel",role:"biglietteria",look:{sk:"#b97a56",h:"short",hc:"#1a1410",top:"#24306e",o:"uniform",a2:"#e0344a",g:1,ms:1,eye:"half",mo:"flat",ag:1,no:"long"}},
   brief:"Gita a Brighton con Tom, il fratello di Emma. Annunci, biglietti, lavori sulla linea: devi capire tutto al volo.",
   can:"Capisco annunci e informazioni di viaggio e so parlare di programmi futuri.",keys:["Two returns to…, please.","The train will call at…","We're coming back tonight."],
   tasks:[
@@ -14528,7 +14528,7 @@ const CITY={
     pts:[["Dici la destinazione",["to brighton","brighton","going to","travelling to"]],["Dici quando torni",["back","return","tonight","this evening","tomorrow","later"]],["Usi un tempo futuro",["'re coming","am coming","are coming","will","'ll","going to","'m coming"]]],
     model:"We're travelling to Brighton, and we're coming back this evening after dinner."}]},
  chat:{t:"La chat con Emma",st:"Chat",min:10,scene:"chat",focus:"present perfect o past simple · ever, never, already, yet, just",
-  npc:{n:"Emma",role:"famiglia ospitante",look:{sk:"#f5d0b5",h:"long",hc:"#c2501e",top:"#1fb5a8",o:"hoodie",a2:"#fff",ear:1,fr:1}},
+  npc:{n:"Emma",role:"famiglia ospitante",look:{sk:"#f5d0b5",h:"long",hc:"#c2501e",top:"#1fb5a8",o:"hoodie",a2:"#fff",ear:1,fr:1,eye:"rnd",ey:"#2e7bd0",lash:1,mo:"grin",br:"up",no:"btn"}},
   brief:"Emma ti scrive dopo la scuola: inviti, programmi, amici. Leggi bene e rispondi senza errori.",
   can:"Capisco messaggi lunghi e rispondo parlando di esperienze passate e programmi.",keys:["Have you ever…?","I've already…","I haven't… yet."],
   tasks:[
@@ -14550,7 +14550,7 @@ const CITY={
     pts:[["Usi il present perfect",["'ve","have","has","'s been"]],["Dici cosa hai fatto",["visited","seen","been","tried","eaten","done","climbed","watched"]],["Aggiungi un dettaglio",["because","amazing","never","incredible","best","beautiful","fun"]]],
     model:"The best thing I've done so far is the London Eye. I've never seen such an amazing view of a city!"}]},
  dirs:{t:"Perso a Westminster",st:"Strada",min:10,scene:"dirs",focus:"indicazioni · preposizioni di luogo e moto · domande indirette",
-  npc:{n:"Agente Brown",role:"polizia",look:{sk:"#f2c7a5",h:"police",hc:"#5a3a22",top:"#1b2440",o:"police"}},
+  npc:{n:"Agente Brown",role:"polizia",look:{sk:"#f2c7a5",h:"police",hc:"#5a3a22",top:"#1b2440",o:"police",eye:"sharp",mo:"smile",br:"down",no:"long"}},
   brief:"Il telefono è scarico e hai perso il gruppo. Devi chiedere, capire e perfino dare indicazioni.",
   can:"Chiedo e do indicazioni stradali, anche con domande indirette e cortesi.",keys:["Could you tell me where… is?","Take the second turning on the left.","It's opposite the…"],
   tasks:[
@@ -14568,7 +14568,7 @@ const CITY={
     pts:[["Un verbo di movimento",["go","turn","take","walk","cross"]],["Una direzione",["straight","left","right"]],["Un riferimento",["opposite","next to","past","corner","between","after","before"]],["Dici dov'è alla fine",["on your right","on your left","on the right","on the left","you'll see","it's"]]],
     model:"Yes! Go straight on past the bank and the café, cross Park Road and King Street, and the pharmacy is on your right, opposite the cinema."}]},
  voice:{t:"Il vocale di Jake",st:"Messaggio",min:10,scene:"voice",focus:"past continuous · proposte: Why don't we…? How about…? Shall we…?",
-  npc:{n:"Jake",role:"amico",look:{sk:"#7a4a2e",h:"curly",hc:"#120c08",top:"#ffcc22",o:"hoodie",a2:"#0a0614",hp:"neck",hpc:"#ff2e88"}},
+  npc:{n:"Jake",role:"amico",look:{sk:"#7a4a2e",h:"curly",hc:"#120c08",top:"#ffcc22",o:"hoodie",a2:"#0a0614",hp:"neck",hpc:"#ff2e88",eye:"joy",mo:"open",br:"up",no:"wide"}},
   brief:"Jake, compagno di classe di Emma, ti manda un vocale: i piani per sabato sono cambiati. Ascolta, organizza, proponi.",
   can:"Capisco messaggi vocali con cambi di programma e so fare proposte e raccontare un fatto passato.",keys:["Why don't we…?","How about …ing?","While I was…, …"],
   tasks:[
@@ -14591,7 +14591,7 @@ const CITY={
     pts:[["Racconti al passato",["was","were","went","happened","got","lost","missed","rained","broke","forgot"]],["Usi il past continuous",["re:(was|were) [a-z]+ing"]],["Una reazione o conclusione",["in the end","finally","terrible","funny","never","worst","so"]]],
     model:"The worst trip was to the mountains. While we were driving, the car broke down and we waited for three hours in the rain. In the end it was quite funny!"}]},
  email:{t:"Email al corso di fotografia",st:"Email",min:12,scene:"email",focus:"registro formale · connettivi (although, so, however) · first conditional",
-  npc:{n:"Ms Lee",role:"direttrice del corso",look:{sk:"#f2d2b0",h:"bun",hc:"#141018",top:"#6a3fd0",o:"blazer",a2:"#fff",ear:1}},
+  npc:{n:"Ms Lee",role:"direttrice del corso",look:{sk:"#f2d2b0",h:"bun",hc:"#141018",top:"#6a3fd0",o:"blazer",a2:"#fff",ear:1,eye:"sharp",lash:1,mo:"lips",lc:"#a0204a",br:"thin"}},
   brief:"Hai trovato un corso di fotografia per ragazzi. Leggi l'annuncio, poi scrivi una email formale per iscriverti.",
   can:"Capisco un annuncio dettagliato e scrivo una email formale con richieste di informazioni.",keys:["I am writing to ask…","Could you tell me whether…?","I look forward to hearing from you."],
   tasks:[
@@ -14610,7 +14610,7 @@ const CITY={
    {t:"fix",sk:"G",say:"One mistake per sentence. Find it!",
     items:[["I am writing for ask some information.",[3,3],["to"],"I am writing TO ask."],["If it will rain, we will stay inside.",[2,2],[""],"Nella frase con if (first conditional) non si usa will."],["I look forward to hear from you.",[4,4],["hearing"],"Look forward to + -ing."]]}]},
  shop:{t:"Shopping a Oxford Street",st:"Negozio",min:10,scene:"shop",focus:"comparativi e superlativi · too / enough · reclami e rimborsi",
-  npc:{n:"Zoe",role:"commessa",look:{sk:"#f5d0b5",h:"pony",hc:"#e8c25a",top:"#ff2e88",o:"jacket",a2:"#fff",bc:"#8a6a2a"}},
+  npc:{n:"Zoe",role:"commessa",look:{sk:"#f5d0b5",h:"pony",hc:"#e8c25a",top:"#ff2e88",o:"jacket",a2:"#fff",bc:"#8a6a2a",eye:"rnd",ey:"#3a8ad0",lash:1,mo:"lips",lc:"#ff5f9a",br:"thin",no:"btn"}},
   brief:"Regali da comprare e un paio di scarpe da restituire. Devi confrontare, scegliere e far valere i tuoi diritti.",
   can:"Confronto prodotti, scelgo regali e so restituire un acquisto chiedendo un rimborso.",keys:["They're too small.","I'd prefer a refund.","It's cheaper than…"],
   tasks:[
@@ -14632,7 +14632,7 @@ const CITY={
     pts:[["Dici cosa preferisci",["prefer","rather","better","like"]],["Usi un comparativo",["re:[a-z]+er than","more","less","cheaper","easier","faster","better","worse"]],["Dai una ragione",["because","since","as"]]],
     model:"I prefer shopping in real shops, because I can try things on. Online shopping is faster and sometimes cheaper, but it's less fun."}]},
  tickets:{t:"Concerto alla City Arena",st:"Biglietti",min:10,scene:"tickets",focus:"must / have to / don't have to / mustn't / should · second conditional",
-  npc:{n:"Tom",role:"fratello di Emma",look:{sk:"#f5d0b5",h:"beanie",hc:"#8a5a2a",top:"#2fae5a",cap:"#ff7a1a",o:"bomber",a2:"#0a0614"}},
+  npc:{n:"Tom",role:"fratello di Emma",look:{sk:"#f5d0b5",h:"beanie",hc:"#8a5a2a",top:"#2fae5a",cap:"#ff7a1a",o:"bomber",a2:"#0a0614",eye:"half",mo:"smirk",br:"worry",bd:1}},
   brief:"Tom ha due biglietti per il concerto di sabato. Regole d'ingresso, orari e poi la recensione per il blog della scuola.",
   can:"Capisco regole e informazioni su un evento e scrivo una breve recensione.",keys:["You don't have to…","You mustn't…","If I could…, I would…"],
   tasks:[
@@ -14655,7 +14655,7 @@ const CITY={
     pts:[["Usi «would»",["would","'d"]],["Dici chi",["see","band","singer","concert","go"]],["Spieghi perché",["because","since","as"]]],
     model:"If I could see any singer live, I would choose Taylor Swift, because her shows are spectacular and I know all her songs."}]},
  signs:{t:"Al Natural History Museum",st:"Museo",min:12,scene:"signs",focus:"passivo · frasi relative (who, which, where) · ripasso generale",
-  npc:{n:"Dr Okafor",role:"guida del museo",look:{sk:"#5e3a22",h:"buzz",hc:"#0e0a08",top:"#1f6a4a",o:"blazer",a2:"#ffe9a8",g:1}},
+  npc:{n:"Dr Okafor",role:"guida del museo",look:{sk:"#5e3a22",h:"buzz",hc:"#0e0a08",top:"#1f6a4a",o:"blazer",a2:"#ffe9a8",g:1,eye:"alm",ey:"#5a3418",mo:"smile",br:"up",ag:1,no:"wide"}},
   brief:"Ultima missione del quartiere: una visita guidata. Testi lunghi, cartelli, una cartolina e una descrizione a voce. È la prova generale.",
   can:"Capisco testi informativi e cartelli e descrivo un luogo usando passivo e frasi relative.",keys:["It was built in…","The whale, which…","entry is free"],
   tasks:[
@@ -14880,7 +14880,7 @@ const CITY={
 .ckpanel{position:relative;width:calc(100% - 9px);max-width:440px;align-self:center;border:4px solid #0a0614;background:#120833;box-shadow:6px 6px 0 #ff2e88,-3px -3px 0 #22e1ff;overflow:hidden;border-radius:3px;margin:3px 6px 6px 3px}
 .ckpanel svg{display:block;width:100%;height:auto}
 .ckcorner{position:absolute;left:-4px;top:-4px;z-index:1;background:#ffe22e;color:#0a0614;border:3px solid #0a0614;font-weight:900;font-size:11px;letter-spacing:.05em;padding:3px 9px;text-transform:uppercase;box-shadow:3px 3px 0 #0a0614}
-.cklg{position:absolute;right:6px;bottom:6px;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.cklg{position:static;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px 4px;background:#0a0614}
 .cklg span{display:flex;align-items:center;gap:5px;background:#0a0614;border:2px solid #0a0614;color:#fff;font-weight:900;font-size:10.5px;padding:1px 7px 1px 4px}.cklg i{width:15px;height:7px;border:1.5px solid #fff}
 .ckneon{font-family:var(--title);font-size:9.5px}
 .ckst{cursor:pointer}.ckst.lk{opacity:.62}.ckst .lbl text{font-family:var(--title);font-size:9px;fill:#fff}
@@ -15431,34 +15431,70 @@ const CKST={food:[56,470,0,-24],dirs:[170,420,0,-24],shop:[304,350,0,-24],statio
 const CKPATH={sp:"M56 470 H120 L170 420 H260 L304 376 V350",li:"M70 330 H140 L170 300 H240 L300 240 V210",rw:"M40 220 H90 L130 180 V150 L170 110 H230"};
 const CKIC={food:"🌯",dirs:"🧭",shop:"👕",station:"🚆",voice:"🎧",tickets:"🎫",chat:"💬",email:"✉️",signs:"🪧"};
 const ckBurst=(n,R,r,ry=1,jit=0)=>Array.from({length:n*2},(_,k)=>{const a=k*Math.PI/n-Math.PI/2,q=(k%2?r:R)*(1+(jit?(((k*37)%11)/11-.5)*jit:0));return (Math.cos(a)*q).toFixed(1)+","+(Math.sin(a)*q*ry).toFixed(1)}).join(" ");
-function ckCity(){if(ckCity.m)return ckCity.m;let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647,G=520;
- let far="",ant="",mid="",md="",my="",mc="",near="",nd="",ny="",nc="";
- for(let x=-6;x<366;){const w=16+R()*24|0,top=140+R()*140|0;far+=`<rect x="${x}" y="${top}" width="${w}" height="${G-top}"/>`;if(R()<.35)ant+=`M${x+w/2|0} ${top}v-${8+R()*14|0}`;x+=w+1}
+function ckCity(){if(ckCity.m)return ckCity.m;let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647,G=520,K="#0a0614",ink=w=>`stroke="${K}" stroke-width="${w}" stroke-linejoin="round"`;
+ let far="",ant="",mid="",md="",my="",mc="",roof="",near="",nd="",ny="",nc="",shops="",fire="";
+ for(let x=-6;x<366;){const w=16+R()*24|0,top=150+R()*140|0;far+=`<rect x="${x}" y="${top}" width="${w}" height="${G-top}"/>`;if(R()<.3)far+=`<path d="M${x} ${top}l${w/2} -${8+R()*10|0}l${w/2} ${0}z"/>`;else if(R()<.35)ant+=`M${x+w/2|0} ${top}v-${8+R()*14|0}`;x+=w+1}
  for(let x=-8;x<368;){const w=28+R()*30|0,top=250+R()*120|0;mid+=`<rect x="${x}" y="${top}" width="${w}" height="${G-top+4}"/>`;
   for(let wx=x+5;wx<x+w-6;wx+=8)for(let wy=top+7;wy<G-8;wy+=11){const r=R(),d=`M${wx} ${wy}h4v5h-4z`;if(r<.12)my+=d;else if(r<.18)mc+=d;else md+=d}
-  if(R()<.4)ant+=`M${x+w*.3|0} ${top}v-${6+R()*10|0}`;x+=w+2}
- for(let x=-4;x<368;){const w=40+R()*34|0,top=410+R()*60|0;near+=`<rect x="${x}" y="${top}" width="${w}" height="${G-top+4}"/>`;
-  for(let wx=x+6;wx<x+w-9;wx+=11)for(let wy=top+8;wy<G-10;wy+=13){const r=R(),d=`M${wx} ${wy}h6v6h-6z`;if(r<.2)ny+=d;else if(r<.28)nc+=d;else nd+=d}x+=w+3}
- const neon=(x,y,t,c)=>`<g style="filter:drop-shadow(0 0 3px ${c})"><rect x="${x}" y="${y}" width="${t.length*8+10}" height="15" fill="#0a0614" stroke="${c}" stroke-width="2"/><text x="${x+5}" y="${y+11}" class="ckneon" fill="${c}">${t}</text></g>`;
+  const r=R(),cx=x+w/2|0;
+  if(r<.2)roof+=`<g transform="translate(${cx} ${top})"><path d="M-5 0v-6M5 0v-6" stroke="${K}" stroke-width="1.6"/><rect x="-7" y="-15" width="14" height="10" rx="1.5" fill="#3a2370" ${ink(1.6)}/><path d="M-8.5 -15L0 -21L8.5 -15Z" fill="#2b1258" ${ink(1.6)}/><path d="M-4 -12v4M0 -12v4M4 -12v4" stroke="#5b3aa0" stroke-width="1"/></g>`;
+  else if(r<.38)roof+=`<rect x="${x+5}" y="${top-8}" width="${w-10}" height="9" fill="#261150" ${ink(2)}/><rect x="${x+11}" y="${top-14}" width="${Math.max(6,w-22)}" height="7" fill="#261150" ${ink(2)}/>`;
+  else if(r<.52)roof+=`<rect x="${x+4}" y="${top-6}" width="9" height="6" fill="#3a2370" ${ink(1.4)}/><rect x="${x+15}" y="${top-5}" width="7" height="5" fill="#3a2370" ${ink(1.4)}/>`;
+  else if(r<.6)ant+=`M${x+w*.3|0} ${top}v-${6+R()*10|0}`;
+  x+=w+2}
+ const facade=["#160830","#1c0a3c","#22104a","#170a36"],awn=["#ff2e88","#22e1ff","#ffe22e","#8cff5a"];
+ for(let x=-4;x<368;){const w=40+R()*34|0,top=410+R()*60|0,f=facade[R()*4|0];near+=`<rect x="${x}" y="${top}" width="${w}" height="${G-top+4}" fill="${f}"/>`;
+  for(let wx=x+6;wx<x+w-9;wx+=11)for(let wy=top+8;wy<G-30;wy+=13){const r=R(),d=`M${wx} ${wy}h6v6h-6z`;if(r<.2)ny+=d;else if(r<.28)nc+=d;else nd+=d}
+  if(w>56&&R()<.6){const fx=x+w-16;let d="";for(let y=top+12;y<G-28;y+=13)d+=`M${fx} ${y}h12M${fx} ${y}l12 -${13*.0}M${fx+(((y-top)/13|0)%2?12:0)} ${y}L${fx+(((y-top)/13|0)%2?0:12)} ${y+13}`;fire+=d}
+  const c=awn[R()*4|0];shops+=`<rect x="${x+5}" y="${G-22}" width="${w-10}" height="18" fill="#ffb86b" opacity=".9"/><path d="M${x+5} ${G-22}h${w-10}" stroke="${K}" stroke-width="2"/>${Array.from({length:Math.max(2,(w-10)/9|0)},(_,i)=>`<path d="M${x+5+i*9} ${G-28}h9v6l-4.5 3l-4.5-3z" fill="${i%2?"#fff":c}" stroke="${K}" stroke-width="1.4"/>`).join("")}<rect x="${x+w/2-4|0}" y="${G-16}" width="8" height="12" fill="${K}"/>`;
+  x+=w+3}
+ const neon=(x,y,t,c,fs)=>`<g style="filter:drop-shadow(0 0 3px ${c})"><rect x="${x}" y="${y}" width="${t.length*8+10}" height="15" fill="${K}" stroke="${c}" stroke-width="2"/><text x="${x+5}" y="${y+11}" class="ckneon" fill="${c}"${fs?` font-size="${fs}"`:""}>${t}</text></g>`;
+ const tree=(x,y,r)=>`<g transform="translate(${x} ${y})"><rect x="-2.5" y="0" width="5" height="${r+6}" fill="#4a2a1a" ${ink(1.6)}/><circle cx="0" cy="-${r*.4}" r="${r}" fill="#1f8a4a" ${ink(2.4)}/><circle cx="-${r*.6}" cy="${r*.1}" r="${r*.72}" fill="#2fae5a" ${ink(2)}/><circle cx="${r*.6}" cy="${r*.15}" r="${r*.66}" fill="#167a3c" ${ink(2)}/><circle cx="-${r*.3}" cy="-${r*.7}" r="${r*.3}" fill="#8cff5a" opacity=".5"/></g>`;
+ const lamp=(x,sign)=>`<g transform="translate(${x} 470)"><path d="M0 48V4q0-6 7-6" fill="none" stroke="${K}" stroke-width="3"/><path d="M0 48V4q0-6 7-6" fill="none" stroke="#5b3aa0" stroke-width="1"/><path d="M4 -2h8l-2 4h-4z" fill="#ffe22e" ${ink(1.4)}/><path d="M6 2L-2 30h24L10 2z" fill="#ffe9a8" opacity=".14"/>${sign?`<rect x="-20" y="12" width="40" height="11" fill="#fff" ${ink(1.6)}/><text x="0" y="20.5" text-anchor="middle" font-size="7" font-weight="900" fill="#e0344a" font-family="system-ui,sans-serif">${sign}</text>`:""}</g>`;
+ const person=(x,c,h)=>`<g transform="translate(${x} 518)"><circle cy="-${h}" r="3" fill="${K}"/><path d="M-3.5 -${h-3}h7l1 ${h-9}h-2.5l-1 6h-2l-1-6h-2.5z" fill="${c}" ${ink(1.2)}/></g>`;
+ const wheel=`<g transform="translate(150 236)"><path d="M-30 80L0 0L30 80M-18 80L0 0L18 80" stroke="#3a2370" stroke-width="4" fill="none"/><g><circle r="47" fill="none" stroke="#5b3aa0" stroke-width="3"/><circle r="40" fill="none" stroke="#ff2e88" stroke-width="1.2" opacity=".7"/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,x=(Math.cos(a)*47).toFixed(1),y=(Math.sin(a)*47).toFixed(1);return `<path d="M0 0L${x} ${y}" stroke="#5b3aa0" stroke-width="1.2"/><rect x="${x-4}" y="${y-3}" width="8" height="7" rx="2" fill="${i%2?"#ffe22e":"#22e1ff"}" ${ink(1.2)}/>`}).join("")}<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="80s" repeatCount="indefinite"/></g><circle r="5" fill="#ff2e88" ${ink(2)}/></g>`;
+ const tower=`<g transform="translate(338 0)"><path d="M-3 96L0 78L3 96Z" fill="#3a2370" ${ink(1.8)}/><path d="M-12 118L0 94L12 118Z" fill="#3a2370" ${ink(2.5)}/><rect x="-12" y="118" width="24" height="40" fill="#2b1258" ${ink(2.5)}/><circle cy="136" r="9" fill="#ffe9a8" ${ink(2.5)}/><path d="M0 136V129.5M0 136l4.5 2" stroke="${K}" stroke-width="1.8" stroke-linecap="round"/><rect x="-15" y="156" width="30" height="${G-156}" fill="url(#ckhd)" ${ink(2.5)}/><path d="M-6 170v18M0 170v18M6 170v18M-6 200v18M0 200v18M6 200v18" stroke="#ffe22e" stroke-width="2" opacity=".7"/></g>`;
+ const arena=`<g transform="translate(318 282)"><path d="M-46 0Q-46 -40 0 -44Q46 -40 46 0Z" fill="#2a1a5a" ${ink(3)}/><path d="M-30 0Q-28 -34 0 -44M30 0Q28 -34 0 -44M0 0V-44M-44 -14Q0 -24 44 -14" stroke="#5b3aa0" stroke-width="1.5" fill="none"/>${[-38,-26,-14,-2,10,22,34].map(x=>`<circle cx="${x}" cy="-6" r="2.2" fill="#ffe22e" class="cklit"/>`).join("")}<rect x="-48" y="0" width="96" height="34" fill="#1d0b3d" ${ink(3)}/></g>`;
+ const beams=`<path d="M300 246L250 100L270 96Z" fill="#ffe22e" opacity=".16"/><path d="M336 246L376 96L356 92Z" fill="#22e1ff" opacity=".16"/>`;
+ const cell=`<g><path d="M228 300L236 238L244 300M230 286H242M232 270H240M234 254H238M230 286L240 270M242 286L232 270M232 270L239 254" stroke="#5b3aa0" stroke-width="2" fill="none"/><circle cx="236" cy="236" r="3" fill="#ff2e88" class="cklit"/><g fill="none" stroke="#22e1ff" stroke-width="2" stroke-linecap="round" class="cklit b"><path d="M226 228q-6 8 0 16M246 228q6 8 0 16"/><path d="M219 222q-10 14 0 28M253 222q10 14 0 28" opacity=".6"/></g></g>`;
+ const hall=`<g transform="translate(12 372)"><path d="M0 22Q57 -16 114 22Z" fill="#3a2370" ${ink(3)}/><path d="M14 16Q57 -6 100 16M34 6V20M57 2V20M80 6V20" stroke="#7a5ad0" stroke-width="1.4" fill="none"/><rect y="22" width="114" height="40" fill="#24104a" ${ink(3)}/>${[14,46,78].map(x=>`<path d="M${x} 62V40q11-12 22 0V62z" fill="#ffb86b" ${ink(2)}/><path d="M${x+11} 32V62" stroke="${K}" stroke-width="1.2"/>`).join("")}<circle cx="57" cy="8" r="7" fill="#ffe9a8" ${ink(2)}/><path d="M57 8V4M57 8l3 1.5" stroke="${K}" stroke-width="1.4"/></g>`;
+ const museum=`<g transform="translate(252 0)"><path d="M-2 104L32 86L66 104Z" fill="#e8d9b5" ${ink(2.5)}/><rect x="-2" y="104" width="68" height="7" fill="#e8d9b5" ${ink(2)}/>${[4,18,32,46,58].map(x=>`<rect x="${x}" y="111" width="6" height="34" fill="#f4ead2" ${ink(1.6)}/>`).join("")}<rect x="-6" y="145" width="76" height="6" fill="#cbb98f" ${ink(2)}/><circle cx="32" cy="97" r="3.5" fill="#ffe22e" ${ink(1.2)}/><rect x="18" y="118" width="28" height="12" fill="#ff2e88" ${ink(1.5)}/><text x="32" y="127" text-anchor="middle" font-size="6" font-weight="900" fill="#fff" font-family="system-ui,sans-serif">ART</text></g>`;
+ const cafe=`<g transform="translate(6 150) rotate(-6)"><path d="M14 30v14M40 30v14" stroke="${K}" stroke-width="2.5"/><path d="M0 0h54v26h-30l-9 9v-9h-15z" fill="#fff" ${ink(2.5)}/><text x="27" y="17" text-anchor="middle" class="ckneon" fill="#ff2e88" font-size="11">HI!</text></g>`;
+ const plane=`<g><path d="M0 0L-14 -5L-9 0L-14 5Z" fill="#fff" ${ink(1.4)}/><path d="M-9 0h-1" stroke="${K}"/><animateMotion dur="14s" repeatCount="indefinite" rotate="auto" path="M60 150C120 90 190 150 250 70S340 20 420 40"/></g>`;
+ const blimp=`<g><g transform="scale(1)"><ellipse rx="30" ry="10" fill="#e6def5" ${ink(2.5)}/><path d="M-30 0h60" stroke="#ff2e88" stroke-width="5"/><text y="2.5" text-anchor="middle" font-size="7" class="ckneon" fill="#fff">CIAP</text><path d="M24 -6l12 -6v24l-12 -6z" fill="#22e1ff" ${ink(2)}/><rect x="-7" y="9" width="14" height="5" rx="2" fill="#3a2370" ${ink(1.5)}/></g><animateMotion dur="70s" repeatCount="indefinite" path="M420 30H-60"/></g>`;
+ const clouds=`<g fill="#fff" opacity=".07"><path d="M40 140q8-14 22-8q8-12 22-2q14-2 14 10H40z"/><path d="M190 60q8-12 20-6q10-10 22 0q12 0 12 10h-54z"/></g>`;
+ const park=`<rect x="122" y="502" width="100" height="16" fill="#167a3c" ${ink(2)}/>${tree(134,486,11)}${tree(212,488,10)}<g transform="translate(174 466)"><path d="M0 52V0" stroke="${K}" stroke-width="3.5"/><path d="M0 0" /><path d="M1 4h22l5 5l-5 5H1z" fill="#22e1ff" ${ink(1.6)}/><path d="M-1 16h-20l-5 5l5 5h20z" fill="#ffe22e" ${ink(1.6)}/><path d="M1 28h18l5 5l-5 5H1z" fill="#ff2e88" ${ink(1.6)}/></g><path d="M146 508h18M148 508v6M162 508v6" stroke="${K}" stroke-width="2.5"/>`;
+ const shopF=`<g transform="translate(266 400)"><rect width="92" height="118" fill="#3a1670" ${ink(3)}/><rect x="6" y="58" width="80" height="12" fill="#fff" ${ink(2)}/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${6+i*10}" y="58" width="10" height="12" fill="${i%2?"#fff":"#ff2e88"}"/>`).join("")}<path d="M6 70h80" stroke="${K}" stroke-width="2"/><rect x="8" y="74" width="76" height="30" fill="#bfefff" ${ink(2)}/>${[22,46,70].map((x,i)=>`<circle cx="${x}" cy="82" r="3.5" fill="${K}"/><path d="M${x-6} 104l3-18h6l3 18z" fill="${awn[i]}" ${ink(1.4)}/>`).join("")}<g transform="translate(70 20) rotate(8)"><path d="M0 8h16l-2 20H2z" fill="#ffe22e" ${ink(1.8)}/><path d="M4 8q4-8 8 0" fill="none" stroke="${K}" stroke-width="1.8"/></g></g>`;
+ const traffic=`<g><g transform="translate(0 0)"><rect x="-26" y="-30" width="52" height="32" rx="5" fill="#e0344a" ${ink(2.5)}/><path d="M-26 -14h52" stroke="${K}" stroke-width="2"/>${[-21,-9,3,15].map(x=>`<rect x="${x}" y="-26" width="8" height="8" fill="#ffe9a8" ${ink(1.2)}/><rect x="${x}" y="-11" width="8" height="7" fill="#ffe9a8" ${ink(1.2)}/>`).join("")}<circle cx="-15" cy="3" r="5" fill="${K}"/><circle cx="15" cy="3" r="5" fill="${K}"/></g><animateMotion dur="19s" begin="-6s" repeatCount="indefinite" path="M-70 536H440"/></g>
+  <g><rect x="-18" y="-12" width="36" height="13" rx="4" fill="#ffe22e" ${ink(2.2)}/><path d="M-10 -12l4-7h14l4 7" fill="#ffe22e" ${ink(2.2)}/><rect x="-5" y="-22" width="10" height="4" fill="${K}"/><circle cx="-10" cy="2" r="4" fill="${K}"/><circle cx="10" cy="2" r="4" fill="${K}"/><animateMotion dur="9s" begin="-3s" repeatCount="indefinite" path="M420 556H-60"/></g>`;
+ const zebra=`<g fill="#fff" opacity=".85">${[0,1,2,3,4].map(i=>`<rect x="${232+i*9}" y="${521}" width="5" height="37"/>`).join("")}</g>`;
  return ckCity.m=`<defs>
   <linearGradient id="cksky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0630"/><stop offset=".5" stop-color="#3a1670"/><stop offset=".82" stop-color="#b0186f"/><stop offset="1" stop-color="#ff5a7a"/></linearGradient>
   <pattern id="ckhd" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#2b1258"/><circle cx="2.5" cy="2.5" r="1.15" fill="#4f279c"/></pattern>
   <pattern id="ckhm" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#ff2e88"/></pattern>
   <pattern id="ckhc" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" fill="#22e1ff"/></pattern></defs>
  <rect width="360" height="560" fill="url(#cksky)"/>
- <g stroke="#fff" stroke-opacity=".1" stroke-width="2"><path d="M0 0L150 120M0 40L120 130M40 0L170 105M0 90L95 140"/></g>
- <rect x="0" y="40" width="360" height="110" fill="url(#ckhc)" opacity=".12"/>
- <circle cx="300" cy="78" r="38" fill="#ffe22e" stroke="#0a0614" stroke-width="3"/><circle cx="300" cy="78" r="36" fill="url(#ckhm)" opacity=".45"/><path d="M276 64a30 30 0 0 1 22-18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
- <rect x="0" y="250" width="360" height="270" fill="url(#ckhm)" opacity=".16"/>
- <g fill="url(#ckhd)">${far}</g><path d="${ant}" stroke="#4f279c" stroke-width="2"/>
- <g transform="translate(12 74) rotate(-4)"><path d="M14 34v22M70 34v22" stroke="#0a0614" stroke-width="3"/><rect width="86" height="34" fill="#0a0614" stroke="#ff2e88" stroke-width="2.5" style="filter:drop-shadow(0 0 5px #ff2e88)"/><text x="43" y="15" text-anchor="middle" class="ckneon" fill="#ffe22e" font-size="11">CIAP</text><text x="43" y="28" text-anchor="middle" class="ckneon" fill="#22e1ff" font-size="11">CITY</text></g>
- <g fill="#261150" stroke="#0a0614" stroke-width="2.5">${mid}</g><path d="${md}" fill="#3a2370"/><path d="${my}" fill="#ffe22e" class="cklit"/><path d="${mc}" fill="#22e1ff" class="cklit b"/>
- <path d="M80 476V520M220 426V520M100 336V520M210 306V520M60 226V520M200 116V520M290 246V520" stroke="#0a0614" stroke-width="5"/><path d="M80 476V520M220 426V520M100 336V520M210 306V520M60 226V520M200 116V520M290 246V520" stroke="#5b3aa0" stroke-width="1.5"/>
- <g fill="#160830" stroke="#0a0614" stroke-width="3">${near}</g><path d="${nd}" fill="#2c1a55"/><path d="${ny}" fill="#ffe22e" class="cklit c"/><path d="${nc}" fill="#ff2e88" class="cklit"/>
- ${neon(196,438,"CAFE","#ff2e88")}${neon(312,388,"SHOP","#22e1ff")}${neon(312,252,"ARENA","#ffe22e")}${neon(206,160,"HOTEL","#22e1ff")}${neon(8,396,"METRO","#ff2e88")}
- <rect x="0" y="518" width="360" height="42" fill="#0d0520"/><path d="M0 518H360" stroke="#22e1ff" stroke-width="1.5" opacity=".6"/><path d="M0 540H360" stroke="#ffe22e" stroke-width="2.5" stroke-dasharray="14 10"/>
- <g transform="translate(22 486)"><path d="M4 6l4-6h44l4 6" fill="#22e1ff" stroke="#0a0614" stroke-width="2"/><rect x="0" y="6" width="58" height="24" rx="3" fill="#ff2e88" stroke="#0a0614" stroke-width="2.5"/><rect x="58" y="14" width="14" height="16" rx="2" fill="#ff2e88" stroke="#0a0614" stroke-width="2.5"/><rect x="6" y="11" width="30" height="10" fill="#ffe22e" stroke="#0a0614" stroke-width="2"/><circle cx="14" cy="31" r="5" fill="#0a0614"/><circle cx="56" cy="31" r="5" fill="#0a0614"/></g>
- <g><rect x="-17" y="-8" width="34" height="14" rx="3" fill="#22e1ff" stroke="#0a0614" stroke-width="2.5"/><path d="M-12 -5h6v5h-6zM-3 -5h6v5h-6zM6 -5h6v5h-6z" fill="#0a0614"/><circle cx="-9" cy="7" r="3.5" fill="#0a0614"/><circle cx="9" cy="7" r="3.5" fill="#0a0614"/><animateMotion dur="11s" repeatCount="indefinite" path="M-40 548 H400"/></g>`}
+ <g fill="#fff">${[[30,20],[96,40],[150,16],[200,34],[118,64],[230,10],[340,58],[20,128],[170,90]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1:1.6}" class="${i%2?"cklit":""}"/>`).join("")}</g>
+ <g stroke="#fff" stroke-opacity=".08" stroke-width="2"><path d="M0 0L150 120M0 40L120 130M40 0L170 105M0 90L95 140"/></g>
+ <rect x="0" y="40" width="360" height="110" fill="url(#ckhc)" opacity=".1"/>${clouds}
+ <circle cx="268" cy="46" r="24" fill="#ffe22e" ${ink(3)}/><circle cx="268" cy="46" r="22" fill="url(#ckhm)" opacity=".45"/><path d="M252 36a20 20 0 0 1 14-12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+ ${blimp}${beams}
+ <rect x="0" y="250" width="360" height="270" fill="url(#ckhm)" opacity=".14"/>
+ <g fill="url(#ckhd)">${far}</g>${tower}${wheel}<path d="${ant}" stroke="#4f279c" stroke-width="2"/>
+ <g transform="translate(12 74) rotate(-4)"><path d="M14 34v22M70 34v22" stroke="${K}" stroke-width="3"/><rect width="86" height="34" fill="${K}" stroke="#ff2e88" stroke-width="2.5" style="filter:drop-shadow(0 0 5px #ff2e88)"/><text x="43" y="15" text-anchor="middle" class="ckneon" fill="#ffe22e" font-size="11">CIAP</text><text x="43" y="28" text-anchor="middle" class="ckneon" fill="#22e1ff" font-size="11">CITY</text></g>
+ ${cafe}${museum}
+ ${roof}<g fill="#261150" ${ink(2.5)}>${mid}</g><path d="${md}" fill="#3a2370"/><path d="${my}" fill="#ffe22e" class="cklit"/><path d="${mc}" fill="#22e1ff" class="cklit b"/>
+ ${arena}${cell}
+ <path d="M80 476V520M220 426V520M100 336V520M210 306V520M60 226V520M200 116V520M290 246V520" stroke="${K}" stroke-width="5"/><path d="M80 476V520M220 426V520M100 336V520M210 306V520M60 226V520M200 116V520M290 246V520" stroke="#5b3aa0" stroke-width="1.5"/>
+ <g ${ink(3)}>${near}</g><path d="${nd}" fill="#2c1a55"/><path d="${ny}" fill="#ffe22e" class="cklit c"/><path d="${nc}" fill="#ff2e88" class="cklit"/><path d="${fire}" stroke="#4a2f8a" stroke-width="1.6" fill="none"/>${shops}
+ ${hall}${shopF}${park}
+ ${neon(196,438,"CAFE","#ff2e88")}${neon(282,410,"SHOP","#22e1ff")}${neon(294,256,"ARENA","#ffe22e")}${neon(206,160,"HOTEL","#22e1ff")}${neon(40,400,"METRO","#ff2e88")}
+ ${plane}
+ <rect x="0" y="504" width="360" height="14" fill="#2a1a4a"/><path d="M0 504H360" stroke="${K}" stroke-width="2"/>${lamp(108,"CAMDEN")}${lamp(250)}${lamp(326,"SOHO")}${person(118,"#22e1ff",16)}${person(236,"#ff2e88",15)}${person(244,"#ffe22e",13)}${person(322,"#8cff5a",16)}
+ <rect x="0" y="518" width="360" height="42" fill="#0d0520"/><path d="M0 518H360" stroke="#22e1ff" stroke-width="1.5" opacity=".6"/><path d="M0 540H230M280 540H360" stroke="#ffe22e" stroke-width="2.5" stroke-dasharray="14 10"/>${zebra}
+ <g transform="translate(22 486)"><path d="M4 6l4-6h44l4 6" fill="#22e1ff" ${ink(2)}/><rect x="0" y="6" width="58" height="24" rx="3" fill="#ff2e88" ${ink(2.5)}/><rect x="58" y="14" width="14" height="16" rx="2" fill="#ff2e88" ${ink(2.5)}/><rect x="6" y="11" width="30" height="10" fill="#ffe22e" ${ink(2)}/><text x="21" y="19" text-anchor="middle" font-size="6" font-weight="900" fill="${K}" font-family="system-ui,sans-serif">WRAPS</text><circle cx="14" cy="31" r="5" fill="${K}"/><circle cx="56" cy="31" r="5" fill="${K}"/><path d="M-2 -6Q30 4 62 -6" fill="none" stroke="${K}" stroke-width="1"/>${[4,16,28,40,52].map((x,i)=>`<circle cx="${x}" cy="${-4+Math.sin(i)*2|0}" r="2" fill="${awn[i%4]}" class="cklit"/>`).join("")}</g>
+ ${traffic}
+ <g><rect x="-17" y="-8" width="34" height="14" rx="3" fill="#22e1ff" ${ink(2.5)}/><path d="M-12 -5h6v5h-6zM-3 -5h6v5h-6zM6 -5h6v5h-6z" fill="${K}"/><circle cx="-9" cy="7" r="3.5" fill="${K}"/><circle cx="9" cy="7" r="3.5" fill="${K}"/><animateMotion dur="11s" repeatCount="indefinite" path="M-40 548 H400"/></g>`}
 function ckRails(){return ["rw","li","sp"].map(k=>{const l=CITY_LINES.find(x=>x.k===k),P=CKPATH[k];
  return `<path d="${P}" fill="none" stroke="#0a0614" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><path d="${P}" fill="none" stroke="${l.c}" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="${P}" fill="none" stroke="#0a0614" stroke-width="1.4" stroke-dasharray="2 6" opacity=".55"/>`}).join("")+
  ["rw","li","sp"].map((k,i)=>{const l=CITY_LINES.find(x=>x.k===k);return `<g><rect x="-12" y="-5.5" width="24" height="11" rx="3" fill="${l.c}" stroke="#0a0614" stroke-width="2"/><path d="M-8 -3h5v3h-5zM3 -3h5v3h-5z" fill="#0a0614"/><animateMotion dur="${12+i*3}s" begin="-${i*4}s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear" path="${CKPATH[k]}"/></g>`}).join("")}
@@ -15555,6 +15591,37 @@ function kxEnsureDefs(){if(KXDEF&&document.getElementById("kxgdefs"))return;KXDE
  d.innerHTML=kxDefs().replace("<defs>",`<defs><pattern id="kxfht" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="1.6" cy="1.6" r=".85" fill="#0a0614"/></pattern>
  <filter id="kxmis" x="-12%" y="-12%" width="124%" height="124%"><feFlood flood-color="#ff2e88"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dx="1.6" result="m"/><feFlood flood-color="#22e1ff"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dx="-1.6" result="c"/><feMerge><feMergeNode in="m"/><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
  document.body.appendChild(d)}catch(e){}}
+/* tratti del viso: ogni personaggio ha occhi, sopracciglia, naso e bocca suoi */
+function kxEyes(o,sk,skD){const K="#0a0614",e=o.eye||"alm",ey=o.ey||K,pu=o.ey?`<circle cx="40.6" cy="47.3" r="1.15" fill="${K}"/><circle cx="59.4" cy="47.3" r="1.15" fill="${K}"/>`:"",hl=`<circle cx="41.5" cy="46.3" r=".8" fill="#fff"/><circle cx="60.3" cy="46.3" r=".8" fill="#fff"/>`,
+ lash=o.lash?`<path d="M33.3 47.6l-2.8-1.8M66.7 47.6l2.8-1.8M34.6 45.8l-2-2.2M65.4 45.8l2-2.2" stroke="${K}" stroke-width="1.6" stroke-linecap="round"/>`:"";
+ const W=(l,r)=>`<path d="${l}" fill="#fff" stroke="${K}" stroke-width="1.1"/><path d="${r}" fill="#fff" stroke="${K}" stroke-width="1.1"/>`;
+ switch(e){
+ case"rnd":return W("M34 47.5Q34.5 42.5 40 42.5Q45.8 42.8 46 47.5Q45 51 40 51Q34.8 51 34 47.5Z","M54 47.5Q54.2 42.8 60 42.5Q65.5 42.5 66 47.5Q65.2 51 60 51Q55 51 54 47.5Z")+`<circle cx="40.6" cy="47" r="3" fill="${ey}"/><circle cx="59.4" cy="47" r="3" fill="${ey}"/>`+(o.ey?`<circle cx="40.6" cy="47" r="1.4" fill="${K}"/><circle cx="59.4" cy="47" r="1.4" fill="${K}"/>`:"")+`<circle cx="41.8" cy="45.6" r="1" fill="#fff"/><circle cx="60.6" cy="45.6" r="1" fill="#fff"/><path d="M33.5 46.5Q35 41.4 40.5 41.6Q45.5 42 46.5 46M53.5 46Q54.5 42 59.5 41.6Q65 41.4 66.5 46.5" stroke="${K}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`+lash;
+ case"half":return W("M34 48Q39.5 43.5 45.5 47.2Q40 50.6 34 48Z","M54.5 47.2Q60.5 43.5 66 48Q60 50.6 54.5 47.2Z")+`<circle cx="40.6" cy="47.8" r="2.4" fill="${ey}"/><circle cx="59.4" cy="47.8" r="2.4" fill="${ey}"/>`+`<path d="M33 48.2Q39.5 44.6 46.3 47.2L46.5 43.4L33 43.6ZM53.7 47.2Q60.5 44.6 67 48.2L67 43.6L53.5 43.4Z" fill="${sk}"/><path d="M53.7 47.2Q60.5 44.6 67 48.2L67 43.6L53.5 43.4Z" fill="${skD}"/><path d="M33 48.2Q39.5 44.6 46.3 47.2M53.7 47.2Q60.5 44.6 67 48.2" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M35 45.4Q40 43.2 45 44.8M55 44.8Q60 43.2 65 45.4" stroke="${K}" stroke-width="1" fill="none" opacity=".55"/>`+lash;
+ case"sharp":return W("M34 47.6Q40 44.6 46 46.6Q40.5 49.4 34 47.6Z","M54 46.6Q60 44.6 66 47.6Q59.5 49.4 54 46.6Z")+`<circle cx="40.8" cy="47" r="2.1" fill="${ey}"/><circle cx="59.2" cy="47" r="2.1" fill="${ey}"/>${pu}<path d="M32.5 48.4Q39.5 43.4 46.6 46.4M53.4 46.4Q60.5 43.4 67.5 48.4" stroke="${K}" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M32.5 48.4l-2.6-1.2M67.5 48.4l2.6-1.2" stroke="${K}" stroke-width="2.2" stroke-linecap="round"/>`+lash;
+ case"joy":return `<path d="M34 48.5Q40 42.8 46 48.5M54 48.5Q60 42.8 66 48.5" stroke="${K}" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M36 51.5q4 1.5 8 0M56 51.5q4 1.5 8 0" stroke="${kxSh(sk,.7)}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`+lash;
+ case"wink":return W("M34 47.5Q34.5 42.5 40 42.5Q45.8 42.8 46 47.5Q45 51 40 51Q34.8 51 34 47.5Z","M0 0")+`<circle cx="40.6" cy="47" r="3" fill="${ey}"/><circle cx="41.8" cy="45.6" r="1" fill="#fff"/><path d="M33.5 46.5Q35 41.4 40.5 41.6Q45.5 42 46.5 46" stroke="${K}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M54 47Q60 51.5 66.5 46.2M65 46.4l2.4-1.6" stroke="${K}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+ default:return W("M34 48Q39.5 43.5 45.5 47.2Q40 50.6 34 48Z","M54.5 47.2Q60.5 43.5 66 48Q60 50.6 54.5 47.2Z")+`<circle cx="40.6" cy="47.3" r="2.5" fill="${ey}"/><circle cx="59.4" cy="47.3" r="2.5" fill="${ey}"/>${pu}${hl}<path d="M33 48.3Q39.5 42.6 46.3 47M53.7 47Q60.5 42.6 67 48.3" stroke="${K}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`+lash}}
+function kxBrows(o,bc){const K="#0a0614";switch(o.br){
+ case"up":return `<path d="M32.5 41.2Q38 36.4 45.5 38.8L45.6 41.2Q38 39.4 33.6 43Z M54.4 38.8Q62 36.4 67.5 41.2L66.4 43Q62 39.4 54.4 41.2Z" fill="${bc}" stroke="${K}" stroke-width="1"/>`;
+ case"down":return `<path d="M32.5 39.2L46.2 41.6L45.6 44L33.4 41.8Z M53.8 41.6L67.5 39.2L66.6 41.8L54.4 44Z" fill="${bc}" stroke="${K}" stroke-width="1"/>`;
+ case"thin":return `<path d="M33 41.8Q39 37.6 45.6 40.2M54.4 40.2Q61 37.6 67 41.8" stroke="${bc}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+ case"worry":return `<path d="M33 42.6L45.4 38.6L45.8 41L34 44.6Z M54.6 38.6L67 42.6L66 44.6L54.2 41Z" fill="${bc}" stroke="${K}" stroke-width="1"/>`;
+ default:return `<path d="M32.5 41.5L45.5 39L46 41.6L34 43.6ZM54 41.6L54.5 39L67.5 41.5L66 43.6Z" fill="${bc}" stroke="${K}" stroke-width="1"/>`}}
+function kxNose(o){const K="#0a0614";switch(o.no){
+ case"btn":return `<path d="M48 55.6Q50 58.6 52.4 55.8" stroke="${K}" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="48.4" cy="56.8" r=".7" fill="${K}"/><circle cx="51.8" cy="56.8" r=".7" fill="${K}"/>`;
+ case"long":return `<path d="M50.8 45L47.4 57.6Q49.6 59.6 53.6 58.4M47.2 57.2l-1.6 .6" stroke="${K}" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+ case"wide":return `<path d="M51 49L49.2 55M45.6 57.2Q47 59.4 50 58.6Q53 59.4 54.6 57.2" stroke="${K}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+ default:return `<path d="M51 48L48.2 57.5Q50 59 53 58" stroke="${K}" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`}}
+function kxMouth(o,sk){const K="#0a0614",lc=o.lc,lip=lc?`<path d="M44 63.6Q47 62 50 63Q53 62 56.4 63.4Q53 67.6 50 67.6Q47 67.6 44 63.6Z" fill="${lc}" stroke="${K}" stroke-width="1.2"/>`:"",sh=`<path d="M47.5 68.6Q50 69.7 52.5 68.6" stroke="${kxSh(sk,.66)}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+ switch(o.mo){
+ case"grin":return `<path d="M42.6 62.4Q50 64 57.4 62Q56 69.6 50 69.8Q44 69.6 42.6 62.4Z" fill="#3a0a1a" stroke="${K}" stroke-width="1.8" stroke-linejoin="round"/><path d="M43.6 63Q50 64.4 56.4 62.6L56 65Q50 66.4 44.2 65.4Z" fill="#fff"/><path d="M46 68.4Q50 66.6 54 68.4Q50 69.8 46 68.4Z" fill="#ff6a8a"/>`;
+ case"open":return `<path d="M44 62.6Q50 61.6 56 62.6Q55.4 71.2 50 71.4Q44.6 71.2 44 62.6Z" fill="#3a0a1a" stroke="${K}" stroke-width="1.8" stroke-linejoin="round"/><path d="M44.8 63.2Q50 62.4 55.2 63.2L55 64.8Q50 64.2 45 64.8Z" fill="#fff"/><ellipse cx="50" cy="69.2" rx="3.4" ry="1.8" fill="#ff6a8a"/>`;
+ case"smirk":return `<path d="M44.6 65Q50.5 66 56.8 61.4" stroke="${K}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M57.4 60.4l.8 2.6" stroke="${K}" stroke-width="1.4" stroke-linecap="round"/>`+sh;
+ case"flat":return `<path d="M44.6 64.4Q50 65.4 55.4 64.2" stroke="${K}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`+sh;
+ case"o":return `<ellipse cx="50" cy="65.2" rx="2.8" ry="3.4" fill="#3a0a1a" stroke="${K}" stroke-width="1.6"/>`;
+ case"lips":return lip+`<path d="M44 63.6Q50 66.4 56.4 63.4" stroke="${K}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+ default:return `<path d="M44 64Q50 67.5 56.5 63.2" stroke="${K}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M56.5 63.2l1.5-1.1" stroke="${K}" stroke-width="1.6" stroke-linecap="round"/>`+sh}}
 function kxFig(o){kxEnsureDefs();const K="#0a0614",sk=o.sk,hc=o.hc,top=o.top,a2=o.a2||"#fff",skD=kxSh(sk,.74),hcD=kxSh(hc,.62),hcL=kxSh(hc,1.6),tD=kxSh(top,.68),
  I=(w)=>`stroke="${K}" stroke-width="${w||3}" stroke-linejoin="round" stroke-linecap="round"`;let back="",mid="",front="",acc="",out="";
  /* capelli e copricapi */
@@ -15600,26 +15667,22 @@ function kxFig(o){kxEnsureDefs();const K="#0a0614",sk=o.sk,hc=o.hc,top=o.top,a2=
  const head=`<path d="M30.5 44C25 42 24 50 26 54C27 57 30 57 31 55" fill="${sk}" ${I(2.5)}/><path d="M69.5 44C75 42 76 50 74 54C73 57 70 57 69 55" fill="${skD}" ${I(2.5)}/>
   <path d="${face}" fill="${sk}"/><path d="${shd}" fill="${skD}"/><path d="${shd}" fill="url(#kxfht)" opacity=".3"/><path d="${face}" fill="none" ${I()}/>
   <path d="M62.5 59l3-3M63.6 62.5l3-3M61.2 65.6l2.6-2.6" stroke="${K}" stroke-width="1.2"/><path d="M31.6 50Q32.6 60 37.5 66" stroke="#22e1ff" stroke-width="1.8" fill="none" opacity=".9"/>
-  <path d="M34 48Q39.5 43.5 45.5 47.2Q40 50.6 34 48Z" fill="#fff" stroke="${K}" stroke-width="1.1"/><path d="M54.5 47.2Q60.5 43.5 66 48Q60 50.6 54.5 47.2Z" fill="#fff" stroke="${K}" stroke-width="1.1"/>
-  <circle cx="40.6" cy="47.3" r="2.5" fill="${o.ey||K}"/><circle cx="59.4" cy="47.3" r="2.5" fill="${o.ey||K}"/><circle cx="41.4" cy="46.4" r=".8" fill="#fff"/><circle cx="60.2" cy="46.4" r=".8" fill="#fff"/>
-  <path d="M33 48.3Q39.5 42.6 46.3 47M53.7 47Q60.5 42.6 67 48.3" stroke="${K}" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-  <path d="M32.5 41.5L45.5 39L46 41.6L34 43.6ZM54 41.6L54.5 39L67.5 41.5L66 43.6Z" fill="${bc}" stroke="${K}" stroke-width="1"/>
-  <path d="M51 48L48.2 57.5Q50 59 53 58" stroke="${K}" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-  ${o.ms?`<path d="M42.5 61.5Q50 57.5 57.5 61.5Q50 63.5 42.5 61.5Z" fill="${hc}" stroke="${K}" stroke-width="1.2"/>`:""}
-  <path d="M44 64Q50 67.5 56.5 63.2" stroke="${K}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M56.5 63.2l1.5-1.1" stroke="${K}" stroke-width="1.6" stroke-linecap="round"/><path d="M47.5 68.4Q50 69.5 52.5 68.4" stroke="${kxSh(sk,.66)}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  ${kxEyes(o,sk,skD)}${kxBrows(o,bc)}${kxNose(o)}
+  ${o.ms?`<path d="M42.5 61.5Q50 57.5 57.5 61.5Q50 63.5 42.5 61.5Z" fill="${hc}" stroke="${K}" stroke-width="1.2"/>`:""}${kxMouth(o,sk)}
+  ${o.ag?`<path d="M35.5 52q5 2 9.5 0M55 52q5 2 9.5 0M40 61.5q-2 3 -1 6M60 61.5q2 3 1 6" stroke="${kxSh(sk,.6)}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`:""}${o.bd?`<path d="M34 60Q38 70 46 74Q50 76 54 74Q62 70 66 60L64 66L54 73.5Q50 75.5 46 73.5L36 66Z" fill="url(#kxfht)" opacity=".55"/>`:""}
   ${o.fr?`<g fill="${kxSh(sk,.62)}">${[[36,55],[38.5,56.6],[35,58],[63,55],[61.4,57.3],[64.6,57.8]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".75"/>`).join("")}</g>`:""}`;
  const neck=`<path d="M41 66L40 88Q50 94 60 88L59 66Z" fill="${sk}" ${I()}/><path d="M40.6 71Q50 80 59.4 71L59.6 80Q50 87 40.4 80Z" fill="${skD}"/><path d="M44 83l3 3M48.5 84l3 3" stroke="${K}" stroke-width="1.1"/>`;
  return `<g class="kxfig" filter="url(#kxmis)">${back}${out}${mid}${neck}${acc}${head}${front}${top2}</g>`}
 /* gli avatar del giocatore: personaggi già pronti, nessun negozio */
 const KX_AV=[
- {id:"sk",n:"SKATER",bg:"#22e1ff",sk:"#8a5a3c",hc:"#151012",h:"fade",top:"#e8343f",o:"hoodie",a2:"#fff",hp:"neck",hpc:"#ffe22e"},
- {id:"ar",n:"ARTIST",bg:"#ff2e88",sk:"#6b3f25",hc:"#1a1010",h:"braids",top:"#ffcc22",o:"bomber",a2:"#ff2e88",ear:1},
- {id:"gm",n:"GAMER",bg:"#ffe22e",sk:"#f0c8a0",hc:"#3a2416",h:"curly",top:"#2b5bd7",o:"bomber",a2:"#ffe22e",g:1},
- {id:"dn",n:"DANCER",bg:"#8cff5a",sk:"#d8a27a",hc:"#1c1420",h:"long",top:"#7b3fe0",o:"hoodie",a2:"#fff",ear:1},
- {id:"rd",n:"RIDER",bg:"#ff7a1a",sk:"#4a2c1c",hc:"#0d0a08",h:"buzz",top:"#1d1b2e",o:"jacket",a2:"#22e1ff"},
- {id:"dj",n:"DJ",bg:"#b388ff",sk:"#f6d7bd",hc:"#141018",h:"bun",top:"#22c4e0",o:"hoodie",a2:"#0a0614",hp:"head",hpc:"#ff2e88"},
- {id:"st",n:"STREET",bg:"#ffe22e",sk:"#c68a62",hc:"#2a1a10",h:"capb",cap:"#1a1a24",top:"#2fae5a",o:"hoodie",a2:"#fff"},
- {id:"sp",n:"SPORTY",bg:"#22e1ff",sk:"#f5d6bf",hc:"#8a3a1a",h:"pony",top:"#ff5fa8",o:"jacket",a2:"#fff",fr:1}];
+ {id:"sk",n:"SKATER",bg:"#22e1ff",sk:"#8a5a3c",hc:"#151012",h:"fade",top:"#e8343f",o:"hoodie",a2:"#fff",hp:"neck",hpc:"#ffe22e",eye:"alm",mo:"grin",br:"up"},
+ {id:"ar",n:"ARTIST",bg:"#ff2e88",sk:"#6b3f25",hc:"#1a1010",h:"braids",top:"#ffcc22",o:"bomber",a2:"#ff2e88",ear:1,eye:"sharp",lash:1,mo:"smirk",br:"thin",no:"btn"},
+ {id:"gm",n:"GAMER",bg:"#ffe22e",sk:"#f0c8a0",hc:"#3a2416",h:"curly",top:"#2b5bd7",o:"bomber",a2:"#ffe22e",g:1,eye:"rnd",ey:"#3a7bd5",mo:"open",br:"up"},
+ {id:"dn",n:"DANCER",bg:"#8cff5a",sk:"#d8a27a",hc:"#1c1420",h:"long",top:"#7b3fe0",o:"hoodie",a2:"#fff",ear:1,eye:"half",lash:1,mo:"lips",lc:"#c2185b",br:"thin",no:"btn"},
+ {id:"rd",n:"RIDER",bg:"#ff7a1a",sk:"#4a2c1c",hc:"#0d0a08",h:"buzz",top:"#1d1b2e",o:"jacket",a2:"#22e1ff",eye:"sharp",mo:"flat",br:"down",no:"long"},
+ {id:"dj",n:"DJ",bg:"#b388ff",sk:"#f6d7bd",hc:"#141018",h:"bun",top:"#22c4e0",o:"hoodie",a2:"#0a0614",hp:"head",hpc:"#ff2e88",eye:"joy",mo:"grin",br:"up",no:"btn"},
+ {id:"st",n:"STREET",bg:"#ffe22e",sk:"#c68a62",hc:"#2a1a10",h:"capb",cap:"#1a1a24",top:"#2fae5a",o:"hoodie",a2:"#fff",eye:"wink",mo:"smirk",br:"down",no:"wide"},
+ {id:"sp",n:"SPORTY",bg:"#22e1ff",sk:"#f5d6bf",hc:"#8a3a1a",h:"pony",top:"#ff5fa8",o:"jacket",a2:"#fff",fr:1,eye:"rnd",ey:"#2e9a5a",lash:1,mo:"grin",br:"up",no:"btn"}];
 const kxMe=()=>KX_AV.find(a=>a.id===cefr().cav)||KX_AV[0];
 const kxFace=(o,sz,cls)=>`<span class="kxface ${cls||""}" style="width:${sz}px;height:${sz}px;background:${o.bg||"#fff"}"><svg viewBox="16 9 68 68" aria-hidden="true">${kxFig(o)}</svg></span>`;
 /* voti e gradi al posto di stelle e monete */
