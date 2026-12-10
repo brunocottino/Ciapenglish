@@ -14484,7 +14484,7 @@ const CITY_LINES=[
 const CX_ORDER=["food","station","chat","dirs","voice","email","shop","tickets","signs"];
 const CITY={
  food:{t:"Pranzo a Camden Market",st:"Food truck",min:10,scene:"food",focus:"some / any · much / many · a few / a little",
-  npc:{n:"Sam",role:"food truck",look:{sk:"#e0a882",h:"cap",hc:"#3a2418",top:"#e0344a",cap:"#22e1ff"}},
+  npc:{n:"Sam",role:"food truck",look:{sk:"#e0a882",h:"cap",hc:"#3a2418",top:"#e0344a",cap:"#22e1ff",o:"apron",a2:"#f4efe2"}},
   brief:"Primo giorno a Londra. A Camden Market devi ordinare, capire offerte e prezzi, e raccontare a Emma come va.",
   can:"So ordinare e gestire un imprevisto in un locale, capire prezzi e offerte, e raccontare cosa ho fatto.",keys:["Could I have…, please?","We haven't got any… left.","I'll have… then."],
   tasks:[
@@ -14506,7 +14506,7 @@ const CITY={
     pts:[["Dove sei",["camden","market","here"]],["Cosa hai mangiato",["ate","had","eaten","tried","wrap","burrito","curry"]],["Domanda sull'orario",["what time","when"]],["Punto di domanda",["?"]]],
     model:"Hi Emma! I'm at Camden Market with my class. I've just had a veggie wrap and it was delicious, although the sauce was really hot! What time are we meeting tonight? See you soon!"}]},
  station:{t:"Il treno per Brighton",st:"Stazione",min:10,scene:"station",focus:"will · going to · present continuous per i programmi",
-  npc:{n:"Mr Patel",role:"biglietteria",look:{sk:"#b97a56",h:"short",hc:"#1a1410",top:"#24306e",g:1}},
+  npc:{n:"Mr Patel",role:"biglietteria",look:{sk:"#b97a56",h:"short",hc:"#1a1410",top:"#24306e",o:"uniform",a2:"#e0344a",g:1,ms:1}},
   brief:"Gita a Brighton con Tom, il fratello di Emma. Annunci, biglietti, lavori sulla linea: devi capire tutto al volo.",
   can:"Capisco annunci e informazioni di viaggio e so parlare di programmi futuri.",keys:["Two returns to…, please.","The train will call at…","We're coming back tonight."],
   tasks:[
@@ -14528,7 +14528,7 @@ const CITY={
     pts:[["Dici la destinazione",["to brighton","brighton","going to","travelling to"]],["Dici quando torni",["back","return","tonight","this evening","tomorrow","later"]],["Usi un tempo futuro",["'re coming","am coming","are coming","will","'ll","going to","'m coming"]]],
     model:"We're travelling to Brighton, and we're coming back this evening after dinner."}]},
  chat:{t:"La chat con Emma",st:"Chat",min:10,scene:"chat",focus:"present perfect o past simple · ever, never, already, yet, just",
-  npc:{n:"Emma",role:"famiglia ospitante",look:{sk:"#f5d0b5",h:"long",hc:"#c2501e",top:"#1fb5a8"}},
+  npc:{n:"Emma",role:"famiglia ospitante",look:{sk:"#f5d0b5",h:"long",hc:"#c2501e",top:"#1fb5a8",o:"hoodie",a2:"#fff",ear:1,fr:1}},
   brief:"Emma ti scrive dopo la scuola: inviti, programmi, amici. Leggi bene e rispondi senza errori.",
   can:"Capisco messaggi lunghi e rispondo parlando di esperienze passate e programmi.",keys:["Have you ever…?","I've already…","I haven't… yet."],
   tasks:[
@@ -14550,7 +14550,7 @@ const CITY={
     pts:[["Usi il present perfect",["'ve","have","has","'s been"]],["Dici cosa hai fatto",["visited","seen","been","tried","eaten","done","climbed","watched"]],["Aggiungi un dettaglio",["because","amazing","never","incredible","best","beautiful","fun"]]],
     model:"The best thing I've done so far is the London Eye. I've never seen such an amazing view of a city!"}]},
  dirs:{t:"Perso a Westminster",st:"Strada",min:10,scene:"dirs",focus:"indicazioni · preposizioni di luogo e moto · domande indirette",
-  npc:{n:"Agente Brown",role:"polizia",look:{sk:"#f2c7a5",h:"police",hc:"#5a3a22",top:"#1b2440"}},
+  npc:{n:"Agente Brown",role:"polizia",look:{sk:"#f2c7a5",h:"police",hc:"#5a3a22",top:"#1b2440",o:"police"}},
   brief:"Il telefono è scarico e hai perso il gruppo. Devi chiedere, capire e perfino dare indicazioni.",
   can:"Chiedo e do indicazioni stradali, anche con domande indirette e cortesi.",keys:["Could you tell me where… is?","Take the second turning on the left.","It's opposite the…"],
   tasks:[
@@ -14568,7 +14568,7 @@ const CITY={
     pts:[["Un verbo di movimento",["go","turn","take","walk","cross"]],["Una direzione",["straight","left","right"]],["Un riferimento",["opposite","next to","past","corner","between","after","before"]],["Dici dov'è alla fine",["on your right","on your left","on the right","on the left","you'll see","it's"]]],
     model:"Yes! Go straight on past the bank and the café, cross Park Road and King Street, and the pharmacy is on your right, opposite the cinema."}]},
  voice:{t:"Il vocale di Jake",st:"Messaggio",min:10,scene:"voice",focus:"past continuous · proposte: Why don't we…? How about…? Shall we…?",
-  npc:{n:"Jake",role:"amico",look:{sk:"#7a4a2e",h:"curly",hc:"#120c08",top:"#ffcc22"}},
+  npc:{n:"Jake",role:"amico",look:{sk:"#7a4a2e",h:"curly",hc:"#120c08",top:"#ffcc22",o:"hoodie",a2:"#0a0614",hp:"neck",hpc:"#ff2e88"}},
   brief:"Jake, compagno di classe di Emma, ti manda un vocale: i piani per sabato sono cambiati. Ascolta, organizza, proponi.",
   can:"Capisco messaggi vocali con cambi di programma e so fare proposte e raccontare un fatto passato.",keys:["Why don't we…?","How about …ing?","While I was…, …"],
   tasks:[
@@ -14591,7 +14591,7 @@ const CITY={
     pts:[["Racconti al passato",["was","were","went","happened","got","lost","missed","rained","broke","forgot"]],["Usi il past continuous",["re:(was|were) [a-z]+ing"]],["Una reazione o conclusione",["in the end","finally","terrible","funny","never","worst","so"]]],
     model:"The worst trip was to the mountains. While we were driving, the car broke down and we waited for three hours in the rain. In the end it was quite funny!"}]},
  email:{t:"Email al corso di fotografia",st:"Email",min:12,scene:"email",focus:"registro formale · connettivi (although, so, however) · first conditional",
-  npc:{n:"Ms Lee",role:"direttrice del corso",look:{sk:"#f2d2b0",h:"bun",hc:"#141018",top:"#6a3fd0"}},
+  npc:{n:"Ms Lee",role:"direttrice del corso",look:{sk:"#f2d2b0",h:"bun",hc:"#141018",top:"#6a3fd0",o:"blazer",a2:"#fff",ear:1}},
   brief:"Hai trovato un corso di fotografia per ragazzi. Leggi l'annuncio, poi scrivi una email formale per iscriverti.",
   can:"Capisco un annuncio dettagliato e scrivo una email formale con richieste di informazioni.",keys:["I am writing to ask…","Could you tell me whether…?","I look forward to hearing from you."],
   tasks:[
@@ -14610,7 +14610,7 @@ const CITY={
    {t:"fix",sk:"G",say:"One mistake per sentence. Find it!",
     items:[["I am writing for ask some information.",[3,3],["to"],"I am writing TO ask."],["If it will rain, we will stay inside.",[2,2],[""],"Nella frase con if (first conditional) non si usa will."],["I look forward to hear from you.",[4,4],["hearing"],"Look forward to + -ing."]]}]},
  shop:{t:"Shopping a Oxford Street",st:"Negozio",min:10,scene:"shop",focus:"comparativi e superlativi · too / enough · reclami e rimborsi",
-  npc:{n:"Zoe",role:"commessa",look:{sk:"#f5d0b5",h:"long",hc:"#e8c25a",top:"#ff2e88"}},
+  npc:{n:"Zoe",role:"commessa",look:{sk:"#f5d0b5",h:"pony",hc:"#e8c25a",top:"#ff2e88",o:"jacket",a2:"#fff",bc:"#8a6a2a"}},
   brief:"Regali da comprare e un paio di scarpe da restituire. Devi confrontare, scegliere e far valere i tuoi diritti.",
   can:"Confronto prodotti, scelgo regali e so restituire un acquisto chiedendo un rimborso.",keys:["They're too small.","I'd prefer a refund.","It's cheaper than…"],
   tasks:[
@@ -14632,7 +14632,7 @@ const CITY={
     pts:[["Dici cosa preferisci",["prefer","rather","better","like"]],["Usi un comparativo",["re:[a-z]+er than","more","less","cheaper","easier","faster","better","worse"]],["Dai una ragione",["because","since","as"]]],
     model:"I prefer shopping in real shops, because I can try things on. Online shopping is faster and sometimes cheaper, but it's less fun."}]},
  tickets:{t:"Concerto alla City Arena",st:"Biglietti",min:10,scene:"tickets",focus:"must / have to / don't have to / mustn't / should · second conditional",
-  npc:{n:"Tom",role:"fratello di Emma",look:{sk:"#f5d0b5",h:"short",hc:"#8a5a2a",top:"#2fae5a"}},
+  npc:{n:"Tom",role:"fratello di Emma",look:{sk:"#f5d0b5",h:"beanie",hc:"#8a5a2a",top:"#2fae5a",cap:"#ff7a1a",o:"bomber",a2:"#0a0614"}},
   brief:"Tom ha due biglietti per il concerto di sabato. Regole d'ingresso, orari e poi la recensione per il blog della scuola.",
   can:"Capisco regole e informazioni su un evento e scrivo una breve recensione.",keys:["You don't have to…","You mustn't…","If I could…, I would…"],
   tasks:[
@@ -14655,7 +14655,7 @@ const CITY={
     pts:[["Usi «would»",["would","'d"]],["Dici chi",["see","band","singer","concert","go"]],["Spieghi perché",["because","since","as"]]],
     model:"If I could see any singer live, I would choose Taylor Swift, because her shows are spectacular and I know all her songs."}]},
  signs:{t:"Al Natural History Museum",st:"Museo",min:12,scene:"signs",focus:"passivo · frasi relative (who, which, where) · ripasso generale",
-  npc:{n:"Dr Okafor",role:"guida del museo",look:{sk:"#5e3a22",h:"short",hc:"#0e0a08",top:"#1f6a4a",g:1}},
+  npc:{n:"Dr Okafor",role:"guida del museo",look:{sk:"#5e3a22",h:"buzz",hc:"#0e0a08",top:"#1f6a4a",o:"blazer",a2:"#ffe9a8",g:1}},
   brief:"Ultima missione del quartiere: una visita guidata. Testi lunghi, cartelli, una cartolina e una descrizione a voce. È la prova generale.",
   can:"Capisco testi informativi e cartelli e descrivo un luogo usando passivo e frasi relative.",keys:["It was built in…","The whale, which…","entry is free"],
   tasks:[
@@ -14786,7 +14786,7 @@ const CITY={
 @keyframes qwin{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
 .qwring{position:relative;width:96px;height:96px;display:grid;place-items:center}.qwho.many .qwring{width:76px;height:76px}
 .qwring>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.qwring circle{fill:none;stroke-width:7}.qwring .bg{stroke:#ece6f6}.qwring .fg{stroke:var(--k2);stroke-linecap:round;transition:stroke-dasharray .8s}
+.qwring>svg circle{fill:none;stroke-width:7}.qwring .bg{stroke:#ece6f6}.qwring .fg{stroke:var(--k2);stroke-linecap:round;transition:stroke-dasharray .8s}
 .qwav{width:80px;height:80px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff,#f1ebfb);display:flex;justify-content:center;align-items:flex-start}.qwho.many .qwav{width:62px;height:62px}
 .qwav svg,.qwav img{display:block;flex:0 0 auto;width:112%!important;max-width:none!important;height:auto!important;aspect-ratio:200/268;margin-top:6%;border:0!important;background:none!important}
 .qwlv{position:absolute!important;right:-4px;bottom:2px;font-style:normal;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--k),var(--k2));border:2px solid var(--line);border-radius:99px;padding:1px 7px;text-shadow:0 1px 0 rgba(0,0,0,.3)}
@@ -15119,6 +15119,54 @@ button.ckgo:active{transform:rotate(-1deg) translate(3px,3px);box-shadow:2px 2px
 .kxfoc.lt{box-shadow:4px 4px 0 #6a3fd0}
 @media (min-width:700px){.kxdoc{font-size:17.5px}.kxbub{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.kxpage.in,.kxpage.out,.kxnpc,.kxbig svg{animation:none!important}}
+.kxface{display:inline-block;flex:none;border-radius:50%;overflow:hidden;border:2px solid #0a0614;vertical-align:middle;box-sizing:border-box}
+.kxface svg{display:block;width:100%;height:100%}
+.kxface.kxfm{border-width:1.5px;margin:-3px 3px -3px 0}
+.qwav .kxface{width:100%!important;height:100%!important;border:0}.qwav .kxface svg{width:100%!important;height:100%!important;aspect-ratio:auto;margin:0}
+.htav .kxface svg,.hchip .kxface svg,.hpin .kxface svg{border:0!important;background:none!important;border-radius:0!important}
+.hchip .kxface{margin:-2px 0}
+.kxnm.me{right:auto;left:6px;background:#22e1ff;color:#0a0614;transform:rotate(2deg)}
+.kxinb svg{transform:none!important}
+.kxcovt{font-family:var(--title);font-size:12px}
+.kxcovs{font-weight:900;font-size:9.5px;letter-spacing:.06em}
+.kxcov{display:block;width:100%;height:auto}
+.ckme{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 4px;background:#fffdf3;color:#0a0614;border:3px solid #0a0614;box-shadow:4px 4px 0 #22e1ff;padding:7px 10px;text-align:left;cursor:pointer;font:inherit;transform:rotate(-.6deg)}
+.ckme:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #22e1ff}
+.ckmeav .kxface{border-width:3px;box-shadow:2px 2px 0 #ff2e88}
+.ckmet{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ckmet small{font-weight:900;font-size:10px;letter-spacing:.06em;color:#6a5a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ckmet b{font-family:var(--title);font-weight:400;font-size:20px;line-height:1.05}
+.ckmeb{display:block;height:8px;background:#e6def5;border:2px solid #0a0614;overflow:hidden}.ckmeb u{display:block;height:100%;background:repeating-linear-gradient(-45deg,#ff2e88 0 6px,#ff5fa8 6px 12px)}
+.ckmet em{font-style:normal;font-size:11.5px;font-weight:700;color:#4a3f6e}
+.ckmech{flex:none;font-family:var(--title);font-size:10px;line-height:1.15;text-align:center;background:#ffe22e;border:2px solid #0a0614;padding:4px 6px;transform:rotate(3deg)}
+.kxgr{display:inline-grid;place-items:center;width:30px;height:30px;font-style:normal;font-family:var(--title);font-size:17px;border:3px solid #0a0614;box-shadow:2px 2px 0 #0a0614;transform:rotate(-6deg);background:#fff;color:#0a0614}
+.kxgr.gS{background:#ff2e88;color:#fff}.kxgr.gA{background:#22e1ff}.kxgr.gB{background:#ffe22e}
+.ckcol{margin:16px 0 6px}
+.ckcol h3{margin:0 0 8px;font-family:var(--title);font-weight:400;font-size:15px;color:#fff;letter-spacing:.03em}
+.ckcol h3 small{font-family:system-ui,sans-serif;font-weight:800;font-size:11px;color:#22e1ff;margin-left:6px}
+.ckcolr{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.ckcov{flex:0 0 92px;scroll-snap-align:start;padding:0;border:0;background:none;cursor:pointer;box-shadow:4px 4px 0 #0a0614;transition:transform .15s}
+.ckcov:nth-child(odd){transform:rotate(-2deg)}.ckcov:nth-child(even){transform:rotate(1.5deg)}
+.ckcov:active{transform:scale(.96)}
+.ckcolp{margin:2px 0 0;font-size:12px;font-weight:700;color:#cdbff5;line-height:1.35}
+.kxcovw{position:relative;width:min(220px,62vw);margin:8px auto 4px;transform:rotate(-3deg);box-shadow:7px 7px 0 #0a0614;animation:kxcovin .6s cubic-bezier(.3,1.6,.5,1) both}
+.kxcovtag{position:absolute;right:-16px;bottom:44px;font-family:var(--title);font-size:12px;background:#ff2e88;color:#fff;border:3px solid #0a0614;padding:3px 8px;transform:rotate(8deg);box-shadow:3px 3px 0 #0a0614}
+@keyframes kxcovin{from{transform:rotate(-14deg) scale(.4);opacity:0}to{transform:rotate(-3deg) scale(1);opacity:1}}
+.kxgrl{display:flex;justify-content:center;gap:6px;margin:8px 0 4px}
+.kxgrl span{display:flex;flex-direction:column;align-items:center;min-width:46px;font-size:10.5px;font-weight:800;color:#9a8fc0;border:2px dashed #4a3f6e;padding:3px 4px}
+.kxgrl span b{font-family:var(--title);font-weight:400;font-size:18px;color:#cdbff5}
+.kxgrl span.on{border:3px solid #0a0614;background:#ffe22e;color:#0a0614;transform:rotate(-4deg) scale(1.08);box-shadow:3px 3px 0 #ff2e88}.kxgrl span.on b{color:#0a0614}
+.kxrankup{margin:10px auto;max-width:300px;text-align:center;background:#22e1ff;color:#0a0614;border:3px solid #0a0614;box-shadow:4px 4px 0 #ff2e88;padding:6px 10px;transform:rotate(-1.5deg)}
+.kxrankup small{display:block;font-weight:900;font-size:10.5px;letter-spacing:.06em}.kxrankup b{font-family:var(--title);font-weight:400;font-size:24px}
+.kxlkp{margin:10px 2px 12px;font-weight:700;font-size:14px;color:#e6def5;line-height:1.4}
+.kxlkg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:620px){.kxlkg{grid-template-columns:repeat(4,1fr)}}
+.kxlkc{position:relative;padding:0;border:4px solid #0a0614;background:var(--bg);background-image:radial-gradient(rgba(10,6,20,.18) 1.2px,transparent 1.4px);background-size:7px 7px;cursor:pointer;box-shadow:4px 4px 0 #0a0614;overflow:hidden;transition:transform .15s}
+.kxlkc svg{display:block;width:100%;height:auto;margin-bottom:-4px}
+.kxlkc b{position:absolute;left:-4px;bottom:8px;font-family:var(--title);font-weight:400;font-size:13px;background:#0a0614;color:#fff;padding:2px 10px 2px 8px;transform:skew(-8deg)}
+.kxlkc.on{transform:rotate(-2deg) scale(1.03);box-shadow:0 0 0 4px #ffe22e,6px 6px 0 #ff2e88;z-index:1}
+.kxlkc.on::after{content:"✓";position:absolute;right:6px;top:6px;width:28px;height:28px;display:grid;place-items:center;background:#ffe22e;border:3px solid #0a0614;border-radius:50%;font-weight:900;color:#0a0614}
+.kxlkgo{margin-top:16px}.kxlkgo[disabled]{opacity:.45;filter:grayscale(.6)}
 .ckcbs{font-family:var(--title);font-size:13px;background:#22e1ff;color:#0a0614;border:2.5px solid #0a0614;padding:2px 10px;transform:rotate(-3deg);box-shadow:2px 2px 0 #0a0614}
 @media (prefers-reduced-motion:reduce){.ckmast h1,.ckburst,.cklit,.ckvai,.ckstrip i.cur{animation:none!important}}
 .ptrk{font-size:11px;font-weight:900;border-radius:99px;padding:1px 8px;margin-top:2px}.ptrk.tA1{background:#ffe7a3;color:#7a5600}.ptrk.tA2{background:#3cf0c5;color:#0e1330}
@@ -15247,7 +15295,7 @@ function hubTeen(cur,lk){const z=k=>`class="hz ${k===cur?"cur":""}" ${lk(k)?'fil
 function profInfo(p,cur){const s=p.id===cur?S:profRead(p.id),c=(s&&s.cefr)||{},a2=c.trk==="A2"&&c.A1&&c.A1.pass,st=(s&&s.stars)||{};
  const wd=WORLDS.reduce((n,W,i)=>n+(i!==CIAPW&&(+st[i+"-9"]||0)>0?1:0),0),md=Object.values(c.city||{}).filter(x=>x>0).length;
  const days=Object.keys((s&&s.days)||{}).sort(),lastD=days[days.length-1],ago=lastD?Math.round((new Date(today())-new Date(lastD))/864e5):null;
- return {s,age:s&&s.age,a2,pass:!!(c.A1&&c.A1.pass),stars:Object.values(st).reduce((x,y)=>x+(+y||0),0)||(p.stars||0),streak:s&&s.streak&&s.streak.n||0,started:!!(s&&s.started),
+ return {s,age:s&&s.age,a2,cav:a2&&c.cav,rank:a2?kxRank(c).n:"",pass:!!(c.A1&&c.A1.pass),stars:Object.values(st).reduce((x,y)=>x+(+y||0),0)||(p.stars||0),streak:s&&s.streak&&s.streak.n||0,started:!!(s&&s.started),
   prog:a2?md/9:Math.min(1,wd/20),progT:a2?`${md}/9 missioni`:`${wd}/20 mondi`,ago,agoT:ago==null?"":ago<=0?"oggi":ago===1?"ieri":ago<7?`${ago} giorni fa`:ago<30?`${Math.round(ago/7)} sett. fa`:"tempo fa"}}
 /* lo sfondo: tramonto, e all'orizzonte le sagome del percorso (isola, città, mondo, accademia) */
 const WHO_BG=`<svg class="qwbg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
@@ -15267,10 +15315,10 @@ function whoScreen(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cance
  const d=profData(),many=d.list.length>6,[gIt,gEn]=whoGreet(),R0=40,CIR=2*Math.PI*R0;
  const card=(p,i)=>{const I=profInfo(p,d.cur),sz=many?64:84,k=!I.started?"nw":I.a2?"a2":"a1";
   return `<button class="qwcard ${k}" data-pid="${p.id}" style="--d:${120+i*70}ms">${p.id===d.cur&&I.started?`<i class="qwlast">di nuovo tu?</i>`:""}
-   <span class="qwring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="${R0}" class="bg"/><circle cx="48" cy="48" r="${R0}" class="fg" style="stroke-dasharray:${(CIR*I.prog).toFixed(1)} ${CIR.toFixed(1)}"/></svg><span class="qwav">${profAv(p,sz)}</span>${I.started?`<i class="qwlv">${I.a2?"A2":"A1"}</i>`:""}</span>
+   <span class="qwring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="${R0}" class="bg"/><circle cx="48" cy="48" r="${R0}" class="fg" style="stroke-dasharray:${(CIR*I.prog).toFixed(1)} ${CIR.toFixed(1)}"/></svg><span class="qwav">${I.cav?kxFace(KX_AV.find(a=>a.id===I.cav)||KX_AV[0],sz):profAv(p,sz)}</span>${I.started?`<i class="qwlv">${I.a2?"A2":"A1"}</i>`:""}</span>
    <b class="qwn">${esc(p.name)}</b>
    <span class="qwwhere">${!I.started?"✨ Pronto a partire":I.a2?"🏙️ Ciap City":"🏝️ L'isola di Ciapin"}</span>
-   ${I.started?`<span class="qwprog">${I.progT}</span><span class="qwst"><span>⭐ ${I.stars}</span>${I.streak?`<span class="fire">🔥 ${I.streak}</span>`:""}${I.agoT?`<span>🕒 ${I.agoT}</span>`:""}</span>`:`<span class="qwprog">tocca per iniziare</span>`}</button>`};
+   ${I.started?`<span class="qwprog">${I.progT}</span><span class="qwst"><span>${I.a2?`🏙️ ${I.rank}`:`⭐ ${I.stars}`}</span>${I.streak?`<span class="fire">🔥 ${I.streak}</span>`:""}${I.agoT?`<span>🕒 ${I.agoT}</span>`:""}</span>`:`<span class="qwprog">tocca per iniziare</span>`}</button>`};
  let i=0;const groups=profGroups(d.list).map(([c,ps])=>`${c?`<div class="qwcls">🏫 ${esc(c)}</div>`:""}<div class="qwgrid">${ps.map(p=>card(p,i++)).join("")}</div>`).join("");
  app.innerHTML=`<div class="qwho ${many?"many":""}">${WHO_BG}<div class="qwstars">${Array.from({length:22},(_,k)=>`<i style="left:${(k*37)%100}%;top:${(k*53)%42}%;animation-delay:${(k%7)*.45}s"></i>`).join("")}</div><div class="qwhoc">
   <div class="qwtop"><span class="qwlogo"><b>CIAP</b> ENGLISH</span><button class="qwsnd" id="qwsnd" aria-label="Suoni">${S.sfx?"🔊":"🔇"}</button></div>
@@ -15289,7 +15337,7 @@ const hubTeenStyle=()=>hubTrack()==="A2"||(S.age||0)>=11;
 let HUB3=null;
 function pathHub(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel()}catch(e){}window.__profAsked=1;HUB3=null;
  const c=cefr(),trk=hubTrack(),teen=hubTeenStyle(),pass=!!(c.A1&&c.A1.pass),ready=provaReady(),wd=wDoneN();
- const nx=nextLevelAction(),cx=cxNext(),nDone=CX_ORDER.filter(cxDone).length;
+ const nx=nextLevelAction(),cx=cxNext(),nDone=CX_ORDER.filter(cxDone).length,a2av=trk==="A2"&&c.cav,AV=sz=>a2av?kxFace(kxMe(),sz):avatarImg(S.av,sz);
  const lk=k=>k==="B1"||k==="B2"||(k==="A2"&&!pass);
  const tl={A1:"A1 · L'isola di Ciapin",A2:pass?"A2 · Ciap City":"🔒 A2 · Ciap City",B1:"🔒 B1 · Ciap World",B2:"🔒 B2 · Exam Room"};
  const go=trk==="A2"
@@ -15299,8 +15347,8 @@ function pathHub(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel(
   :pass?`<button class="hside" id="hcity">Ciap City ▶</button>`:ready?`<button class="hside hot" id="hprova">🎓 Prova A1</button>`:`<button class="hside" id="hprova"><span>🎓 Prova A1</span><i class="hbar"><u style="width:${Math.min(100,wd/20*100)}%"></u></i><em>${wd}/20</em></button>`;
  app.innerHTML=`<div class="hub ${teen?"teen":"kid"}"><div class="hub3d" id="hub3d"></div><div class="hubc">
   <svg class="hubsc" viewBox="0 0 390 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${teen?hubTeen(trk,lk):hubKid(trk,lk)}</svg>
-  <div class="hubtop"><button class="hchip" id="hme" aria-label="Cambia giocatore">${avatarImg(S.av,30)}<b>${esc(S.name)}</b><em>${trk}</em></button><span class="grow"></span><span class="hchip s">⭐ ${totalStars()}</span>${S.streak&&S.streak.n?`<span class="hchip s">🔥 ${S.streak.n}</span>`:""}<button class="hchip s hmenu" id="hset" aria-label="Menu">☰</button></div>
-  <div class="htags">${["B2","B1","A2","A1"].map(k=>`<button class="htag ${k===trk?"on":lk(k)?"lk":""}" data-k="${k}" data-x="${HZ[k].tag[0]}" data-y="${HZ[k].tag[1]}">${k===trk?`<span class="htav">${avatarImg(S.av,22)}</span>`:""}${tl[k]}</button>`).join("")}<div class="hpin" data-x="${HZ[trk].pin[0]}" data-y="${HZ[trk].pin[1]}">${avatarImg(S.av,34)}</div></div>
+  <div class="hubtop"><button class="hchip" id="hme" aria-label="Cambia giocatore">${AV(30)}<b>${esc(S.name)}</b><em>${trk}</em></button><span class="grow"></span>${trk==="A2"?`<span class="hchip s">🏙️ ${kxRank().n}</span>`:`<span class="hchip s">⭐ ${totalStars()}</span>`}${S.streak&&S.streak.n?`<span class="hchip s">🔥 ${S.streak.n}</span>`:""}<button class="hchip s hmenu" id="hset" aria-label="Menu">☰</button></div>
+  <div class="htags">${["B2","B1","A2","A1"].map(k=>`<button class="htag ${k===trk?"on":lk(k)?"lk":""}" data-k="${k}" data-x="${HZ[k].tag[0]}" data-y="${HZ[k].tag[1]}">${k===trk?`<span class="htav">${AV(22)}</span>`:""}${tl[k]}</button>`).join("")}<div class="hpin" data-x="${HZ[trk].pin[0]}" data-y="${HZ[trk].pin[1]}">${AV(34)}</div></div>
   <div class="hgo"><button class="hrow" id="hgo">${go}</button>${side}</div></div></div>`;
  const hub=app.querySelector(".hub"),host=$("#hub3d");
  const on=(id,f)=>{const b=$("#"+id);if(b)b.onclick=()=>{try{SFX.unlock();SFX.tap&&SFX.tap()}catch(e){}f()}};
@@ -15415,28 +15463,33 @@ function ckRails(){return ["rw","li","sp"].map(k=>{const l=CITY_LINES.find(x=>x.
  return `<path d="${P}" fill="none" stroke="#0a0614" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><path d="${P}" fill="none" stroke="${l.c}" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="${P}" fill="none" stroke="#0a0614" stroke-width="1.4" stroke-dasharray="2 6" opacity=".55"/>`}).join("")+
  ["rw","li","sp"].map((k,i)=>{const l=CITY_LINES.find(x=>x.k===k);return `<g><rect x="-12" y="-5.5" width="24" height="11" rx="3" fill="${l.c}" stroke="#0a0614" stroke-width="2"/><path d="M-8 -3h5v3h-5zM3 -3h5v3h-5z" fill="#0a0614"/><animateMotion dur="${12+i*3}s" begin="-${i*4}s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear" path="${CKPATH[k]}"/></g>`}).join("")}
 function cityMap(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel()}catch(e){}const c=cefr();if(c.trk!=="A2"){c.trk="A2";save()}
- const nxt=cxNext(),nDone=CX_ORDER.filter(cxDone).length;
+ if(!c.cav)return kxLook(cityMap);
+ const nxt=cxNext(),nDone=CX_ORDER.filter(cxDone).length,me=kxMe(),rk=kxRank();
  const stn=id=>{const [x,y,lx,ly]=CKST[id],l=cxLine(id),dn=cxDone(id),op=cxOpen(id),cur=id===nxt,nm=CITY[id].st.toUpperCase(),w=nm.length*8+12;
   return `<g class="ckst ${dn?"dn":op?"op":"lk"} ${cur?"cur":""}" data-m="${id}" transform="translate(${x} ${y})">
    ${cur?`<polygon class="ckburst" points="${ckBurst(12,31,21)}" fill="#ffe22e" stroke="#0a0614" stroke-width="2.5"/>`:""}
-   <circle r="15" fill="${dn?l.c:op?"#fff":"#3b3357"}" stroke="#0a0614" stroke-width="3"/><text y="5.5" text-anchor="middle" font-size="15">${CKIC[id]}</text>
+   ${cur?`<circle r="19" fill="${me.bg}" stroke="#0a0614" stroke-width="3"/><g clip-path="url(#ckpinc)"><svg x="-19" y="-19" width="38" height="38" viewBox="16 9 68 68">${kxFig(me)}</svg></g><circle r="19" fill="none" stroke="#0a0614" stroke-width="3.5"/><g transform="translate(15 13)"><circle r="8.5" fill="#fff" stroke="#0a0614" stroke-width="2.2"/><text y="3.6" text-anchor="middle" font-size="10">${CKIC[id]}</text></g>`
+    :`<circle r="15" fill="${dn?l.c:op?"#fff":"#3b3357"}" stroke="#0a0614" stroke-width="3"/><text y="5.5" text-anchor="middle" font-size="15">${CKIC[id]}</text>`}
    ${dn?`<circle cx="12" cy="-12" r="7" fill="#0a0614"/><path d="M8.5 -12l2.5 2.5 4.5-5" stroke="${l.c}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:""}${!op&&!dn?`<text x="12" y="-8" font-size="10">🔒</text>`:""}
    <g class="lbl" transform="translate(${lx} ${ly}) rotate(-3)"><rect x="${-w/2}" y="-9" width="${w}" height="15" fill="#0a0614" stroke="${l.c}" stroke-width="1.5"/><text y="2.5" text-anchor="middle">${nm}</text></g>
    <circle r="27" fill="transparent"/></g>`};
- const card=id=>{const M=CITY[id],l=cxLine(id),dn=cxDone(id),op=cxOpen(id),s=cefr().city[id]||0,n=CX_ORDER.indexOf(id)+1;
-  return `<button class="cxm ${op?"":"lk"} ${id===nxt?"nx":""}" data-m="${id}" style="--lc:${l.c}"><i class="cknum">#${n}</i>${id===nxt?`<i class="ckvai">VAI!</i>`:""}<span class="cxe">${CKIC[id]}</span><span class="cxt"><b>${esc(M.t)}</b><small>${op?esc(M.can):"Si apre dopo la missione prima"}</small></span><span class="cxr">${dn?[0,1,2].map(i=>`<span class="${i<s?"on":""}">★</span>`).join(""):op?"▶":"🔒"}</span></button>`};
+ const card=id=>{const M=CITY[id],l=cxLine(id),dn=cxDone(id),op=cxOpen(id),gr=kxGrade(cxPct(id))||"C",n=CX_ORDER.indexOf(id)+1;
+  return `<button class="cxm ${op?"":"lk"} ${id===nxt?"nx":""}" data-m="${id}" style="--lc:${l.c}"><i class="cknum">#${n}</i>${id===nxt?`<i class="ckvai">VAI!</i>`:""}<span class="cxe">${CKIC[id]}</span><span class="cxt"><b>${esc(M.t)}</b><small>${op?esc(M.can):"Si apre dopo la missione prima"}</small></span><span class="cxr">${dn?`<i class="kxgr g${gr}">${gr}</i>`:op?"▶":"🔒"}</span></button>`};
  const nl=nxt&&cxLine(nxt);
  app.innerHTML=`<div class="cx ck"><div class="cxc">
   <div class="cktop"><button class="cxb ckb" id="cxback" aria-label="Indietro">←</button><div class="ckmast"><small>A2 · QUARTIERE 1 · EPISODIO ${Math.min(9,nDone+1)}</small><h1>CIAP CITY</h1></div><span class="ckpill">${nDone}/9</span></div>
-  <div class="ckpanel"><span class="ckcorner">La metro delle missioni</span><svg viewBox="0 0 360 560" role="img" aria-label="Mappa di Ciap City">${ckCity()}${ckRails()}${CX_ORDER.map(stn).join("")}</svg>
+  <button class="ckme" id="cklook" aria-label="Cambia personaggio"><span class="ckmeav">${kxFace(me,56)}</span><span class="ckmet"><small>${esc((S.name||"").toUpperCase())} · GRADO</small><b>${rk.n}</b><i class="ckmeb"><u style="width:${rk.bar}%"></u></i><em>${rk.next?`${rk.pts} punti · ancora ${rk.need} per ${rk.next}`:`${rk.pts} punti · grado massimo!`}</em></span><span class="ckmech">CAMBIA<br>LOOK</span></button>
+  <div class="ckpanel"><span class="ckcorner">La metro delle missioni</span><svg viewBox="0 0 360 560" role="img" aria-label="Mappa di Ciap City"><defs><clipPath id="ckpinc"><circle r="17.5"/></clipPath></defs>${ckCity()}${ckRails()}${CX_ORDER.map(stn).join("")}</svg>
    <div class="cklg">${CITY_LINES.map(l=>`<span><i style="background:${l.c}"></i>${l.n}</span>`).join("")}</div></div>
   ${nxt?`<button class="ckgo" id="ckgo" style="--lc:${nl.c}"><span class="e">${CKIC[nxt]}</span><span><small>PROSSIMA FERMATA · ${esc(nl.n.toUpperCase())}</small><b>${esc(CITY[nxt].t)}</b></span><span class="pl">▶</span></button>`
    :`<div class="ckgo done"><span class="e">🏆</span><span><small>QUARTIERE 1 COMPLETATO</small><b>La Prova A2 arriva con il prossimo quartiere</b></span></div>`}
+  <div class="ckcol"><h3>📚 LA TUA COLLEZIONE <small>${nDone}/9 copertine</small></h3><div class="ckcolr">${CX_ORDER.map(id=>`<button class="ckcov" data-m="${id}" aria-label="Copertina ${CX_ORDER.indexOf(id)+1}">${kxCover(id)}</button>`).join("")}</div>
+   <p class="ckcolp">Ogni missione superata sblocca una copertina. Il voto (S, A, B, C) vale punti grado: S 4 · A 3 · B 2 · C 1. Rifai una missione per migliorare il voto.</p></div>
   ${CITY_LINES.map(l=>`<div class="cxln"><h3><span class="ckln" style="--lc:${l.c}">${l.n}</span><small>${l.it}</small></h3>${l.m.map(card).join("")}</div>`).join("")}
   ${kxB1()}
   <div class="ckdos"><h3>📁 Cosa so fare</h3>${nDone?CX_ORDER.filter(cxDone).map(id=>`<div><i>✓</i>${esc(CITY[id].can)}</div>`).join(""):`<div>Ogni missione completata aggiunge al dossier una cosa che sai fare in inglese, come nei descrittori del livello A2.</div>`}</div>
  </div></div>`;
- $("#cxback").onclick=pathHub;if($("#ckgo")&&nxt)$("#ckgo").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}missionIntro(nxt)};
+ $("#cxback").onclick=pathHub;$("#cklook").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}kxLook(cityMap)};if($("#ckgo")&&nxt)$("#ckgo").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}missionIntro(nxt)};
  app.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.m;if(!cxOpen(id)){try{SFX.no()}catch(e){}toastTop("🔒 Prima completa la missione precedente di questa linea");return}try{SFX.tap&&SFX.tap()}catch(e){}missionIntro(id)}));
  scrollTo(0,0)}
 function mxPow(ok,W2){const host=app.querySelector(".mx,.kx");if(!host)return;host.querySelectorAll(".ckpow").forEach(e=>e.remove());
@@ -15495,24 +15548,107 @@ function kxProp(sc){const I='stroke="#0a0614" stroke-width="3" stroke-linejoin="
  case"tickets":return `<g opacity=".55"><path d="M20 0L-10 136H70z" fill="#ffe22e"/><path d="M110 0L70 136H150z" fill="#22e1ff"/></g><rect x="4" y="96" width="140" height="10" fill="#0a0614"/><g fill="#0a0614">${[10,26,42,58,74,90,106,122,138].map((x,i)=>`<circle cx="${x}" cy="${120-(i%2)*4}" r="9"/><rect x="${x-10}" y="${124-(i%2)*4}" width="20" height="16"/>`).join("")}</g><g transform="translate(40 40)" style="filter:drop-shadow(0 0 6px #ff2e88)"><rect width="64" height="26" fill="#0a0614" stroke="#ff2e88" stroke-width="3"/>${T(32,18,"LIVE","#ff2e88",15)}</g>`;
  case"signs":return `<g transform="translate(6 34)"><path d="M0 30L64 0L128 30z" fill="#e8d9b5" ${I}/><rect x="4" y="30" width="120" height="8" fill="#e8d9b5" ${I}/>${[14,40,66,92].map(x=>`<rect x="${x}" y="38" width="14" height="54" fill="#f4ead2" ${I}/>`).join("")}<path d="M-4 92h136v10H-4z" fill="#cbb98f" ${I}/><rect x="36" y="44" width="56" height="16" fill="#1f6a4a" stroke="#0a0614" stroke-width="2"/>${T(64,56,"MUSEUM","#ffe22e",9)}</g>`}
  return ""}
-function kxBust(L){const u=++KXU,k="#0a0614",S3=`stroke="${k}" stroke-width="3" stroke-linejoin="round"`,h=L.h;let back="",front="";
- if(h==="long")back=`<path d="M19 38C14 66 17 90 24 100L66 100C73 90 76 66 71 38Z" fill="${L.hc}" ${S3}/>`;
- if(h==="short")front=`<path d="M23 40C20 18 33 10 46 10C60 10 71 18 67 40C64 30 57 24 46 25C36 25 28 30 23 40Z" fill="${L.hc}" ${S3}/>`;
- if(h==="long")front=`<path d="M23 44C21 18 35 11 47 12C61 13 70 24 67 46C61 31 52 25 41 29C34 31 28 37 23 44Z" fill="${L.hc}" ${S3}/>`;
- if(h==="bun")front=`<circle cx="45" cy="10" r="9" fill="${L.hc}" ${S3}/><path d="M23 38C22 18 34 13 45 13C58 13 69 19 67 38C62 26 52 22 45 22C37 22 28 27 23 38Z" fill="${L.hc}" ${S3}/>`;
- if(h==="curly")front=[[24,34],[27,23],[35,15],[45,12],[55,14],[63,21],[67,32]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="${L.hc}" stroke="${k}" stroke-width="2.5"/>`).join("")+`<ellipse cx="45" cy="25" rx="20" ry="9" fill="${L.hc}"/>`;
- if(h==="cap")front=`<path d="M23 34C21 42 23 46 24 48M67 34C69 42 67 46 66 48" stroke="${L.hc}" stroke-width="5" fill="none"/><path d="M22 34C22 10 68 10 68 34Z" fill="${L.cap}" ${S3}/><path d="M50 31C62 27 80 28 86 34C74 37 60 36 50 35Z" fill="${L.cap}" ${S3}/><circle cx="45" cy="13" r="3" fill="${k}"/>`;
- if(h==="police")front=`<path d="M24 33C22 3 68 3 66 33Z" fill="#1b2440" ${S3}/><path d="M17 31H73L71 37H19Z" fill="#1b2440" ${S3}/><circle cx="45" cy="20" r="5.5" fill="#dfe4ee" stroke="${k}" stroke-width="1.6"/><circle cx="45" cy="4" r="3.5" fill="#1b2440" stroke="${k}" stroke-width="2"/>`;
- return `<g class="kxnpc">${back}<path d="M2 114C4 86 20 76 45 76C70 76 86 86 88 114Z" fill="${L.top}" ${S3}/><path d="M2 114C4 86 20 76 45 76" fill="none" stroke="#fff" stroke-width="2" opacity=".35" transform="translate(4 4)"/>
-  <path d="M37 60V78Q45 84 53 78V60" fill="${L.sk}" ${S3}/><path d="M35 78L45 90L55 78" fill="none" stroke="${k}" stroke-width="2.5"/><path d="M40 84v12M50 84v12" stroke="#fff" stroke-width="2"/>
-  <ellipse cx="23" cy="45" rx="4.5" ry="6.5" fill="${L.sk}" ${S3}/><ellipse cx="67" cy="45" rx="4.5" ry="6.5" fill="${L.sk}" ${S3}/>
-  <clipPath id="kxc${u}"><ellipse cx="45" cy="42" rx="22" ry="25"/></clipPath><ellipse cx="45" cy="42" rx="22" ry="25" fill="${L.sk}" ${S3}/><rect x="53" y="14" width="20" height="56" fill="url(#kxdot)" clip-path="url(#kxc${u})" opacity=".22"/>
-  <ellipse cx="37" cy="45" rx="3" ry="4" fill="${k}"/><ellipse cx="53" cy="45" rx="3" ry="4" fill="${k}"/><circle cx="38" cy="43.5" r="1.1" fill="#fff"/><circle cx="54" cy="43.5" r="1.1" fill="#fff"/>
-  <path d="M32 37q5-3 9 0M49 37q5-3 9 0" stroke="${k}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M45 47q-2 5 1 6" stroke="${k}" stroke-width="2" fill="none" stroke-linecap="round"/>
-  <path d="M38 57Q45 62 52 57" stroke="${k}" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="31" cy="53" r="3.5" fill="#ff4a7a" opacity=".3"/><circle cx="59" cy="53" r="3.5" fill="#ff4a7a" opacity=".3"/>
-  ${front}${L.g?`<g fill="none" stroke="${k}" stroke-width="2.2"><circle cx="37" cy="45" r="7"/><circle cx="53" cy="45" r="7"/><path d="M44 45h2"/></g>`:""}</g>`}
+/* --- personaggi in stile fumetto animato: inchiostro, ombra piatta, retino, fuori-registro --- */
+const kxSh=(h,f)=>{const n=parseInt(String(h).slice(1),16),c=v=>Math.max(0,Math.min(255,Math.round(v*f)));return "#"+((1<<24)|(c(n>>16)<<16)|(c(n>>8&255)<<8)|c(n&255)).toString(16).slice(1)};
+let KXDEF=false;
+function kxEnsureDefs(){if(KXDEF&&document.getElementById("kxgdefs"))return;KXDEF=true;try{if(document.getElementById("kxgdefs"))return;const d=document.createElement("div");d.id="kxgdefs";d.setAttribute("aria-hidden","true");
+ d.innerHTML=kxDefs().replace("<defs>",`<defs><pattern id="kxfht" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="1.6" cy="1.6" r=".85" fill="#0a0614"/></pattern>
+ <filter id="kxmis" x="-12%" y="-12%" width="124%" height="124%"><feFlood flood-color="#ff2e88"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dx="1.6" result="m"/><feFlood flood-color="#22e1ff"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dx="-1.6" result="c"/><feMerge><feMergeNode in="m"/><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
+ document.body.appendChild(d)}catch(e){}}
+function kxFig(o){kxEnsureDefs();const K="#0a0614",sk=o.sk,hc=o.hc,top=o.top,a2=o.a2||"#fff",skD=kxSh(sk,.74),hcD=kxSh(hc,.62),hcL=kxSh(hc,1.6),tD=kxSh(top,.68),
+ I=(w)=>`stroke="${K}" stroke-width="${w||3}" stroke-linejoin="round" stroke-linecap="round"`;let back="",mid="",front="",acc="",out="";
+ /* capelli e copricapi */
+ switch(o.h){
+ case"fade":front=`<path d="M29.5 40C27 22 36 12 50 12C64 12 73 22 70.5 40L68 31C62 27 56 28 50 27C44 28 37 27 32 31Z" fill="${hc}" ${I()}/><path d="M31 38.5L32.5 31M69 38.5L67.5 31" stroke="${hcD}" stroke-width="3"/><path d="M40 17Q50 13.5 60 17" stroke="${hcL}" stroke-width="2" fill="none" opacity=".8"/><path d="M62 19l4 6" stroke="${K}" stroke-width="1.3"/>`;break;
+ case"short":front=`<path d="M29.5 40C27 20 38 12 51 12C64 12 73 21 70.5 40C68 30 63 25 57 24L52 30L48 25C40 26 34 31 29.5 40Z" fill="${hc}" ${I()}/><path d="M56 16Q63 18 67 24" stroke="${hcL}" stroke-width="2" fill="none" opacity=".7"/>`;break;
+ case"buzz":front=`<path d="M30 39C29 21 38 14 50 14C62 14 71 21 70 39C66 31 58 27 50 27C42 27 34 31 30 39Z" fill="${hc}" ${I(2.5)}/><path d="M30 39C29 21 38 14 50 14C62 14 71 21 70 39C66 31 58 27 50 27C42 27 34 31 30 39Z" fill="url(#kxfht)" opacity=".35"/>`;break;
+ case"curly":front=[[31,35],[31,26],[37,18],[45,14],[54,14],[62,18],[68,25],[69,34]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7.5" fill="${hc}" ${I(2.5)}/>`).join("")+`<ellipse cx="50" cy="24" rx="18" ry="9" fill="${hc}"/>`+[[39,27],[47,26],[55,26.5],[62,28]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.6" fill="${hc}" ${I(2)}/>`).join("")+`<path d="M41 15q4-2 8 0M58 15q4 1 6 4M33 22q1-3 4-4" stroke="${hcL}" stroke-width="1.8" fill="none" opacity=".8"/>`;break;
+ case"long":back=`<path d="M30 40C26 70 30 96 40 100L60 100C70 96 74 70 70 40Z" fill="${hcD}" ${I()}/>`;
+  mid=`<path d="M28.5 40C22 62 22 92 26 106L41 103C36 88 34 70 34.5 52Z" fill="${hc}" ${I()}/><path d="M71.5 40C78 62 78 92 74 106L59 103C64 88 66 70 65.5 52Z" fill="${hc}" ${I()}/><path d="M27 64Q26 84 30 98" stroke="${hcL}" stroke-width="1.8" fill="none" opacity=".7"/>`;
+  front=`<path d="M29 46C26 22 38 12 51 12C64 12 74 22 71 44C68 34 62 27 54 26C48 32 40 36 33 37C31 40 30 43 29 46Z" fill="${hc}" ${I()}/><path d="M38 18Q48 13 58 16" stroke="${hcL}" stroke-width="2" fill="none" opacity=".8"/><path d="M54 26C50 31 44 34 38 35" stroke="${hcD}" stroke-width="1.6" fill="none"/>`;break;
+ case"pony":back=`<path d="M63 19C80 15 88 34 84 56C82 68 77 76 71 79C76 64 76 44 69 30Z" fill="${hc}" ${I()}/><path d="M78 30Q83 44 80 58" stroke="${hcL}" stroke-width="1.8" fill="none" opacity=".7"/>`;
+  front=`<path d="M29.5 43C27 22 37 12 50 12C64 12 73 22 70.5 40C66 30 58 25 48 26C40 27 34 33 29.5 43Z" fill="${hc}" ${I()}/><circle cx="67.5" cy="20" r="3.4" fill="${a2}" ${I(2)}/><path d="M38 18Q47 13 57 15" stroke="${hcL}" stroke-width="2" fill="none" opacity=".8"/>`;break;
+ case"braids":{const br=s=>[48,58,68,78,88,98].map((y,i)=>`<ellipse cx="${50+s*(21+i*.9)}" cy="${y}" rx="5.2" ry="6.2" fill="${hc}" ${I(2.2)}/>`).join("")+`<rect x="${50+s*26.4-4}" y="103" width="8" height="4" rx="1.5" fill="${a2}" ${I(1.8)}/>`;
+  mid=br(-1)+br(1);front=`<path d="M29.5 42C27 22 37 13 50 13C63 13 73 22 70.5 42C68 32 60 26 50 27C40 26 32 32 29.5 42Z" fill="${hc}" ${I()}/><path d="M50 13.5V27" stroke="${hcD}" stroke-width="1.8"/><path d="M36 21l5 3M44 16l3 5M56 16l-3 5M64 21l-5 3" stroke="${hcL}" stroke-width="1.6" opacity=".7"/>`;break}
+ case"bun":back=`<circle cx="50" cy="10" r="9.5" fill="${hc}" ${I()}/><path d="M44 6q6-3 12 0" stroke="${hcL}" stroke-width="1.8" fill="none" opacity=".8"/>`;
+  front=`<path d="M30 40C28 22 38 14 50 14C62 14 72 22 70 40C66 30 58 26 50 26C42 26 34 30 30 40Z" fill="${hc}" ${I()}/><path d="M42 18.5h16" stroke="${a2==="#0a0614"?"#ff2e88":a2}" stroke-width="2.6"/><path d="M37 20Q44 16 49 16" stroke="${hcL}" stroke-width="1.8" fill="none" opacity=".7"/>`;break;
+ case"cap":{const cp=o.cap||"#22e1ff";front=`<path d="M30 41V30M70 41V30" stroke="${hc}" stroke-width="5"/><path d="M28 34C28 9 72 9 72 34Z" fill="${cp}" ${I()}/><path d="M61 16Q68 22 70 32" stroke="${kxSh(cp,.7)}" stroke-width="5" fill="none"/><path d="M46 32C58 25 82 26 89 33C77 38 58 37 46 35Z" fill="${kxSh(cp,.72)}" ${I()}/><circle cx="44" cy="23" r="5" fill="${a2}" ${I(2)}/><circle cx="50" cy="12" r="2.4" fill="${K}"/>`;break}
+ case"capb":{const cp=o.cap||"#111";front=`<path d="M28 34C28 9 72 9 72 34Z" fill="${cp}" ${I()}/><path d="M43 34Q50 26 57 34" fill="${hc}" ${I(2)}/><path d="M30 19C22 15 12 17 7 23C14 27 22 27 30 26Z" fill="${kxSh(cp,1.45)}" ${I()}/><path d="M62 15Q69 21 70 30" stroke="#fff" stroke-width="2" fill="none" opacity=".35"/><circle cx="50" cy="12" r="2.4" fill="${K}"/>`;break}
+ case"beanie":{const cp=o.cap||"#ff7a1a";front=`<path d="M29 40l-3 7M71 40l3 7" stroke="${hc}" stroke-width="4"/><path d="M27 32C26 7 74 7 73 32Z" fill="${cp}" ${I()}/><path d="M25.5 26H74.5L75 37H25Z" fill="${kxSh(cp,.72)}" ${I()}/>${[31,37,43,49,55,61,67].map(x=>`<path d="M${x} 28v7" stroke="${K}" stroke-width="1.2" opacity=".55"/>`).join("")}<path d="M38 12Q46 8 54 9" stroke="#fff" stroke-width="2" fill="none" opacity=".45"/>`;break}
+ case"police":front=`<path d="M30 34C28 0 72 0 70 34Z" fill="#1b2440" ${I()}/><path d="M22 32H78L76 38H24Z" fill="#1b2440" ${I()}/><path d="M58 8Q66 16 67 30" stroke="#3a4a7a" stroke-width="3" fill="none"/><circle cx="50" cy="21" r="5.5" fill="#dfe4ee" stroke="${K}" stroke-width="1.6"/><circle cx="50" cy="4" r="3.5" fill="#1b2440" ${I(2)}/>`;break}
+ /* vestiti */
+ const tor=`M3 121C5 99 18 89 36 86L64 86C82 89 95 99 97 121Z`;
+ out=`<path d="${tor}" fill="${top}" ${I()}/><path d="M64 86C82 89 95 99 97 121L75 121C75 106 71 94 64 86Z" fill="${tD}"/><path d="M64 86C82 89 95 99 97 121L75 121C75 106 71 94 64 86Z" fill="url(#kxfht)" opacity=".4"/><path d="${tor}" fill="none" ${I()}/><path d="M8 116C10 101 20 92 34 89" stroke="#22e1ff" stroke-width="2.2" fill="none" opacity=".85" stroke-linecap="round"/>`;
+ switch(o.o){
+ case"hoodie":out+=`<path d="M26 93C30 84 40 82 50 88C60 82 70 84 74 93C66 101 58 99 50 95C42 99 34 101 26 93Z" fill="${top}" ${I()}/><path d="M35 91Q50 100 65 91" stroke="${tD}" stroke-width="3" fill="none"/><path d="M44 96L42 113M56 96L58 113" stroke="${a2}" stroke-width="2.2"/><rect x="40" y="112" width="4" height="5" rx="1" fill="${K}"/><rect x="56" y="112" width="4" height="5" rx="1" fill="${K}"/>`;break;
+ case"bomber":out+=`<path d="M35 86Q50 97 65 86L67 91Q50 103 33 91Z" fill="${a2}" ${I(2.5)}/>${[38,44,50,56,62].map(x=>`<path d="M${x} ${x===50?94:92}v4" stroke="${K}" stroke-width="1" opacity=".5"/>`).join("")}<path d="M50 99V121" stroke="${K}" stroke-width="2.4"/><path d="M50 101V121" stroke="#c9d3e0" stroke-width="1" stroke-dasharray="1.5 2"/><circle cx="31" cy="104" r="5" fill="${a2}" ${I(2)}/><path d="M29 104l2 2 3-4" stroke="${K}" stroke-width="1.4" fill="none"/>`;break;
+ case"jacket":out+=`<path d="M38 86L62 86L58 121L42 121Z" fill="${a2}" ${I(2.5)}/><path d="M38 86L45 121M62 86L55 121" stroke="${K}" stroke-width="3"/><path d="M36 86L31 97L41 95ZM64 86L69 97L59 95Z" fill="${tD}" ${I(2)}/><path d="M43 92Q50 97 57 92" stroke="${kxSh(a2,.75)}" stroke-width="2" fill="none"/>`;break;
+ case"uniform":out+=`<path d="M40 86L50 101L60 86Z" fill="#fff" ${I(2)}/><path d="M48 90H52L54.5 111L50 118L45.5 111Z" fill="${a2}" ${I(2)}/><path d="M40 86L36 93L46 97ZM60 86L64 93L54 97Z" fill="#fff" ${I(2)}/><path d="M38 87L47 121M62 87L53 121" stroke="${K}" stroke-width="2.6"/><rect x="66" y="100" width="11" height="7" rx="1" fill="#ffe22e" ${I(1.6)}/>`;break;
+ case"blazer":out+=`<path d="M40 86L50 100L60 86Z" fill="${a2}" ${I(2)}/><path d="M38 86L34 96L42 98L50 121M62 86L66 96L58 98L50 121" fill="none" stroke="${K}" stroke-width="2.8"/><circle cx="50" cy="110" r="1.8" fill="${K}"/><path d="M70 98l6 -1" stroke="${a2}" stroke-width="2.4"/>`;break;
+ case"apron":out+=`<path d="M41 86Q50 93 59 86" stroke="${K}" stroke-width="2.5" fill="none"/><path d="M33 97L67 97L69 121L31 121Z" fill="${a2}" ${I(2.5)}/><path d="M35 97L39 86M65 97L61 86" stroke="${a2}" stroke-width="3.5"/><path d="M35 97L39 86M65 97L61 86" stroke="${K}" stroke-width="1" opacity=".5"/><rect x="43" y="105" width="14" height="9" fill="none" ${I(1.8)}/><path d="M33 97L67 97" stroke="${K}" stroke-width="2.5"/>`;break;
+ case"police":out+=`<path d="M16 121C17 104 25 94 38 89L45 121Z" fill="#d8ff2a" ${I(2.5)}/><path d="M84 121C83 104 75 94 62 89L55 121Z" fill="#c4e81e" ${I(2.5)}/><path d="M18 107L42 107L43 112L17 112ZM82 107L58 107L57 112L83 112Z" fill="#c9d3e0" ${I(1.5)}/><path d="M42 86L50 96L58 86Z" fill="#fff" ${I(2)}/><rect x="60" y="95" width="6" height="9" rx="1.5" fill="${K}"/><circle cx="31" cy="99" r="3" fill="#ffe22e" ${I(1.4)}/>`;break}
+ /* accessori */
+ const hpc=o.hpc||"#ff2e88";
+ if(o.hp==="neck")acc+=`<path d="M29 91Q50 106 71 91" stroke="${K}" stroke-width="5" fill="none"/><path d="M29 91Q50 106 71 91" stroke="${hpc}" stroke-width="2.4" fill="none"/><ellipse cx="29" cy="89" rx="7" ry="9" fill="${hpc}" ${I(2.5)}/><ellipse cx="71" cy="89" rx="7" ry="9" fill="${kxSh(hpc,.72)}" ${I(2.5)}/><ellipse cx="29" cy="89" rx="3" ry="4.5" fill="${K}" opacity=".5"/>`;
+ let top2="";
+ if(o.hp==="head")top2+=`<path d="M25 44C22 4 78 4 75 44" stroke="${K}" stroke-width="7" fill="none"/><path d="M25 44C22 4 78 4 75 44" stroke="${hpc}" stroke-width="3.4" fill="none"/><rect x="19" y="38" width="11" height="18" rx="4" fill="${hpc}" ${I(2.5)}/><rect x="70" y="38" width="11" height="18" rx="4" fill="${kxSh(hpc,.72)}" ${I(2.5)}/>`;
+ if(o.g)top2+=`<g fill="rgba(255,255,255,.18)" stroke="${K}" stroke-width="2.2"><rect x="33" y="43.2" width="13.5" height="9" rx="2"/><rect x="53.5" y="43.2" width="13.5" height="9" rx="2"/></g><path d="M46.5 46.5h7M33 45.5l-3.5-1M67 45.5l3.5-1" stroke="${K}" stroke-width="2"/><path d="M35 45l3-1.5M55.5 45l3-1.5" stroke="#fff" stroke-width="1.2"/>`;
+ if(o.ear)top2+=`<circle cx="27.5" cy="58" r="2.6" fill="none" stroke="#ffd23f" stroke-width="1.7"/><circle cx="72.5" cy="58" r="2.6" fill="none" stroke="#ffd23f" stroke-width="1.7"/>`;
+ /* viso */
+ const face=`M30 42C28 24 38 15 50 15C62 15 72 24 70 42L70.5 53Q68 62 62 68L54 74Q50 76 46 74L38 68Q32 62 29.5 53Z`,shd=`M56 15.5C66 18 72 27 70 42L70.5 53Q68 62 62 68L54 74Q50 76 48 75Q58 68 61 58Q64 46 61 34Q60 24 56 15.5Z`;
+ const bc=o.bc||(hc==="#0a0614"?"#0a0614":kxSh(hc,.55));
+ const head=`<path d="M30.5 44C25 42 24 50 26 54C27 57 30 57 31 55" fill="${sk}" ${I(2.5)}/><path d="M69.5 44C75 42 76 50 74 54C73 57 70 57 69 55" fill="${skD}" ${I(2.5)}/>
+  <path d="${face}" fill="${sk}"/><path d="${shd}" fill="${skD}"/><path d="${shd}" fill="url(#kxfht)" opacity=".3"/><path d="${face}" fill="none" ${I()}/>
+  <path d="M62.5 59l3-3M63.6 62.5l3-3M61.2 65.6l2.6-2.6" stroke="${K}" stroke-width="1.2"/><path d="M31.6 50Q32.6 60 37.5 66" stroke="#22e1ff" stroke-width="1.8" fill="none" opacity=".9"/>
+  <path d="M34 48Q39.5 43.5 45.5 47.2Q40 50.6 34 48Z" fill="#fff" stroke="${K}" stroke-width="1.1"/><path d="M54.5 47.2Q60.5 43.5 66 48Q60 50.6 54.5 47.2Z" fill="#fff" stroke="${K}" stroke-width="1.1"/>
+  <circle cx="40.6" cy="47.3" r="2.5" fill="${o.ey||K}"/><circle cx="59.4" cy="47.3" r="2.5" fill="${o.ey||K}"/><circle cx="41.4" cy="46.4" r=".8" fill="#fff"/><circle cx="60.2" cy="46.4" r=".8" fill="#fff"/>
+  <path d="M33 48.3Q39.5 42.6 46.3 47M53.7 47Q60.5 42.6 67 48.3" stroke="${K}" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+  <path d="M32.5 41.5L45.5 39L46 41.6L34 43.6ZM54 41.6L54.5 39L67.5 41.5L66 43.6Z" fill="${bc}" stroke="${K}" stroke-width="1"/>
+  <path d="M51 48L48.2 57.5Q50 59 53 58" stroke="${K}" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  ${o.ms?`<path d="M42.5 61.5Q50 57.5 57.5 61.5Q50 63.5 42.5 61.5Z" fill="${hc}" stroke="${K}" stroke-width="1.2"/>`:""}
+  <path d="M44 64Q50 67.5 56.5 63.2" stroke="${K}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M56.5 63.2l1.5-1.1" stroke="${K}" stroke-width="1.6" stroke-linecap="round"/><path d="M47.5 68.4Q50 69.5 52.5 68.4" stroke="${kxSh(sk,.66)}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  ${o.fr?`<g fill="${kxSh(sk,.62)}">${[[36,55],[38.5,56.6],[35,58],[63,55],[61.4,57.3],[64.6,57.8]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".75"/>`).join("")}</g>`:""}`;
+ const neck=`<path d="M41 66L40 88Q50 94 60 88L59 66Z" fill="${sk}" ${I()}/><path d="M40.6 71Q50 80 59.4 71L59.6 80Q50 87 40.4 80Z" fill="${skD}"/><path d="M44 83l3 3M48.5 84l3 3" stroke="${K}" stroke-width="1.1"/>`;
+ return `<g class="kxfig" filter="url(#kxmis)">${back}${out}${mid}${neck}${acc}${head}${front}${top2}</g>`}
+/* gli avatar del giocatore: personaggi già pronti, nessun negozio */
+const KX_AV=[
+ {id:"sk",n:"SKATER",bg:"#22e1ff",sk:"#8a5a3c",hc:"#151012",h:"fade",top:"#e8343f",o:"hoodie",a2:"#fff",hp:"neck",hpc:"#ffe22e"},
+ {id:"ar",n:"ARTIST",bg:"#ff2e88",sk:"#6b3f25",hc:"#1a1010",h:"braids",top:"#ffcc22",o:"bomber",a2:"#ff2e88",ear:1},
+ {id:"gm",n:"GAMER",bg:"#ffe22e",sk:"#f0c8a0",hc:"#3a2416",h:"curly",top:"#2b5bd7",o:"bomber",a2:"#ffe22e",g:1},
+ {id:"dn",n:"DANCER",bg:"#8cff5a",sk:"#d8a27a",hc:"#1c1420",h:"long",top:"#7b3fe0",o:"hoodie",a2:"#fff",ear:1},
+ {id:"rd",n:"RIDER",bg:"#ff7a1a",sk:"#4a2c1c",hc:"#0d0a08",h:"buzz",top:"#1d1b2e",o:"jacket",a2:"#22e1ff"},
+ {id:"dj",n:"DJ",bg:"#b388ff",sk:"#f6d7bd",hc:"#141018",h:"bun",top:"#22c4e0",o:"hoodie",a2:"#0a0614",hp:"head",hpc:"#ff2e88"},
+ {id:"st",n:"STREET",bg:"#ffe22e",sk:"#c68a62",hc:"#2a1a10",h:"capb",cap:"#1a1a24",top:"#2fae5a",o:"hoodie",a2:"#fff"},
+ {id:"sp",n:"SPORTY",bg:"#22e1ff",sk:"#f5d6bf",hc:"#8a3a1a",h:"pony",top:"#ff5fa8",o:"jacket",a2:"#fff",fr:1}];
+const kxMe=()=>KX_AV.find(a=>a.id===cefr().cav)||KX_AV[0];
+const kxFace=(o,sz,cls)=>`<span class="kxface ${cls||""}" style="width:${sz}px;height:${sz}px;background:${o.bg||"#fff"}"><svg viewBox="16 9 68 68" aria-hidden="true">${kxFig(o)}</svg></span>`;
+/* voti e gradi al posto di stelle e monete */
+const KX_GR=[["S",90,4],["A",80,3],["B",65,2],["C",55,1]];
+const kxGrade=p=>{const g=KX_GR.find(x=>p>=x[1]);return g?g[0]:""};
+function cxPct(id,c){c=c||cefr();const p=(c.cityPct||{})[id]||0;if(p)return p;const s=c.city[id]||0;return s>=3?85:s===2?72:s===1?58:0}
+const KX_RANK=[[0,"NUOVO ARRIVATO"],[1,"ROOKIE"],[9,"EXPLORER"],[18,"LOCAL"],[28,"LONDONER"]];
+function kxRank(c){c=c||cefr();if(!c.city)c.city={};const pts=CX_ORDER.reduce((a,id)=>{const g=KX_GR.find(x=>x[0]===kxGrade(cxPct(id,c)));return a+(g?g[2]:0)},0);
+ let i=0;KX_RANK.forEach((r,k)=>{if(pts>=r[0])i=k});const nx=KX_RANK[i+1];return {pts,n:KX_RANK[i][1],i,next:nx&&nx[1],need:nx?nx[0]-pts:0,bar:nx?Math.round((pts-KX_RANK[i][0])/(nx[0]-KX_RANK[i][0])*100):100}}
+/* la copertina da collezione di ogni missione */
+function kxCover(id,big){const M=CITY[id],n=CX_ORDER.indexOf(id)+1,l=cxLine(id),p=cxPct(id),g=kxGrade(p),lk=!g;
+ if(lk)return `<svg class="kxcov lk" viewBox="0 0 120 160" aria-label="Copertina ${n} da sbloccare"><rect width="120" height="160" fill="#1a1236"/><rect width="120" height="160" fill="url(#kxdotw)" opacity=".18"/><rect width="120" height="24" fill="#0a0614"/><text x="8" y="17" class="kxcovt" fill="#4a3f6e">CIAP CITY</text><text x="112" y="17" text-anchor="end" class="kxcovt" fill="#4a3f6e">#${n}</text><text x="60" y="100" text-anchor="middle" font-size="44" class="kxcovt" fill="#2e2552">?</text><rect x="0" y="136" width="120" height="24" fill="#0a0614"/><text x="60" y="152" text-anchor="middle" class="kxcovs" fill="#4a3f6e">${esc(M.st.toUpperCase())}</text></svg>`;
+ return `<svg class="kxcov ${big?"big":""}" viewBox="0 0 120 160" aria-label="Copertina ${n}: ${esc(M.t)}, voto ${g}"><svg x="0" y="20" width="120" height="120" viewBox="150 10 140 140" preserveAspectRatio="xMidYMid slice">${kxBg(M.scene)}</svg>
+  <g opacity=".5"><path d="M60 80L-20 0H20ZM60 80L140 0H100ZM60 80L140 60V100Z" fill="${l.c}"/></g><rect y="20" width="120" height="120" fill="url(#kxdotw)" opacity=".25"/>
+  <g transform="translate(50 33) scale(.7)">${kxFig(M.npc.look)}</g><g transform="translate(68 52) scale(-.72 .72)">${kxFig(kxMe())}</g>
+  <rect width="120" height="24" fill="#0a0614"/><text x="8" y="17" class="kxcovt" fill="#fff" style="paint-order:stroke" stroke="#ff2e88" stroke-width="0">CIAP CITY</text><rect x="92" y="4" width="23" height="16" fill="${l.c}" stroke="#fff" stroke-width="1.5"/><text x="103.5" y="16.5" text-anchor="middle" class="kxcovt" font-size="11" fill="#0a0614">#${n}</text>
+  <g transform="translate(22 46) rotate(-10)"><polygon points="${ckBurst(12,17,12.5)}" fill="${g==="S"?"#ff2e88":"#ffe22e"}" stroke="#0a0614" stroke-width="2.5"/><text y="7" text-anchor="middle" class="kxcovt" font-size="19" fill="${g==="S"?"#fff":"#0a0614"}">${g}</text></g>
+  <rect x="0" y="136" width="120" height="24" fill="#fffdf3" stroke="#0a0614" stroke-width="3"/><text x="60" y="152" text-anchor="middle" class="kxcovs" fill="#0a0614">${esc(M.st.toUpperCase())}</text><rect width="120" height="160" fill="none" stroke="#0a0614" stroke-width="5"/></svg>`}
+/* scegli il tuo personaggio */
+function kxLook(after){G=null;try{closeModal()}catch(e){}const c=cefr();let pick=c.cav||null;
+ app.innerHTML=`<div class="cx ck kxlook"><div class="cxc"><div class="cktop"><button class="cxb ckb" id="lkback" aria-label="Indietro">←</button><div class="ckmast"><small>CIAP CITY · IL TUO PERSONAGGIO</small><h1>CHI SEI?</h1></div></div>
+  <p class="kxlkp">Scegli chi sarai nelle missioni di Ciap City. Puoi cambiarlo quando vuoi dalla mappa.</p>
+  <div class="kxlkg">${KX_AV.map(a=>`<button class="kxlkc ${a.id===pick?"on":""}" data-a="${a.id}" style="--bg:${a.bg}"><svg viewBox="0 4 100 116" aria-hidden="true">${kxFig(a)}</svg><b>${a.n}</b></button>`).join("")}</div>
+  <button class="ckgo kxlkgo" id="lkgo" ${pick?"":"disabled"}><span class="e">🏙️</span><span><small>${esc(S.name||"").toUpperCase()}</small><b>Questo sono io!</b></span><span class="pl">▶</span></button></div></div>`;
+ app.querySelectorAll(".kxlkc").forEach(b=>b.onclick=()=>{pick=b.dataset.a;app.querySelectorAll(".kxlkc").forEach(x=>x.classList.toggle("on",x===b));$("#lkgo").disabled=false;try{SFX.tap&&SFX.tap()}catch(e){}haptic(12)});
+ $("#lkback").onclick=()=>{if(c.cav)after();else pathHub()};
+ $("#lkgo").onclick=()=>{if(!pick)return;c.cav=pick;save();try{SFX.ok&&SFX.ok()}catch(e){}after()};scrollTo(0,0)}
 function kxScene(M,T){const sc=M.scene;
- return `<div class="kxscene"><svg viewBox="0 0 360 150" aria-hidden="true">${kxBg(sc)}${kxProp(sc)}<g transform="translate(258 36)">${kxBust(M.npc.look)}</g></svg>${T.cap?`<div class="kxcap">${esc(fillN(T.cap))}</div>`:""}<span class="kxnm">${esc(M.npc.n)}</span></div>
+ return `<div class="kxscene"><svg viewBox="0 0 360 150" aria-hidden="true">${kxBg(sc)}<g transform="translate(98 8) scale(.9)">${kxProp(sc)}</g><g transform="translate(84 56) scale(-.8 .8)">${kxFig(kxMe())}</g><g transform="translate(262 37) scale(.94)">${kxFig(M.npc.look)}</g></svg>${T.cap?`<div class="kxcap">${esc(fillN(T.cap))}</div>`:""}<span class="kxnm me">${esc(S.name||"TU")}</span><span class="kxnm">${esc(M.npc.n)}</span></div>
   ${T.say?`<div class="kxbub"><b>${esc(M.npc.n.toUpperCase())}</b>${esc(fillN(T.say))}<button class="kxsay" data-say="${esc(fillN(T.say))}" aria-label="Ascolta">🔊</button></div>`:""}`}
 /* --- la mappa di Westminster per gli esercizi di indicazioni --- */
 const KXMAP={A:[318,190,38,60],B:[4,100,38,50],C:[198,100,38,50],D:[318,100,38,50],E:[4,8,38,52],F:[200,8,80,52]};
@@ -15571,8 +15707,8 @@ const KXT={
     b.querySelector("#kxw").innerHTML=kxTrans(T.lines.map(([w,t])=>`<p><b>${esc(T.who[w])}:</b> ${esc(t)}</p>`).join(""));return {s:ok/Q.length,msg:`${ok}/${Q.length} risposte giuste`}},
    solve(){Q.forEach((q,k)=>[...b.querySelectorAll(`.kxq[data-k="${k}"] button`)].find(x=>x.textContent===q.a).click())}}},
  gapdlg(T,b,api){const ng=T.lines.filter(l=>l[0]==="you").length,fill=Array(ng).fill(null),ord=shuffle(T.pool.map((p,i)=>i));let sel=0;
-  b.innerHTML=`<div class="kxdl">${T.lines.map(([w,t])=>w==="you"?`<div class="kxl me empty" data-g="${t}"><b>TU · ${t+1}</b><span>tocca qui, poi scegli la battuta</span></div>`:`<div class="kxl npc"><b>${esc(w.toUpperCase())}</b>${esc(fillN(t))}</div>`).join("")}</div><div class="kxpool">${ord.map(i=>`<button data-p="${i}">${esc(T.pool[i])}</button>`).join("")}</div>`;
-  const draw=()=>{b.querySelectorAll(".kxl.me").forEach(e=>{const g=+e.dataset.g,v=fill[g];e.classList.toggle("empty",v===null);e.classList.toggle("sel",g===sel&&!b.classList.contains("chk"));e.querySelector("span").textContent=v===null?(g===sel?"↓ scegli una battuta qui sotto":"tocca qui, poi scegli la battuta"):T.pool[v]});
+  b.innerHTML=`<div class="kxdl">${T.lines.map(([w,t])=>w==="you"?`<div class="kxl me empty" data-g="${t}"><b>${kxFace(kxMe(),20,"kxfm")} TU · ${t+1}</b><span>tocca qui, poi scegli la battuta</span></div>`:`<div class="kxl npc"><b>${esc(w.toUpperCase())}</b>${esc(fillN(t))}</div>`).join("")}</div><div class="kxpool">${ord.map(i=>`<button data-p="${i}">${esc(T.pool[i])}</button>`).join("")}</div>`;
+  const draw=()=>{b.querySelectorAll(".kxl.me").forEach(e=>{const g=+e.dataset.g,v=fill[g];e.classList.toggle("empty",v===null);e.classList.toggle("sel",g===sel&&!b.classList.contains("chk"));e.querySelector(":scope>span").textContent=v===null?(g===sel?"↓ scegli una battuta qui sotto":"tocca qui, poi scegli la battuta"):T.pool[v]});
    b.querySelectorAll(".kxpool button").forEach(x=>x.classList.toggle("used",fill.includes(+x.dataset.p)));api.ready(fill.every(v=>v!==null))};
   b.querySelectorAll(".kxl.me").forEach(e=>e.onclick=()=>{if(b.classList.contains("chk"))return;const g=+e.dataset.g;if(fill[g]!==null&&sel===g)fill[g]=null;sel=g;draw()});
   b.querySelectorAll(".kxl.npc").forEach(e=>e.onclick=()=>say(e.lastChild.textContent,.95));
@@ -15651,30 +15787,34 @@ function kxNext(){if(!KX)return;KX.i++;try{speechSynthesis.cancel()}catch(e){}co
    go.hidden=false;go.disabled=false;go.className="kxgo nx";go.textContent=i<M.tasks.length-1?"Avanti ▶":"Risultati ▶";go.onclick=()=>kxNext()}};
  KX.cur=KXT[T0.t](T0,pg.querySelector(".kxbody"),api);
  go.onclick=()=>{if(fin||!KX.cur.check)return;const r=KX.cur.check();api.done(r.s,r.msg)};pg.scrollTop=0}
-function kxEnd(){const c=cefr(),id=KX.id,M=KX.M,R=KX.res.filter(Boolean),pct=R.length?R.reduce((a,x)=>a+x.s,0)/R.length:0,P=Math.round(pct*100),stars=pct>=.85?3:pct>=.7?2:pct>=.55?1:0,prev=c.city[id]||0,first=!prev&&stars>0;
- if(!c.cityPct)c.cityPct={};c.cityPct[id]=Math.max(c.cityPct[id]||0,P);if(stars>prev)c.city[id]=stars;if(stars)S.coins=(S.coins||0)+stars*10;save();const nx=cxNext();
- if(stars){try{SFX.win();confetti()}catch(e){}}$("#kxbar").hidden=true;$("#kxsc").textContent=P+"%";
+function kxEnd(){const c=cefr(),id=KX.id,M=KX.M,R=KX.res.filter(Boolean),pct=R.length?R.reduce((a,x)=>a+x.s,0)/R.length:0,P=Math.round(pct*100),g=kxGrade(P),pass=!!g,n=CX_ORDER.indexOf(id)+1;
+ const prevP=cxPct(id),prevG=kxGrade(prevP),first=pass&&!prevG,better=pass&&!first&&P>prevP&&g!==prevG,best=Math.max(prevP,P),r0=kxRank();
+ if(!c.cityPct)c.cityPct={};c.cityPct[id]=best;if(pass&&!(c.city[id]>0))c.city[id]=1;save();const nx=cxNext(),r1=kxRank(),up=r1.i>r0.i;
+ if(pass){try{SFX.win();confetti()}catch(e){}}$("#kxbar").hidden=true;$("#kxsc").textContent=P+"%";
  const skl=Object.keys(KX_SK).map(k=>{const xs=R.filter(r=>r.sk===k);return xs.length?[k,Math.round(xs.reduce((a,x)=>a+x.s,0)/xs.length*100)]:null}).filter(Boolean);
  const pg=document.createElement("div");pg.className="kxpage in";
- pg.innerHTML=`<div class="kxend"><div class="kxbig"><svg viewBox="-80 -60 160 120"><polygon points="${ckBurst(16,78,54,.72,.3)}" fill="${stars?"#ffe22e":"#ff2e88"}"/></svg><b>${P}%</b></div>
-  <div class="mxstars">${[0,1,2].map(k=>`<span class="${k<stars?"on":""}">★</span>`).join("")}</div><h2>${stars?"MISSIONE COMPIUTA!":"NON ANCORA…"}</h2>
-  <p class="kxendp">${stars?(first?"Nuova fermata conquistata! +":"+")+stars*10+" 🪙":"Per passare serve almeno il 55%. Qui si allena il livello B1: riprova, adesso sai dove sono le trappole."}</p>
+ pg.innerHTML=`<div class="kxend"><div class="kxbig"><svg viewBox="-80 -60 160 120"><polygon points="${ckBurst(16,78,54,.72,.3)}" fill="${pass?"#ffe22e":"#ff2e88"}"/></svg><b>${P}%</b></div>
+  <h2>${pass?"MISSIONE COMPIUTA!":"NON ANCORA…"}</h2>
+  ${pass?`<div class="kxcovw">${kxCover(id,1)}<span class="kxcovtag">${first?"NUOVA COPERTINA!":better?"VOTO MIGLIORATO!":"NELLA TUA COLLEZIONE"}</span></div>`:""}
+  <p class="kxendp">${pass?(first?`Copertina #${n} sbloccata con voto <b>${g}</b>.`:better?`Da ${prevG} a <b>${g}</b>: la copertina si aggiorna.`:`Voto di oggi <b>${g}</b> · il tuo record resta <b>${kxGrade(best)}</b> (${best}%).`):"Per passare serve almeno il 55% (voto C). Qui si allena il livello B1: riprova, adesso sai dove sono le trappole."}</p>
+  <div class="kxgrl">${KX_GR.map(([L,q])=>`<span class="${L===g?"on":""}"><b>${L}</b>${q}%+</span>`).join("")}</div>
+  ${up?`<div class="kxrankup"><small>NUOVO GRADO A CIAP CITY</small><b>${r1.n}</b></div>`:""}
   <div class="kxskl"><b class="kxskh">LE TUE ABILITÀ IN QUESTA MISSIONE</b>${skl.map(([k,v])=>`<div class="kxskr"><span>${KX_SK[k][1]}</span><i><u style="width:${v}%;--c:${KX_SK[k][2]}"></u></i><b>${v}%</b></div>`).join("")}</div>
   <div class="kxfoc"><small>🎯 FOCUS GRAMMATICALE</small><b>${esc(M.focus)}</b></div>
-  ${stars?`<div class="mxcd"><small>${first?"Nuovo «so fare»":"So fare"}</small><b>✓ ${esc(M.can)}</b></div>`:""}
+  ${pass?`<div class="mxcd"><small>${first?"Nuovo «so fare»":"So fare"}</small><b>✓ ${esc(M.can)}</b></div>`:""}
   <div class="mxkeys"><small>Frasi chiave</small>${M.keys.map(k=>`<button class="mxk kxsay" data-say="${esc(k.replace(/…/g,""))}">🔊 ${esc(k)}</button>`).join("")}</div>
   ${kxB1()}
-  <div class="mxrow"><button class="mxbtn w" id="kxre">Rifai</button><button class="mxbtn" id="kxmap">${stars&&nx&&nx!==id?"Prossima ▶":"Mappa ▶"}</button></div></div>`;
- const host=$("#kxpages");host.appendChild(pg);
- $("#kxre").onclick=()=>mission(id);$("#kxmap").onclick=()=>{KX=null;if(stars&&nx&&nx!==id)missionIntro(nx);else cityMap()}}
+  <div class="mxrow"><button class="mxbtn w" id="kxre">Rifai</button><button class="mxbtn" id="kxmap">${pass&&nx&&nx!==id?"Prossima ▶":"Mappa ▶"}</button></div></div>`;
+ const host=$("#kxpages");host.appendChild(pg);if(up)try{toastTop("🏙️ Nuovo grado: "+r1.n+"!")}catch(e){}
+ $("#kxre").onclick=()=>mission(id);$("#kxmap").onclick=()=>{KX=null;if(pass&&nx&&nx!==id)missionIntro(nx);else cityMap()}}
 function kxB1(){const c=cefr(),p=c.cityPct||{},avg=Math.round(CX_ORDER.reduce((a,id)=>a+(p[id]||0),0)/CX_ORDER.length),lv=avg<35?"A2":avg<70?"A2+":"B1 in vista";
  return `<div class="kxb1"><small><span>VERSO IL B1</span><b>${lv}</b></small><div class="bar"><u style="width:${avg}%"></u></div><div class="ticks"><span>A2</span><span>A2+</span><span>B1</span></div><em>Media delle 9 missioni: ${avg}%</em></div>`}
-function missionIntro(id){const M=CITY[id],l=cxLine(id),s=cefr().city[id]||0,n=CX_ORDER.indexOf(id)+1,bp=(cefr().cityPct||{})[id];
- modal(`<div class="mxin ckin" style="--lc:${l.c}"><div class="ckinhd"><span class="ckinb kxinb"><svg viewBox="0 0 90 114">${kxDefs().replace(/<\/?svg[^>]*>/g,"")}${kxBust(M.npc.look)}</svg></span><div><small>${esc(l.n.toUpperCase())} · MISSIONE #${n}</small><h2>${esc(M.t)}</h2></div></div>
+function missionIntro(id){const M=CITY[id],l=cxLine(id),n=CX_ORDER.indexOf(id)+1,bp=(cefr().cityPct||{})[id];
+ modal(`<div class="mxin ckin" style="--lc:${l.c}"><div class="ckinhd"><span class="ckinb kxinb" style="background:${l.c}"><svg viewBox="18 6 64 64">${kxFig(M.npc.look)}</svg></span><div><small>${esc(l.n.toUpperCase())} · MISSIONE #${n}</small><h2>${esc(M.t)}</h2></div></div>
   <div class="ckcapx"><small>LA STORIA</small>${esc(M.brief)}</div><div class="kxfoc lt"><small>🎯 FOCUS</small><b>${esc(M.focus)}</b></div>
   <div class="kxtk">${M.tasks.map(t=>`<span style="--c:${KX_SK[t.sk][2]}" title="${KX_SK[t.sk][1]}">${KX_SK[t.sk][0][0]}</span>`).join("")}</div>
-  <p class="muted" style="margin:0">⏱ circa ${M.min} minuti · ${M.tasks.length} prove · per passare serve il 55%${bp?` · record ${bp}%`:""}</p></div>
-  <div class="row" style="justify-content:center"><button class="btn w" data-close>Non ora</button><button class="btn" id="mgo">Inizia ▶</button></div>`,m=>m.querySelector("#mgo").onclick=()=>{closeModal();mission(id)})}
+  <p class="muted" style="margin:0">⏱ circa ${M.min} minuti · ${M.tasks.length} prove · per passare serve il 55%${bp?` · record ${bp}% (voto ${kxGrade(bp)||"–"})`:""}</p></div>
+  <div class="row" style="justify-content:center"><button class="btn w" data-close>Non ora</button><button class="btn" id="mgo">Inizia ▶</button></div>`,m=>m.querySelector("#mgo").onclick=()=>{closeModal();if(!cefr().cav)kxLook(()=>mission(id));else mission(id)})}
 
 /* ---------- agganci al gioco ---------- */
 {const st0=start;start=function(){let many=false;try{many=profData().list.length>1}catch(e){}if(S.started||many){try{bgStars()}catch(e){}whoScreen()}else st0.apply(this,arguments)}}
