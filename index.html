@@ -12877,7 +12877,7 @@ function titleScene2(host,par){const run=++RUN;TRUN=run;R.free();for(const kk in
  requestAnimationFrame(fr);window.__t3={cam,par,bad,SW};return true}
 /* ================= IL PERCORSO A1 → B2 IN 3D: l'isola in primo piano, all'orizzonte la terraferma con la città, lontano il mondo che sorge come un pianeta, la sala d'esame sospesa nel cielo ================= */
 const PATHZ={A2:{c:[40,-168],h:4,L:[30,-232]},B1:{c:[-48,64,-320]},B2:{c:[4,124,-360]}};
-const PATHTAG={A1:[0,16,8],A2:[46,112,-196],B1:[-48,96,-320],B2:[4,160,-360]};
+const PATHTAG={A1:[0,16,8],A2:[46,98,-196],B1:[-48,96,-320],B2:[4,160,-360]};
 function pathWorlds(P){const teen=!!P.teen,g=new Geo(),gw=new Geo(),gd=new Geo(),WIN=teen?"#ffd58a":"#cfe0f2";
  /* ---- A2 · CIAP CITY: una metropoli mash-up vista dalla baia (San Francisco + Tokyo), con lo stile a fumetto quando ci entri ----
     un centro fittissimo di grattacieli altissimi (la torre a proiettile, la piramide, le torri con i tetti a pagoda, la guglia art déco, la lama di vetro, insegne giganti),
@@ -12907,7 +12907,9 @@ function pathWorlds(P){const teen=!!P.teen,g=new Geo(),gw=new Geo(),gd=new Geo()
    for(const sx of [-1,1])add(PR.box(.9,.5,.8,true),T([sx*3.9,6.2,0],[0,0,sx*-.35]),DK)};
   const tree=(x,z,c,s)=>{const y=hL(x,z);gd.add(PR.cyl(.25,.35,2*s,5),T([x,y,z]),"#6a4a30");g.add(PR.sphere(1.6*s,7,5),T([x,y+2.4*s,z],0,[1,.8,1]),c)};
   /* ---- il lungomare: moli con i magazzini, il Ferry Building con la torre dell'orologio, gru e container ---- */
-  /* i moli lunghi, uno dopo l'altro, con i capannoni */for(let x=-30;x<=232;x+=13){if(Math.abs(x-42)<17||Math.abs(x-122)<13||(x>182&&x<216))continue;const z0=coastZ(x)+1,c=["#b8503a","#3f7a6a","#4a6a8a","#8a5a7a"][((x+30)/13|0)%4];gd.add(PR.box(6.2,1,32,true),T([x,-.7,z0+14]),"#b9b2a6");g.add(PR.box(4.6,3,26,true),T([x,.3,z0+14]),"#ece4d4");g.add(PR.prism(5,1.6,26.4),T([x,3.3,z0+14]),c);gw.add(PR.box(4.7,.7,1,true),T([x,1.2,z0+27.2]),WIN);own(x,z0+14,4)}
+  /* i moli: lunghi capannoni tutti uguali con il tetto verde, la facciata col frontone verso il mare, l'arco illuminato e il numero */for(let x=-30,nn=1;x<=232;x+=13){if(Math.abs(x-42)<17||Math.abs(x-122)<13||(x>182&&x<216))continue;const z0=coastZ(x)+1,zc=z0+14;nn++;
+   gd.add(PR.box(6.6,1,32,true),T([x,-.7,zc]),"#c9c2b4");gd.add(PR.box(6.8,.35,32.2,true),T([x,.2,zc]),"#8a8478");g.add(PR.box(4.8,3,26,true).filter(NOB),T([x,.3,zc-1]),"#eee6d6");g.add(PR.prism(5.2,1.5,26.4),T([x,3.3,zc-1]),"#5f8a7c");gw.add(PR.box(4.9,.5,24,true).filter(SIDE),T([x,1.6,zc-1]),"#ffe2a8");
+   g.add(PR.box(5.6,4.6,1.4,true).filter(NOB),T([x,.3,zc+12.6]),"#f6f0e4");g.add(PR.prism(5.8,2,1.6),T([x,4.9,zc+12.6],[0,TAU/4,0]),"#f6f0e4");gw.add(PR.box(2.2,2.4,.25,true),T([x,.6,zc+13.35]),"#ffd88a");gw.add(PR.box(1.6,.9,.25,true),T([x,3.6,zc+13.35]),nn%2?"#22e1ff":"#ff2e88");own(x,zc,4)}
   {const x=42,z=coastZ(42)-1,y=hL(x,z)-.2;g.add(PR.box(34,6,7,true),T([x,y,z]),"#e8dcc4");g.add(PR.prism(35,2.4,7.6),T([x,y+6,z]),"#7a8a9a");for(let k=-15;k<=15;k+=3)gw.add(PR.box(1.3,2.6,7.4,true),T([x+k,y+1.4,z]),WIN);
    g.add(PR.box(5,22,5,true),T([x,y,z]),"#efe4cc");g.add(PR.box(5.8,1,5.8,true),T([x,y+22,z]),"#d8c8a8");gw.add(PR.box(5.4,3,5.4,true),T([x,y+16,z]),"#fff2c0");g.add(PR.box(4,4,4,true),T([x,y+23,z]),"#efe4cc");g.add(PR.cyl(0,3.2,7,4),T([x,y+27,z],[0,TAU/8,0]),"#3a4a5a");g.add(PR.cyl(.1,.25,3,5),T([x,y+34,z]),GOLD);own(x,z,18)}
   {const x0=190;for(let k=0;k<2;k++){const x=x0+k*16,z=coastZ(x)+3,y=0;g.add(PR.box(1,18,1,true),T([x-3,y,z]),RD);g.add(PR.box(1,18,1,true),T([x+3,y,z]),RD);g.add(PR.box(1,1,26,true),T([x,y+18,z-6]),WH);g.add(PR.box(.8,6,.8,true),T([x,y+18,z+4]),RD)}
@@ -12934,14 +12936,14 @@ function pathWorlds(P){const teen=!!P.teen,g=new Geo(),gw=new Geo(),gd=new Geo()
   /* la pagoda a cinque piani */{const x=178,z=-180,y=yb(x,z,4);for(let k=0;k<5;k++){const w=6.4-k*.9,yy=y+k*3.6;g.add(PR.box(w*.62,2.6,w*.62,true),T([x,yy,z]),"#8a2a24");flare(x,yy+2.6,z,w)}gd.add(PR.cyl(.1,.25,5,6),T([x,y+18.4,z]),GOLD);own(x,z,5)}
   torii(165,yb(165,-160,2),-160,.9,0);own(165,-160,5);torii(-20,yb(-20,coastZ(-20)-4,2),coastZ(-20)-4,.7,.2);
   /* ---- i quartieri: case basse giapponesi (est), casette vittoriane in salita (ovest), il centro fitto (in mezzo) ---- */
-  const PAL=["#f2a7c3","#a8e0c8","#ffe08a","#c8b6f0","#9fd4f2","#ffc8a0","#f4f0ea"],GL=["#6f8fb2","#8ea3bb","#b7c2ce","#5a7898","#c9b8a0","#e0c8a8","#d89a80","#a0c4b8","#d3d9df","#7a8aa0","#b8a0c0","#e8dcc8"],WW=["#ffe2a8","#cfe0f2","#ffd0e0","#fff2c8"];
+  const PAL=["#f2a7c3","#a8e0c8","#ffe08a","#c8b6f0","#9fd4f2","#ffc8a0","#f4f0ea"],GL=["#5f86b0","#7fa6c8","#4a6f96","#9ab8d0","#6aa0a8","#eef0f2","#e8dcc8","#c8b89a","#3f5670","#a8bccc","#d8c6a8","#7d93ab"],WW=["#ffe2a8","#cfe0f2","#ffd0e0","#fff2c8"];
   const nearMT=(x,z,r)=>MT.some(L=>L.some((q,k)=>k&&dSeg(x,z,L[k-1],q)<r));
   const dSeg=(x,z,a,b)=>{const vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz,u=Math.max(0,Math.min(1,((x-a[0])*vx+(z-a[1])*vz)/L2));return Math.hypot(x-a[0]-vx*u,z-a[1]-vz*u)};
   const MT=[[[-52,-170,15],[18,-168,19],[70,-170,22],[126,-172,19],[182,-172,17]],[[14,-232,34],[42,-200,27],[70,-170,22],[96,-160,17],[136,-154,13]],[[70,-246,40],[70,-206,29],[70,-170,22],[70,-158,13],[70,-153,2]]];
   /* il centro: griglia di isolati con altezze che crescono verso il cuore della città */
   for(let x=8;x<=138;x+=7.2)for(let z=-154;z>=-238;z-=7.2){const xx=x+(rn()-.5)*2.6,zz=z+(rn()-.5)*2.6,w=4+rn()*2.8;if(!inDT(xx,zz,.97)||!free(xx,zz,w*.62)||nearMT(xx,zz,4.6)||rn()<.06)continue;
    const d=Math.hypot((xx-72)/64,(zz+194)/42),H=Math.max(7,8+64*Math.exp(-d*d*4.2)*(.5+rn()*.8)),y=yb(xx,zz,w/2),c=GL[(rn()*GL.length)|0],wc=WW[(rn()*WW.length)|0],k=rn(),bs=H>40?3.4:2.8;own(xx,zz,w*.58);
-   const tw=(x0,y0,ww,hh)=>{g.add(PR.box(ww,hh,ww,true).filter(NOB),T([x0,y0,zz]),c);for(let yy=2;yy<hh-1;yy+=bs)gw.add(PR.box(ww+.42,.42,ww+.42,true).filter(SIDE),T([x0,y0+yy,zz]),wc)};
+   const fin=c==="#eef0f2"||c==="#e8dcc8"?"#9aa6b4":"#eef2f6",tw=(x0,y0,ww,hh)=>{g.add(PR.box(ww,hh,ww,true).filter(NOB),T([x0,y0,zz]),c);for(let yy=2;yy<hh-1;yy+=bs)gw.add(PR.box(ww+.42,.42,ww+.42,true).filter(SIDE),T([x0,y0+yy,zz]),wc);if(hh>16)for(const [fx,fz] of [[-1,-1],[1,-1],[-1,1],[1,1]])gd.add(PR.box(.55,hh+.3,.55,true).filter(NOB),T([x0+fx*ww/2,y0,zz+fz*ww/2]),fin);if(hh>26)gw.add(PR.box(ww+.2,.7,ww+.2,true).filter(SIDE),T([x0,y0+hh-.9,zz]),"#fff2c8")};
    if(k<.22&&H>24){tw(xx,y,w,H*.55);tw(xx,y+H*.55,w*.78,H*.3);tw(xx,y+H*.85,w*.56,H*.15);gd.add(PR.cyl(.08,.2,6,5),T([xx,y+H,zz]),"#d8dde4")}
    else if(k<.38){g.add(PR.cyl(w*.5,w*.52,H,10),T([xx,y,zz]),c);for(let yy=2;yy<H-1;yy+=bs)gw.add(PR.cyl(w*.53,w*.53,.42,10).filter(SIDE),T([xx,y+yy,zz]),wc);gd.add(PR.cyl(w*.3,w*.5,1,10),T([xx,y+H,zz]),"#5a6a7a")}
    else if(k<.52){tw(xx,y,w,H);flare(xx,y+H,zz,w*1.1);g.add(PR.box(w*.5,3,w*.5,true),T([xx,y+H+w*.2,zz]),"#c9443b");flare(xx,y+H+w*.2+3,zz,w*.7)}
@@ -12949,15 +12951,20 @@ function pathWorlds(P){const teen=!!P.teen,g=new Geo(),gw=new Geo(),gd=new Geo()
    else{tw(xx,y,w,H);const q=rn();if(q<.3){gd.add(PR.cyl(.9,.9,1.4,8),T([xx+w*.2,y+H+.9,zz]),"#8a6a4a");gd.add(PR.cyl(0,1.1,.9,8),T([xx+w*.2,y+H+2.3,zz]),"#6a4a3a");for(const s2 of [-.5,.5])gd.add(PR.box(.15,.9,.15,true),T([xx+w*.2+s2,y+H,zz]),"#4a3a2a")}else if(q<.6)gd.add(PR.box(w*.5,1.2,w*.5,true),T([xx,y+H,zz]),"#4a5568");else gd.add(PR.cyl(.08,.2,4+rn()*5,5),T([xx,y+H,zz]),"#d8dde4")}
    /* insegne giganti e neon */if(H>28&&rn()<.4){const c1=["#ff2e88","#22e1ff","#ffe22e","#8cff5a","#b388ff"][(rn()*5)|0],c2=["#0a0614","#ffffff","#ff2e88","#22e1ff"][(rn()*4)|0],bh=Math.min(9,H*.18),by=y+H*(.45+rn()*.3);gw.add(PR.box(w*.86,bh,.3,true),T([xx,by,zz+w/2+.25]),c1);gw.add(PR.box(w*.6,bh*.36,.3,true),T([xx,by+bh*.32,zz+w/2+.45]),c2)}
    else if(rn()<.25){const nc=["#ff2e88","#22e1ff","#ffe22e","#8cff5a"][(rn()*4)|0];gw.add(PR.box(.5,Math.min(8,H*.4),1.4,true),T([xx+w/2+.5,y+H*.35,zz]),nc)}}
-  /* il tappeto di casette che copre tutte le colline, fino all'orizzonte (sulla collina ovest: vittoriane colorate con i tetti a pagoda) */
-  {const WL=["#f4ece0","#e8d8c4","#f2c8b0","#e6cfe0","#d8d0e6","#f0e0b8","#cfdde4","#ffffff"],RF=["#b86a58","#8a7a8a","#c89a6a","#6a7a8a","#a05a5a"];
-   for(let x=-178;x<=304;x+=5.8)for(let z=-156;z>=-322;z-=5.8){const xx=x+(rn()-.5)*2.2,zz=z+(rn()-.5)*2.2,y0=hL(xx,zz);if(y0<1.4||inDT(xx,zz,1.08)||(xx>126&&xx<216&&zz>-200)||(Math.abs(xx+62)<3.6&&zz>-240))continue;
-    if(fbm(xx*.04,zz*.04)>.6){if(rn()<.16)tree(xx,zz,rn()<.2?"#f7b6cf":"#4f8a48",.8+rn()*.5);continue}
-    if(Math.abs(hL(xx+2,zz)-hL(xx-2,zz))+Math.abs(hL(xx,zz+2)-hL(xx,zz-2))>6||rn()<.1||!free(xx,zz,1.6))continue;const y=yb(xx,zz,1.4),rt=(rn()-.5)*.3;
-    if(Math.hypot(xx+62,zz+214)<42){const c=PAL[(rn()*PAL.length)|0],hh=3.6+rn()*2;g.add(PR.box(3.2,hh,3.2,true).filter(NOB),T([xx,y,zz],[0,rt,0]),c);if(rn()<.4)flare(xx,y+hh,zz,3.4,"#4a3a5a",rt);else g.add(PR.prism(3.5,1.8,3.5),T([xx,y+hh,zz],[0,rt,0]),"#5a4a6a");if(rn()<.5)gw.add(PR.box(1.1,1.2,.3,true),T([xx-.6,y+1.8,zz+1.62]),WIN);continue}
-    const dd=Math.hypot((xx-72)/64,(zz+194)/42),w=3.2+rn()*2,dp=3+rn()*2,wc=WL[(rn()*WL.length)|0],rc=RF[(rn()*RF.length)|0];
-    if(dd<1.5&&rn()<.18){const hh=6+rn()*7;gd.add(PR.box(w+1.4,hh,dp+1.4,true).filter(NOB),T([xx,y,zz],[0,rt,0]),t=>t.fn[1]>.5?"#7a7a86":wc);for(let yy=1.6;yy<hh-.8;yy+=2.4)gw.add(PR.box(w+1.8,.35,dp+1.8,true).filter(SIDE),T([xx,y+yy,zz],[0,rt,0]),WIN)}
-    else{const hh=1.8+rn()*2.2;gd.add(PR.box(w,hh,dp,true).filter(NOB),T([xx,y,zz],[0,rt,0]),t=>t.fn[1]>.5?rc:wc);if(rn()<.14)gw.add(PR.box(.9,.8,.25,true),T([xx,y+.9,zz+dp/2+.1]),"#ffd88a")}}}
+  /* le colline: quartieri ordinati di case a schiera (file allineate con le strade in mezzo, facciate color pastello e tetti in coppi);
+     sulla collina ovest le "painted ladies" vittoriane in fila, ognuna del suo colore; vicino al centro i palazzi di media altezza */
+  {const FC=["#f4ece0","#f2d8c0","#e8c8c8","#dcd4ea","#d2e2e8","#f0e2b4","#e2ead2","#ffffff"],RF=["#b8644e","#a85a48","#c27a58","#8a6a6a"],GA=["#f2a7c3","#a8e0c8","#ffe08a","#c8b6f0","#9fd4f2","#ffc8a0"];
+   const md=(a,n)=>((a%n)+n)%n,flat=(x,z,r)=>Math.abs(hL(x+r,z)-hL(x-r,z))+Math.abs(hL(x,z+r)-hL(x,z-r));
+   for(let cx=-176;cx<=300;cx+=14)for(let cz=-160;cz>=-318;cz-=10){
+    for(const row of [1.9,-1.9]){const xx=cx,zz=cz+row,y0=hL(xx,zz);if(y0<1.4||inDT(xx,zz,1.12)||(xx>122&&xx<220&&zz>-202)||(Math.abs(xx+62)<9&&zz>-242))continue;
+     if(fbm(xx*.04,zz*.04)>.6){if(row>0&&rn()<.5)tree(xx+(rn()-.5)*6,zz,rn()<.2?"#f7b6cf":"#4f8a48",.9+rn()*.4);continue}
+     if(flat(xx,zz,5)>(Math.hypot(xx+62,zz+214)<44?12:9)||!free(xx,zz,4))continue;const y=yb(xx,zz,4.6)+.1;
+     if(Math.hypot(xx+62,zz+214)<44){/* painted ladies: 3 case alte e strette, ognuna del suo colore */for(let k=-1;k<=1;k++){const hx=xx+k*3.7,hh=4.4+md(cx+k*7+cz,2)*.7,c=GA[md((cx/14|0)+k*2+(cz/10|0),GA.length)];g.add(PR.box(3.5,hh,3.4,true).filter(NOB),T([hx,y,zz]),c);g.add(PR.prism(3.4,1.9,3.7),T([hx,y+hh,zz],[0,TAU/4,0]),"#4a3a5a");gw.add(PR.box(.9,1.5,.2,true),T([hx-.6,y+1.5,zz+row*.92]),"#ffe2a8")}continue}
+     const dd=Math.hypot((xx-72)/64,(zz+194)/42),fc=FC[md((cx/14|0)*3+(cz/10|0)*5+(row>0?1:4),FC.length)];
+     if(dd<1.55&&rn()<.3){const hh=7+rn()*6;gd.add(PR.box(11,hh,3.6,true).filter(NOB),T([xx,y,zz]),t=>t.fn[1]>.5?"#7a7a86":fc);for(let yy=1.7;yy<hh-.8;yy+=2.4)gw.add(PR.box(11.3,.4,3.9,true).filter(SIDE),T([xx,y+yy,zz]),WIN);continue}
+     const hh=3+md((cx/14|0)+(cz/10|0),2)*1.1,rc=RF[md((cx/14|0)+(cz/10|0)*3,RF.length)];
+     gd.add(PR.box(11.2,hh,3.4,true).filter(NOB),T([xx,y,zz]),t=>Math.abs(t.fn[0])>.5?"#d8ccb8":fc);g.add(PR.prism(3.8,1.5,11.6),T([xx,y+hh,zz],[0,TAU/4,0]),rc);
+     if(rn()<.55)gw.add(PR.box(9.6,.7,.2,true),T([xx,y+hh*.45,zz+row*.9]),"#ffe2a8")}}}
   /* il quartiere giapponese: case di legno con il tetto scuro e i ciliegi */
   for(let z=-158;z>=-196;z-=7)for(let x=130;x<=214;x+=7){const xx=x+(rn()-.5)*1.4,zz=z+(rn()-.5)*1.4;if(!free(xx,zz,3)||rn()<.2)continue;const y=yb(xx,zz,2.4);own(xx,zz,3);
    if(rn()<.25){tree(xx,zz,"#f7b6cf",1.1);continue}const w=4.6+rn()*1.4,hh=2.6+rn()*2.4;g.add(PR.box(w,hh,w*.8,true),T([xx,y,zz]),rn()<.5?"#e8dcc4":"#a8784a");flare(xx,y+hh,zz,w*1.05,"#2f3640");gw.add(PR.box(w*.5,.8,w*.8+.3,true),T([xx,y+1,zz]),WIN)}
@@ -12971,10 +12978,10 @@ function pathWorlds(P){const teen=!!P.teen,g=new Geo(),gw=new Geo(),gd=new Geo()
   /* ---- il grande ponte rosso dall'isola alla città: torri a forma di torii, cavi, pilastri ---- */
   {const A=[-96,-152],B=[-44,-80],dx=B[0]-A[0],dz=B[1]-A[1],L=Math.hypot(dx,dz),rot=-Math.atan2(dz,dx),nx=-dz/L,nz=dx/L,DY=9,TH=46;
    g.add(PR.cyl(5,10,6,9),T([B[0],-4,B[1]]),"#8a7a6a");gd.add(PR.cyl(4,5,.6,9),T([B[0],1.8,B[1]]),"#6e9a5a");
-   g.add(PR.box(L+8,1.4,5,true),T([(A[0]+B[0])/2,DY,(A[1]+B[1])/2],[0,rot,0]),RD);gd.add(PR.box(L+8,.3,3.6,true),T([(A[0]+B[0])/2,DY+1.45,(A[1]+B[1])/2],[0,rot,0]),"#4a4f5a");
+   g.add(PR.box(L+8,1.4,5,true),T([(A[0]+B[0])/2,DY,(A[1]+B[1])/2],[0,rot,0]),RD);gd.add(PR.box(L+8,.3,3.6,true),T([(A[0]+B[0])/2,DY+1.45,(A[1]+B[1])/2],[0,rot,0]),"#4a4f5a");for(const s of [-1,1])gd.add(PR.box(L+8,.45,.3,true),T([(A[0]+B[0])/2+nx*2.55*s,DY+.6,(A[1]+B[1])/2+nz*2.55*s],[0,rot,0]),"#f2c230");
    const tw=[.22,.78];tw.forEach(u=>{const px=A[0]+dx*u,pz=A[1]+dz*u;for(const s of [-1,1])g.add(PR.box(1.6,TH,1.6,true),T([px+nx*2.6*s,-1,pz+nz*2.6*s]),RD);
-    g.add(PR.box(1.2,1.2,8.4,true),T([px,DY+10,pz],[0,rot,0]),RD);g.add(PR.box(1.3,1.6,9.6,true),T([px,TH-3,pz],[0,rot,0]),RD);g.add(PR.box(1.5,1,11.6,true),T([px,TH-1,pz],[0,rot,0]),DK);
-    for(const s of [-1,1])g.add(PR.box(1.4,.9,1.6,true),T([px+nx*5.4*s,TH-.6,pz+nz*5.4*s],[0,rot,s*.3]),DK);g.add(PR.box(5,6,5,true),T([px,-4,pz]),"#9a948a")});
+    g.add(PR.box(1.2,1.2,8.4,true),T([px,DY+10,pz],[0,rot,0]),RD);g.add(PR.box(1.3,1.6,9.6,true),T([px,TH-3,pz],[0,rot,0]),RD);g.add(PR.box(1.5,1,11.6,true),T([px,TH-1,pz],[0,rot,0]),"#f2c230");gd.add(PR.box(1.35,.35,9.7,true),T([px,TH-2.2,pz],[0,rot,0]),"#f2c230");gd.add(PR.box(1.25,.3,8.5,true),T([px,DY+10.5,pz],[0,rot,0]),"#f2c230");for(const s of [-1,1])for(const yy of [DY+2,22,32])gd.add(PR.box(1.75,.6,1.75,true),T([px+nx*2.6*s,yy,pz+nz*2.6*s]),"#f2c230");
+    for(const s of [-1,1])g.add(PR.box(1.4,.9,1.6,true),T([px+nx*5.4*s,TH-.6,pz+nz*5.4*s],[0,rot,s*.3]),"#f2c230");g.add(PR.box(5,6,5,true),T([px,-4,pz]),"#9a948a")});
    const cab=u=>{const a=tw[0],b=tw[1];if(u<a)return DY+1.5+(TH-DY-4)*(u/a);if(u>b)return DY+1.5+(TH-DY-4)*((1-u)/(1-b));const m=(u-a)/(b-a);return DY+2+(TH-DY-6)*(2*m-1)*(2*m-1)};
    for(const s of [-1,1])for(let k=0;k<32;k++){const u0=k/32,u1=(k+1)/32,y0=cab(u0),y1=cab(u1),seg=L/32,ang=Math.atan2(y1-y0,seg);g.add(PR.box(seg+.2,.35,.35,true),T([A[0]+dx*(u0+u1)/2+nx*2.6*s,(y0+y1)/2-.17,A[1]+dz*(u0+u1)/2+nz*2.6*s],[0,rot,ang]),RD);
     if(k%2===0){const hh=(y0+y1)/2-DY-1.4;if(hh>1)gd.add(PR.box(.12,hh,.12,true),T([A[0]+dx*u0+nx*2.6*s,DY+1.4,A[1]+dz*u0+nz*2.6*s]),RD)}}
@@ -13058,7 +13065,7 @@ function pathWorlds(P){const teen=!!P.teen,g=new Geo(),gw=new Geo(),gd=new Geo()
   let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let k=0;k<46;k++){const a=rn()*TAU,r=30+rn()*70,y=cy-20+rn()*80;const s=.4+rn()*.7;gw.add(PR.box(s,s,s,true),T([cx+Math.cos(a)*r,y,cz-30+Math.sin(a)*r*.5],[rn(),rn(),0]),k%5?"#ffffff":"#ffe9a8")}
   C.sprites.push({t:tx("glow"),c:[cx,cy+8,cz-10],w:130,h:130,a:.6,tint:[.85,.7,1]});C.items.push({m:R.mesh(gx),M:M4.id(),out:.02,emis:.4,noShadow:1})}
  /* il mare aperto fino all'orizzonte (sotto quello dell'isola) */C.items.push({m:R.mesh(new Geo().add(PR.disc(1100,72),T([0,-.6,-120]),C.th.deep||"#1c62b8",{up:true})),M:M4.id(),noShadow:1,noCull:1,wave:1,alpha:.9});
- C.items.push({m:R.mesh(g),M:M4.id(),out:.022});C.items.push({m:R.mesh(gd),M:M4.id()});C.items.push({m:R.mesh(gw),M:M4.id(),emis:1,noShadow:1})}
+ /* in tasselli: il motore salta quelli fuori inquadratura e toglie i contorni a quelli lontani */pushGeo(g,{out:.022},44);pushGeo(gd,{},44);pushGeo(gw,{emis:1,noShadow:1},44)}
 /* camera del percorso: una posa per ogni livello; si muove morbida (smorzata) verso la posa scelta, con un leggero respiro */
 const PATHPOSE={rest:{at:[4,40,-150],yaw:.08,pitch:.3,dist:330},A1:{at:[2,4,-12],yaw:.22,pitch:.42,dist:150},A2:{at:[38,22,-188],yaw:-.66,pitch:.34,dist:165},B1:{at:[-48,64,-320],yaw:.06,pitch:.1,dist:130},B2:{at:[4,128,-360],yaw:.02,pitch:.06,dist:110}};
 function pathCam(cam,P,dt,el,as){const k=P.focus&&PATHPOSE[P.focus]?P.focus:"rest",G=window.__pcam||PATHPOSE[k],s=P.sm||(P.sm=P.snap?{at:G.at.slice(),yaw:G.yaw,pitch:G.pitch,dist:G.dist*(as<.62?1:as<.85?.92:as<1.15?.82:.72)}:{at:[0,30,60],yaw:.6,pitch:.75,dist:420});P.snap=0;
