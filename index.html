@@ -15946,7 +15946,7 @@ function kxNext(){if(!KX)return;KX.i++;try{speechSynthesis.cancel()}catch(e){}co
  go.onclick=()=>{if(fin||!KX.cur.check)return;const r=KX.cur.check();api.done(r.s,r.msg)};pg.scrollTop=0}
 function kxEnd(){const c=cefr(),id=KX.id,M=KX.M,R=KX.res.filter(Boolean),pct=R.length?R.reduce((a,x)=>a+x.s,0)/R.length:0,P=Math.round(pct*100),g=kxGrade(P),pass=!!g,n=CX_ORDER.indexOf(id)+1;
  const prevP=cxPct(id),prevG=kxGrade(prevP),first=pass&&!prevG,better=pass&&!first&&P>prevP&&g!==prevG,best=Math.max(prevP,P),r0=kxRank();
- if(!c.cityPct)c.cityPct={};c.cityPct[id]=best;if(pass&&!(c.city[id]>0))c.city[id]=1;save();const nx=cxNext(),r1=kxRank(),up=r1.i>r0.i;
+ if(!c.cityPct)c.cityPct={};c.cityPct[id]=best;if(pass&&!(c.city[id]>0))c.city[id]=1;try{const sk={};Object.keys(KX_SK).forEach(k=>{const xs=R.filter(r=>r.sk===k);if(xs.length)sk[k]=Math.round(xs.reduce((a,x)=>a+x.s,0)/xs.length*100)});c.clog=(c.clog||[]).concat([{id,d:today(),p:P,sk}]).slice(-200);snapDay()}catch(e){}save();const nx=cxNext(),r1=kxRank(),up=r1.i>r0.i;
  if(pass){try{SFX.win();confetti()}catch(e){}}$("#kxbar").hidden=true;$("#kxsc").textContent=P+"%";
  const skl=Object.keys(KX_SK).map(k=>{const xs=R.filter(r=>r.sk===k);return xs.length?[k,Math.round(xs.reduce((a,x)=>a+x.s,0)/xs.length*100)]:null}).filter(Boolean);
  const pg=document.createElement("div");pg.className="kxpage in";
@@ -16226,6 +16226,268 @@ initCloud();
      const ic=dk.querySelector(".dki");if(ic){let bd=ic.querySelector("i");if(!bd){bd=document.createElement("i");ic.appendChild(bd)}bd.textContent=n>99?"99+":n}}}catch(e){}
    return r}}
 })();
+
+/* =====================================================================
+   AREE ADULTI 2.0 — tutto ruota attorno al viaggio a quattro mondi:
+   A1 isola di Ciapin → A2 Ciap City → B1 Ciap World → B2 Exam Room.
+   Genitori · «Il passaporto di …»: Percorso · Abilità · A casa · Regole
+   Insegnanti · «La classe in viaggio»: Classe · Lezione · Programma · Registro
+   I pannelli tecnici di prima (età, voce, tempo, copie, dettaglio dell'isola) restano, spostati nelle schede giuste.
+   ===================================================================== */
+const AD_W=[
+ {k:"A1",ic:"🏝️",n:"L'isola di Ciapin",c:"#1fb5a0",sub:"25 mondi · Cambridge Starters, Movers, Flyers"},
+ {k:"A2",ic:"🏙️",n:"Ciap City",c:"#ff2e88",sub:"9 missioni di vita reale · formati tipo Key"},
+ {k:"B1",ic:"🌍",n:"Ciap World",c:"#2a8cff",sub:"viaggi, podcast, interviste · tipo Preliminary"},
+ {k:"B2",ic:"🎓",n:"Exam Room",c:"#8a5cf6",sub:"simulazioni d'esame a tempo · tipo First"}];
+const AD_SK=[["L","🎧","Ascolto"],["R","📖","Lettura"],["W","✍️","Scrittura"],["S","🗣️","Parlato"],["G","🧩","Grammatica"]];
+const AD_SKD={L:["capisce parole e frasi semplici dette piano","capisce annunci, messaggi vocali e dialoghi brevi di tutti i giorni"],
+ R:["legge parole, nomi e frasi molto semplici","legge messaggi, cartelli, menu ed email brevi"],
+ W:["scrive parole e frasi brevi","scrive messaggi ed email brevi su cose pratiche"],
+ S:["risponde e chiede cose semplici su di sé","se la cava al bar, in negozio, in stazione e per strada"],
+ G:["usa to be, have got, can, there is","usa passato, futuro, confronti, some/any, much/many"]};
+const AD_TIP={L:"10 minuti al giorno di cartoni o video che conosce già, in inglese con i sottotitoli in inglese.",R:"Leggete insieme cartelli, etichette e menu in inglese quando li incontrate.",
+ W:"Un messaggio in inglese al giorno a voi, anche solo 2 frasi, vale più di una pagina di esercizi.",S:"Fatevi insegnare le frasi delle missioni: ripeterle ad alta voce è il miglior allenamento.",G:"Rigiocate i livelli «Frasi» e le missioni con il voto più basso."};
+const AD_HOME={food:"Al bar o in pizzeria fate ordinare a {N} una cosa in inglese, anche se il cameriere risponde in italiano: «Could I have a lemonade, please?»",
+ station:"In stazione o in aeroporto ascoltate insieme un annuncio in inglese: chi capisce per primo il binario o l'orario?",
+ chat:"Oggi scrivetevi tre messaggi in inglese: dove sei? cosa stai facendo? a che ora torni?",
+ dirs:"Per strada fatevi guidare da {N} fino a un negozio vicino, con le indicazioni in inglese: turn left, go straight on, it's on the right.",
+ voice:"Lasciate a {N} un messaggio vocale in inglese con un piccolo compito («Please buy some bread»): deve capirlo e farlo.",
+ email:"Scrivete insieme una email vera di 5 righe a un parente o a un amico: cosa avete fatto nel weekend.",
+ shop:"In un negozio di vestiti giocate: voi siete il commesso. «Can I help you?» … «Can I try this on?»",
+ tickets:"Cercate per gioco un treno su un sito in inglese: date, orari, prezzo. Chi trova il viaggio più economico?",
+ signs:"A passeggio fotografate 5 cartelli e diteli insieme in inglese: No parking, Exit, Closed, Push, Pull."};
+/* calcola tutto su un profilo qualsiasi: per un attimo S diventa quel profilo (senza salvare nulla) */
+function adWith(s,f){if(!s||s===S)return f();const k=S;S=s;try{return f()}finally{S=k}}
+function adState(){const c=S.cefr||{},c2=Object.assign({},c,{city:c.city||{}}),A1=c.A1,pass=!!(A1&&A1.pass),wd=wDoneN();
+ const nD=CX_ORDER.filter(id=>(c2.city[id]||0)>0).length,avg=Math.round(CX_ORDER.reduce((a,id)=>a+cxPct(id,c2),0)/9);
+ let est=0;try{est=pgEstimate(stageStats()).est}catch(e){}
+ const lv=!pass?(est<.8?"Pre-A1":est<2?"A1−":"A1"):nD<3?"A1+":(nD<9||avg<70)?"A2":"A2+";
+ const rk=pass?kxRank(c2):null,op=id=>{const l=cxLine(id),i=l.m.indexOf(id);return i===0||c2.city[l.m[i-1]]>0};
+ const stops=[
+  Object.assign({},AD_W[0],{st:pass?"done":"cur",p:pass?100:Math.min(99,Math.round(Math.min(1,wd/20)*100)),m:pass?(A1.skip?"saltata (aperta dai genitori)":`Prova A1 superata · ${A1.pct}%`):`${wd}/20 mondi verso la Prova A1`}),
+  Object.assign({},AD_W[1],{st:!pass?"lock":nD>=9?"done":"cur",p:pass?Math.round(nD/9*100):0,m:pass?`${nD}/9 missioni · ${rk.n}`:"si apre con la Prova A1"}),
+  Object.assign({},AD_W[2],{st:"lock",p:0,m:"in costruzione"}),Object.assign({},AD_W[3],{st:"lock",p:0,m:"in costruzione"})];
+ return {c:c2,A1,pass,wd,nD,avg,est,lv,stops,cur:stops.find(s=>s.st==="cur")||stops[pass?1:0],cx:pass?CX_ORDER.find(id=>!(c2.city[id]>0)&&op(id))||null:null}}
+function adSkills(st){const out={},A1M={ascolto:"L",lessico:"R",scrittura:"W",parlato:"S",frasi:"G"};let h={sk:{}};try{h=histSum(0,30)}catch(e){}
+ for(const k in A1M){const a=h.sk&&h.sk[k];if(a&&a[1]>=8)out[A1M[k]]={v:Math.round(a[0]/a[1]*100),src:"isola",n:a[1]}}
+ const lim=pgDay(30),cl=((S.cefr||{}).clog||[]).filter(x=>x.d>=lim);
+ AD_SK.forEach(([k])=>{const xs=cl.map(x=>x.sk&&x.sk[k]).filter(v=>v!=null);if(xs.length)out[k]={v:Math.round(xs.reduce((a,b)=>a+b,0)/xs.length),src:"Ciap City",n:xs.length}});
+ if(st&&st.pass&&!cl.length){/* missioni giocate prima di questo aggiornamento: si usa la media per linea */
+  [["sp",["S"]],["li",["L"]],["rw",["R","W"]]].forEach(([lk,ks])=>{const ms=CITY_LINES.find(l=>l.k===lk).m.filter(id=>st.c.city[id]>0);if(ms.length){const v=Math.round(ms.reduce((a,id)=>a+cxPct(id,st.c),0)/ms.length);ks.forEach(k=>out[k]={v,src:"Ciap City",n:ms.length})}})}
+ return out}
+function adPace(st){const sn=S.snap||{},ks=Object.keys(sn).sort().filter(k=>sn[k].w!=null);if(ks.length<2)return null;
+ const k0=ks.find(k=>k>=pgDay(28))||ks[0],k1=ks[ks.length-1],dd=(Date.parse(k1)-Date.parse(k0))/864e5;if(dd<5)return null;
+ const wk=(left,r)=>{const n=Math.max(1,Math.round(left/r/7));return `${n} settiman${n===1?"a":"e"}`};
+ if(!st.pass){const r=(sn[k1].w-sn[k0].w)/dd,left=20-st.wd;return r>0&&left>0?`Al ritmo delle ultime settimane (${String((r*7).toFixed(1)).replace(".",",")} mondi a settimana) la Prova A1 si apre tra circa ${wk(left,r)}.`:null}
+ const r=((sn[k1].m||0)-(sn[k0].m||0))/dd,left=9-st.nD;return r>0&&left>0?`Al ritmo attuale finisce le missioni di Ciap City tra circa ${wk(left,r)}.`:null}
+function adWeek(){let sec=0,days=0;const bars=[];for(let i=6;i>=0;i--){const k=pgDay(i),v=(S.days||{})[k]||0;sec+=v;if(v>=60)days++;bars.push({l:"DLMMGVS"[new Date(Date.now()-i*864e5).getDay()],m:Math.round(v/60)})}
+ let h={n:0};try{h=histSum(0,7)}catch(e){}const cl=((S.cefr||{}).clog||[]).filter(x=>x.d>=pgDay(6));
+ const s7=snapAt(7),now=(S.snap||{})[today()],ws=s7&&now&&!s7.first?Math.max(0,now.s-s7.s):null;return {sec,days,bars,h,cl,ws}}
+function adJourney(st){return `<div class="adj">${st.stops.map(s=>`<div class="adjs ${s.st}" style="--c:${s.c}"><div class="adjr" style="--p:${s.st==="lock"?0:s.p}"><span>${s.st==="lock"?"🔒":s.ic}</span>${s.st==="done"?`<i>✓</i>`:""}</div><b>${s.k}</b><small>${esc(s.n)}</small><em>${esc(s.m)}</em>${s.st==="cur"?`<u>QUI ORA</u>`:""}</div>`).join("")}</div>`}
+function adNextHTML(st){const nm=esc(S.name||"");let ic,t,d,btn="";const pace=adPace(st);
+ if(!st.pass){if(provaReady()){ic="🎓";t="La Prova A1 è pronta";d="20 domande in 4 parti (ascolto, lettura, scrittura, parlato), circa 12 minuti. Superata, si apre Ciap City (A2).";btn=`<button class="adbtn" id="adprova">Apri la Prova A1 ▶</button>`}
+  else{ic="🏝️";t=`Mancano ${20-st.wd} mondi alla Prova A1`;d=`${nm} ha completato ${st.wd} mondi dell'isola sui 20 richiesti. Se sa già un po' d'inglese, il Test di livello (circa 8 minuti) può aprire la prova subito.`;btn=`<button class="adbtn w" id="adtest">🎯 Test di livello</button>`}}
+ else if(st.cx){const M=CITY[st.cx],n=CX_ORDER.indexOf(st.cx)+1;ic=CKIC[st.cx];t=`Missione ${n} di 9 · ${esc(M.t)}`;d=`<b>Cosa imparerà:</b> ${esc(M.can)}<br><b>Grammatica:</b> ${esc(M.focus)}`}
+ else{ic="🏆";t="Ciap City completata";d="Il B1 (Ciap World) arriva con un prossimo aggiornamento. Intanto conviene rifare le missioni con voto B o C: ogni voto migliore vale punti grado."}
+ return `<div class="adc"><h3>Prossimo traguardo</h3><div class="adnx"><span class="adnxi">${ic}</span><div><b>${t}</b><p>${d}</p>${pace?`<p class="adpace">⏱ ${pace}</p>`:""}</div></div>${btn}</div>`}
+function adWeekHTML(){const w=adWeek(),mx=Math.max(20,...w.bars.map(b=>b.m));
+ return `<div class="adc"><h3>Questa settimana</h3><div class="adwk">${w.bars.map(b=>`<div><em>${b.m?b.m+"'":""}</em><i style="height:${Math.max(3,b.m/mx*56)}px;background:${b.m?"#8a5cf6":"#e6e1f3"}"></i><small>${b.l}</small></div>`).join("")}</div>
+  <div class="adst"><div><b>${fmt(w.sec)}</b><small>di gioco</small></div><div><b>${w.days}/7</b><small>giorni</small></div>${w.h.n?`<div><b>${pct(w.h.acc)}</b><small>giuste al primo colpo</small></div>`:""}${w.cl.length?`<div><b>${w.cl.length}</b><small>missioni giocate</small></div>`:""}${w.ws?`<div><b>+${w.ws}</b><small>parole sicure</small></div>`:""}</div>
+  <p class="adnote">${w.days>=5?"👏 Ottima costanza: è il fattore che conta di più.":w.days>=3?"Buon ritmo. L'ideale è 5 giorni su 7, anche solo 15 minuti.":"Pochi giorni di gioco: la memoria lavora con la ripetizione, meglio 15 minuti quasi ogni giorno che un'ora una volta."}</p></div>`}
+function adSkillsHTML(st){const sk=adSkills(st),A1=st.A1,pk={L:0,R:1,W:2,S:3},li=st.pass?1:0;
+ const rows=AD_SK.map(([k,ic,n])=>{const x=sk[k],v=x?x.v:null,pv=A1&&A1.sk&&!A1.skip&&pk[k]!=null?A1.sk[pk[k]]:null,col=v==null?"#cfc8e0":v>=80?"#2fb857":v>=60?"#ffb020":"#ff5a7a";
+  return `<div class="adsk"><div class="adskh"><span>${ic} <b>${n}</b></span><em>${v==null?"pochi dati":v+"%"}</em></div><div class="adbar"><i style="width:${v||0}%;background:${col}"></i>${pv!=null?`<s style="left:${pv}%"></s>`:""}</div><small><b>${st.pass?"A2":"A1"}:</b> ${AD_SKD[k][li]}${x?` · <span>${x.src}, ultimi 30 giorni</span>`:""}</small></div>`}).join("");
+ const r=AD_SK.filter(([k])=>sk[k]).sort((a,b)=>sk[a[0]].v-sk[b[0]].v),weak=r.length>1?r[0]:null,strong=r.length>1?r[r.length-1]:null;
+ return `<div class="adc"><h3>Le cinque abilità</h3>${rows}${A1&&A1.sk&&!A1.skip?`<p class="adnote">La tacca scura è il risultato della Prova A1.</p>`:""}${weak&&sk[strong[0]].v>sk[weak[0]].v?`<div class="adhint">💪 Punto forte: <b>${strong[2]}</b> · 🎯 Da allenare: <b>${weak[2]}</b><br>${AD_TIP[weak[0]]}</div>`:""}</div>`}
+function adCanHTML(st){const done=WORLD_ORDER.filter(w=>GOALS[w]&&starsOf(w,9)>0),md=CX_ORDER.filter(id=>st.c.city[id]>0);
+ const a1=done.slice(-5).reverse().map(w=>`<li><b>${esc(WORLDS[w].n)}</b> ${GOALS[w].c.map(esc).join(" · ")}</li>`).join(""),
+  a2=md.map(id=>{const g=kxGrade(cxPct(id,st.c))||"C";return `<li><i class="adgr g${g}">${g}</i><b>${esc(CITY[id].t)}</b> ${esc(CITY[id].can)}</li>`}).join("");
+ return `<div class="adc"><h3>Cosa sa fare in inglese</h3>${a2?`<div class="adcw" style="--c:${AD_W[1].c}">🏙️ Ciap City · A2</div><ul class="adcan">${a2}</ul>`:""}${a1?`<div class="adcw" style="--c:${AD_W[0].c}">🏝️ L'isola · A1${done.length>5?` <small>ultimi 5 di ${done.length} mondi</small>`:""}</div><ul class="adcan">${a1}</ul>`:""}${!a1&&!a2?`<p class="adnote">Qui compare in parole semplici cosa ${esc(S.name||"")} sa fare davvero, per esempio «sa ordinare al bar» o «sa raccontare cosa ha fatto ieri». Si riempie a ogni mondo e a ogni missione completata.</p>`:""}</div>`}
+function adHard(s){return Object.entries((s||S).wm||{}).filter(([k,r])=>r.n>=3&&r.m<2.5).sort((a,b)=>(a[1].ok/a[1].n)-(b[1].ok/b[1].n)).map(([k])=>k.split("|")[1])}
+function adHomeHTML(st){const nm=esc(S.name||"");let main;
+ if(st.pass){const id=st.cx||CX_ORDER.filter(x=>st.c.city[x]>0).slice(-1)[0]||"food",M=CITY[id];
+  main=`<div class="adc"><h3>La sfida della settimana</h3><div class="adnx"><span class="adnxi">${CKIC[id]}</span><div><b>${esc(M.t)}</b><p>${esc(fillN(AD_HOME[id]||""))}</p></div></div>
+   ${(M.keys||[]).length?`<div class="adpat"><small>Le frasi modello</small>${M.keys.map(k=>`<span>${esc(fillN(k))}</span>`).join("")}</div>`:""}
+   ${(()=>{const ln=M.tasks.map(x=>x.say).filter(x=>typeof x==="string"&&x.length<90).slice(0,4);return ln.length?`<div class="adpat"><small>Ascoltate e rispondete insieme</small></div><div class="adkeys">${ln.map(k=>`<button class="adsay" data-say="${esc(fillN(k))}">🔊 ${esc(fillN(k))}</button>`).join("")}</div>`:""})()}<p class="adnote">Toccate una frase per sentirla. Non serve sapere l'inglese: basta ripeterla insieme.</p></div>`}
+ else{const nx=(()=>{try{return nextLevelAction()}catch(e){return null}})(),w=nx?nx.world:(S.world||0),W=WORLDS[w],P=nx&&LEVEL_PLAN[nx.level],Gd=GOALS[w];
+  const ws=(P&&P.k==="topic"?wordsTopic(W,P.i):allWorld(W)).filter(x=>x&&x.e).slice(0,8);
+  main=`<div class="adc"><h3>Le parole di questa settimana</h3><p class="adnote" style="margin-top:0">${nm} è nel mondo <b>${esc(W.n)}</b>. Toccate le figure per sentire la parola, poi giocate: voi indicate, ${nm} la dice in inglese.</p>
+   <div class="adwords">${ws.map(x=>`<button class="adsay" data-say="${esc(x.en)}"><img src="${pixURL(x.e)}" alt=""><small>${esc(x.en)}</small></button>`).join("")}</div>
+   ${Gd?`<button class="adsay adkey" data-say="${esc(gPlain(Gd.k[0]))}">🔊 ${esc(gPlain(Gd.k[0]))}<small>${esc(Gd.k[1])}</small></button>`:""}</div>`}
+ const hard=adHard().slice(0,10);
+ return main+(hard.length?`<div class="adc"><h3>Parole che sbaglia più spesso</h3><div class="adkeys">${hard.map(w=>`<button class="adsay" data-say="${esc(w)}">🔊 ${esc(w)}</button>`).join("")}</div><p class="adnote">Ripetetele in macchina o a tavola: bastano due minuti.</p></div>`:"")+
+ `<div class="adc"><h3>Cinque regole d'oro</h3><ol class="adrules"><li><b>Poco ma spesso.</b> 15 minuti 5 giorni su 7 valgono più di un'ora la domenica.</li><li><b>Fatevi insegnare.</b> Spiegare a voi una parola è il ripasso più forte che esista.</li><li><b>Non interrompete per correggere.</b> Ripetete voi la frase giusta, sorridendo: la correzione arriva lo stesso.</li><li><b>Inglese vero.</b> Cartoni e video che conosce già, in inglese, con i sottotitoli in inglese.</li><li><b>Lodate l'impegno, non il voto.</b> Un C rifatto fino alla A insegna più di una A al primo colpo.</li></ol></div>`}
+function adAccessHTML(st){const nm=esc(S.name||""),A1=st.A1;
+ return `<div class="adc"><h3>Mondi e accessi</h3>${adJourney(st)}
+  ${!st.pass?`<p class="adnote">Ciap City (A2) si apre superando la Prova A1. Se ${nm} ha già un A1 sicuro (per esempio 2-3 anni di inglese a scuola), potete aprirla subito.</p><button class="adbtn w" id="adopenA2">🏙️ Apri subito Ciap City</button>`
+   :A1&&A1.skip?`<p class="adnote">Ciap City è stata aperta dai genitori senza la Prova A1.</p><button class="adbtn w" id="adcloseA2">Richiudi Ciap City</button>`:`<p class="adnote">Prova A1 superata il ${pgD(A1.d||today())} con il ${A1.pct}%.</p>`}
+  ${st.pass&&st.nD?`<button class="adbtn w" id="adresA2">↺ Rifai le missioni di Ciap City da capo</button>`:""}
+  <button class="adbtn w" id="adprof">👥 Profili e percorsi su questo dispositivo</button></div>`}
+let AD_PT=0,AD_TT=0;
+function adTabs(list,cur,cls){return `<div class="adtabs ${cls||""}">${list.map(([e,t],i)=>`<button data-adt="${i}" class="${i===cur?"on":""}"><span>${e}</span>${t}</button>`).join("")}</div>`}
+function adBindTabs(root,set){const show=i=>{set(i);root.querySelectorAll("[data-adp]").forEach(p=>p.hidden=+p.dataset.adp!==i);root.querySelectorAll("[data-adt]").forEach(b=>b.classList.toggle("on",+b.dataset.adt===i))};
+ root.querySelectorAll("[data-adt]").forEach(b=>b.onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}show(+b.dataset.adt);scrollTo(0,0)})}
+function adSayBind(root){root.querySelectorAll(".adsay").forEach(b=>b.onclick=()=>{say(b.dataset.say);b.classList.add("hit")})}
+function adReport(st){const w=adWeek();return [`Ciap English · ${S.name} · ${pgD(today())}`,`Livello stimato: ${st.lv} (quadro europeo)`,
+ ...st.stops.slice(0,2).map(s=>`${s.k} ${s.n}: ${s.m}`),`Questa settimana: ${fmt(w.sec)} di gioco in ${w.days} giorni${w.cl.length?`, ${w.cl.length} missioni`:""}`,
+ st.cx?`Prossima missione: ${CITY[st.cx].t}`:!st.pass?`Prova A1: ${st.wd}/20 mondi`:""].filter(Boolean).join("\n")}
+
+/* ---------- AREA GENITORI ---------- */
+{const pp0=parentPanel;parentPanel=function(){const again=!!app.querySelector(".adpar"),y=scrollY;pp0.apply(this,arguments);
+ const old=app.querySelector(".screen.par");const panels=old?[...old.children].filter(x=>x.classList.contains("panel")):[];
+ panels.forEach(p=>p.classList.remove("phide"));const detail=panels.filter(p=>p.dataset.pt==="0"),rules=panels.filter(p=>p.dataset.pt!=="0");
+ const st=adState(),nm=esc(S.name||""),d=profData(),c=S.cefr||{},av=st.pass&&c.cav?kxFace(kxMe(),54):avatarImg(S.av,54);
+ app.innerHTML=`<div class="ad adpar"><div class="adw">
+  <div class="adhd"><button class="adback" id="adback" aria-label="Indietro">←</button><div class="adav">${av}</div><div class="adtt"><small>IL PASSAPORTO DI</small><h2>${nm}</h2><span>${S.age?S.age+" anni · ":""}${st.cur.ic} ${esc(st.cur.n)}</span></div><div class="adlv" title="Livello stimato sul quadro europeo"><b>${st.lv}</b><small>livello</small></div></div>
+  ${d.list.length>1?`<div class="adwho">${d.list.map(p=>`<button data-pid="${p.id}" class="${p.id===d.cur?"on":""}">${esc(p.name)}</button>`).join("")}</div>`:""}
+  ${adTabs([["🧭","Percorso"],["🎯","Abilità"],["🏠","A casa"],["⚙️","Regole"]],AD_PT)}
+  <div data-adp="0"><div class="adc"><h3>Il viaggio</h3>${adJourney(st)}<p class="adnote">Quattro mondi, quattro livelli del quadro europeo. ${nm} è ${st.lv==="Pre-A1"?"all'inizio del viaggio":`a livello <b>${st.lv}</b>`}${st.pass?` e ha il grado <b>${st.stops[1].m.split(" · ")[1]||""}</b> in Ciap City`:""}.</p></div>
+   ${adNextHTML(st)}${adWeekHTML()}<div class="adrow"><button class="adbtn w" id="adcopy">📋 Copia il resoconto</button></div></div>
+  <div data-adp="1">${adSkillsHTML(st)}${adCanHTML(st)}<details class="adc addet"><summary><h3>L'isola nel dettaglio</h3><small>test di livello, grafico, parole, costanza</small></summary><div id="addet"></div></details></div>
+  <div data-adp="2">${adHomeHTML(st)}</div>
+  <div data-adp="3">${adAccessHTML(st)}<div id="adrules"></div></div>
+ </div></div>`;
+ const dd=$("#addet");detail.forEach(p=>dd.appendChild(p));const rr=$("#adrules");rules.forEach(p=>rr.appendChild(p));
+ const root=app.querySelector(".adpar");adBindTabs(root,i=>AD_PT=i);root.querySelectorAll("[data-adp]").forEach(p=>p.hidden=+p.dataset.adp!==AD_PT);adSayBind(root);
+ const on=(id,f)=>{const b=$("#"+id);if(b)b.onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}f()}};
+ on("adback",()=>{SCR="";home()});on("adprova",provaIntro);on("adtest",levelTestIntro);on("adprof",()=>profManage(parentPanel));
+ on("adcopy",()=>{const t=adReport(st);try{navigator.clipboard.writeText(t).then(()=>toastTop("📋 Resoconto copiato: incollalo dove vuoi."),()=>modal(`<textarea class="tnames" rows="7">${esc(t)}</textarea><button class="btn" data-close>Ok</button>`))}catch(e){modal(`<textarea class="tnames" rows="7">${esc(t)}</textarea><button class="btn" data-close>Ok</button>`)}});
+ on("adopenA2",()=>modal(`<h2 style="margin:0;font-size:20px">🏙️ Aprire Ciap City?</h2><p style="margin:0;text-align:left">Consigliato solo se ${nm} ha già un livello A1 sicuro. Le missioni di Ciap City sono in inglese vero, da A2. Potete richiuderla quando volete.</p><div class="row" style="justify-content:center"><button class="btn w" data-close>No</button><button class="btn" id="y">Sì, apri</button></div>`,m=>m.querySelector("#y").onclick=()=>{const c=cefr();c.A1={pass:true,pct:0,sk:[0,0,0,0],d:today(),n:0,skip:1};c.trk="A2";save();closeModal();toastTop("🏙️ Ciap City è aperta.");parentPanel()}));
+ on("adcloseA2",()=>{const c=cefr();delete c.A1;c.trk="A1";save();toastTop("Ciap City richiusa: si apre con la Prova A1.");parentPanel()});
+ on("adresA2",()=>modal(`<p style="margin:0;font-size:18px">Cancellare voti e missioni di Ciap City? Avatar e Prova A1 restano.</p><div class="row" style="justify-content:center"><button class="btn w" data-close>No</button><button class="btn p" id="y">Sì, da capo</button></div>`,m=>m.querySelector("#y").onclick=()=>{const c=cefr();c.city={};c.cityPct={};c.clog=[];save();closeModal();parentPanel()}));
+ root.querySelectorAll("[data-pid]").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;profSwitch(b.dataset.pid,false);parentPanel()});
+ if(again)requestAnimationFrame(()=>scrollTo(0,y));else scrollTo(0,0)}}
+
+/* ---------- AREA INSEGNANTI ---------- */
+function adStudents(cls){const d=profData();try{profMeta()}catch(e){}
+ return d.list.filter(p=>cls==null||(p.cls||"")===cls).map(p=>{const s=p.id===d.cur?S:profRead(p.id);
+  return adWith(s,()=>{const st=adState(),sk=adSkills(st),r=AD_SK.filter(([k])=>sk[k]).sort((a,b)=>sk[a[0]].v-sk[b[0]].v);
+   return {p,st,sk,weak:r.length>1?r[0]:null,ready:!st.pass&&provaReady(),ts:s.ts||0,hard:adHard(s)}})})}
+let AD_CLS=null;
+function adClassHTML(){const d=profData(),groups=profGroups(d.list).map(g=>g[0]);if(AD_CLS!=null&&!groups.includes(AD_CLS))AD_CLS=null;
+ const cls=AD_CLS,ss=adStudents(cls);
+ const pick=`<div class="adwho">${groups.length>1?`<button data-cls="*" class="${cls==null?"on":""}">Tutti (${d.list.length})</button>`:""}${groups.map(g=>`<button data-cls="${esc(g)}" class="${cls===g?"on":""}">${g?"🏫 "+esc(g):"Senza classe"}</button>`).join("")}<button data-cls="+" class="add">＋ Crea classe</button></div>`;
+ if(ss.length<2&&!d.list.some(p=>p.cls))return pick+`<div class="adc"><h3>La tua classe</h3><p class="adnote" style="margin-top:0">Su questo dispositivo c'è ${ss.length===1?"un solo profilo":"nessun profilo"}. Crea la classe da un elenco di nomi: ogni alunno gioca con il suo profilo (sulla LIM, sui tablet o a casa con il file dei profili) e qui vedi dove si trova nel viaggio A1 → B2.</p><button class="adbtn" id="admk">＋ Crea la classe da un elenco di nomi</button></div>`;
+ const col=w=>ss.filter(x=>x.st.cur.k===w.k);
+ const lvC={};ss.forEach(x=>lvC[x.st.lv]=(lvC[x.st.lv]||0)+1);
+ const ready=ss.filter(x=>x.ready),idle=ss.filter(x=>x.ts&&Date.now()-x.ts>7*864e5),never=ss.filter(x=>!x.ts);
+ const skAvg=AD_SK.map(([k,ic,n])=>{const v=ss.map(x=>x.sk[k]&&x.sk[k].v).filter(v=>v!=null);return {k,ic,n,v:v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null,c:v.length}}).filter(x=>x.v!=null);
+ const weak=skAvg.length>1?skAvg.slice().sort((a,b)=>a.v-b.v)[0]:null;
+ const hw={};ss.forEach(x=>x.hard.forEach(w=>hw[w]=(hw[w]||0)+1));const hard=Object.entries(hw).sort((a,b)=>b[1]-a[1]).filter(e=>e[1]>=(ss.length>=4?2:1)).slice(0,10);
+ const nm=x=>esc(x.p.name);
+ return pick+`<div class="adc"><h3>Dove si trova la classe</h3><div class="adboard">${AD_W.map(w=>`<div class="adcol ${w.k>"A2"?"lock":""}" style="--c:${w.c}"><h4><span>${w.ic}</span>${w.k}<small>${esc(w.n)}</small></h4>${col(w).map(x=>`<div class="adkid"><span class="adkav">${profAv(x.p,26)}</span><b>${nm(x)}</b><em>${x.st.lv}</em><i style="width:${x.st.cur.p}%"></i></div>`).join("")||`<p>${w.k>"A2"?"in arrivo":"—"}</p>`}</div>`).join("")}</div></div>
+  <div class="adc"><h3>Colpo d'occhio</h3><div class="adst">${Object.entries(lvC).map(([l,n])=>`<div><b>${n}</b><small>${l}</small></div>`).join("")}</div>
+   <ul class="adins">${ready.length?`<li>🎓 <b>Pronti per la Prova A1:</b> ${ready.map(nm).join(", ")}</li>`:""}${idle.length?`<li>💤 <b>Fermi da più di 7 giorni:</b> ${idle.map(nm).join(", ")}</li>`:""}${never.length?`<li>🆕 <b>Non hanno ancora giocato:</b> ${never.map(nm).join(", ")}</li>`:""}
+   ${weak?`<li>🎯 <b>Abilità più debole della classe:</b> ${weak.ic} ${weak.n} (${weak.v}%) · ${AD_TIP[weak.k]}</li>`:""}</ul>
+   ${skAvg.length?`<div class="adskmini">${skAvg.map(x=>`<div><span>${x.ic}</span><i><u style="width:${x.v}%"></u></i><b>${x.v}%</b></div>`).join("")}</div>`:""}</div>
+  ${hard.length?`<div class="adc"><h3>Parole difficili per la classe</h3><div class="adkeys">${hard.map(([w,n])=>`<button class="adsay" data-say="${esc(w)}">🔊 ${esc(w)} <small>×${n}</small></button>`).join("")}</div><p class="adnote">Sbagliate più spesso dagli alunni: buone per un ripasso alla LIM.</p></div>`:""}
+  <div class="adc"><h3>Alunni</h3><div class="adtbl">${ss.sort((a,b)=>a.p.name.localeCompare(b.p.name)).map(x=>`<div class="adtr"><span class="adkav">${profAv(x.p,30)}</span><div><b>${nm(x)}</b><small>${x.st.cur.ic} ${esc(x.st.cur.m)}</small></div><em class="adlvs">${x.st.lv}</em><small class="adtw">${x.weak?`🎯 ${x.weak[2]}`:""}<br>${profAgo(x.ts)}</small></div>`).join("")}</div></div>`}
+function adLessonHTML(){return `<div class="adc"><h3>Che cosa facciamo oggi?</h3><p class="adnote" style="margin-top:0">Tutto quello che si gioca in classe non cambia i progressi dei profili degli alunni.</p>
+  <div class="adles">
+   <button class="adlc" id="adlA1" style="--c:${AD_W[0].c}"><span>🏝️</span><b>A1 · Prova alla LIM sull'isola</b><small>scegli mondo e livello, alunni a turno o squadre, classifica e CSV</small></button>
+   <button class="adlc" id="adlMed" style="--c:#ff9d2e"><span>🏫</span><b>Lezioni per le medie</b><small>per classe e argomento del programma: grammatica e lessico</small></button>
+   <div class="adlc big" style="--c:${AD_W[1].c}"><span>🏙️</span><b>A2 · Missione di Ciap City alla LIM</b><small>la classe vive la missione insieme: dialoghi, annunci, messaggi, scrittura</small>
+    <div class="admis">${CITY_LINES.map(l=>l.m.map(id=>`<button data-tmis="${id}" style="--lc:${l.c}"><i>${CKIC[id]}</i><b>${esc(CITY[id].t)}</b><small>${esc(l.n)} · ${esc(CITY[id].focus)}</small></button>`).join("")).join("")}</div></div>
+   <div class="adlc lock" style="--c:${AD_W[2].c}"><span>🌍</span><b>B1 · Ciap World</b><small>viaggi, podcast e dibattiti: in arrivo</small></div>
+   <div class="adlc lock" style="--c:${AD_W[3].c}"><span>🎓</span><b>B2 · Exam Room</b><small>simulazioni d'esame a tempo: in arrivo</small></div></div></div>`}
+function adProgHTML(){const byS=[0,1,2,3].map(s=>WORLD_ORDER.filter(w=>w!==CIAPW&&WORLDS[w].st===s));
+ return `<div class="adc"><h3>Il programma del viaggio</h3><p class="adnote" style="margin-top:0">Riferimento: Indicazioni Nazionali, livello A1 al termine della primaria e A2 al termine della secondaria di primo grado. Le prove seguono i formati Cambridge (Young Learners, Key, Preliminary, First).</p>${adJourney({stops:AD_W.map((w,i)=>Object.assign({},w,{st:i<2?"done":"lock",p:100,m:w.sub}))})}</div>
+  <div class="adc"><h3>🏝️ A1 · L'isola di Ciapin</h3><p class="adnote" style="margin-top:0">Ogni mondo ha 10 livelli: parole nuove, spelling, frasi, traduzione, ripasso e boss finale. Ascolto, lettura, scrittura e pronuncia in ogni livello.</p>
+   ${byS.map((ws,s)=>`<div class="adstage" style="--c:${STAGES[s].c}"><b>${STAGES[s].n}</b><small>${STAGES[s].age} · ${PG_ST[s][1]}</small></div><div class="adchips">${ws.map(w=>`<span>${WORLDS[w].ic&&WORLDS[w].ic[0]!=="@"?WORLDS[w].ic+" ":""}${esc(WORLDS[w].n)}</span>`).join("")}</div>`).join("")}
+   <p class="adnote">Alla fine: <b>Prova A1</b>, 20 domande sulle quattro abilità.</p></div>
+  <div class="adc"><h3>🏙️ A2 · Ciap City</h3><div class="adprog">${CITY_LINES.map(l=>l.m.map(id=>`<div style="--lc:${l.c}"><i>${CKIC[id]}</i><div><b>#${CX_ORDER.indexOf(id)+1} ${esc(CITY[id].t)}</b><small><u>${esc(l.n)}</u> · ${esc(CITY[id].focus)}</small><p>${esc(CITY[id].can)}</p></div></div>`).join("")).join("")}</div></div>
+  <div class="adc"><h3>🌍 B1 · 🎓 B2</h3><p class="adnote" style="margin-top:0"><b>Ciap World (B1)</b>: viaggi, podcast, interviste e dibattiti con l'intelligenza artificiale. <b>Exam Room (B2)</b>: simulazioni d'esame a tempo con le quattro abilità e il livello stimato. In costruzione.</p></div>`}
+function adRegHTML(){const d=tLoad(),h=d.hist||[];
+ return `<div class="adc"><h3>Storico delle prove in classe</h3>${h.length?h.slice(0,10).map((x,i)=>`<button class="thist" data-th="${i}"><b>${esc(x.date)}</b> · ${esc(x.world)} · ${esc(x.level)} · ${esc(x.kindT)}<br><small>🏆 ${esc(x.top||"")}</small></button>`).join("")+`<div class="adrow"><button class="adbtn w" id="adcsv">⬇️ Scarica tutto (CSV)</button></div>`:`<p class="adnote" style="margin-top:0">Ancora nessuna prova. Le prove alla LIM compaiono qui con classifica e risultati.</p>`}</div>
+  <div class="adc"><h3>Profili e classi</h3><p class="adnote" style="margin-top:0">Crea una classe da un elenco di nomi, esporta i profili su file per portarli dalla LIM ai tablet, azzera o elimina un percorso.</p><button class="adbtn w" id="adprof2">👥 Gestisci profili e classi</button></div>
+  <div class="adc"><h3>PIN insegnante</h3><div class="adrow"><input id="adpin" class="name" inputmode="numeric" maxlength="8" placeholder="${d.pin?"PIN impostato ✓ (scrivi per cambiarlo)":"es. 2468"}" style="max-width:240px"><button class="adbtn" id="adpinok">Salva</button>${d.pin?`<button class="adbtn w" id="adpinx">Togli PIN</button>`:""}</div><p class="adnote">Con il PIN gli alunni non possono entrare in quest'area.</p></div>`}
+function teacherHome(){SCR="tch";G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel()}catch(e){}const again=!!app.querySelector(".adtch"),y=scrollY;
+ app.innerHTML=`<div class="ad adtch"><div class="adw">
+  <div class="adhd"><button class="adback" id="adback" aria-label="Indietro">←</button><div class="adav adtav">👩‍🏫</div><div class="adtt"><small>AREA INSEGNANTI</small><h2>La classe in viaggio</h2><span>A1 → A2 → B1 → B2</span></div></div>
+  ${adTabs([["🗺️","Classe"],["▶️","Lezione"],["📚","Programma"],["🗂️","Registro"]],AD_TT)}
+  <div data-adp="0">${adClassHTML()}</div><div data-adp="1">${adLessonHTML()}</div><div data-adp="2">${adProgHTML()}</div><div data-adp="3">${adRegHTML()}</div></div></div>`;
+ const root=app.querySelector(".adtch");adBindTabs(root,i=>AD_TT=i);root.querySelectorAll("[data-adp]").forEach(p=>p.hidden=+p.dataset.adp!==AD_TT);adSayBind(root);
+ const on=(id,f)=>{const b=$("#"+id);if(b)b.onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}f()}};
+ on("adback",()=>{SCR="";home()});on("admk",()=>profManage(teacherHome));on("adprof2",()=>profManage(teacherHome));
+ on("adlA1",()=>{TC=TC||tDefaults();TC.track="game";teacherSetup()});on("adlMed",()=>{TC=TC||tDefaults();TC.track="medie";teacherSetup()});
+ root.querySelectorAll("[data-cls]").forEach(b=>b.onclick=()=>{const v=b.dataset.cls;if(v==="+")return profManage(teacherHome);AD_CLS=v==="*"?null:v;teacherHome()});
+ root.querySelectorAll("[data-tmis]").forEach(b=>b.onclick=()=>adTeachMission(b.dataset.tmis));
+ root.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>classReport((tLoad().hist||[])[+b.dataset.th],true));
+ on("adcsv",()=>tDownload(`ciap-english-storico-${today()}.csv`,tCSV(tLoad().hist||[])));
+ on("adpinok",()=>{const v=$("#adpin").value.trim();if(!/^\d{3,8}$/.test(v))return toastTop("Il PIN deve avere da 3 a 8 cifre.");tSave(Object.assign(tLoad(),{pin:v}));toastTop("🔒 PIN salvato.");teacherHome()});
+ on("adpinx",()=>{const x=tLoad();delete x.pin;tSave(x);teacherHome()});
+ if(again)requestAnimationFrame(()=>scrollTo(0,y));else scrollTo(0,0)}
+/* missione alla LIM: si gioca su una copia, all'uscita tutto torna com'era */
+function adTeachMission(id){if(!TSNAP)TSNAP=JSON.stringify(S);window.__tmis=1;const c=cefr();if(!c.cav)c.cav="sk";S.name="Alex";mission(id)}
+function adTmisEnd(){window.__tmis=0;tRestore();teacherHome()}
+{const sv0=save;save=function(){if(window.__tmis)return;return sv0.apply(this,arguments)}}
+{const f0=cityMap;cityMap=function(){if(window.__tmis)return adTmisEnd();return f0.apply(this,arguments)}}
+{const f0=missionIntro;missionIntro=function(){if(window.__tmis)return adTmisEnd();return f0.apply(this,arguments)}}
+{const f0=pathHub;pathHub=function(){if(window.__tmis)return adTmisEnd();return f0.apply(this,arguments)}}
+{const f0=title;title=function(){if(window.__tmis)return adTmisEnd();return f0.apply(this,arguments)}}
+{const f0=teacherSetup;teacherSetup=function(){const r=f0.apply(this,arguments);try{const b=$("#back");if(b)b.onclick=teacherHome}catch(e){}return r}}
+{const sd0=snapDay;snapDay=function(){const r=sd0.apply(this,arguments);try{const x=S.snap&&S.snap[today()];if(x){x.w=wDoneN();const c=S.cefr||{};x.m=CX_ORDER.filter(id=>((c.city||{})[id]||0)>0).length}}catch(e){}return r}}
+teacherArea=function(){const d=tLoad(),gate=(h,ok)=>modal(h,m=>{const i=m.querySelector("input");i.focus();const go=()=>{if(ok(i.value)){closeModal();teacherHome()}else{i.value="";i.placeholder="Riprova"}};m.querySelector("#tok").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()};
+  const f=m.querySelector("#tforgot");if(f)f.onclick=()=>{closeModal();const a=11+Math.random()*8|0,b=6+Math.random()*4|0;gate(`<p style="margin:0">Per azzerare il PIN: quanto fa ${a} × ${b}?</p><input class="name" inputmode="numeric" style="text-align:center"><div class="row" style="justify-content:center"><button class="btn w" data-close>Annulla</button><button class="btn" id="tok">OK</button></div>`,v=>{if(+v!==a*b)return false;const x=tLoad();delete x.pin;tSave(x);return true})}});
+ if(d.pin)gate(`<h2 style="font-size:20px">👩‍🏫 Area insegnanti</h2><p style="margin:0">Inserisci il PIN insegnante</p><input class="name" type="password" inputmode="numeric" maxlength="8" style="text-align:center" autocomplete="off"><div class="row" style="justify-content:center"><button class="btn w" data-close>Annulla</button><button class="btn" id="tok">Entra</button></div><button class="link" id="tforgot" style="font-size:14px">PIN dimenticato?</button>`,v=>v===d.pin);
+ else{const a=11+Math.random()*8|0,b=6+Math.random()*4|0;gate(`<h2 style="font-size:20px">👩‍🏫 Area insegnanti</h2><p style="margin:0">Per entrare: quanto fa ${a} × ${b}?</p><input class="name" inputmode="numeric" style="text-align:center" autocomplete="off"><div class="row" style="justify-content:center"><button class="btn w" data-close>Annulla</button><button class="btn" id="tok">Entra</button></div><div class="muted" style="font-size:14px">Dentro puoi impostare un PIN, così gli alunni non possono entrare.</div>`,v=>+v===a*b)}};
+{const st=document.createElement("style");st.textContent=`
+.ad{min-height:100vh;background:radial-gradient(120% 60% at 50% 0,#2a1d6e 0,#150f3a 55%,#0e0a28 100%);color:#1d1838;font-family:var(--body);padding:10px 12px calc(40px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.adw{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.adw>[data-adp]{display:flex;flex-direction:column;gap:12px}.adw>[data-adp][hidden]{display:none}
+.adhd{display:flex;align-items:center;gap:12px;color:#fff;padding:4px 2px}
+.adback{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;font-weight:900;cursor:pointer}
+.adav{flex:none;width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 3px rgba(255,255,255,.25)}.adav svg,.adav img{width:100%;height:100%}.adtav{font-size:32px}
+.adtt{flex:1;min-width:0}.adtt small{display:block;white-space:nowrap;font-size:11px;font-weight:900;letter-spacing:.14em;opacity:.6}.adtt h2{margin:0;font-size:24px;line-height:1.1;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.adtt span{font-size:13.5px;opacity:.8}
+.adlv{flex:none;text-align:center;background:linear-gradient(135deg,#ffe22e,#ff9d2e);color:#1d1838;border-radius:16px;padding:6px 10px;box-shadow:0 4px 0 rgba(0,0,0,.3)}.adlv b{display:block;font-size:24px;line-height:1;font-weight:900}.adlv small{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.adwho{display:flex;gap:6px;overflow-x:auto;padding:2px;scrollbar-width:none}.adwho button{flex:none;border:2px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:inherit;font-weight:800;font-size:14px;border-radius:999px;padding:6px 12px;cursor:pointer}.adwho button.on{background:#fff;color:#1d1838;border-color:#fff}.adwho button.add{border-style:dashed}
+.adtabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;background:rgba(14,10,40,.92);backdrop-filter:blur(8px);border-radius:18px;border:1px solid rgba(255,255,255,.12)}
+.adtabs button{border:0;background:transparent;color:#cfc8ef;font:inherit;font-weight:800;font-size:13px;border-radius:13px;padding:7px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}.adtabs button span{font-size:19px}.adtabs button.on{background:#fff;color:#1d1838}
+.adc{background:#fff;border-radius:22px;padding:14px 14px 16px;box-shadow:0 6px 0 rgba(0,0,0,.28)}.adc h3{margin:0 0 10px;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#8a82a8}
+.adnote{font-size:14px;color:#6d6688;margin:8px 0 0;line-height:1.4}
+.adj{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.adj:before{content:"";position:absolute;left:12.5%;right:12.5%;top:29px;height:4px;border-radius:2px;background:#ebe7f6}
+.adjs{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;min-width:0}
+.adjr{position:relative;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#ebe7f6 0);display:grid;place-items:center}.adjr span{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:23px}
+.adjr i{position:absolute;right:-3px;top:-3px;width:20px;height:20px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-weight:900;font-size:12px;display:grid;place-items:center;border:2px solid #fff}
+.adjs b{font-size:17px;font-weight:900;color:var(--c);margin-top:3px}.adjs small{font-size:11.5px;font-weight:800;line-height:1.15}.adjs em{font-style:normal;font-size:11px;color:#8a82a8;line-height:1.2;margin-top:2px}
+.adjs.lock{opacity:.5}.adjs.lock .adjr{filter:grayscale(1)}.adjs.cur .adjr{animation:adpulse 2s ease-in-out infinite}.adjs u{text-decoration:none;font-size:9.5px;font-weight:900;letter-spacing:.08em;background:var(--c);color:#fff;border-radius:6px;padding:1px 6px;margin-top:3px}
+@keyframes adpulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent)}}
+.adnx{display:flex;gap:12px;align-items:flex-start}.adnxi{flex:none;width:52px;height:52px;border-radius:16px;background:#f3f0fb;display:grid;place-items:center;font-size:28px}.adnx b{font-size:17px;line-height:1.2}.adnx p{margin:4px 0 0;font-size:14.5px;color:#4a4466;line-height:1.4}
+.adpace{background:#f3f0fb;border-radius:10px;padding:6px 9px;font-weight:700}
+.adbtn{display:block;width:100%;margin-top:12px;border:0;border-radius:14px;padding:12px;font:inherit;font-weight:900;font-size:15.5px;background:#8a5cf6;color:#fff;box-shadow:0 4px 0 #5b36b8;cursor:pointer}.adbtn.w{background:#f3f0fb;color:#3a2f6a;box-shadow:0 3px 0 #d8d0ee}
+.adrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.adrow .adbtn{width:auto;flex:1;margin-top:0}.adrow input{flex:1;min-width:140px}
+.adwk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:86px}.adwk div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%}.adwk i{width:70%;border-radius:6px}.adwk small{font-size:11px;font-weight:900;color:#8a82a8}.adwk em{font-style:normal;font-size:10px;font-weight:800;color:#8a5cf6}
+.adst{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.adst div{flex:1;min-width:84px;background:#f6f4fc;border-radius:12px;padding:7px 9px}.adst b{display:block;font-size:19px;font-weight:900}.adst small{font-size:11.5px;color:#6d6688;font-weight:700}
+.adsk{margin:10px 0}.adskh{display:flex;justify-content:space-between;font-size:15px}.adskh em{font-style:normal;font-weight:900}.adbar{position:relative;height:12px;border-radius:6px;background:#efecf7;margin:4px 0}.adbar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}.adbar s{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;background:#1d1838;border-radius:2px}
+.adsk>small{font-size:12.5px;color:#6d6688;line-height:1.3}.adsk>small span{color:#a29bbd}
+.adhint{margin-top:10px;background:#fff8e1;border-radius:12px;padding:9px 11px;font-size:14px;line-height:1.4}
+.adcw{display:inline-block;font-weight:900;font-size:13px;color:#fff;background:var(--c);border-radius:8px;padding:2px 9px;margin:6px 0 4px}.adcw small{font-weight:700;opacity:.85}
+.adcan{margin:0;padding:0;list-style:none}.adcan li{padding:7px 0;border-bottom:1px solid #f0edf7;font-size:14px;line-height:1.35;color:#4a4466}.adcan li b{color:#1d1838;margin-right:4px}
+.adgr{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-style:normal;font-weight:900;font-size:12.5px;margin-right:6px;background:#ddd;color:#1d1838}.adgr.gS{background:#ff2e88;color:#fff}.adgr.gA{background:#22e1ff}.adgr.gB{background:#ffe22e}.adgr.gC{background:#c9c3dd}
+.addet summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:8px}.addet summary::-webkit-details-marker{display:none}.addet summary h3{margin:0}.addet summary small{font-size:12px;color:#8a82a8}.addet summary:after{content:"▾";color:#8a5cf6;font-weight:900}.addet[open] summary:after{content:"▴"}
+.addet #addet{display:flex;flex-direction:column;gap:10px;margin-top:10px}#addet .panel,#adrules .panel{box-shadow:none;border-width:2px}#adrules{display:flex;flex-direction:column;gap:12px}
+.adkeys{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.adsay{border:2px solid #e3ddf3;background:#faf9fe;border-radius:12px;padding:7px 10px;font:inherit;font-weight:800;font-size:14.5px;color:#2a2150;cursor:pointer;text-align:left}.adsay.hit{border-color:#8a5cf6;background:#f1ebff}.adsay small{color:#8a82a8;font-weight:700}
+.adwords{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.adwords .adsay{display:flex;flex-direction:column;align-items:center;padding:6px 4px;text-align:center}.adwords img{width:52px;height:52px;image-rendering:auto}.adwords small{font-size:12.5px;color:#2a2150}
+.adpat{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.adpat small{width:100%;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#8a82a8}.adpat span{background:#fff3c4;border-radius:8px;padding:4px 9px;font-weight:800;font-size:14px}
+.adkey{display:block;width:100%;margin-top:10px}.adkey small{display:block;font-size:12.5px}
+.adrules{margin:0;padding-left:20px;font-size:14.5px;line-height:1.45;color:#4a4466}.adrules li{margin:5px 0}.adrules b{color:#1d1838}
+.adboard{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.adcol{background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:14px;padding:6px;min-width:0;border-top:4px solid var(--c)}.adcol.lock{opacity:.55}
+.adcol h4{margin:0 0 6px;font-size:15px;font-weight:900;color:var(--c);display:flex;flex-direction:column;align-items:center;text-align:center}.adcol h4 span{font-size:20px}.adcol h4 small{font-size:10px;color:#6d6688;font-weight:800;line-height:1.1}.adcol p{text-align:center;color:#a29bbd;font-size:12px;margin:6px 0}
+.adkid{position:relative;background:#fff;border-radius:10px;padding:4px 4px 7px;margin-bottom:5px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}.adkid b{font-size:12px;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.adkid em{font-style:normal;font-size:10.5px;font-weight:900;color:var(--c)}.adkid i{position:absolute;left:0;bottom:0;height:3px;background:var(--c)}
+.adkav{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;overflow:hidden;background:#f3f0fb;flex:none}.adkav img,.adkav svg{width:100%;height:100%}
+.adins{margin:10px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.4;color:#4a4466}.adins li{padding:6px 0;border-bottom:1px solid #f0edf7}.adins b{color:#1d1838}
+.adskmini{display:grid;gap:5px;margin-top:10px}.adskmini div{display:flex;align-items:center;gap:8px;font-size:13px}.adskmini i{flex:1;height:8px;background:#efecf7;border-radius:4px;position:relative}.adskmini u{position:absolute;left:0;top:0;bottom:0;background:#8a5cf6;border-radius:4px}.adskmini b{width:38px;text-align:right}
+.adtbl{display:flex;flex-direction:column}.adtr{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #f0edf7}.adtr>div{flex:1;min-width:0}.adtr>div b{display:block;font-size:15px}.adtr>div small{font-size:12px;color:#6d6688}
+.adlvs{font-style:normal;font-weight:900;font-size:14px;background:#f3f0fb;border-radius:8px;padding:3px 7px}.adtw{width:92px;text-align:right;font-size:11.5px;color:#8a82a8;line-height:1.35}
+.adles{display:flex;flex-direction:column;gap:8px}.adlc{position:relative;display:block;width:100%;text-align:left;border:0;border-left:6px solid var(--c);background:#f8f6fd;border-radius:14px;padding:11px 12px 11px 54px;font:inherit;color:#1d1838;cursor:pointer;box-sizing:border-box}.adlc>span{position:absolute;left:12px;top:10px;font-size:28px}
+.adlc>b{display:block;font-size:16px}.adlc>small{display:block;font-size:13px;color:#6d6688;margin-top:2px}.adlc.lock{opacity:.5;cursor:default}.adlc.big{cursor:default}
+.admis{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px;margin:10px 0 0 -42px}.admis button{display:flex;gap:8px;align-items:center;text-align:left;border:2px solid #e3ddf3;border-left:5px solid var(--lc);background:#fff;border-radius:12px;padding:7px 9px;font:inherit;cursor:pointer;color:#1d1838}.admis i{font-style:normal;font-size:22px}.admis b{display:block;font-size:13.5px;line-height:1.2}.admis small{display:block;font-size:11px;color:#8a82a8;line-height:1.2}.admis button>span{display:block}
+.adstage{margin:10px 0 4px;font-weight:900;color:var(--c);font-size:14px;letter-spacing:.05em}.adstage small{color:#8a82a8;font-weight:700;letter-spacing:0;margin-left:6px}
+.adchips{display:flex;flex-wrap:wrap;gap:5px}.adchips span{background:#f3f0fb;border-radius:999px;padding:3px 9px;font-size:13px;font-weight:700}
+.adprog>div{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #f0edf7}.adprog i{flex:none;width:36px;height:36px;border-radius:10px;background:color-mix(in srgb,var(--lc) 22%,#fff);display:grid;place-items:center;font-style:normal;font-size:19px}.adprog b{font-size:14.5px}.adprog small{display:block;font-size:12px;color:#6d6688}.adprog small u{text-decoration:none;font-weight:900;color:#1d1838}.adprog p{margin:3px 0 0;font-size:13px;color:#4a4466}
+.adtch .thist{border-radius:10px}.adtch .adtt h2{font-size:20px}
+@media (min-width:700px){.adtabs button{flex-direction:row;justify-content:center;gap:6px;font-size:15px}.adwords{grid-template-columns:repeat(8,1fr)}}
+@media (prefers-reduced-motion:reduce){.adjs.cur .adjr{animation:none}}`;document.head.appendChild(st)}
 
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
