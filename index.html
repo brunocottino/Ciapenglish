@@ -3821,8 +3821,8 @@ function title(){G=null;try{closeModal()}catch(e){}const st=S.started;const nW=W
  app.innerHTML=`<div class="t3d" id="t3d" aria-hidden="true"><div class="t3fb"><i></i><i></i><i></i></div></div><div class="screen tpage3">
   <section class="h3">
    <div class="tbar3">${st?`<button class="tme" id="me">${avatarImg(S.av,34)}<b>${esc(S.name)}</b><span>⭐ ${totalStars()}</span></button>`:`<span></span>`}<button class="tsnd" id="snd" aria-label="Suoni">${S.sfx?"🔊":"🔇"}</button><button class="tsnd tmus" id="mus" aria-label="Musica" title="Musica di sottofondo" style="opacity:${S.music?1:.55}">🎵</button></div>
-   <h1 class="logo3"><span class="a">CIAP</span><span class="b">ENGLISH</span></h1>
-   <div class="tag3">${st?`Bentornat{a|o}! Pront{a|o} per il prossimo livello?`:`Impara l'inglese girando il mondo, partendo da Vigevano`}</div>
+   ${st?"":`<h1 class="logo3"><span class="a">CIAP</span><span class="b">ENGLISH</span></h1>
+   <div class="tag3">Impara l'inglese girando il mondo, partendo da Vigevano</div>`}
    <div class="grow"></div>
    <div class="tciap"><div class="tbub3">${st?(due?`Hai <b>${due}</b> parole da ripassare!`:`<b>Let's go!</b> Andiamo?`):`<b>Hello!</b> Sono Ciapin. Vieni con me?`}</div>${ciapImg(64,"wave")}</div>
    ${cta}
@@ -14671,28 +14671,52 @@ const CITY={
 .hub.teen .hgo{border-width:1.5px}
 .hsrow{display:flex;align-items:center;gap:10px;background:#f6f0de;border:2px solid #e2d8bd;border-radius:14px;padding:9px 12px;font-size:16px;text-align:left;width:100%}
 .hsrow span{font-size:20px;width:28px;text-align:center}.hsrow b{flex:1}.hsrow em{font-style:normal;font-size:13px;color:#6c6590;font-weight:800}
-.qwho{position:fixed;inset:0;overflow-y:auto;background:radial-gradient(120% 70% at 50% 0%,#4a3aa8 0%,#241d5c 55%,#15123a 100%);-webkit-overflow-scrolling:touch}
-.qwhoc{max-width:600px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;min-height:100%}
+.qwho{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;background:linear-gradient(180deg,#141b4d 0%,#3b2a78 38%,#8a4f8e 64%,#e8866e 82%,#f4b07a 100%);-webkit-overflow-scrolling:touch}
+.qwbg{position:fixed;left:0;right:0;bottom:0;width:100%;height:min(46vh,90vw);overflow:visible;pointer-events:none}
+.qwlit rect{animation:qwblink 4s ease-in-out infinite}.qwlit rect:nth-child(3n){animation-delay:1.3s}.qwlit rect:nth-child(3n+1){animation-delay:2.6s}
+@keyframes qwblink{0%,100%{opacity:1}50%{opacity:.35}}
+.qwstars{position:fixed;inset:0;pointer-events:none}.qwstars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:qwtw 3.2s ease-in-out infinite}
+@keyframes qwtw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.qwhoc{position:relative;max-width:640px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;min-height:100%}
 .qwtop{display:flex;align-items:center;justify-content:space-between}
-.qwlogo{font-family:var(--title);color:#fff;font-size:18px;letter-spacing:1px}.qwlogo b{font-weight:400;color:var(--sun)}
-.qwsnd{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.2);font-size:18px}
-.qwh{font-size:clamp(30px,8.5vw,42px);color:var(--sun);text-align:center;text-shadow:0 4px 0 var(--berry-d),0 8px 0 var(--ink);margin:6px 0 4px}
-.qwcls{color:#cfc6ff;font-weight:900;font-size:15px;margin-top:4px}
+.qwlogo{font-family:var(--title);color:#fff;font-size:17px;letter-spacing:1px;opacity:.9}.qwlogo b{font-weight:400;color:var(--sun)}
+.qwsnd{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.2);font-size:17px}
+.qwhello{display:flex;align-items:flex-end;gap:10px;margin:2px 0 4px;animation:qwin .5s both}
+.qwciap{flex:0 0 auto;animation:qwbob 2.6s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}.qwciap svg,.qwciap img{display:block;width:64px;height:auto}
+@keyframes qwbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+.qwbub{position:relative;flex:1;background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:20px 20px 20px 6px;padding:9px 14px 10px;box-shadow:0 5px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;line-height:1.15}
+.qwbub small{font-size:12px;font-weight:900;color:#8a6fd6;letter-spacing:.04em}.qwbub b{font-size:15px;font-weight:900;color:#7a5600}
+.qwbub span{font-family:var(--title);font-size:clamp(24px,7vw,34px);color:var(--berry,#e0457b);margin-top:2px}
+.qwcls{color:#fff;font-weight:900;font-size:15px;margin-top:4px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
 .qwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.qwho.many .qwgrid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
-.qwcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border:3px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line);padding:14px 8px 12px;color:var(--ink);overflow:hidden}
-.qwcard::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;background:linear-gradient(#ffe08a,#ffd04d)}
-.qwcard.a2::before{background:linear-gradient(#1d2466,#2b3378)}
-.qwcard>*{position:relative}.qwcard:active{transform:translateY(3px);box-shadow:0 3px 0 var(--line)}
-.qwav svg{display:block;background:#fff;border:3px solid var(--line);border-radius:50%}
-.qwn{font-size:19px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.qwlv{font-size:12.5px;font-weight:900;background:#ffe7a3;color:#7a5600;border-radius:99px;padding:2px 10px}.qwcard.a2 .qwlv{background:#3cf0c5;color:#0e1330}
-.qwcard small{font-size:13px;color:#7a7290;font-weight:800}
-.qwlast{position:absolute!important;top:6px;right:8px;font-style:normal;font-size:10.5px;font-weight:900;background:var(--line);color:#fff;border-radius:99px;padding:1px 7px;z-index:1}
-.qwnew{border-style:dashed;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.45);box-shadow:none;color:#fff;justify-content:center;min-height:120px}.qwnew::before{display:none}.qwnew small{color:#cfc6ff}
+.qwho.many .qwgrid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px}
+.qwcard{--k:#ffcf48;--k2:#ff9f2e;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:3px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line),0 14px 22px rgba(20,10,60,.3);padding:12px 8px 11px;color:var(--ink);overflow:hidden;animation:qwin .55s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d,0ms);transition:transform .25s,opacity .3s,filter .3s}
+.qwcard.a2{--k:#3cf0c5;--k2:#2d7bff}.qwcard.nw{--k:#c8b5ff;--k2:#8a6fd6}
+.qwcard::before{content:"";position:absolute;left:0;right:0;top:0;height:54px;background:linear-gradient(135deg,var(--k),var(--k2))}
+.qwcard::after{content:"";position:absolute;left:-40%;top:0;width:30%;height:54px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:qwshine 5s ease-in-out infinite;animation-delay:calc(var(--d,0ms) + 1s)}
+@keyframes qwshine{0%,70%{left:-40%}100%{left:130%}}
+.qwcard>*{position:relative;z-index:1}.qwcard:active{transform:translateY(3px)}
+@keyframes qwin{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
+.qwring{position:relative;width:96px;height:96px;display:grid;place-items:center}.qwho.many .qwring{width:76px;height:76px}
+.qwring>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.qwring circle{fill:none;stroke-width:7}.qwring .bg{stroke:#ece6f6}.qwring .fg{stroke:var(--k2);stroke-linecap:round;transition:stroke-dasharray .8s}
+.qwav{width:80px;height:80px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff,#f1ebfb);display:flex;justify-content:center;align-items:flex-start}.qwho.many .qwav{width:62px;height:62px}
+.qwav svg,.qwav img{display:block;flex:0 0 auto;width:112%!important;max-width:none!important;height:auto!important;aspect-ratio:200/268;margin-top:6%;border:0!important;background:none!important}
+.qwlv{position:absolute!important;right:-4px;bottom:2px;font-style:normal;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--k),var(--k2));border:2px solid var(--line);border-radius:99px;padding:1px 7px;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.qwn{font-size:19px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.qwwhere{font-size:12.5px;font-weight:900;color:#6a5a8a}
+.qwprog{font-size:12px;font-weight:800;color:#9a90ad}
+.qwst{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:4px}.qwst span{font-size:11.5px;font-weight:900;background:#f4f0fa;border-radius:99px;padding:2px 7px;color:#4a3d66}.qwst .fire{background:#ffe7d6;color:#b8461a}
+.qwho.many .qwwhere,.qwho.many .qwprog{display:none}.qwho.many .qwn{font-size:16px}
+.qwlast{position:absolute!important;top:6px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;font-weight:900;background:var(--line);color:#fff;border-radius:99px;padding:1px 8px;z-index:2;white-space:nowrap}
+.qwnew{border-style:dashed;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5);box-shadow:none;color:#fff;justify-content:center;min-height:118px;backdrop-filter:blur(4px)}.qwnew::before,.qwnew::after{display:none}.qwnew .qwprog{color:#f1e6ff}
 .qwplus{font-size:40px;line-height:1}
-.qwfoot{margin-top:auto;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding-top:8px}
-.qwfoot button{color:#cfc6ff;font-weight:800;font-size:14px;border:2px solid rgba(255,255,255,.18);border-radius:99px;padding:7px 14px}
+.qwho.going .qwcard:not(.pick),.qwho.going .qwhello,.qwho.going .qwfoot,.qwho.going .qwcls{opacity:0;transform:scale(.92);filter:blur(2px)}
+.qwcard.pick{animation:qwpick .55s cubic-bezier(.3,1.6,.5,1) forwards;z-index:3}
+@keyframes qwpick{0%{transform:scale(1)}35%{transform:scale(1.12) rotate(-2deg)}100%{transform:scale(1.06) translateY(-8px)}}
+.qwfoot{margin-top:auto;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding-top:10px;transition:opacity .3s}
+.qwfoot button{color:#fff;font-weight:800;font-size:14px;background:rgba(20,15,60,.35);border:2px solid rgba(255,255,255,.3);border-radius:99px;padding:7px 14px;backdrop-filter:blur(4px)}
+@media (prefers-reduced-motion:reduce){.qwcard,.qwhello,.qwciap,.qwstars i,.qwcard::after,.qwlit rect{animation:none!important}}
 .res .prow{display:flex;align-items:center;gap:8px;font-size:16px}.res .prow span{width:120px;text-align:left}.res .prow i{flex:1;height:14px;border:2px solid var(--line);border-radius:99px;background:#eee6d2;overflow:hidden}.res .prow u{display:block;height:100%;text-decoration:none}.res .prow b{width:46px;text-align:right}
 .certp{background:#fffaf0;border:3px solid #c9a227;border-radius:10px;padding:6px;width:100%}
 .certin{border:2px dashed #c9a227;border-radius:6px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
@@ -14880,20 +14904,43 @@ function hubTeen(cur,lk){const z=k=>`class="hz ${k===cur?"cur":""}" ${lk(k)?'fil
   <g fill="#10283a"><path d="M40 504 Q44 482 50 466 q-14 -4 -24 4 q12 -2 22 -2 q-10 -8 -20 -4 q12 0 22 4 Q46 482 46 504Z"/></g></g>`}
 
 /* ---------- 1) "Chi studia oggi?": la prima schermata, sempre ---------- */
-function profInfo(p,cur){const s=p.id===cur?S:profRead(p.id),c=(s&&s.cefr)||{},a2=c.trk==="A2"&&c.A1&&c.A1.pass;
- return {s,age:s&&s.age,a2,pass:!!(c.A1&&c.A1.pass),stars:s&&s.stars?Object.values(s.stars).reduce((x,y)=>x+(+y||0),0):(p.stars||0),streak:s&&s.streak&&s.streak.n||0,started:!!(s&&s.started)}}
+function profInfo(p,cur){const s=p.id===cur?S:profRead(p.id),c=(s&&s.cefr)||{},a2=c.trk==="A2"&&c.A1&&c.A1.pass,st=(s&&s.stars)||{};
+ const wd=WORLDS.reduce((n,W,i)=>n+(i!==CIAPW&&(+st[i+"-9"]||0)>0?1:0),0),md=Object.values(c.city||{}).filter(x=>x>0).length;
+ const days=Object.keys((s&&s.days)||{}).sort(),lastD=days[days.length-1],ago=lastD?Math.round((new Date(today())-new Date(lastD))/864e5):null;
+ return {s,age:s&&s.age,a2,pass:!!(c.A1&&c.A1.pass),stars:Object.values(st).reduce((x,y)=>x+(+y||0),0)||(p.stars||0),streak:s&&s.streak&&s.streak.n||0,started:!!(s&&s.started),
+  prog:a2?md/9:Math.min(1,wd/20),progT:a2?`${md}/9 missioni`:`${wd}/20 mondi`,ago,agoT:ago==null?"":ago<=0?"oggi":ago===1?"ieri":ago<7?`${ago} giorni fa`:ago<30?`${Math.round(ago/7)} sett. fa`:"tempo fa"}}
+/* lo sfondo: tramonto, e all'orizzonte le sagome del percorso (isola, città, mondo, accademia) */
+const WHO_BG=`<svg class="qwbg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+ <defs><linearGradient id="qwsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3b7a"/><stop offset="1" stop-color="#1c1648"/></linearGradient><radialGradient id="qwsun"><stop offset="0" stop-color="#ffd9a0"/><stop offset=".4" stop-color="#ff9a6e" stop-opacity=".7"/><stop offset="1" stop-color="#ff9a6e" stop-opacity="0"/></radialGradient></defs>
+ <circle cx="214" cy="232" r="120" fill="url(#qwsun)"/><circle cx="214" cy="232" r="26" fill="#ffe2b0"/>
+ <g fill="#3a2a66" opacity=".9">
+  <path d="M96 236 q-6 -30 8 -46 q6 -8 12 0 l4 -10 h6 l4 10 q6 -8 12 0 q14 16 8 46z"/><rect x="104" y="196" width="10" height="40"/><path d="M102 196 l7 -14 l7 14z"/><rect x="128" y="196" width="10" height="40"/><path d="M126 196 l7 -14 l7 14z"/><rect x="115" y="186" width="12" height="50"/><path d="M113 186 l8 -18 l8 18z"/>
+  <g transform="translate(252,236)"><rect x="-30" y="-36" width="12" height="36"/><rect x="-16" y="-62" width="14" height="62"/><rect x="0" y="-44" width="12" height="44"/><rect x="14" y="-74" width="12" height="74"/><rect x="28" y="-30" width="12" height="30"/><rect x="19" y="-88" width="2" height="16"/></g>
+  <g transform="translate(320,236)"><circle cx="0" cy="-30" r="16"/><rect x="-3" y="-14" width="6" height="14"/></g>
+  <g transform="translate(176,236)"><path d="M-22 -20 h44 l-22 -12z"/><rect x="-20" y="-20" width="40" height="20"/></g></g>
+ <g fill="#ffd98a" class="qwlit"><rect x="238" y="214" width="2" height="3"/><rect x="242" y="206" width="2" height="3"/><rect x="254" y="190" width="2" height="3"/><rect x="268" y="178" width="2" height="3"/><rect x="270" y="196" width="2" height="3"/><rect x="256" y="222" width="2" height="3"/><rect x="119" y="200" width="3" height="4" rx="1.5"/><rect x="170" y="226" width="3" height="5"/></g>
+ <g fill="none" stroke="#c8a7ff" stroke-width=".8" opacity=".7"><ellipse cx="320" cy="-30" rx="6" ry="16" transform="translate(0,236)"/></g>
+ <rect x="-3000" y="236" width="6400" height="400" fill="url(#qwsea)"/><g stroke="#ffd9a0" stroke-width="1.6" stroke-linecap="round" opacity=".55"><path d="M196 246h36M204 256h20M210 266h10"/></g>
+ <path d="M120 236 C 170 250, 200 250, 250 236" fill="none" stroke="#ffd98a" stroke-width="1.2" stroke-dasharray="2 4" opacity=".7"/></svg>`;
+function whoGreet(){const h=new Date().getHours();return h<5?["Ancora sveglio? 🌙","Night owl!"]:h<12?["Buongiorno! ☀️","Good morning!"]:h<18?["Buon pomeriggio!","Good afternoon!"]:["Buonasera! 🌆","Good evening!"]}
 function whoScreen(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel()}catch(e){}window.__profAsked=1;try{profMeta()}catch(e){}
- const d=profData(),many=d.list.length>6;
- const card=p=>{const I=profInfo(p,d.cur);
-  return `<button class="qwcard ${I.a2?"a2":""}" data-pid="${p.id}">${p.id===d.cur?`<i class="qwlast">ultimo</i>`:""}<span class="qwav">${profAv(p,many?62:84)}</span><b class="qwn">${esc(p.name)}</b>
-   <span class="qwlv">${!I.started?"Nuovo · da iniziare":I.a2?"A2 · Ciap City":"A1 · Isola di Ciapin"}</span><small>${I.age&&I.started?`${I.age} anni · `:""}⭐ ${I.stars}${I.streak?` · 🔥 ${I.streak}`:""}</small></button>`};
- app.innerHTML=`<div class="qwho ${many?"many":""}"><div class="qwhoc">
+ const d=profData(),many=d.list.length>6,[gIt,gEn]=whoGreet(),R0=40,CIR=2*Math.PI*R0;
+ const card=(p,i)=>{const I=profInfo(p,d.cur),sz=many?64:84,k=!I.started?"nw":I.a2?"a2":"a1";
+  return `<button class="qwcard ${k}" data-pid="${p.id}" style="--d:${120+i*70}ms">${p.id===d.cur&&I.started?`<i class="qwlast">di nuovo tu?</i>`:""}
+   <span class="qwring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="${R0}" class="bg"/><circle cx="48" cy="48" r="${R0}" class="fg" style="stroke-dasharray:${(CIR*I.prog).toFixed(1)} ${CIR.toFixed(1)}"/></svg><span class="qwav">${profAv(p,sz)}</span>${I.started?`<i class="qwlv">${I.a2?"A2":"A1"}</i>`:""}</span>
+   <b class="qwn">${esc(p.name)}</b>
+   <span class="qwwhere">${!I.started?"✨ Pronto a partire":I.a2?"🏙️ Ciap City":"🏝️ L'isola di Ciapin"}</span>
+   ${I.started?`<span class="qwprog">${I.progT}</span><span class="qwst"><span>⭐ ${I.stars}</span>${I.streak?`<span class="fire">🔥 ${I.streak}</span>`:""}${I.agoT?`<span>🕒 ${I.agoT}</span>`:""}</span>`:`<span class="qwprog">tocca per iniziare</span>`}</button>`};
+ let i=0;const groups=profGroups(d.list).map(([c,ps])=>`${c?`<div class="qwcls">🏫 ${esc(c)}</div>`:""}<div class="qwgrid">${ps.map(p=>card(p,i++)).join("")}</div>`).join("");
+ app.innerHTML=`<div class="qwho ${many?"many":""}">${WHO_BG}<div class="qwstars">${Array.from({length:22},(_,k)=>`<i style="left:${(k*37)%100}%;top:${(k*53)%42}%;animation-delay:${(k%7)*.45}s"></i>`).join("")}</div><div class="qwhoc">
   <div class="qwtop"><span class="qwlogo"><b>CIAP</b> ENGLISH</span><button class="qwsnd" id="qwsnd" aria-label="Suoni">${S.sfx?"🔊":"🔇"}</button></div>
-  <h1 class="qwh">Chi studia oggi?</h1>
-  ${profGroups(d.list).map(([c,ps])=>`${c?`<div class="qwcls">🏫 ${esc(c)}</div>`:""}<div class="qwgrid">${ps.map(card).join("")}</div>`).join("")}
-  <div class="qwgrid"><button class="qwcard qwnew" id="qwnew"><span class="qwplus">＋</span><b class="qwn">Nuovo</b><small>un'altra persona</small></button></div>
+  <div class="qwhello"><span class="qwciap">${ciapImg(64,"wave")}</span><div class="qwbub"><small>${gEn}</small><b>${gIt}</b><span>Chi studia oggi?</span></div></div>
+  ${groups}
+  <div class="qwgrid"><button class="qwcard qwnew" id="qwnew" style="--d:${120+i*70}ms"><span class="qwplus">＋</span><b class="qwn">Nuovo giocatore</b><span class="qwprog">fratelli, amici, compagni</span></button></div>
   <div class="qwfoot"><button id="qwpar">👪 Area genitori</button><button id="qwteach">👩‍🏫 Area insegnanti</button></div></div></div>`;
- app.querySelectorAll(".qwcard[data-pid]").forEach(b=>b.onclick=()=>{try{SFX.unlock();SFX.tap&&SFX.tap()}catch(e){}const id=b.dataset.pid;if(id!==profData().cur){profSwitch(id,false)}home();if(S.started)toastTop(T(`Ciao ${esc(S.name)}! 👋`))});
+ app.querySelectorAll(".qwcard[data-pid]").forEach(b=>b.onclick=()=>{if(app.querySelector(".qwho.going"))return;try{SFX.unlock();SFX.ok&&SFX.ok()}catch(e){}haptic(20);
+  const id=b.dataset.pid,nm=b.querySelector(".qwn").textContent;b.classList.add("pick");app.querySelector(".qwho").classList.add("going");try{say("Hi "+nm+"!")}catch(e){}
+  setTimeout(()=>{if(id!==profData().cur)profSwitch(id,false);home()},520)});
  $("#qwnew").onclick=()=>{try{SFX.unlock()}catch(e){}profNewForm()};$("#qwpar").onclick=parents;$("#qwteach").onclick=()=>{try{teacherArea()}catch(e){}};
  $("#qwsnd").onclick=()=>{S.sfx=!S.sfx;save();try{musicSync()}catch(e){}$("#qwsnd").textContent=S.sfx?"🔊":"🔇"};scrollTo(0,0)}
 
