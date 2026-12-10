@@ -23,7 +23,7 @@ svg text{fill:var(--mute);font-size:11px}form{display:flex;gap:8px;flex-wrap:wra
 <main>
 <h1>📊 Ciap English · Uso</h1>
 <p class="sub">Dati anonimi: ogni dispositivo ha un codice casuale. Nessun nome, nessuna età, nessuna risposta.</p>
-<div class="card" id="login"><form id="f"><input id="k" type="password" placeholder="Chiave admin" autocomplete="current-password" required><button>Entra</button></form><div class="err" id="err"></div></div>
+<div class="card" id="login"><form id="f"><input id="k" type="password" placeholder="Password (5 lettere)" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button>Entra</button></form><div class="err" id="err"></div></div>
 <div id="out" hidden>
  <div class="kpis" id="kpis"></div>
  <div class="card"><h2>Dispositivi attivi al giorno · ultimi 30 giorni</h2><div id="chart"></div><p class="muted">Barra intera: dispositivi attivi. Parte scura: dispositivi nuovi quel giorno.</p></div>
@@ -42,7 +42,7 @@ svg text{fill:var(--mute);font-size:11px}form{display:flex;gap:8px;flex-wrap:wra
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 const WN=["Piazza Ducale","Castello Sforzesco","Leonardo e il Ticino","Il Mercato","Mare dei Pirati","La Casa di Ciapin","La Giungla","Londra","Monte Everest","Le Piramidi","Lo Spazio","Sicilia","Germania","Islanda","Francia","Africa","Giappone","Brasile","Perù","Transilvania","Il Regno di Ciapin","Grecia antica","Roma nel Medioevo","Cambogia","Cina imperiale"];
 let KEY="";try{KEY=localStorage.getItem("ciapAdminKey")||""}catch(e){}
-function bars(el,obj,label,keep){let e=Object.entries(obj||{});if(!keep)e=e.sort((a,b)=>b[1]-a[1]).slice(0,8),max=Math.max(1,...e.map(x=>x[1]));
+function bars(el,obj,label,keep){let e=Object.entries(obj||{});if(!keep)e=e.sort((a,b)=>b[1]-a[1]).slice(0,8);const max=Math.max(1,...e.map(x=>x[1]));
  $(el).innerHTML=e.length?e.map(([k,v])=>`<div class="row"><span class="n" title="${esc(label?label(k):k)}">${esc(label?label(k):k)}</span><span class="bar"><i style="width:${v/max*100}%"></i></span><span class="v">${v}</span></div>`).join(""):'<p class="muted">Nessun dato.</p>'}
 function chart(days){const W=Math.max(320,$("#chart").clientWidth),H=180,P=24,bw=(W-P)/days.length,max=Math.max(1,...days.map(d=>d.dau));
  const y=v=>H-18-(v/max)*(H-34);

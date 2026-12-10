@@ -7,7 +7,7 @@ const keysOf = async (st, prefix) => { const out = []; for await (const page of 
 export default async (req) => {
   const KEY = Netlify.env.get("ADMIN_KEY");
   if (!KEY) return json({ error: "Manca la variabile ADMIN_KEY su Netlify." }, 503);
-  if (req.headers.get("x-key") !== KEY) return json({ error: "Chiave sbagliata." }, 401);
+  if ((req.headers.get("x-key") || "").trim().toLowerCase() !== KEY.trim().toLowerCase()) return json({ error: "Chiave sbagliata." }, 401);
   const st = getStore("usage");
   const N = Math.max(7, Math.min(90, +new URL(req.url).searchParams.get("days") || 30));
   const today = new Date(); const days = [];
