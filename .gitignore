@@ -1,3 +1,4 @@
 .netlify/
 *.zip
 cx/
+node_modules/

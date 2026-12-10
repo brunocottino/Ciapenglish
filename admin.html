@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ciap English · Uso</title>
+<style>
+:root{--bg:#f6f5fb;--card:#fff;--ink:#1d1b2e;--mute:#6b6880;--line:#e3e0ef;--acc:#5b4bd6;--acc2:#b9b1f3}
+@media (prefers-color-scheme:dark){:root{--bg:#14131d;--card:#1f1d2c;--ink:#eeecf8;--mute:#a19db8;--line:#34314a;--acc:#9d90ff;--acc2:#4c438f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 40px}h1{font-size:22px;margin:0 0 4px}p.sub{margin:0 0 18px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.kpi b{display:block;font-size:28px;font-variant-numeric:tabular-nums}.kpi span{color:var(--mute);font-size:13px}
+h2{font-size:15px;margin:0 0 10px}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:14px}.row .n{width:130px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .bar{flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden}.row .bar i{display:block;height:100%;background:var(--acc)}.row .v{width:42px;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+svg text{fill:var(--mute);font-size:11px}form{display:flex;gap:8px;flex-wrap:wrap}input,button{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}button{background:var(--acc);color:#fff;border:0;font-weight:600;cursor:pointer}
+.err{color:#d23c4a;margin-top:8px}.muted{color:var(--mute);font-size:13px}.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:4px 8px;border-radius:6px;font-size:12px;display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>📊 Ciap English · Uso</h1>
+<p class="sub">Dati anonimi: ogni dispositivo ha un codice casuale. Nessun nome, nessuna età, nessuna risposta.</p>
+<div class="card" id="login"><form id="f"><input id="k" type="password" placeholder="Chiave admin" autocomplete="current-password" required><button>Entra</button></form><div class="err" id="err"></div></div>
+<div id="out" hidden>
+ <div class="kpis" id="kpis"></div>
+ <div class="card"><h2>Dispositivi attivi al giorno · ultimi 30 giorni</h2><div id="chart"></div><p class="muted">Barra intera: dispositivi attivi. Parte scura: dispositivi nuovi quel giorno.</p></div>
+ <div class="grid2">
+  <div class="card"><h2>Minuti di gioco · ultimi 7 giorni</h2><div id="mins"></div></div>
+  <div class="card"><h2>Livello (A1 isola, A2 Ciap City)</h2><div id="lv"></div></div>
+  <div class="card"><h2>Dispositivo</h2><div id="pl"></div></div>
+  <div class="card"><h2>Mondo più giocato</h2><div id="w"></div></div>
+  <div class="card"><h2>Versione</h2><div id="v"></div></div>
+ </div>
+ <p class="muted" id="upd"></p>
+</div>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const WN=["Piazza Ducale","Castello Sforzesco","Leonardo e il Ticino","Il Mercato","Mare dei Pirati","La Casa di Ciapin","La Giungla","Londra","Monte Everest","Le Piramidi","Lo Spazio","Sicilia","Germania","Islanda","Francia","Africa","Giappone","Brasile","Perù","Transilvania","Il Regno di Ciapin","Grecia antica","Roma nel Medioevo","Cambogia","Cina imperiale"];
+let KEY="";try{KEY=localStorage.getItem("ciapAdminKey")||""}catch(e){}
+function bars(el,obj,label,keep){let e=Object.entries(obj||{});if(!keep)e=e.sort((a,b)=>b[1]-a[1]).slice(0,8),max=Math.max(1,...e.map(x=>x[1]));
+ $(el).innerHTML=e.length?e.map(([k,v])=>`<div class="row"><span class="n" title="${esc(label?label(k):k)}">${esc(label?label(k):k)}</span><span class="bar"><i style="width:${v/max*100}%"></i></span><span class="v">${v}</span></div>`).join(""):'<p class="muted">Nessun dato.</p>'}
+function chart(days){const W=Math.max(320,$("#chart").clientWidth),H=180,P=24,bw=(W-P)/days.length,max=Math.max(1,...days.map(d=>d.dau));
+ const y=v=>H-18-(v/max)*(H-34);
+ $("#chart").innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="Dispositivi attivi al giorno">
+ ${[0,.5,1].map(f=>`<line x1="${P}" x2="${W}" y1="${y(max*f)}" y2="${y(max*f)}" stroke="var(--line)"/><text x="0" y="${y(max*f)+4}">${Math.round(max*f)}</text>`).join("")}
+ ${days.map((d,i)=>`<g data-t="${esc(d.day)}: ${d.dau} attivi, ${d.nu} nuovi"><rect x="${P+i*bw+1}" y="${y(d.dau)}" width="${bw-2}" height="${H-18-y(d.dau)}" rx="2" fill="var(--acc2)"/><rect x="${P+i*bw+1}" y="${y(d.nu)}" width="${bw-2}" height="${H-18-y(d.nu)}" rx="2" fill="var(--acc)"/><rect x="${P+i*bw}" y="0" width="${bw}" height="${H}" fill="transparent"/></g>`).join("")}
+ ${days.map((d,i)=>i%5===4||i===days.length-1?`<text x="${P+i*bw+bw/2}" y="${H-4}" text-anchor="middle">${d.day.slice(8)}/${d.day.slice(5,7)}</text>`:"").join("")}</svg>`;
+ const tip=$("#tip");$("#chart").querySelectorAll("g[data-t]").forEach(g=>{g.onmousemove=e=>{tip.textContent=g.dataset.t;tip.style.display="block";tip.style.left=e.clientX+12+"px";tip.style.top=e.clientY-28+"px"};g.onmouseleave=()=>tip.style.display="none"})}
+async function load(){$("#err").textContent="";
+ try{const r=await fetch("/api/stats?days=30",{headers:{"x-key":KEY},cache:"no-store"});const j=await r.json().catch(()=>({error:"Risposta non valida ("+r.status+")."}));
+  if(!r.ok)throw new Error(j.error||("Errore "+r.status));
+  try{localStorage.setItem("ciapAdminKey",KEY)}catch(e){}$("#login").hidden=true;$("#out").hidden=false;
+  const L=j.last7;const k=[["Attivi oggi",j.dau],["Attivi 7 giorni",j.wau],["Attivi 30 giorni",j.mau],["Dispositivi totali",j.total],["Minuti 7 giorni",L.minutes],["Media min/dispositivo (7 g)",L.avgPerDevice],["Installata come app (7 g)",L.installed],["Oltre 1 ora (7 g)",L.heavy]];
+  $("#kpis").innerHTML=k.map(([n,v])=>`<div class="kpi"><b>${v}</b><span>${n}</span></div>`).join("");
+  chart(j.days);bars("#mins",Object.fromEntries(L.minByDay.map(d=>[d.day.slice(8)+"/"+d.day.slice(5,7),d.min])),null,1);
+  bars("#lv",L.level);bars("#pl",L.platform);bars("#w",L.world,k=>WN[+k]||k);bars("#v",L.version);
+  $("#upd").textContent="Aggiornato: "+new Date().toLocaleString("it-IT");
+ }catch(e){$("#login").hidden=false;$("#out").hidden=true;$("#err").textContent=e.message}}
+$("#f").onsubmit=e=>{e.preventDefault();KEY=$("#k").value.trim();load()};
+if(KEY)load();
+</script>
+</body>
+</html>

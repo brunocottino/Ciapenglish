@@ -3188,6 +3188,7 @@ function parentPanel(){SCR="par";const acc=S.ok+S.ko?Math.round(S.ok/(S.ok+S.ko)
   </div>
   <div class="panel" data-pt="2">
    <div class="toggle"><span>🔓 Sblocca tutti i mondi (gioco libero: tutti i livelli dell'isola A1, Ciap City e tutte le sue missioni)</span><button class="btn sm ${S.unlockAll?"":"w"}" id="ua">${S.unlockAll?"SÌ":"NO"}</button></div>
+   <div class="toggle"><span>📊 Statistiche d'uso anonime (minuti di gioco e livello, senza nomi: ci aiutano a migliorare Ciap English)</span><button class="btn sm ${(()=>{try{return localStorage.getItem("ciapStatsOff")==="1"}catch(e){return false}})()?"w":""}" id="usetg">${(()=>{try{return localStorage.getItem("ciapStatsOff")==="1"}catch(e){return false}})()?"NO":"SÌ"}</button></div>
    <div class="toggle"><span>Scrivi in STAMPATO MAIUSCOLO (per i più piccoli, come a scuola)</span><button class="btn sm ${S.caps?"":"w"}" id="caps">${S.caps?"SÌ":"NO"}</button></div>
    <span class="lbl">Vista</span>
    <div class="row">${[["auto","Automatica"],["mobile","Telefono (verticale)"],["desktop","Computer (orizzontale)"]].map(([k,t])=>`<button class="chip ${(S.layout||"auto")===k?"on":""}" data-lay="${k}">${t}</button>`).join("")}</div>
@@ -3219,6 +3220,7 @@ function parentPanel(){SCR="par";const acc=S.ok+S.ko?Math.round(S.ok/(S.ok+S.ko)
    try{await askClaudeDirect("Reply only with JSON {\"ok\":true}",[{role:"user",content:"test"}]);$("#ckst").textContent="✅ Funziona! Ciapin ora usa Claude."}catch(e){$("#ckst").textContent=e?.code==="bad_key"?"❌ Chiave non valida.":"⚠️ Non riesco a collegarmi ora (controlla internet). La chiave è salvata."}};
  if($("#ckeyx"))$("#ckeyx").onclick=()=>{try{localStorage.removeItem(KEYK)}catch(e){}parentPanel()};
  $("#aitg").onclick=()=>{S.ai=S.ai===false;save();parentPanel()};
+ if($("#usetg"))$("#usetg").onclick=()=>{try{const off=localStorage.getItem("ciapStatsOff")==="1";if(off)localStorage.removeItem("ciapStatsOff");else localStorage.setItem("ciapStatsOff","1");toastTop(off?"📊 Statistiche anonime attive.":"📊 Statistiche spente su questo dispositivo.")}catch(e){}parentPanel()};
  $("#ua").onclick=()=>{adUnlock(S,!S.unlockAll);save();toastTop(S.unlockAll?"🔓 Tutti i mondi sono aperti.":"🔒 Mondi di nuovo in ordine di percorso.");parentPanel()};$("#sx").onclick=()=>{S.sfx=!S.sfx;save();parentPanel()};
  if($("#bk1")){$("#bk1").onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`ciap-english-${(S.name||"progressi").toLowerCase()}-${today()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
   $("#bk2").onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d!=="object"||!d.stars)throw 0;S=Object.assign(structuredClone(DEF),d);save();toastTop("✅ Progressi caricati!");parentPanel()}catch(e){toastTop("⚠️ Questo file non è una copia di Ciap-English.")}};r.readAsText(f)}}
@@ -16324,6 +16326,23 @@ function printCards(wi){const list=WORLDS.map((W,i)=>[W,i]).filter(([W,i])=>W.st
  ov.querySelector("#prx").onclick=close;ov.querySelector("#prw").onchange=e=>{close();printCards(+e.target.value)};
  ov.querySelector("#prit").onchange=e=>ov.classList.toggle("noit",!e.target.checked);
  ov.querySelector("#prgo").onclick=()=>{const ims=[...ov.querySelectorAll("img")];Promise.all(ims.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,4000)}))).then(()=>window.print())}}
+/* ---------- statistiche d'uso anonime (solo sul sito pubblicato, mai nell'artifact o in locale) ----------
+   Ogni dispositivo ha un codice casuale; si inviano solo minuti di gioco del giorno, livello (A1/A2), mondo,
+   numero di profili, versione e tipo di dispositivo. Nessun nome, età o risposta. Si può spegnere dall'area genitori. */
+const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claude|localhost|127\.0\.0\.1/.test(location.hostname)&&localStorage.getItem("ciapStatsOff")!=="1"}catch(e){return false}},
+ id(){let v="";try{v=localStorage.getItem("ciapDev")||"";if(!/^[a-z0-9]{12,24}$/.test(v)){v=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>(b%36).toString(36)).join("")+Date.now().toString(36).slice(-6);localStorage.setItem("ciapDev",v)}}catch(e){}return v},
+ st(){let o={};try{o=JSON.parse(localStorage.getItem("ciapUse")||"{}")}catch(e){}const d=today();if(o.day!==d)o={day:d,m:0};return o},
+ put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
+ last:Date.now(),
+ body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v172",
+   pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
+ send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
+ init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
+  /* un minuto conta solo se la pagina è visibile e il bambino ha toccato qualcosa negli ultimi 2 minuti */
+  let k=0;setInterval(()=>{if(document.visibilityState!=="visible"||Date.now()-this.last>12e4)return;const o=this.st();o.m++;this.put(o);if(++k%5===0)this.send()},6e4);
+  setTimeout(()=>this.send(),2e4);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")this.send(true)})}};
+try{USE.init()}catch(e){}
 /* ---------- agganci al gioco ---------- */
 {const st0=start;start=function(){let many=false;try{many=profData().list.length>1}catch(e){}if(S.started||many){try{bgStars()}catch(e){}whoScreen()}else st0.apply(this,arguments)}}
 {const t0=title;title=function(){const r=t0.apply(this,arguments);try{if(S.started){const bar=app.querySelector(".tbar3");if(bar&&!bar.querySelector("#hubb")){const b=document.createElement("button");b.className="tback";b.id="hubb";b.setAttribute("aria-label","Torna ai 4 mondi");b.title="Torna ai 4 mondi A1 → B2";b.innerHTML="<b>←</b><small>4 MONDI</small>";bar.insertBefore(b,bar.firstChild);b.onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}pathHub()}}}}catch(e){}return r}}
