@@ -3174,7 +3174,7 @@ function parentPanel(){SCR="par";const acc=S.ok+S.ko?Math.round(S.ok/(S.ok+S.ko)
    ${S.limit?`<div class="row"><button class="btn sm b" id="plus10">+10 minuti solo per oggi</button><button class="btn sm w" id="zero">Azzera il tempo di oggi</button></div>`:""}
   </div>
   <div class="panel" data-pt="2">
-   <div class="toggle"><span>Sblocca tutti i livelli (gioco libero)</span><button class="btn sm ${S.unlockAll?"":"w"}" id="ua">${S.unlockAll?"SÌ":"NO"}</button></div>
+   <div class="toggle"><span>🔓 Sblocca tutti i mondi (gioco libero: tutti i livelli dell'isola A1, Ciap City e tutte le sue missioni)</span><button class="btn sm ${S.unlockAll?"":"w"}" id="ua">${S.unlockAll?"SÌ":"NO"}</button></div>
    <div class="toggle"><span>Scrivi in STAMPATO MAIUSCOLO (per i più piccoli, come a scuola)</span><button class="btn sm ${S.caps?"":"w"}" id="caps">${S.caps?"SÌ":"NO"}</button></div>
    <span class="lbl">Vista</span>
    <div class="row">${[["auto","Automatica"],["mobile","Telefono (verticale)"],["desktop","Computer (orizzontale)"]].map(([k,t])=>`<button class="chip ${(S.layout||"auto")===k?"on":""}" data-lay="${k}">${t}</button>`).join("")}</div>
@@ -3206,7 +3206,7 @@ function parentPanel(){SCR="par";const acc=S.ok+S.ko?Math.round(S.ok/(S.ok+S.ko)
    try{await askClaudeDirect("Reply only with JSON {\"ok\":true}",[{role:"user",content:"test"}]);$("#ckst").textContent="✅ Funziona! Ciapin ora usa Claude."}catch(e){$("#ckst").textContent=e?.code==="bad_key"?"❌ Chiave non valida.":"⚠️ Non riesco a collegarmi ora (controlla internet). La chiave è salvata."}};
  if($("#ckeyx"))$("#ckeyx").onclick=()=>{try{localStorage.removeItem(KEYK)}catch(e){}parentPanel()};
  $("#aitg").onclick=()=>{S.ai=S.ai===false;save();parentPanel()};
- $("#ua").onclick=()=>{S.unlockAll=!S.unlockAll;save();parentPanel()};$("#sx").onclick=()=>{S.sfx=!S.sfx;save();parentPanel()};
+ $("#ua").onclick=()=>{adUnlock(S,!S.unlockAll);save();toastTop(S.unlockAll?"🔓 Tutti i mondi sono aperti.":"🔒 Mondi di nuovo in ordine di percorso.");parentPanel()};$("#sx").onclick=()=>{S.sfx=!S.sfx;save();parentPanel()};
  if($("#bk1")){$("#bk1").onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`ciap-english-${(S.name||"progressi").toLowerCase()}-${today()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
   $("#bk2").onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d!=="object"||!d.stars)throw 0;S=Object.assign(structuredClone(DEF),d);save();toastTop("✅ Progressi caricati!");parentPanel()}catch(e){toastTop("⚠️ Questo file non è una copia di Ciap-English.")}};r.readAsText(f)}}
  $("#rs").onclick=()=>modal(`${ciapImg(80,"sad")}<p style="margin:0;font-size:19px">Cancellare stelle, album e statistiche? Non si può annullare.</p><div class="row" style="justify-content:center"><button class="btn w" data-close>No</button><button class="btn p" id="y">Sì, azzera</button></div>`,m=>m.querySelector("#y").onclick=()=>{S=structuredClone(DEF);save();closeModal();title()});
@@ -15382,7 +15382,7 @@ button.ckgo:active{transform:rotate(-1deg) translate(3px,3px);box-shadow:2px 2px
 function cefr(){if(!S.cefr||typeof S.cefr!=="object")S.cefr={};const c=S.cefr;if(!c.city||typeof c.city!=="object")c.city={};return c}
 const cxDone=id=>(cefr().city[id]||0)>0;
 const cxLine=id=>CITY_LINES.find(l=>l.m.includes(id));
-function cxOpen(id){const l=cxLine(id),i=l.m.indexOf(id);return i===0||cxDone(l.m[i-1])}
+function cxOpen(id){const l=cxLine(id),i=l.m.indexOf(id);return !!S.unlockAll||i===0||cxDone(l.m[i-1])}
 function cxNext(){return CX_ORDER.find(id=>!cxDone(id)&&cxOpen(id))||null}
 function wDoneN(){let n=0;WORLDS.forEach((W,i)=>{if(i!==CIAPW&&worldDone(i))n++});return n}
 function provaReady(){const c=cefr();if(c.A1)return true;const t=lastTest();return wDoneN()>=20||(S.age||0)>=11||!!(t&&t.sc>=2.5)}
@@ -16577,6 +16577,15 @@ function adLessonHTML(){return `<div class="adc"><h3>Che cosa facciamo oggi?</h3
     <div class="admis">${CITY_LINES.map(l=>l.m.map(id=>`<button data-tmis="${id}" style="--lc:${l.c}"><i>${CKIC[id]}</i><b>${esc(CITY[id].t)}</b><small>${esc(l.n)} · ${esc(CITY[id].focus)}</small></button>`).join("")).join("")}</div></div>
    <div class="adlc lock" style="--c:${AD_W[2].c}"><span>🌍</span><b>B1 · Ciap World</b><small>viaggi, podcast e dibattiti: in arrivo</small></div>
    <div class="adlc lock" style="--c:${AD_W[3].c}"><span>🎓</span><b>B2 · Exam Room</b><small>simulazioni d'esame a tempo: in arrivo</small></div></div></div>`}
+/* sblocca tutti i mondi: isola A1 (tutti i livelli), Ciap City aperta anche senza Prova A1, tutte le missioni. Spegnendo si richiude solo ciò che lo sblocco aveva aperto */
+function adUnlock(s,on){s.unlockAll=!!on;const c=s.cefr||(s.cefr={});if(on){if(!(c.A1&&c.A1.pass))c.A1={pass:true,pct:0,sk:[0,0,0,0],d:today(),n:0,skip:1,ua:1}}else if(c.A1&&c.A1.ua){delete c.A1;c.trk="A1"}return s}
+function adUnlockClass(cls,on){const d=profData();let n=0;d.list.filter(p=>cls==null||(p.cls||"")===cls).forEach(p=>{if(p.id===d.cur){adUnlock(S,on);save()}else{const x=profRead(p.id);if(!x)return;adUnlock(x,on);try{localStorage.setItem(pKey(p.id),JSON.stringify(x))}catch(e){}}n++});return n}
+{const c0=adClassHTML;adClassHTML=function(){const h=c0.apply(this,arguments),d=profData(),ss=d.list.filter(p=>AD_CLS==null||(p.cls||"")===AD_CLS);if(!ss.length)return h;
+ const on=ss.filter(p=>{const x=p.id===d.cur?S:profRead(p.id);return x&&x.unlockAll}).length;
+ return h+`<div class="adc"><h3>🔓 Mondi aperti per la classe</h3><p class="adnote" style="margin-top:0">${on?`Gioco libero attivo per ${on} su ${ss.length}.`:"Ora ogni alunno segue il percorso in ordine."} Con il gioco libero tutti i livelli dell'isola, Ciap City e tutte le missioni sono aperti: utile per fare in classe una missione insieme.</p><div class="row" style="flex-wrap:wrap;gap:8px"><button class="adbtn" id="adua1">🔓 Sblocca tutti i mondi${AD_CLS?" a "+esc(AD_CLS):""}</button>${on?`<button class="adbtn w" id="adua0">🔒 Richiudi (percorso in ordine)</button>`:""}</div></div>`}}
+{const t0=teacherHome;teacherHome=function(){const r=t0.apply(this,arguments);const b1=$("#adua1"),b0=$("#adua0");
+ if(b1)b1.onclick=()=>{const n=adUnlockClass(AD_CLS,true);toastTop(`🔓 Tutti i mondi aperti per ${n} alunni.`);teacherHome()};
+ if(b0)b0.onclick=()=>{const n=adUnlockClass(AD_CLS,false);toastTop(`🔒 Percorso in ordine per ${n} alunni.`);teacherHome()};return r}}
 function adProgHTML(){const byS=[0,1,2,3].map(s=>WORLD_ORDER.filter(w=>w!==CIAPW&&WORLDS[w].st===s));
  return `<div class="adc"><h3>Il programma del viaggio</h3><p class="adnote" style="margin-top:0">Riferimento: Indicazioni Nazionali, livello A1 al termine della primaria e A2 al termine della secondaria di primo grado. Le prove seguono i formati Cambridge (Young Learners, Key, Preliminary, First).</p>${adJourney({stops:AD_W.map((w,i)=>Object.assign({},w,{st:i<2?"done":"lock",p:100,m:w.sub}))})}</div>
   <div class="adc"><h3>🏝️ A1 · L'isola di Ciapin</h3><p class="adnote" style="margin-top:0">Ogni mondo ha 10 livelli: parole nuove, spelling, frasi, traduzione, ripasso e boss finale. Ascolto, lettura, scrittura e pronuncia in ogni livello.</p>
