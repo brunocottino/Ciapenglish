@@ -14478,9 +14478,9 @@ function immDecorate(){const sc=app.querySelector(".screen.lv,.screen.tturn");if
           order (componi la frase: scrittura) · speak (dillo al microfono)
    opzioni: [testo, giusta?, spiegazione]: la prima elencata è sempre quella giusta (vengono mescolate) */
 const CITY_LINES=[
- {k:"sp",n:"Speaking",it:"Parlare",c:"#3cf0c5",m:["food","dirs","shop"]},
- {k:"li",n:"Listening",it:"Ascoltare",c:"#ff5c8a",m:["station","voice","tickets"]},
- {k:"rw",n:"Reading & Writing",it:"Leggere e scrivere",c:"#ffd23f",m:["chat","email","signs"]}];
+ {k:"sp",n:"Speaking",it:"Parlare",c:"#22e1ff",m:["food","dirs","shop"]},
+ {k:"li",n:"Listening",it:"Ascoltare",c:"#ff2e88",m:["station","voice","tickets"]},
+ {k:"rw",n:"Reading & Writing",it:"Leggere e scrivere",c:"#ffe22e",m:["chat","email","signs"]}];
 const CX_ORDER=["food","station","chat","dirs","voice","email","shop","tickets","signs"];
 const CITY={
  food:{t:"Ordina il pranzo al food truck",st:"Food truck",min:3,npc:{e:"🧑‍🍳",n:"Sam"},
@@ -14781,6 +14781,111 @@ const CITY={
 .mxend .mxcd{background:rgba(60,240,197,.12);border-color:#3cf0c5;color:#fff}.mxend .mxcd small{color:#3cf0c5}
 .mxkeys{display:flex;flex-direction:column;gap:4px;width:100%}.mxkeys small{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#aab0d8;font-weight:900}.mxk{background:rgba(255,255,255,.08);border-radius:10px;padding:6px 10px;color:#fff;font-weight:800;font-size:14.5px;text-align:left}
 .mxrow{display:flex;gap:8px;width:100%}
+.cx.ck{background-color:#160a33;background-image:radial-gradient(rgba(255,46,136,.17) 1.2px,transparent 1.7px),linear-gradient(180deg,#120833 0%,#2a1260 55%,#4a1468 100%);background-size:9px 9px,100% 100%;background-attachment:fixed}
+.ck .cxc{gap:14px}
+.cktop{display:flex;align-items:center;gap:10px}
+.ck .ckb{background:#ffe22e;color:#0a0614;border:3px solid #0a0614;border-radius:50%;box-shadow:3px 3px 0 #ff2e88;font-weight:900;font-size:20px}
+.ck .ckb:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #ff2e88}
+.ckmast{flex:1;min-width:0}.ckmast small{display:inline-block;font-weight:900;font-size:10.5px;letter-spacing:.06em;color:#0a0614;background:#22e1ff;padding:1px 7px;transform:skew(-10deg);border:2px solid #0a0614}
+.ckmast h1{margin:5px 0 0;font-family:var(--title);font-weight:400;font-size:clamp(32px,10vw,46px);line-height:1;color:#fff;letter-spacing:.02em;text-shadow:-3px 0 #22e1ff,3px 0 #ff2e88,0 5px 0 #0a0614;transform:rotate(-2deg);transform-origin:left;animation:ckglitch 5s steps(1) infinite}
+@keyframes ckglitch{0%,90%,100%{text-shadow:-3px 0 #22e1ff,3px 0 #ff2e88,0 5px 0 #0a0614}92%{text-shadow:-7px 1px #22e1ff,6px -1px #ff2e88,0 5px 0 #0a0614;transform:rotate(-2deg) translateX(3px)}95%{text-shadow:3px 0 #22e1ff,-5px 0 #ff2e88,0 5px 0 #0a0614;transform:rotate(-2deg) skewX(-6deg)}}
+.ckpill{flex:none;font-family:var(--title);font-size:16px;background:#ff2e88;color:#fff;border:3px solid #0a0614;padding:4px 10px;box-shadow:3px 3px 0 #0a0614;transform:rotate(4deg)}
+.ckpanel{position:relative;width:calc(100% - 9px);max-width:440px;align-self:center;border:4px solid #0a0614;background:#120833;box-shadow:6px 6px 0 #ff2e88,-3px -3px 0 #22e1ff;overflow:hidden;border-radius:3px;margin:3px 6px 6px 3px}
+.ckpanel svg{display:block;width:100%;height:auto}
+.ckcorner{position:absolute;left:-4px;top:-4px;z-index:1;background:#ffe22e;color:#0a0614;border:3px solid #0a0614;font-weight:900;font-size:11px;letter-spacing:.05em;padding:3px 9px;text-transform:uppercase;box-shadow:3px 3px 0 #0a0614}
+.cklg{position:absolute;right:6px;bottom:6px;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.cklg span{display:flex;align-items:center;gap:5px;background:#0a0614;border:2px solid #0a0614;color:#fff;font-weight:900;font-size:10.5px;padding:1px 7px 1px 4px}.cklg i{width:15px;height:7px;border:1.5px solid #fff}
+.ckneon{font-family:var(--title);font-size:9.5px}
+.ckst{cursor:pointer}.ckst.lk{opacity:.62}.ckst .lbl text{font-family:var(--title);font-size:9px;fill:#fff}
+.ckst.cur .lbl rect{fill:#ffe22e}.ckst.cur .lbl text{fill:#0a0614}
+.ckburst{animation:ckspin 7s linear infinite}@keyframes ckspin{to{transform:rotate(360deg)}}
+.cklit{animation:ckblink 5s ease-in-out infinite}.cklit.b{animation-delay:1.6s}.cklit.c{animation-delay:3.1s}
+@keyframes ckblink{0%,100%{opacity:1}45%{opacity:.55}55%{opacity:.95}}
+.ckgo{position:relative;display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#ffe22e;color:#0a0614;border:4px solid #0a0614;box-shadow:5px 5px 0 #0a0614;padding:10px 12px;transform:rotate(-1deg)}
+.ckgo .e{flex:none;font-size:26px;width:48px;height:48px;display:grid;place-items:center;background:var(--lc,#fff);border:3px solid #0a0614;border-radius:50%}
+.ckgo small{display:block;font-weight:900;font-size:10.5px;letter-spacing:.06em}.ckgo b{display:block;font-size:17px;font-weight:900;line-height:1.15}
+.ckgo .pl{margin-left:auto;flex:none;font-size:20px;background:#ff2e88;color:#fff;border:3px solid #0a0614;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;box-shadow:2px 2px 0 #0a0614}
+button.ckgo:active{transform:rotate(-1deg) translate(3px,3px);box-shadow:2px 2px 0 #0a0614}
+.ckgo.done{background:#22e1ff}
+.ck .cxln{gap:9px}.ck .cxln h3{display:flex;align-items:center;gap:8px;margin:6px 0 2px}
+.ckln{font-family:var(--title);font-weight:400;font-size:15px;color:#0a0614;background:var(--lc);border:3px solid #0a0614;padding:2px 10px;transform:skew(-10deg);box-shadow:3px 3px 0 #0a0614}
+.ck .cxln h3 small{color:#d8c8ff;font-weight:800;font-size:13px}
+.ck .cxm{position:relative;overflow:visible;background-color:#fff;background-image:radial-gradient(rgba(10,6,20,.08) 1px,transparent 1.5px);background-size:6px 6px;color:#0a0614;border:3px solid #0a0614;border-radius:3px;box-shadow:4px 4px 0 var(--lc);padding:10px 10px 9px}
+.ck .cxm:nth-of-type(odd){transform:rotate(-.6deg)}.ck .cxm:nth-of-type(even){transform:rotate(.5deg)}
+.ck .cxm:active{box-shadow:1px 1px 0 var(--lc);translate:3px 3px}
+.ck .cxt b{color:#0a0614}.ck .cxt small{color:#4a3d66}
+.ck .cxe{width:44px;height:44px;border-radius:50%;border:3px solid #0a0614;background:var(--lc);display:grid;place-items:center;font-size:22px}
+.cknum{position:absolute;top:-10px;left:-6px;font-style:normal;font-family:var(--title);font-size:11px;background:#0a0614;color:#fff;padding:1px 6px;transform:rotate(-6deg)}
+.ck .cxr{color:#0a0614;font-size:17px;letter-spacing:0}.ck .cxr span{color:#d6cfe6;-webkit-text-stroke:1px #0a0614}.ck .cxr span.on{color:#ff2e88}
+.ck .cxm.lk{opacity:1;background-color:#2a1a4a;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 4px,transparent 4px 9px);box-shadow:4px 4px 0 #0a0614}
+.ck .cxm.lk .cxt b{color:#a99bd0}.ck .cxm.lk .cxt small{color:#8f80b8}.ck .cxm.lk .cxe{background:#3b3357;filter:grayscale(1)}
+.ck .cxm.nx{background-color:#fffbe0;box-shadow:4px 4px 0 #0a0614,0 0 0 4px #ffe22e}
+.ckvai{position:absolute;right:-6px;top:-13px;font-style:normal;font-family:var(--title);font-size:12px;background:#ff2e88;color:#fff;border:2.5px solid #0a0614;padding:1px 8px;transform:rotate(8deg);animation:ckbob 1.2s ease-in-out infinite}
+@keyframes ckbob{50%{transform:rotate(8deg) translateY(-3px)}}
+.ckdos{background:#fff4c2;color:#0a0614;border:3px solid #0a0614;box-shadow:5px 5px 0 #22e1ff;padding:10px 12px;display:flex;flex-direction:column;gap:5px;font-weight:800;font-size:14px;transform:rotate(.4deg)}
+.ckdos h3{font-family:var(--title);font-weight:400;font-size:18px;margin:0}.ckdos div{display:flex;gap:6px}.ckdos i{font-style:normal;color:#ff2e88;font-weight:900}
+.ckin{align-items:stretch!important;text-align:left}
+.ckinhd{display:flex;gap:10px;align-items:center;background:var(--lc);border:3px solid #0a0614;box-shadow:4px 4px 0 #0a0614;padding:8px 10px;transform:rotate(-1deg)}
+.ckinb{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;border:3px solid #0a0614;display:grid;place-items:center;font-size:28px}
+.ckinhd small{display:block;font-family:var(--title);font-size:10.5px;color:#0a0614}
+.ckin h2{font-size:20px!important;margin:0;color:#0a0614;line-height:1.15}
+.ckcapx{background:#ffe22e;border:3px solid #0a0614;padding:8px 10px;font-weight:800;font-size:14.5px;color:#0a0614;box-shadow:4px 4px 0 #ff2e88}
+.ckcapx small{display:block;font-family:var(--title);font-size:10px}
+.ckin .mxcd{border-radius:3px;border:3px solid #0a0614;background:#e6fbff}.ckin p.muted{text-align:center}
+.cx.mx.ck{overflow:hidden}
+.ck .mxt small{font-family:var(--title);font-weight:400;font-size:11px;letter-spacing:.03em;text-shadow:1px 1px 0 #0a0614}
+.ck .mxt b{font-weight:900;font-size:16px;color:#fff;text-shadow:2px 2px 0 #0a0614}
+.ckstrip{display:flex;gap:3px;margin-top:6px}.ckstrip i{flex:1;height:10px;background:#2a1a4a;border:2px solid #0a0614;transform:skew(-14deg);transition:background .3s}
+.ckstrip i.dn{background:#22e1ff}.ckstrip i.cur{background:#ffe22e;animation:ckcur 1s ease-in-out infinite}@keyframes ckcur{50%{background:#ff2e88}}
+.ckcombo{position:absolute;right:12px;top:calc(74px + env(safe-area-inset-top));z-index:6;font-family:var(--title);font-size:14px;background:#ff2e88;color:#fff;border:3px solid #0a0614;padding:2px 9px;transform:rotate(6deg);box-shadow:3px 3px 0 #0a0614;pointer-events:none}
+.ckcombo.pop{animation:ckpop .45s cubic-bezier(.3,1.8,.5,1)}@keyframes ckpop{from{transform:rotate(6deg) scale(.3)}}
+.ck .mxbrief{background:#ffe22e;color:#0a0614;border:3px solid #0a0614;border-radius:0;box-shadow:4px 4px 0 #0a0614;font-weight:800;font-size:14px;margin:4px 6px 6px 0}
+.ck .mxbrief::before{content:"NELLA PUNTATA DI OGGI…";display:block;font-family:var(--title);font-size:10px;letter-spacing:.03em;margin-bottom:2px}
+.ck .mb{position:relative;border:3px solid #0a0614;border-radius:20px;box-shadow:3px 3px 0 #0a0614;margin-bottom:9px}
+.ck .mb .who{font-family:var(--title);font-weight:400;font-size:10.5px;opacity:1;letter-spacing:.02em}
+.ck .mb.them{background:#fff;color:#0a0614;border-bottom-left-radius:20px;margin-left:4px}
+.ck .mb.me{background:#22e1ff;color:#0a0614;border-bottom-right-radius:20px;margin-right:6px}
+.ck .mb::after,.ck .mb::before{content:"";position:absolute;bottom:-14px;width:0;height:0;border-style:solid}
+.ck .mb.them::after{left:16px;border-width:14px 12px 0 0;border-color:#0a0614 transparent transparent transparent}
+.ck .mb.them::before{left:19px;bottom:-8px;z-index:1;border-width:9px 7px 0 0;border-color:#fff transparent transparent transparent}
+.ck .mb.me::after{right:16px;border-width:14px 0 0 12px;border-color:#0a0614 transparent transparent transparent}
+.ck .mb.me::before{right:19px;bottom:-8px;z-index:1;border-width:9px 0 0 7px;border-color:#22e1ff transparent transparent transparent}
+.ck .mbs,.ck .mbi{border:2px solid #0a0614;background:#fff}
+.ck .doc.mail{border:3px solid #0a0614;border-top:8px solid #22e1ff;border-radius:3px;box-shadow:4px 4px 0 #0a0614}
+.ck .doc.sign{border-radius:3px;box-shadow:4px 4px 0 #ff2e88}
+.ck .mxact{background-color:#1a0b3d;background-image:radial-gradient(rgba(34,225,255,.13) 1px,transparent 1.5px);background-size:7px 7px;border-top:4px solid #0a0614;box-shadow:0 -4px 0 #ff2e88}
+.ck .mxq{color:#ffe22e;font-weight:900;text-shadow:2px 2px 0 #0a0614}
+.ck .mxo{background:#fff;color:#0a0614;border:3px solid #0a0614;border-radius:3px;box-shadow:4px 4px 0 #22e1ff;font-weight:800}
+.ck .mxo:nth-child(2){box-shadow:4px 4px 0 #ff2e88}.ck .mxo:nth-child(3){box-shadow:4px 4px 0 #ffe22e}
+.ck .mxo:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #0a0614}
+.ck .mxo.ok{background:#22e1ff;color:#0a0614;border-color:#0a0614;opacity:1}
+.ck .mxo.no{background:#ff2e88;color:#fff;border-color:#0a0614;opacity:.6;animation:ckshake .35s}
+@keyframes ckshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ck .mxbtn{background:#ffe22e;color:#0a0614;border:3px solid #0a0614;border-radius:3px;box-shadow:4px 4px 0 #ff2e88;font-family:var(--title);font-weight:400;font-size:17px}
+.ck .mxbtn.w{background:#fff}.ck .mxbtn:disabled{opacity:.45}.ck .mxbtn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #ff2e88}
+.ck .mxfb .ok{color:#22e1ff}.ck .mxfb .no{color:#ff9cc4}.ck .mxfb .hint{color:#fff;font-family:ui-monospace,Menlo,monospace;font-size:17px;letter-spacing:.08em;font-weight:700}
+.ck .mxpl{background:#ff2e88;border:3px solid #0a0614;box-shadow:3px 3px 0 #0a0614;border-radius:3px}
+.ck .tl{border:2.5px solid #0a0614;border-radius:3px;box-shadow:3px 3px 0 #22e1ff}
+.ck .mxans{border-color:rgba(255,255,255,.4);border-radius:3px}.ck .mxans .tl{background:#ffe22e}
+.ck .mxmic{background:#ff2e88;border:4px solid #0a0614;box-shadow:4px 4px 0 #22e1ff}
+.cktype{display:flex;gap:8px}.cktype input{flex:1;min-width:0;font:inherit;font-size:18px;font-weight:800;padding:10px 12px;border:3px solid #0a0614;border-radius:3px;background:#fff;color:#0a0614;box-shadow:4px 4px 0 #22e1ff;outline:none}
+.cktype input:focus{box-shadow:4px 4px 0 #ffe22e}.cktype input:disabled{opacity:.7}.ck .cktype .mxbtn{width:auto;padding:0 16px}
+.ckmatch{display:grid;grid-template-columns:1fr 1fr;gap:9px}.ckmatch>div{display:flex;flex-direction:column;gap:7px}
+.ckm{background:#fff;color:#0a0614;border:3px solid #0a0614;border-radius:3px;padding:7px 8px;font-weight:800;font-size:14.5px;line-height:1.2;text-align:left;min-height:46px;box-shadow:3px 3px 0 #0a0614;transition:transform .15s,background .2s}
+.ckm.cke{font-weight:900}.ckm.sel{background:#ffe22e;transform:translate(-2px,-2px);box-shadow:5px 5px 0 #ff2e88}
+.ckm.ok{background:var(--mc);box-shadow:none;transform:none;opacity:.92}.ckm.shk{animation:ckshake .35s;background:#ff9cc4}
+.ckpow{position:absolute;left:50%;top:34%;width:200px;height:132px;margin:-66px 0 0 -100px;z-index:20;pointer-events:none;display:grid;place-items:center;animation:ckpowin .95s cubic-bezier(.2,1.6,.4,1) forwards}
+.ckpow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ckpow polygon{fill:#ffe22e;stroke:#0a0614;stroke-width:4;stroke-linejoin:round}.ckpow.no polygon{fill:#ff2e88}
+.ckpow b{position:relative;font-family:var(--title);font-weight:400;font-size:31px;color:#ff2e88;-webkit-text-stroke:2px #0a0614;paint-order:stroke fill;text-shadow:3px 3px 0 #0a0614;transform:rotate(-8deg)}.ckpow.no b{color:#fff}
+@keyframes ckpowin{0%{transform:scale(.2) rotate(-20deg);opacity:0}22%{transform:scale(1.12) rotate(4deg);opacity:1}70%{transform:scale(1) rotate(0);opacity:1}100%{transform:scale(1.15);opacity:0}}
+.ck .mxend h2{font-family:var(--title);font-weight:400;font-size:28px;color:#fff;text-shadow:-3px 0 #22e1ff,3px 0 #ff2e88,0 4px 0 #0a0614;transform:rotate(-2deg)}
+.ck .mxstars span{font-size:46px;color:#2a1a4a;-webkit-text-stroke:2px #0a0614;display:inline-block}.ck .mxstars span.on{color:#ffe22e;animation:ckstamp .5s cubic-bezier(.3,1.8,.5,1) both}
+.ck .mxstars span:nth-child(2){animation-delay:.15s}.ck .mxstars span:nth-child(3){animation-delay:.3s}@keyframes ckstamp{from{transform:scale(2.6) rotate(-30deg);opacity:0}}
+.ck .mxend .mxcd{background:#fff4c2;color:#0a0614;border:3px solid #0a0614;border-radius:3px;box-shadow:4px 4px 0 #22e1ff}.ck .mxend .mxcd small{color:#ff2e88}
+.ck .mxk{background:#fff;color:#0a0614;border:2.5px solid #0a0614;border-radius:3px;box-shadow:3px 3px 0 #ff2e88}
+.ckcbs{font-family:var(--title);font-size:13px;background:#22e1ff;color:#0a0614;border:2.5px solid #0a0614;padding:2px 10px;transform:rotate(-3deg);box-shadow:2px 2px 0 #0a0614}
+@media (prefers-reduced-motion:reduce){.ckmast h1,.ckburst,.cklit,.ckvai,.ckstrip i.cur{animation:none!important}}
 .ptrk{font-size:11px;font-weight:900;border-radius:99px;padding:1px 8px;margin-top:2px}.ptrk.tA1{background:#ffe7a3;color:#7a5600}.ptrk.tA2{background:#3cf0c5;color:#0e1330}
 `;const st=document.createElement("style");st.textContent=css;document.head.appendChild(st)}
 
@@ -15038,43 +15143,125 @@ function certA1(){const c=cefr().A1;if(!c)return;const d=new Date(c.d||Date.now(
   <div class="csk">${PROVA_SK.map(([e,n],i)=>`<span>${e} ${n} ${c.sk[i]}%</span>`).join("")}</div><p class="cd">${d}</p><small class="cdis">Livello stimato dal gioco: non è una certificazione ufficiale.</small></div></div>
   <div class="row" style="justify-content:center"><button class="btn w" data-close>Chiudi</button><button class="btn" id="cpr">🖨️ Stampa</button></div>`,m=>m.querySelector("#cpr").onclick=()=>{try{window.print()}catch(e){}})}
 
-/* ---------- Ciap City: la mappa della metro ---------- */
-const CX_ST={food:[36,64,0,-16,"middle"],dirs:[150,64,-10,-10,"end"],shop:[330,128,0,26,"middle"],station:[60,252,14,5,"start"],voice:[180,190,0,26,"middle"],tickets:[300,48,-14,5,"end"],chat:[24,170,-12,26,"start"],email:[110,170,-8,-10,"end"],signs:[172,24,14,5,"start"]};
-const CX_PATH={sp:"M36 64 H150 L214 128 H330",li:"M60 252 L122 190 H236 L300 126 V48",rw:"M24 170 H110 L172 108 V24"};
+/* ---------- Ciap City: la città a fumetti (inchiostro, retini, neon fuori registro) ---------- */
+const CKST={food:[56,470,0,-24],dirs:[170,420,0,-24],shop:[304,350,0,-24],station:[70,330,0,30],voice:[190,300,0,30],tickets:[300,210,0,-24],chat:[40,220,0,30],email:[130,170,-48,4],signs:[230,110,0,30]};
+const CKPATH={sp:"M56 470 H120 L170 420 H260 L304 376 V350",li:"M70 330 H140 L170 300 H240 L300 240 V210",rw:"M40 220 H90 L130 180 V150 L170 110 H230"};
+const CKIC={food:"🌯",dirs:"🧭",shop:"👕",station:"🚆",voice:"🎧",tickets:"🎫",chat:"💬",email:"✉️",signs:"🪧"};
+const ckBurst=(n,R,r,ry=1,jit=0)=>Array.from({length:n*2},(_,k)=>{const a=k*Math.PI/n-Math.PI/2,q=(k%2?r:R)*(1+(jit?(((k*37)%11)/11-.5)*jit:0));return (Math.cos(a)*q).toFixed(1)+","+(Math.sin(a)*q*ry).toFixed(1)}).join(" ");
+function ckCity(){if(ckCity.m)return ckCity.m;let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647,G=520;
+ let far="",ant="",mid="",md="",my="",mc="",near="",nd="",ny="",nc="";
+ for(let x=-6;x<366;){const w=16+R()*24|0,top=140+R()*140|0;far+=`<rect x="${x}" y="${top}" width="${w}" height="${G-top}"/>`;if(R()<.35)ant+=`M${x+w/2|0} ${top}v-${8+R()*14|0}`;x+=w+1}
+ for(let x=-8;x<368;){const w=28+R()*30|0,top=250+R()*120|0;mid+=`<rect x="${x}" y="${top}" width="${w}" height="${G-top+4}"/>`;
+  for(let wx=x+5;wx<x+w-6;wx+=8)for(let wy=top+7;wy<G-8;wy+=11){const r=R(),d=`M${wx} ${wy}h4v5h-4z`;if(r<.12)my+=d;else if(r<.18)mc+=d;else md+=d}
+  if(R()<.4)ant+=`M${x+w*.3|0} ${top}v-${6+R()*10|0}`;x+=w+2}
+ for(let x=-4;x<368;){const w=40+R()*34|0,top=410+R()*60|0;near+=`<rect x="${x}" y="${top}" width="${w}" height="${G-top+4}"/>`;
+  for(let wx=x+6;wx<x+w-9;wx+=11)for(let wy=top+8;wy<G-10;wy+=13){const r=R(),d=`M${wx} ${wy}h6v6h-6z`;if(r<.2)ny+=d;else if(r<.28)nc+=d;else nd+=d}x+=w+3}
+ const neon=(x,y,t,c)=>`<g style="filter:drop-shadow(0 0 3px ${c})"><rect x="${x}" y="${y}" width="${t.length*8+10}" height="15" fill="#0a0614" stroke="${c}" stroke-width="2"/><text x="${x+5}" y="${y+11}" class="ckneon" fill="${c}">${t}</text></g>`;
+ return ckCity.m=`<defs>
+  <linearGradient id="cksky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0630"/><stop offset=".5" stop-color="#3a1670"/><stop offset=".82" stop-color="#b0186f"/><stop offset="1" stop-color="#ff5a7a"/></linearGradient>
+  <pattern id="ckhd" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#2b1258"/><circle cx="2.5" cy="2.5" r="1.15" fill="#4f279c"/></pattern>
+  <pattern id="ckhm" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#ff2e88"/></pattern>
+  <pattern id="ckhc" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" fill="#22e1ff"/></pattern></defs>
+ <rect width="360" height="560" fill="url(#cksky)"/>
+ <g stroke="#fff" stroke-opacity=".1" stroke-width="2"><path d="M0 0L150 120M0 40L120 130M40 0L170 105M0 90L95 140"/></g>
+ <rect x="0" y="40" width="360" height="110" fill="url(#ckhc)" opacity=".12"/>
+ <circle cx="300" cy="78" r="38" fill="#ffe22e" stroke="#0a0614" stroke-width="3"/><circle cx="300" cy="78" r="36" fill="url(#ckhm)" opacity=".45"/><path d="M276 64a30 30 0 0 1 22-18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+ <rect x="0" y="250" width="360" height="270" fill="url(#ckhm)" opacity=".16"/>
+ <g fill="url(#ckhd)">${far}</g><path d="${ant}" stroke="#4f279c" stroke-width="2"/>
+ <g transform="translate(12 74) rotate(-4)"><path d="M14 34v22M70 34v22" stroke="#0a0614" stroke-width="3"/><rect width="86" height="34" fill="#0a0614" stroke="#ff2e88" stroke-width="2.5" style="filter:drop-shadow(0 0 5px #ff2e88)"/><text x="43" y="15" text-anchor="middle" class="ckneon" fill="#ffe22e" font-size="11">CIAP</text><text x="43" y="28" text-anchor="middle" class="ckneon" fill="#22e1ff" font-size="11">CITY</text></g>
+ <g fill="#261150" stroke="#0a0614" stroke-width="2.5">${mid}</g><path d="${md}" fill="#3a2370"/><path d="${my}" fill="#ffe22e" class="cklit"/><path d="${mc}" fill="#22e1ff" class="cklit b"/>
+ <path d="M80 476V520M220 426V520M100 336V520M210 306V520M60 226V520M200 116V520M290 246V520" stroke="#0a0614" stroke-width="5"/><path d="M80 476V520M220 426V520M100 336V520M210 306V520M60 226V520M200 116V520M290 246V520" stroke="#5b3aa0" stroke-width="1.5"/>
+ <g fill="#160830" stroke="#0a0614" stroke-width="3">${near}</g><path d="${nd}" fill="#2c1a55"/><path d="${ny}" fill="#ffe22e" class="cklit c"/><path d="${nc}" fill="#ff2e88" class="cklit"/>
+ ${neon(196,438,"CAFE","#ff2e88")}${neon(312,388,"SHOP","#22e1ff")}${neon(312,252,"ARENA","#ffe22e")}${neon(206,160,"MUSEUM","#22e1ff")}${neon(8,396,"METRO","#ff2e88")}
+ <rect x="0" y="518" width="360" height="42" fill="#0d0520"/><path d="M0 518H360" stroke="#22e1ff" stroke-width="1.5" opacity=".6"/><path d="M0 540H360" stroke="#ffe22e" stroke-width="2.5" stroke-dasharray="14 10"/>
+ <g transform="translate(22 486)"><path d="M4 6l4-6h44l4 6" fill="#22e1ff" stroke="#0a0614" stroke-width="2"/><rect x="0" y="6" width="58" height="24" rx="3" fill="#ff2e88" stroke="#0a0614" stroke-width="2.5"/><rect x="58" y="14" width="14" height="16" rx="2" fill="#ff2e88" stroke="#0a0614" stroke-width="2.5"/><rect x="6" y="11" width="30" height="10" fill="#ffe22e" stroke="#0a0614" stroke-width="2"/><circle cx="14" cy="31" r="5" fill="#0a0614"/><circle cx="56" cy="31" r="5" fill="#0a0614"/></g>
+ <g><rect x="-17" y="-8" width="34" height="14" rx="3" fill="#22e1ff" stroke="#0a0614" stroke-width="2.5"/><path d="M-12 -5h6v5h-6zM-3 -5h6v5h-6zM6 -5h6v5h-6z" fill="#0a0614"/><circle cx="-9" cy="7" r="3.5" fill="#0a0614"/><circle cx="9" cy="7" r="3.5" fill="#0a0614"/><animateMotion dur="11s" repeatCount="indefinite" path="M-40 548 H400"/></g>`}
+function ckRails(){return ["rw","li","sp"].map(k=>{const l=CITY_LINES.find(x=>x.k===k),P=CKPATH[k];
+ return `<path d="${P}" fill="none" stroke="#0a0614" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><path d="${P}" fill="none" stroke="${l.c}" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="${P}" fill="none" stroke="#0a0614" stroke-width="1.4" stroke-dasharray="2 6" opacity=".55"/>`}).join("")+
+ ["rw","li","sp"].map((k,i)=>{const l=CITY_LINES.find(x=>x.k===k);return `<g><rect x="-12" y="-5.5" width="24" height="11" rx="3" fill="${l.c}" stroke="#0a0614" stroke-width="2"/><path d="M-8 -3h5v3h-5zM3 -3h5v3h-5z" fill="#0a0614"/><animateMotion dur="${12+i*3}s" begin="-${i*4}s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear" path="${CKPATH[k]}"/></g>`}).join("")}
 function cityMap(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel()}catch(e){}const c=cefr();if(c.trk!=="A2"){c.trk="A2";save()}
  const nxt=cxNext(),nDone=CX_ORDER.filter(cxDone).length;
- const stn=id=>{const [x,y,dx,dy,an]=CX_ST[id],l=cxLine(id),dn=cxDone(id),op=cxOpen(id),cur=id===nxt;
-  return `<g class="cxs ${dn?"dn":op?"op":"lk"}" data-m="${id}">${cur?`<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="${l.c}" stroke-opacity=".4" stroke-width="3" class="cxpulse"/>`:""}
-   <circle cx="${x}" cy="${y}" r="${cur?11:8}" fill="${dn?l.c:"#0e1330"}" stroke="${op||dn?l.c:"#4a5490"}" stroke-width="4"/>${dn?`<path d="M${x-4} ${y} l3 3 l5 -6" stroke="#0e1330" stroke-width="2.5" fill="none" stroke-linecap="round"/>`:""}
-   <text x="${x+dx}" y="${y+dy}" text-anchor="${an}" class="${cur?"cur":""}">${CITY[id].st}${op||dn?"":" 🔒"}</text><circle cx="${x}" cy="${y}" r="22" fill="transparent"/></g>`};
- app.innerHTML=`<div class="cx"><div class="cxc">
-  <div class="cxtop"><button class="cxb" id="cxback" aria-label="Indietro">←</button><div><small>CIAP CITY · A2 · QUARTIERE 1</small><b>La metro delle missioni</b></div><span class="cxpill">${nDone}/9</span></div>
-  <div class="cxmap"><svg viewBox="0 0 362 280">${CITY_LINES.map(l=>`<path d="${CX_PATH[l.k]}" fill="none" stroke="${l.c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`).join("")}${CX_ORDER.map(stn).join("")}</svg>
-   <div class="cxlg">${CITY_LINES.map(l=>`<span><i style="background:${l.c}"></i>${l.n}</span>`).join("")}</div></div>
-  ${CITY_LINES.map(l=>`<div class="cxln"><h3><i style="background:${l.c}"></i>${l.n} <small>${l.it}</small></h3>${l.m.map(id=>{const M=CITY[id],dn=cxDone(id),op=cxOpen(id),s=cefr().city[id]||0;
-   return `<button class="cxm ${op?"":"lk"} ${id===nxt?"nx":""}" data-m="${id}"><span class="cxe">${M.npc.e}</span><span class="cxt"><b>${esc(M.t)}</b><small>${op?esc(M.can):"Si apre dopo la missione prima"}</small></span><span class="cxr">${dn?"★".repeat(s)+"☆".repeat(3-s):op?"▶":"🔒"}</span></button>`}).join("")}</div>`).join("")}
-  <div class="cxcan"><h3>✓ Cosa so fare</h3>${nDone?CX_ORDER.filter(cxDone).map(id=>`<div>✓ ${esc(CITY[id].can)}</div>`).join(""):`<div class="muted2">Ogni missione completata aggiunge una cosa che sai fare in inglese, come nei descrittori del livello A2.</div>`}</div>
-  ${nDone===9?`<div class="cxcan"><h3>🎓 Prova A2</h3><div>Hai completato il quartiere 1! La Prova A2 arriva con il prossimo quartiere.</div></div>`:""}
+ const stn=id=>{const [x,y,lx,ly]=CKST[id],l=cxLine(id),dn=cxDone(id),op=cxOpen(id),cur=id===nxt,nm=CITY[id].st.toUpperCase(),w=nm.length*8+12;
+  return `<g class="ckst ${dn?"dn":op?"op":"lk"} ${cur?"cur":""}" data-m="${id}" transform="translate(${x} ${y})">
+   ${cur?`<polygon class="ckburst" points="${ckBurst(12,31,21)}" fill="#ffe22e" stroke="#0a0614" stroke-width="2.5"/>`:""}
+   <circle r="15" fill="${dn?l.c:op?"#fff":"#3b3357"}" stroke="#0a0614" stroke-width="3"/><text y="5.5" text-anchor="middle" font-size="15">${CKIC[id]}</text>
+   ${dn?`<circle cx="12" cy="-12" r="7" fill="#0a0614"/><path d="M8.5 -12l2.5 2.5 4.5-5" stroke="${l.c}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:""}${!op&&!dn?`<text x="12" y="-8" font-size="10">🔒</text>`:""}
+   <g class="lbl" transform="translate(${lx} ${ly}) rotate(-3)"><rect x="${-w/2}" y="-9" width="${w}" height="15" fill="#0a0614" stroke="${l.c}" stroke-width="1.5"/><text y="2.5" text-anchor="middle">${nm}</text></g>
+   <circle r="27" fill="transparent"/></g>`};
+ const card=id=>{const M=CITY[id],l=cxLine(id),dn=cxDone(id),op=cxOpen(id),s=cefr().city[id]||0,n=CX_ORDER.indexOf(id)+1;
+  return `<button class="cxm ${op?"":"lk"} ${id===nxt?"nx":""}" data-m="${id}" style="--lc:${l.c}"><i class="cknum">#${n}</i>${id===nxt?`<i class="ckvai">VAI!</i>`:""}<span class="cxe">${CKIC[id]}</span><span class="cxt"><b>${esc(M.t)}</b><small>${op?esc(M.can):"Si apre dopo la missione prima"}</small></span><span class="cxr">${dn?[0,1,2].map(i=>`<span class="${i<s?"on":""}">★</span>`).join(""):op?"▶":"🔒"}</span></button>`};
+ const nl=nxt&&cxLine(nxt);
+ app.innerHTML=`<div class="cx ck"><div class="cxc">
+  <div class="cktop"><button class="cxb ckb" id="cxback" aria-label="Indietro">←</button><div class="ckmast"><small>A2 · QUARTIERE 1 · EPISODIO ${Math.min(9,nDone+1)}</small><h1>CIAP CITY</h1></div><span class="ckpill">${nDone}/9</span></div>
+  <div class="ckpanel"><span class="ckcorner">La metro delle missioni</span><svg viewBox="0 0 360 560" role="img" aria-label="Mappa di Ciap City">${ckCity()}${ckRails()}${CX_ORDER.map(stn).join("")}</svg>
+   <div class="cklg">${CITY_LINES.map(l=>`<span><i style="background:${l.c}"></i>${l.n}</span>`).join("")}</div></div>
+  ${nxt?`<button class="ckgo" id="ckgo" style="--lc:${nl.c}"><span class="e">${CKIC[nxt]}</span><span><small>PROSSIMA FERMATA · ${esc(nl.n.toUpperCase())}</small><b>${esc(CITY[nxt].t)}</b></span><span class="pl">▶</span></button>`
+   :`<div class="ckgo done"><span class="e">🏆</span><span><small>QUARTIERE 1 COMPLETATO</small><b>La Prova A2 arriva con il prossimo quartiere</b></span></div>`}
+  ${CITY_LINES.map(l=>`<div class="cxln"><h3><span class="ckln" style="--lc:${l.c}">${l.n}</span><small>${l.it}</small></h3>${l.m.map(card).join("")}</div>`).join("")}
+  <div class="ckdos"><h3>📁 Cosa so fare</h3>${nDone?CX_ORDER.filter(cxDone).map(id=>`<div><i>✓</i>${esc(CITY[id].can)}</div>`).join(""):`<div>Ogni missione completata aggiunge al dossier una cosa che sai fare in inglese, come nei descrittori del livello A2.</div>`}</div>
  </div></div>`;
- $("#cxback").onclick=pathHub;
+ $("#cxback").onclick=pathHub;if($("#ckgo")&&nxt)$("#ckgo").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}missionIntro(nxt)};
  app.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.m;if(!cxOpen(id)){try{SFX.no()}catch(e){}toastTop("🔒 Prima completa la missione precedente di questa linea");return}try{SFX.tap&&SFX.tap()}catch(e){}missionIntro(id)}));
  scrollTo(0,0)}
-function missionIntro(id){const M=CITY[id],l=cxLine(id),s=cefr().city[id]||0;
- modal(`<div class="mxin"><span class="mxlnp" style="background:${l.c}">${l.n}</span><h2>${M.npc.e} ${esc(M.t)}</h2><p>${esc(M.brief)}</p><div class="mxcd"><small>Alla fine saprai</small><b>${esc(M.can)}</b></div><p class="muted" style="margin:0">⏱ ${M.min} minuti${s?` · record ${"★".repeat(s)}`:""}</p></div>
+function missionIntro(id){const M=CITY[id],l=cxLine(id),s=cefr().city[id]||0,n=CX_ORDER.indexOf(id)+1;
+ modal(`<div class="mxin ckin" style="--lc:${l.c}"><div class="ckinhd"><span class="ckinb">${CKIC[id]}</span><div><small>${esc(l.n.toUpperCase())} · MISSIONE #${n}</small><h2>${esc(M.t)}</h2></div></div>
+  <div class="ckcapx"><small>LA STORIA</small>${esc(M.brief)}</div><div class="mxcd"><small>Alla fine saprai</small><b>${esc(M.can)}</b></div><p class="muted" style="margin:0">⏱ ${M.min} minuti · ${M.steps.length} tavole${s?` · record ${"★".repeat(s)}`:""}</p></div>
   <div class="row" style="justify-content:center"><button class="btn w" data-close>Non ora</button><button class="btn" id="mgo">Inizia ▶</button></div>`,m=>m.querySelector("#mgo").onclick=()=>{closeModal();mission(id)})}
+
+/* ---------- nuovi esercizi: scrivere e collegare ---------- */
+{const add=(id,at,st)=>{const s=CITY[id].steps;s.splice(at<0?s.length:at,0,st)};
+ add("food",-1,{t:"match",q:"Ripassa il menu: collega le coppie",p:[["a veggie wrap","un wrap vegetariano"],["something to drink","qualcosa da bere"],["pay by card","pagare con la carta"],["Here you are.","Ecco a te."]]});
+ add("dirs",6,{t:"match",q:"Collega le indicazioni",p:[["go straight on","vai dritto"],["turn left","gira a sinistra"],["opposite","di fronte a"],["next to","accanto a"]]});
+ add("dirs",-1,{t:"type",it:"Scusi, dov'è la stazione?",en:"Excuse me, where is the station?",a:["excuse me where's the station","where is the station","excuse me where is the train station","where's the station"]});
+ add("shop",-1,{t:"type",it:"Quanto costa?",en:"How much is it?",a:["how much is this","how much does it cost","how much does this cost","how much is it please"]});
+ add("station",2,{t:"match",q:"Le parole della stazione",p:[["platform","binario"],["delayed","in ritardo"],["cancelled","cancellato"],["ticket office","biglietteria"]]});
+ add("voice",5,{t:"type",it:"Ci vediamo sabato!",en:"See you on Saturday!",a:["see you saturday"]});
+ CITY.email.steps.splice(3,1,{t:"type",it:"Grazie per la tua email",en:"Thank you for your email",a:["thanks for your email","thank you for the email","thanks for the email","thank you for your e-mail"]});
+ add("chat",4,{t:"type",it:"Ho dodici anni.",en:"I'm twelve.",a:["i'm 12","i'm twelve years old","i'm 12 years old"]});
+ add("tickets",2,{t:"match",q:"Collega le parole della biglietteria",p:[["box office","biglietteria"],["doors open","si aprono le porte"],["student ticket","biglietto studenti"],["seven p.m.","le sette di sera"]]});
+ add("signs",5,{t:"match",q:"Che cosa dicono i cartelli?",p:[["last entry","ultimo ingresso"],["wet paint","vernice fresca"],["no service","nessun servizio"],["free","gratis"]]});}
+const CK_CONTR={"i'm":"i am","you're":"you are","it's":"it is","don't":"do not","doesn't":"does not","i've":"i have","can't":"cannot","what's":"what is","where's":"where is","we're":"we are","they're":"they are","she's":"she is","he's":"he is","that's":"that is","i'd":"i would","let's":"let us","e-mail":"email"};
+function ckNorm(s){return String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"«»¡¿]/g," ").replace(/\s+/g," ").trim().split(" ").map(w=>CK_CONTR[w]||w).join(" ").replace(/can not/g,"cannot")}
+function mxType(st,done){const en=fillN(st.en),acc=[en,...(st.a||[])].map(ckNorm),hint=en.split(" ").map(w=>w.replace(/^([^A-Za-z]*[A-Za-z])(.*)$/,(m,a,b)=>a+b.replace(/[A-Za-z]/g,"_"))).join(" ");let tries=0,hinted=false,over=false;
+ mxAct(`<div class="mxq">⌨️ Scrivilo tu in inglese: «${esc(st.it)}»</div>
+  <div class="cktype"><input id="mxin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Scrivi qui…" aria-label="La tua risposta"><button class="mxbtn" id="mxchk">OK</button></div>
+  <button class="mxlink" id="mxhint">💡 Aiutino</button><div class="mxfb" id="mxfb"></div>`);
+ const inp=$("#mxin"),fb=$("#mxfb");setTimeout(()=>{try{if(matchMedia("(pointer:fine)").matches)inp.focus({preventScroll:true})}catch(e){}},250);
+ $("#mxhint").onclick=()=>{hinted=true;fb.innerHTML=`<p class="hint">${esc(hint)}</p>`};
+ const fin=(ok,msg)=>{over=true;inp.disabled=true;const c=$("#mxchk");if(c)c.remove();const h=$("#mxhint");if(h)h.remove();fb.innerHTML=msg;mxGo(done,ok)};
+ const check=()=>{if(over)return;const v=ckNorm(inp.value);if(!v){inp.focus();return}tries++;
+  let best=99;for(const a of acc)best=Math.min(best,lev(v,a));const tol=Math.max(1,Math.floor(acc[0].length/14));
+  if(best<=tol){try{SFX.ok()}catch(e){}haptic(20);mxPow(true);mxMe(en,"⌨️");say(en,.9);
+   fin(tries===1&&!hinted,best===0?`<p class="ok">✓ Perfetto!</p>`:`<p class="ok">✓ Quasi perfetto! Si scrive: <b>${esc(en)}</b></p>`);return}
+  try{SFX.no()}catch(e){}haptic([30,40,30]);mxPow(false);
+  if(tries<2){hinted=true;fb.innerHTML=`<p class="no">✗ Non ancora. Aiutino:</p><p class="hint">${esc(hint)}</p>`;inp.select();return}
+  say(en,.85);fin(false,`<p class="no">La frase giusta è: <b>${esc(en)}</b></p>`)};
+ $("#mxchk").onclick=check;inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();check()}}}
+function mxMatch(st,done){const L=shuffle(st.p.map((p,i)=>({t:p[0],i}))),Rt=shuffle(st.p.map((p,i)=>({t:p[1],i}))),cols=["#22e1ff","#ff2e88","#ffe22e","#8cff5a","#b388ff"];let sel=null,miss=0,got=0;
+ mxAct(`<div class="mxq">🔗 ${esc(st.q||"Collega l'inglese all'italiano")}</div><div class="ckmatch"><div>${L.map(o=>`<button class="ckm cke" data-i="${o.i}">${esc(o.t)}</button>`).join("")}</div><div>${Rt.map(o=>`<button class="ckm cki" data-i="${o.i}">${esc(o.t)}</button>`).join("")}</div></div><div class="mxfb" id="mxfb"></div>`);
+ app.querySelectorAll(".ckm").forEach(b=>b.onclick=()=>{if(b.disabled)return;const en=b.classList.contains("cke");
+  if(en)say(b.textContent,.9);
+  if(!sel||sel.classList.contains("cke")===en){app.querySelectorAll(".ckm.sel").forEach(x=>x.classList.remove("sel"));sel=b;b.classList.add("sel");try{SFX.tap&&SFX.tap()}catch(e){}return}
+  if(sel.dataset.i===b.dataset.i){const c=cols[got%cols.length];[sel,b].forEach(x=>{x.disabled=true;x.classList.remove("sel");x.classList.add("ok");x.style.setProperty("--mc",c)});got++;sel=null;try{SFX.ok()}catch(e){}haptic(15);
+   if(got===st.p.length){mxPow(true);$("#mxfb").innerHTML=`<p class="ok">✓ ${miss?"Tutte collegate!":"Tutte giuste al primo colpo!"}</p>`;mxGo(done,miss===0)}}
+  else{miss++;try{SFX.no()}catch(e){}haptic([30,40,30]);[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("shk");setTimeout(()=>x.classList.remove("shk"),400)});sel=null}})}
+function mxPow(ok){const host=app.querySelector(".mx");if(!host)return;host.querySelectorAll(".ckpow").forEach(e=>e.remove());
+ const W=ok?["NICE!","BOOM!","YES!","WOW!","SUPER!","ZAP!","GREAT!"]:["OOPS!","UH-OH!","NOPE!"],e=document.createElement("div");
+ e.className="ckpow "+(ok?"ok":"no");e.innerHTML=`<svg viewBox="-60 -40 120 80"><polygon points="${ckBurst(14,58,40,.66,.35)}"/></svg><b>${W[Math.random()*W.length|0]}</b>`;host.appendChild(e);setTimeout(()=>e.remove(),950)}
+function mxCombo(){const e=$("#mxcombo");if(!e||!MX)return;if(MX.combo>=2){e.hidden=false;e.textContent="COMBO x"+MX.combo;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")}else e.hidden=true}
 
 /* ---------- il motore delle missioni ---------- */
 let MX=null;
 function mission(id){const M=CITY[id];if(!M)return;G=null;try{closeModal()}catch(e){}
- MX={id,M,i:-1,ok:0,n:0,tok:0};const l=cxLine(id);
- app.innerHTML=`<div class="cx mx"><div class="cxc mxc">
-  <div class="mxtop"><button class="cxb" id="mxx" aria-label="Esci">✕</button><div class="mxt"><small style="color:${l.c}">${l.n.toUpperCase()} · ${esc(M.st)}</small><b>${esc(M.t)}</b><div class="mxbar"><i id="mxbar"></i></div></div></div>
+ MX={id,M,i:-1,ok:0,n:0,tok:0,combo:0,best:0};const l=cxLine(id);
+ app.innerHTML=`<div class="cx mx ck"><div class="cxc mxc">
+  <div class="mxtop"><button class="cxb ckb" id="mxx" aria-label="Esci">✕</button><div class="mxt"><small style="color:${l.c}">${l.n.toUpperCase()} · ${esc(M.st)}</small><b>${esc(M.t)}</b><div class="ckstrip" id="mxstrip">${M.steps.map(()=>"<i></i>").join("")}</div></div></div>
   <div class="mxlog" id="mxlog"><div class="mxbrief">${esc(M.brief)}</div></div>
-  <div class="mxact" id="mxact"></div></div></div>`;
+  <div class="mxact" id="mxact"></div></div><span class="ckcombo" id="mxcombo" hidden></span></div>`;
  $("#mxx").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}MX=null;cityMap()};mxNext()}
-function mxNext(){if(!MX)return;MX.i++;MX.tok++;const st=MX.M.steps[MX.i],bar=$("#mxbar");if(bar)bar.style.width=(MX.i/MX.M.steps.length*100)+"%";if(!st)return mxEnd();
- const tok=MX.tok,done=r=>{if(!MX||MX.tok!==tok)return;MX.tok++;if(r!==null){MX.n++;if(r)MX.ok++}mxNext()};
- ({npc:mxNpc,pick:mxPick,listen:mxListen,read:mxRead,order:mxOrder,speak:mxSpeak})[st.t](st,done)}
+function mxNext(){if(!MX)return;MX.i++;MX.tok++;const st=MX.M.steps[MX.i];app.querySelectorAll("#mxstrip i").forEach((e,k)=>e.className=k<MX.i?"dn":k===MX.i?"cur":"");if(!st)return mxEnd();
+ const tok=MX.tok,done=r=>{if(!MX||MX.tok!==tok)return;MX.tok++;if(r!==null){MX.n++;if(r){MX.ok++;MX.combo++;MX.best=Math.max(MX.best,MX.combo)}else MX.combo=0;mxCombo()}mxNext()};
+ ({npc:mxNpc,pick:mxPick,listen:mxListen,read:mxRead,order:mxOrder,speak:mxSpeak,type:mxType,match:mxMatch})[st.t](st,done)}
 function mxAct(h){const a=$("#mxact");if(a){a.innerHTML=T(h);a.classList.remove("in");void a.offsetWidth;a.classList.add("in")}}
 function mxLog(h){const L=$("#mxlog");if(!L)return;L.insertAdjacentHTML("beforeend",T(h));const e=L.lastElementChild;requestAnimationFrame(()=>e&&e.scrollIntoView({behavior:"smooth",block:"end"}))}
 function mxThem(en,it){const n=MX.M.npc;mxLog(`<div class="mb them"><span class="who">${n.e} ${esc(n.n)}</span><p>${esc(fillN(en)).replace(/\n/g,"<br>")}</p><div class="mbt"><button class="mbs" data-say="${esc(fillN(en))}">🔊</button>${it?`<button class="mbi">IT</button>`:""}</div>${it?`<em class="mbit">${esc(it)}</em>`:""}</div>`);mxBind()}
@@ -15085,9 +15272,9 @@ function mxGo(done,res,fb){const f=$("#mxfb");if(f)f.insertAdjacentHTML("beforee
 function mxPick(st,done,pre,onOk){const opts=shuffle(st.o.slice());let missed=false;
  mxAct(`${pre||""}<div class="mxq">${esc(st.q)}</div><div class="mxopts">${opts.map((o,k)=>`<button class="mxo" data-k="${k}">${esc(fillN(o[0]))}</button>`).join("")}</div><div class="mxfb" id="mxfb"></div>`);
  app.querySelectorAll(".mxo").forEach(b=>b.onclick=()=>{if(b.disabled)return;const o=opts[+b.dataset.k],fb=$("#mxfb");
-  if(o[1]){try{SFX.ok()}catch(e){}haptic(20);b.classList.add("ok");app.querySelectorAll(".mxo").forEach(x=>x.disabled=true);fb.innerHTML=T(`<p class="ok">✓ ${esc(o[2]||"Giusto!")}</p>`);
+  if(o[1]){try{SFX.ok()}catch(e){}haptic(20);mxPow(true);b.classList.add("ok");app.querySelectorAll(".mxo").forEach(x=>x.disabled=true);fb.innerHTML=T(`<p class="ok">✓ ${esc(o[2]||"Giusto!")}</p>`);
    if(st.k==="reply"){mxMe(o[0]);say(fillN(o[0]),.92)}if(onOk)onOk();mxGo(done,!missed)}
-  else{try{SFX.no()}catch(e){}haptic([30,40,30]);missed=true;b.classList.add("no");b.disabled=true;fb.innerHTML=T(`<p class="no">✗ ${esc(o[2]||"Non è questa: riprova!")}</p>`)}})}
+  else{try{SFX.no()}catch(e){}haptic([30,40,30]);mxPow(false);missed=true;b.classList.add("no");b.disabled=true;fb.innerHTML=T(`<p class="no">✗ ${esc(o[2]||"Non è questa: riprova!")}</p>`)}})}
 function mxListen(st,done){const n=MX.M.npc,play=r=>say(st.en,r);
  mxPick(st,done,`<div class="mxplay"><button class="mxpl" id="mxpl">🔊 Ascolta</button><button class="mxlink" id="mxsl">🐢 Più lento</button></div>`,()=>mxThem(st.en));
  $("#mxpl").onclick=()=>play(.92);$("#mxsl").onclick=()=>play(.72);setTimeout(()=>{if($("#mxpl"))play(.92)},450)}
@@ -15098,8 +15285,8 @@ function mxOrder(st,done){const words=st.en.split(" "),pool=shuffle(words.map((w
   A.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{ans.splice(+b.dataset.a,1);draw()});P.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const c=pool[+b.dataset.p];if(!ans.includes(c)){ans.push(c);try{SFX.tap&&SFX.tap()}catch(e){}draw()}})};
  mxAct(`<div class="mxq">✍️ Scrivi in inglese: «${esc(st.it)}»</div><div class="mxans" id="mxans"></div><div class="mxpool" id="mxpool"></div><button class="mxbtn" id="mxchk" disabled>Controlla</button><div class="mxfb" id="mxfb"></div>`);draw();
  $("#mxchk").onclick=()=>{const got=ans.map(c=>c.w).join(" "),fb=$("#mxfb");tries++;
-  if(got.toLowerCase()===st.en.toLowerCase()){try{SFX.ok()}catch(e){}$("#mxchk").remove();app.querySelectorAll(".mxpool .tl,.mxans .tl").forEach(b=>b.disabled=true);fb.innerHTML=`<p class="ok">✓ Perfetto!</p>`;mxMe(st.en,"✍️");say(st.en,.9);mxGo(done,tries===1);return}
-  try{SFX.no()}catch(e){}if(tries<2){fb.innerHTML=`<p class="no">✗ Non ancora: controlla l'ordine e riprova.</p>`;return}
+  if(got.toLowerCase()===st.en.toLowerCase()){try{SFX.ok()}catch(e){}mxPow(true);$("#mxchk").remove();app.querySelectorAll(".mxpool .tl,.mxans .tl").forEach(b=>b.disabled=true);fb.innerHTML=`<p class="ok">✓ Perfetto!</p>`;mxMe(st.en,"✍️");say(st.en,.9);mxGo(done,tries===1);return}
+  try{SFX.no()}catch(e){}mxPow(false);if(tries<2){fb.innerHTML=`<p class="no">✗ Non ancora: controlla l'ordine e riprova.</p>`;return}
   $("#mxchk").remove();app.querySelectorAll(".mxpool .tl,.mxans .tl").forEach(b=>b.disabled=true);fb.innerHTML=`<p class="no">La frase giusta è: <b>${esc(st.en)}</b></p>`;say(st.en,.85);mxGo(done,false)}}
 function mxSpeak(st,done){const tgt=st.en,can=!!SRec&&MIC_STATE!=="blocked";
  mxAct(`<div class="mxq">🗣️ Adesso dillo tu, ad alta voce</div><div class="mxsay">«${esc(tgt)}» <button class="mbs" id="mxl">🔊</button></div>
@@ -15114,18 +15301,18 @@ function mxSpeak(st,done){const tgt=st.en,can=!!SRec&&MIC_STATE!=="blocked";
   rec.onresult=ev=>{for(let i=ev.resultIndex;i<ev.results.length;i++)for(const a of ev.results[i]){const s=simScore(a.transcript,tgt);if(s>best||!bt){best=Math.max(best,s);bt=a.transcript}}const h=$("#mxh");if(h)h.innerHTML=wordMarks(bt,tgt);if(best>=.8)try{rec.stop()}catch(e){}};
   rec.onerror=ev=>{if(["not-allowed","service-not-allowed","audio-capture"].includes(ev.error)){MIC_STATE="blocked";busy=false;mxMe(tgt,"🗣️");end(null)}};
   rec.onend=()=>{busy=false;if(over)return;const b=$("#mxmic");if(b)b.classList.remove("rec");tries++;const s=$("#mxst");
-   if(best>=.6){MIC_STATE="ok";try{SFX.ok()}catch(e){}if(s)s.innerHTML="✅ Detto bene!";mxMe(tgt,"🗣️");over=true;setTimeout(()=>done(tries===1),700);return}
+   if(best>=.6){MIC_STATE="ok";try{SFX.ok()}catch(e){}mxPow(true);if(s)s.innerHTML="✅ Detto bene!";mxMe(tgt,"🗣️");over=true;setTimeout(()=>done(tries===1),700);return}
    if(s)s.textContent=bt?"Quasi! Le parole in rosso: ascolta 🔊 e riprova.":"Non ti ho sentito: parla forte e vicino al telefono.";if(bt)say(tgt,.8);
    if(tries>=3&&!$("#mxgo")){const f=$("#mxfb");if(f)f.innerHTML=`<button class="mxbtn w" id="mxgo">Vai avanti</button>`;$("#mxgo").onclick=()=>end(false)}};
   try{rec.start()}catch(e){busy=false;MIC_STATE="blocked";return end(null)}setTimeout(()=>{if(busy)try{rec.stop()}catch(e){}},9000)}}
 function mxEnd(){const c=cefr(),id=MX.id,M=MX.M,r=MX.n?MX.ok/MX.n:1,stars=r>=.9?3:r>=.7?2:r>=.5?1:0,prev=c.city[id]||0,first=!prev&&stars>0;
  if(stars>prev)c.city[id]=stars;if(stars){S.coins=(S.coins||0)+stars*10}save();const nx=cxNext();
  if(stars){try{SFX.win();confetti()}catch(e){}}
- mxAct(`<div class="mxend"><div class="mxstars">${[0,1,2].map(i=>`<span class="${i<stars?"on":""}">★</span>`).join("")}</div><h2>${stars?"Missione compiuta!":"Quasi!"}</h2><p>${MX.ok}/${MX.n} giuste al primo colpo${stars?` · +${stars*10} 🪙`:""}</p>
+ mxAct(`<div class="mxend"><div class="mxstars">${[0,1,2].map(i=>`<span class="${i<stars?"on":""}">★</span>`).join("")}</div><h2>${stars?"Missione compiuta!":"Quasi!"}</h2><p>${MX.ok}/${MX.n} giuste al primo colpo${stars?` · +${stars*10} 🪙`:""}</p>${MX.best>=2?`<span class="ckcbs">COMBO MIGLIORE x${MX.best}</span>`:""}
   ${stars?`<div class="mxcd"><small>${first?"Nuovo «so fare»":"So fare"}</small><b>✓ ${esc(M.can)}</b></div>`:`<p>Serve almeno metà delle risposte giuste al primo colpo. Riprova: adesso le conosci!</p>`}
   <div class="mxkeys"><small>Frasi chiave da ricordare</small>${M.keys.map(k=>`<button class="mxk" data-say="${esc(k)}">🔊 ${esc(k)}</button>`).join("")}</div>
   <div class="mxrow"><button class="mxbtn w" id="mxre">Rifai</button><button class="mxbtn" id="mxmap">${stars&&nx&&nx!==id?"Prossima missione ▶":"Mappa ▶"}</button></div></div>`);
- const bar=$("#mxbar");if(bar)bar.style.width="100%";
+ const cb=$("#mxcombo");if(cb)cb.hidden=true;
  app.querySelectorAll(".mxk").forEach(b=>b.onclick=()=>say(b.dataset.say.replace(/…/g,""),.9));
  $("#mxre").onclick=()=>mission(id);$("#mxmap").onclick=()=>{MX=null;if(stars&&nx&&nx!==id)missionIntro(nx);else cityMap()}}
 
