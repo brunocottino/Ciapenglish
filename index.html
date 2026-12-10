@@ -12875,57 +12875,99 @@ function titleScene2(host,par){const run=++RUN;TRUN=run;R.free();for(const kk in
    setTimeout(()=>{if(SW.hint===h)h.classList.add("on")},3400);setTimeout(()=>{h.classList.remove("on");if(SW.hint===h)SW.hint=null;setTimeout(()=>h.remove(),700)},8400)}}}
  const bad=[];Object.keys(LM).forEach(k=>{const q=LM[k];if(hI(q.x,q.z)<.4)bad.push(['in-water',k])});
  requestAnimationFrame(fr);window.__t3={cam,par,bad,SW};return true}
-/* ================= IL PERCORSO A1 → B2 IN 3D: l'isola in primo piano, dietro (verso nord) la città, il mondo e la sala d'esame ================= */
-const PATHZ={A2:{c:[42,-130],r:30,h:5},B1:{c:[-32,-196],r:31,h:12},B2:{c:[14,-284],r:27,h:40}};
-const PATHTAG={A1:[0,16,8],A2:[42,52,-130],B1:[-32,46,-196],B2:[14,86,-284]};
-function pathWorlds(P){const teen=!!P.teen,g=new Geo(),gw=new Geo(),gd=new Geo();
- const WIN=teen?"#ffd58a":"#cfe0f2",ROCK=["#a8927a","#9a8470","#b49e84","#8f7a66"];
- /* scogliera a strati (bassa poligonazione, niente contorni da cartone) */
- const cliff=(x,z,r,h,top)=>{const n=Math.max(3,Math.round((h+3)/3.2)),hh=(h+3)/n;for(let k=0;k<n;k++){const f=k/n,rr=r*(1.1-f*.12)*(1+((k*7)%3-1)*.025);g.add(PR.cyl(rr*.985,rr,hh+.05,11),T([x+((k*5)%3-1)*.4,-3+k*hh,z+((k*3)%3-1)*.4],[0,k*.7,0]),ROCK[k%4])}gd.add(PR.cyl(r*.99,r*.99,.6,11),T([x,h-.3,z],[0,(n-1)*.7,0]),"#7f9a5e");
-  gd.add(PR.cyl(r*1.18,r*1.26,1.4,14),T([x,-1.2,z]),"#d9c9a3");gd.add(PR.cyl(r*.9,r*.9,.35,11),T([x,h+.2,z],[0,.4,0]),top)};
- /* ponte sospeso con le luci, da a a b, che sale da ya a yb */
- const bridge=(a,b,ya,yb,col)=>{const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz),rot=-Math.atan2(dz,dx),n=Math.ceil(L/3);
-  for(let k=0;k<n;k++){const u=(k+.5)/n,y=ya+(yb-ya)*u+Math.sin(u*Math.PI)*2.2;gd.add(PR.box(L/n+.1,.5,3.2,true),T([a[0]+dx*u,y,a[1]+dz*u],[0,rot,0]),"#b9b2a6");
-   if(k%2===0)for(const s of [-1,1]){const nx=-dz/L*1.7*s,nz=dx/L*1.7*s;gw.add(PR.box(.28,.28,.28,true),T([a[0]+dx*u+nx,y+1.1,a[1]+dz*u+nz]),WIN);gd.add(PR.box(.12,1.1,.12,true),T([a[0]+dx*u+nx,y+.5,a[1]+dz*u+nz]),"#4a4a52")}}
-  for(const u of [.22,.78]){const y=ya+(yb-ya)*u;g.add(PR.box(1.2,12,1.2,true),T([a[0]+dx*u-dz/L*2,y-2,a[1]+dz*u+dx/L*2]),col);g.add(PR.box(1.2,12,1.2,true),T([a[0]+dx*u+dz/L*2,y-2,a[1]+dz*u-dx/L*2]),col);g.add(PR.box(.8,.8,5,true),T([a[0]+dx*u,y+9,a[1]+dz*u],[0,rot,0]),col)}};
- /* ---- A2 · Ciap City: grattacieli di vetro, la torre della TV, la ruota panoramica ---- */
- {const {c:[cx,cz],r,h}=PATHZ.A2;cliff(cx,cz,r,h,"#8f969e");
+/* ================= IL PERCORSO A1 → B2 IN 3D: l'isola in primo piano, all'orizzonte la terraferma con la città, lontano il mondo che sorge come un pianeta, la sala d'esame sospesa nel cielo ================= */
+const PATHZ={A2:{c:[40,-168],h:4,L:[30,-232]},B1:{c:[-48,64,-320]},B2:{c:[4,124,-360]}};
+const PATHTAG={A1:[0,16,8],A2:[40,44,-168],B1:[-48,96,-320],B2:[4,160,-360]};
+function pathWorlds(P){const teen=!!P.teen,g=new Geo(),gw=new Geo(),gd=new Geo(),WIN=teen?"#ffd58a":"#cfe0f2";
+ /* ---- A2 · la terraferma con Ciap City sulla costa (pochi pezzi grandi: resta fluida) ---- */
+ {const [LX,LZ]=PATHZ.A2.L,[cx,cz]=PATHZ.A2.c,h=PATHZ.A2.h,S3=[3.1,1,1];
+  gd.add(PR.cyl(74,79,1.4,26),T([LX,-1.2,LZ],0,S3),"#d9c9a3");g.add(PR.cyl(70,73,h+3,26),T([LX,-3,LZ],0,S3),"#a8927a");gd.add(PR.cyl(69.6,69.6,.5,26),T([LX,h-.2,LZ],0,S3),"#7f9a5e");
+  [[-150,-262,30,20,"#6f9466"],[-86,-282,38,30,"#7a9a8a"],[-20,-292,30,22,"#6f9466"],[92,-286,36,28,"#7a9a8a"],[160,-262,28,18,"#6f9466"],[214,-246,22,14,"#7a9a8a"]].forEach(([x,z,r,hh,c])=>{g.add(PR.cyl(0,r,hh,7),T([x,h,z]),c);gd.add(PR.cyl(0,r*.36,hh*.36,7),T([x,h+hh*.64,z]),"#f4f6fa")});
   const GL=["#6f8fb2","#8ea3bb","#b7c2ce","#d3d9df","#5a7898","#9aabbf","#c4b8a6"];let i=0;
-  for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++){const x=cx+a*6.4+((b*7)%3),z=cz+b*6.4+((a*5)%3),d=Math.hypot(x-cx,z-cz);if(d>r*.78||(a===0&&b===0)||(a===2&&b===1))continue;i++;
-   const H=Math.max(5,30-d*.85+((a*13+b*7)&7)*1.6),w=3.4+((a+b)&1)*1.2,col=GL[(i*5)%GL.length];g.add(PR.box(w,H,w,true),T([x,h,z]),col);
-   for(let y=h+1.6;y<h+H-1;y+=1.8)gw.add(PR.box(w+.06,.32,w+.06,true),T([x,y,z]),WIN);if(H>22){gd.add(PR.box(w*.6,1.2,w*.6,true),T([x,h+H,z]),"#4a5568");gd.add(PR.box(.2,4,.2,true),T([x,h+H+1.2,z]),"#4a5568")}}
-  /* la torre della TV */g.add(PR.cyl(.9,1.4,46,10),T([cx,h,cz]),"#d8dde4");g.add(PR.sphere(3.2,14,10),T([cx,h+34,cz],0,[1,.7,1]),"#e8edf2",{smooth:true});gw.add(PR.cyl(3.25,3.25,.8,16),T([cx,h+33.6,cz]),WIN);g.add(PR.cyl(.25,.4,8,6),T([cx,h+46,cz]),"#c8ccd4");
-  /* la ruota panoramica (gira) */{const wg=new Geo();wg.add(PR.torus(7,.3,28,5),T([0,0,0],[TAU/4,0,0]),"#e8edf2");for(let k=0;k<4;k++)wg.add(PR.box(14,.18,.18,true),T([0,0,0],[0,0,k*TAU/8]),"#e8edf2");
-   for(let k=0;k<12;k++){const a=k*TAU/12;wg.add(PR.box(.9,.9,.9,true),T([Math.cos(a)*7,Math.sin(a)*7-.45,0]),k%3?"#3f5f86":"#d1495b")}
-   const wx=cx+19,wz=cz+15,wy=h+9;const wn=new N3(R.mesh(wg),{p:[wx,wy,wz],toon:1,out:.02});C.dyn.push(wn);C.upd.push(t=>{wn.p=[wx,wy,wz];wn.r=[0,.5,t*.12]});
-   g.add(PR.box(.6,9,.6,true),T([wx-2.5,h,wz-1.3],[0,.5,.25]),"#c8ccd4");g.add(PR.box(.6,9,.6,true),T([wx+2.5,h,wz+1.3],[0,.5,-.25]),"#c8ccd4")}
-  /* alberi nel parco */for(let k=0;k<9;k++){const a=k*2.3,x=cx-14+Math.cos(a)*5,z=cz+16+Math.sin(a)*4;gd.add(PR.sphere(1.5,7,5),T([x,h+1.6,z]),k%2?"#4f8a4a":"#5f9a52");gd.add(PR.box(.3,1.4,.3,true),T([x,h,z]),"#6a4a32")}}
- bridge([40,-62],[42,-100],.6,PATHZ.A2.h,"#b5473f");
- /* ---- B1 · Ciap World: il grande mappamondo, la pista dell'aeroporto, le montagne; un aereo gira intorno ---- */
- {const {c:[cx,cz],r,h}=PATHZ.B1;cliff(cx,cz,r,h,"#6e9a5a");
-  [[-14,-10,9,16],[-4,-18,7,12],[8,-16,8,14]].forEach(([dx,dz,rr,hh])=>{g.add(PR.cyl(0,rr,hh,7),T([cx+dx,h,cz+dz]),"#8a8f98");gd.add(PR.cyl(0,rr*.42,hh*.42,7),T([cx+dx,h+hh*.58,cz+dz]),"#f4f6fa")});
-  g.add(PR.cyl(3,4.2,5,10),T([cx+4,h,cz+6]),"#b8a888");
-  {const gg=new Geo();gg.add(PR.sphere(8,22,16),T([0,0,0]),"#2f6fb0",{smooth:true});[[0,0,.2,4.4,5.6],[.9,-.5,.4,3.4,3.8],[-.7,.4,-.6,3,4.4],[.3,1.2,.9,2.6,2.8]].forEach(([ax,ay,az,rw,rh])=>{gg.add(PR.sphere(1,8,6),T([Math.cos(ay)*Math.cos(ax)*7.75,Math.sin(ax)*7.75,Math.sin(ay)*Math.cos(ax)*7.75],[ax,-ay,az],[rw/1.2,.4,rh/1.2]),"#5aa060")});
-   const gn=new N3(R.mesh(gg),{p:[cx+4,h+13.5,cz+6],toon:1,out:.02});C.dyn.push(gn);C.upd.push(t=>{gn.p=[cx+4,h+13.5,cz+6];gn.r=[.2,t*.18,0]});
-   g.add(PR.torus(9.5,.35,32,5),T([cx+4,h+13.5,cz+6],[TAU/4,0,.4]),"#d8b04a")}
-  gd.add(PR.box(30,.12,4,true),T([cx+2,h+.3,cz+20],[0,.12,0]),"#3a3d44");for(let k=-6;k<=6;k++)gw.add(PR.box(1.2,.05,.25,true),T([cx+2+k*2.2,h+.45,cz+20+k*.27],[0,.12,0]),"#ffffff");
-  {const pg=new Geo();pg.add(PR.box(7,1,1,true),T([0,-.5,0]),"#f4f6fa");pg.add(PR.box(1.4,.18,9,true),T([.4,0,0]),"#e8ecf2");pg.add(PR.box(.9,1.6,.15,true),T([-3.2,0,0]),"#d1495b");pg.add(PR.box(.7,.12,3,true),T([-3.2,.2,0]),"#e8ecf2");
-   const pl=new N3(R.mesh(pg),{toon:1,out:.02,noShadow:1});C.dyn.push(pl);C.upd.push(t=>{const a=t*.22;pl.p=[cx+4+Math.cos(a)*26,h+24+Math.sin(t*.5)*2,cz+6+Math.sin(a)*26];pl.r=[.25,-a-TAU/4,0]})}}
- bridge([24,-154],[-8,-174],PATHZ.A2.h,PATHZ.B1.h,"#b5473f");
- /* ---- B2 · Exam Room: l'accademia sulla rupe più alta, colonne, cupola, la scalinata ---- */
- {const {c:[cx,cz],r,h}=PATHZ.B2;cliff(cx,cz,r,h,"#7e8a70");const ST="#e9e1d2",ST2="#d4c9b4";
-  g.add(PR.box(30,1.2,18,true),T([cx,h,cz]),ST2);g.add(PR.box(26,11,13,true),T([cx,h+1.2,cz-1]),ST);
-  for(let k=0;k<8;k++)g.add(PR.cyl(.75,.85,10,10),T([cx-11.2+k*3.2,h+1.2,cz+6.6]),"#f4efe6");
-  g.add(PR.box(28,1.4,15,true),T([cx,h+11.2,cz]),ST2);g.add(PR.prism(28,4,3),T([cx,h+12.6,cz+6.2]),ST);
-  g.add(PR.cyl(5.2,5.6,4,16),T([cx,h+12.6,cz-2]),ST);g.add(PR.sphere(5.3,18,12).filter(t=>t.every(v=>v[1]>-.01)),T([cx,h+16.6,cz-2]),"#9fb3c2",{smooth:true});g.add(PR.cyl(.4,.6,3,8),T([cx,h+21.6,cz-2]),"#d8b04a");
-  for(let k=0;k<5;k++)gw.add(PR.box(1.6,3.2,.1,true),T([cx-8+k*4,h+4,cz+5.55]),WIN);
-  for(let k=0;k<8;k++)gd.add(PR.box(16-k*.8,.5,1.6,true),T([cx,h-4+k*.5,cz+10+(7-k)*1.6]),ST2);
-  for(const s of [-1,1]){gd.add(PR.box(.4,6,.4,true),T([cx+s*15,h+1.2,cz+8]),"#4a4a52");gw.add(PR.box(.9,.9,.9,true),T([cx+s*15,h+7.4,cz+8]),WIN)}}
- bridge([-18,-222],[4,-260],PATHZ.B1.h,PATHZ.B2.h-4,"#b5473f");
+  for(let a=-3;a<=3;a++)for(let b=-2;b<=1;b++){const x=cx+a*7.2+((b*7)%3),z=cz+b*7.2+((a*5)%3),d=Math.hypot((x-cx)*.8,z-cz);if(d>24||(a===0&&b===0)||(a===2&&b===0)||(a===1&&b===-2)||(a===-2&&b===1)||(a===-3&&b===-2))continue;i++;
+   const H=Math.max(5,19-d*.7+((a*13+b*7)&7)*1.2),w=4+((a+b)&1)*1.4;g.add(PR.box(w,H,w,true),T([x,h,z]),GL[(i*5)%GL.length]);
+   for(let y=h+2.4;y<h+H-1.5;y+=2.8)gw.add(PR.box(w+.06,.4,w+.06,true),T([x,y,z]),WIN)}
+  /* il mix di quattro città: torre a traliccio (Tokyo), grattacielo art déco (New York), torre dell'orologio (Londra), casette vittoriane in salita e ponte rosso (San Francisco) */
+  const RD="#d1453b",WH="#f4f0ea";[[0,13,5.2,4],[13,10,3.6,2.8],[23,9,2.4,1.6],[32,9,1.3,.7]].forEach(([y0,hh,b0,b1],k)=>g.add(PR.cyl(b1,b0,hh,4),T([cx,h+y0,cz],[0,TAU/8,0]),k%2?WH:RD));
+  gw.add(PR.box(4.4,1.2,4.4,true),T([cx,h+12.6,cz],[0,TAU/8,0]),WIN);g.add(PR.cyl(.12,.3,8,5),T([cx,h+41,cz]),WH);
+  {const x=cx+9,z=cz-12;g.add(PR.box(5,34,5,true),T([x,h,z]),"#b8c0cc");[[34,4,3],[37,3.1,2.4],[39.4,2.2,1.8]].forEach(([y,w,hh])=>g.add(PR.box(w,hh,w,true),T([x,h+y,z]),"#d8dde4"));g.add(PR.cyl(0,1,7,6),T([x,h+41.2,z]),"#e8edf2");for(let y=h+3;y<h+33;y+=2.6)gw.add(PR.box(5.06,.4,5.06,true),T([x,y,z]),WIN)}
+  {const x=cx-17,z=cz+14;g.add(PR.box(3.2,22,3.2,true),T([x,h,z]),"#c9b48a");g.add(PR.box(3.8,4,3.8,true),T([x,h+22,z]),"#b89f72");gw.add(PR.box(3.86,2.2,3.86,true),T([x,h+23,z]),"#fff2c0");g.add(PR.cyl(0,2.6,6,4),T([x,h+26,z],[0,TAU/8,0]),"#3a4a5a")}
+  {const x=cx-28,z=cz+10;for(let k=0;k<4;k++){const w=6-k*1.1,y=h+k*3.4;g.add(PR.box(w*.7,2.6,w*.7,true),T([x,y,z]),"#7a2a24");g.add(PR.cyl(w*.3,w*.82,.9,4),T([x,y+2.6,z],[0,TAU/8,0]),"#2a2f3a")}g.add(PR.cyl(.1,.2,3,5),T([x,h+13.6,z]),"#d8b04a")}
+  {gd.add(PR.cyl(0,15,7,9),T([cx+36,h-1,cz+8],0,[1,1,.8]),"#7f9a5e");["#f2a7c3","#a8e0c8","#ffe08a","#c8b6f0","#9fd4f2"].forEach((c,k)=>{const x=cx+28+k*3.6,y=h+.4+k*1.1,z=cz+15-k*.5;g.add(PR.box(3.2,3.6,3.2,true),T([x,y,z]),c);g.add(PR.prism(3.4,1.8,3.4),T([x,y+3.6,z]),"#5a4a6a");gw.add(PR.box(1,1.2,.1,true),T([x,y+1.6,z+1.62]),WIN)})}
+  {const x=cx+14,z=cz+21;g.add(PR.cyl(.4,.45,5,8),T([x-2.4,0,z]),RD);g.add(PR.cyl(.4,.45,5,8),T([x+2.4,0,z]),RD);g.add(PR.box(7.4,.6,.8,true),T([x,5,z]),RD);g.add(PR.box(6,.4,.6,true),T([x,4,z]),RD);g.add(PR.box(8.2,.35,1,true),T([x,5.6,z]),"#2a2f3a")}
+  {const A=[cx-38,cz+20],B=[cx-74,cz+64],dx=B[0]-A[0],dz=B[1]-A[1],L=Math.hypot(dx,dz),rot=-Math.atan2(dz,dx),nx=-dz/L,nz=dx/L,DY=3,TH=20;
+   g.add(PR.cyl(4,9,7,8),T([B[0]-dx/L*4,-1,B[1]-dz/L*4]),"#8a7a6a");gd.add(PR.cyl(3,4,.6,8),T([B[0]-dx/L*4,5.7,B[1]-dz/L*4]),"#6e9a5a");
+   g.add(PR.box(L,.9,3.4,true),T([(A[0]+B[0])/2,DY,(A[1]+B[1])/2],[0,rot,0]),RD);
+   const tw=[.24,.76];tw.forEach(u=>{for(const sd of [-1,1])g.add(PR.box(.9,TH,.9,true),T([A[0]+dx*u+nx*1.8*sd,0,A[1]+dz*u+nz*1.8*sd]),RD);for(const y of [DY+6,DY+12,TH-1])g.add(PR.box(.6,.6,4.2,true),T([A[0]+dx*u,y,A[1]+dz*u],[0,rot,0]),RD)});
+   const cab=u=>{const a=tw[0],b=tw[1];if(u<a)return DY+1+(TH-DY-1)*(u/a);if(u>b)return DY+1+(TH-DY-1)*((1-u)/(1-b));const m=(u-a)/(b-a);return DY+1.5+(TH-DY-2.5)*(2*m-1)*(2*m-1)};
+   for(const sd of [-1,1])for(let k=0;k<24;k++){const u0=k/24,u1=(k+1)/24,y0=cab(u0),y1=cab(u1),seg=L/24,ang=Math.atan2(y1-y0,seg);g.add(PR.box(seg+.15,.22,.22,true),T([A[0]+dx*(u0+u1)/2+nx*1.8*sd,(y0+y1)/2-.11,A[1]+dz*(u0+u1)/2+nz*1.8*sd],[0,rot,ang]),RD)}}
+  {const wg=new Geo();wg.add(PR.torus(7,.3,24,5),T([0,0,0],[TAU/4,0,0]),"#e8edf2");for(let k=0;k<4;k++)wg.add(PR.box(14,.18,.18,true),T([0,0,0],[0,0,k*TAU/8]),"#e8edf2");
+   for(let k=0;k<10;k++){const a=k*TAU/10;wg.add(PR.box(1,1,1,true),T([Math.cos(a)*7,Math.sin(a)*7-.5,0]),k%3?"#3f5f86":"#d1495b")}
+   const wx=cx+30,wz=cz+8,wy=h+9;const wn=new N3(R.mesh(wg),{p:[wx,wy,wz],toon:1,out:.02});C.dyn.push(wn);C.upd.push(t=>{wn.p=[wx,wy,wz];wn.r=[0,.3,t*.12]});
+   g.add(PR.box(.6,9,.6,true),T([wx-2.5,h,wz-1.3],[0,.3,.25]),"#c8ccd4");g.add(PR.box(.6,9,.6,true),T([wx+2.5,h,wz+1.3],[0,.3,-.25]),"#c8ccd4")}
+  /* la metro sopraelevata: tre linee coi colori delle missioni che girano tra i palazzi, i treni viaggiano davvero */
+  {const LN=[["#22e1ff",34,16,h+10,0,.11],["#ff2e88",26,11,h+14,.9,-.13],["#ffe22e",42,22,h+6.5,2,.09]],N=36;
+   LN.forEach(([col,rx,rz,y,ph,sp],li)=>{const P=k=>{const a=k/N*TAU+ph;return [cx+Math.cos(a)*rx+Math.sin(a*2)*3,cz+Math.sin(a)*rz]};
+    for(let k=0;k<N;k++){const [x0,z0]=P(k),[x1,z1]=P(k+1),L=Math.hypot(x1-x0,z1-z0),rot=-Math.atan2(z1-z0,x1-x0);g.add(PR.box(L+.2,.7,1.6,true),T([(x0+x1)/2,y-.7,(z0+z1)/2],[0,rot,0]),"#3a3d4a");gd.add(PR.box(L+.2,.35,1.66,true),T([(x0+x1)/2,y-.95,(z0+z1)/2],[0,rot,0]),col);if(k%3===0)gd.add(PR.box(.8,y-h-.7,.8,true),T([x0,h,z0]),"#6a6f7a");if(k%12===li*4){g.add(PR.box(4.6,.4,3.6,true),T([(x0+x1)/2,y-.9,(z0+z1)/2],[0,rot,0]),"#c8ccd4");g.add(PR.box(4.6,.3,3.6,true),T([(x0+x1)/2,y+2.6,(z0+z1)/2],[0,rot,0]),col)}}
+    const cars=[0,1,2].map(j=>{const tg=new Geo();tg.add(PR.box(4.4,2,1.9,true),T([0,0,0]),"#f4f6fa");tg.add(PR.box(4.42,.55,1.92,true),T([0,.3,0]),col);tg.add(PR.box(4.42,.6,1.94,true),T([0,1.1,0]),"#2a3040");const n=new N3(R.mesh(tg),{toon:1,out:.03,noShadow:1,emis:.3});C.dyn.push(n);return n});
+    const pos=u=>{const a=u*TAU+ph;return [cx+Math.cos(a)*rx+Math.sin(a*2)*3,cz+Math.sin(a)*rz]};
+    C.upd.push(t=>{const u0=t*sp/TAU*1.2+li*.3;cars.forEach((c,j)=>{const du=(sp>0?-1:1)*j*.026,u=u0+du,[x,z]=pos(u),[x2,z2]=pos(u+.004*(sp>0?1:-1));c.p=[x,y,z];c.r=[0,-Math.atan2(z2-z,x2-x),0]})})})}
+  /* il molo e il traghetto che fa la spola tra l'isola e la città */
+  gd.add(PR.box(4,.6,10,true),T([cx+2,.2,cz+24]),"#b9b2a6");
+  {const fg=new Geo();fg.add(PR.box(3.4,1.2,8,true),T([0,0,0]),"#f4f6fa");fg.add(PR.box(3,.25,7.6,true),T([0,1.2,0]),"#d1495b");fg.add(PR.box(2.4,1.6,3.6,true),T([0,1.45,-.6]),"#e8edf2");fg.add(PR.box(.6,1.4,.6,true),T([0,3,-.6]),"#2a7de1");
+   const fb=new N3(R.mesh(fg),{toon:1,out:.03,noShadow:1});C.dyn.push(fb);const A=[48,-34],B=[cx+2,cz+30];
+   C.upd.push(t=>{const u=(1-Math.cos(t*.07))/2,dir=Math.sin(t*.07)>=0?1:-1;fb.p=[A[0]+(B[0]-A[0])*u,Math.sin(t*1.2)*.12-.2,A[1]+(B[1]-A[1])*u];fb.r=[0,Math.atan2(B[0]-A[0],B[1]-A[1])+(dir>0?0:Math.PI),Math.sin(t*1.1)*.04]})}}
+ /* ---- B1 · Ciap World: lontano, un pianeta vivo che sorge dietro la terraferma: continenti, monumenti, nuvole che girano, luna, satellite, aerei ---- */
+ {const [cx,cy,cz]=PATHZ.B1.c,RW=22,D=Math.PI/180;
+  const at=(lat,lon,r)=>{const la=lat*D,lo=lon*D;return M4.trs([Math.cos(la)*Math.sin(lo)*r,Math.sin(la)*r,Math.cos(la)*Math.cos(lo)*r],[Math.PI/2-la,lo,0])},on=(lat,lon,r,tris,m,col,o)=>gg.add(tris,M4.mul(at(lat,lon,r),m||T([0,0,0])),col,o);
+  const gg=new Geo();gg.add(PR.sphere(RW,26,18),T([0,0,0]),"#2f7fd0",{smooth:true});
+  /* continenti: macchie schiacciate sulla superficie */
+  [[40,-100,11,8,"#5aa060"],[52,-80,8,6,"#6ab06a"],[-15,-60,7,10,"#4f9a58"],[45,10,8,6,"#6ab06a"],[5,20,9,11,"#c8b070"],[-5,25,6,7,"#5aa060"],[35,90,14,8,"#5aa060"],[20,110,8,6,"#6ab06a"],[-25,135,8,6,"#c8b070"],[-10,-150,5,4,"#5aa060"],[60,40,10,5,"#7ab878"]].forEach(([la,lo,w,hh,c])=>on(la,lo,RW-.9,PR.sphere(1,10,7),T([0,0,0],0,[w,1.4,hh]),c));
+  on(90,0,RW-1,PR.sphere(1,10,6),T([0,0,0],0,[8,1.6,8]),"#f4f8ff");on(-90,0,RW-1,PR.sphere(1,10,6),T([0,0,0],0,[7,1.4,7]),"#f4f8ff");
+  /* monumenti in miniatura */
+  on(8,18,RW+.2,PR.cyl(0,2.4,2.6,4),T([0,0,0],[0,TAU/8,0]),"#e0c070");on(4,24,RW+.2,PR.cyl(0,1.6,1.8,4),T([0,0,0],[0,TAU/8,0]),"#d8b060");
+  for(let k=0;k<4;k++)on(36,92,RW+.2,PR.cyl(1.4-k*.3,2-k*.35,.5,4),T([0,k*1.1+.6,0],[0,TAU/8,0]),"#2a2f3a"),on(36,92,RW+.2,PR.box(1.2-k*.25,.7,1.2-k*.25,true),T([0,k*1.1,0]),"#c0392b");
+  on(48,8,RW+.2,PR.cyl(.15,1.6,5.5,4),T([0,0,0],[0,TAU/8,0]),"#8a8f98");on(48,8,RW+.2,PR.box(2,.25,2,true),T([0,1.8,0]),"#8a8f98");
+  on(42,-96,RW+.2,PR.box(2.2,1.6,1.6,true),T([0,0,0]),"#f4f0ea");on(42,-96,RW+.2,PR.sphere(1,10,7).filter(t=>t.every(v=>v[1]>-.01)),T([0,1.6,0]),"#5ab8ff",{smooth:true});
+  on(-14,-58,RW+.2,PR.box(.5,4,.5,true),T([0,0,0]),"#e8e0d0");on(-14,-58,RW+.2,PR.box(2.2,.4,.4,true),T([0,3,0]),"#e8e0d0");
+  [[56,-84],[30,100],[22,112],[-6,-66]].forEach(([la,lo],k)=>{on(la,lo,RW+.2,PR.cyl(0,2.6,4.4,6),T([0,0,0]),"#8a8f98");on(la,lo,RW+.2,PR.cyl(0,1,1.6,6),T([0,2.8,0]),"#f4f6fa")});
+  [[2,28],[-22,132],[-28,138],[0,-18]].forEach(([la,lo])=>{on(la,lo,RW+.2,PR.box(.22,2.4,.22,true),T([0,0,0]),"#7a5030");on(la,lo,RW+.2,PR.sphere(1,6,4),T([0,2.5,0],0,[1.4,.4,1.4]),"#3aa050")});
+  const gn=new N3(R.mesh(gg),{p:[cx,cy,cz],toon:1,out:.012,noShadow:1,emis:.42});C.dyn.push(gn);
+  /* nuvole che girano più veloci del pianeta */
+  const cg=new Geo();let sd=5;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let k=0;k<16;k++){const la=-60+rn()*120,lo=rn()*360;for(let j=0;j<3;j++)cg.add(PR.sphere(1,7,5),M4.mul(at(la,lo,RW+2.2),T([j*1.6-1.6,0,(j%2)*.8],0,[2.2-j*.3,.7,1.5])),"#ffffff")}
+  const cn=new N3(R.mesh(cg),{p:[cx,cy,cz],toon:1,noShadow:1,emis:.5});C.dyn.push(cn);
+  const an=new N3(R.mesh(new Geo().add(PR.sphere(RW+3.6,24,16),T([0,0,0]),"#9fd8ff",{smooth:true})),{p:[cx,cy,cz],alpha:.16,noShadow:1,emis:1});C.dyn.push(an);
+  /* l'anello con le bandierine dei paesi */
+  const rg=new Geo();rg.add(PR.torus(31,.45,48,5),T([0,0,0],[TAU/4,0,0]),"#d8b04a");["#e5484d","#2a7de1","#ffd23f","#35c46a","#ffffff","#ff8a3f","#8a5cf6","#22e1ff"].forEach((c,k)=>{for(let j=0;j<2;j++){const a=(k*2+j)*TAU/16;rg.add(PR.box(1.8,1.2,.15,true),T([Math.cos(a)*31,1,Math.sin(a)*31],[0,-a,0]),c)}});
+  const rn3=new N3(R.mesh(rg),{p:[cx,cy,cz],toon:1,out:.02,noShadow:1,emis:.3});C.dyn.push(rn3);
+  /* luna e satellite */
+  const mo=new N3(R.mesh(new Geo().add(PR.sphere(3.4,14,10),T([0,0,0]),"#d8d4e8",{smooth:true}).add(PR.sphere(.8,6,4),T([1.6,1.8,2.4]),"#b8b4c8").add(PR.sphere(.6,6,4),T([-1.8,-.6,2.6]),"#b8b4c8")),{toon:1,out:.02,noShadow:1,emis:.4});C.dyn.push(mo);
+  const sg=new Geo();sg.add(PR.box(1.4,1.4,2,true),T([0,0,0]),"#e8ecf2");sg.add(PR.box(5,.1,1.6,true),T([0,0,0]),"#2a5aa8");sg.add(PR.cyl(0,.8,.8,8),T([0,.7,0]),"#d8b04a");
+  const sat=new N3(R.mesh(sg),{toon:1,out:.02,noShadow:1,emis:.3});C.dyn.push(sat);
+  const planes=[0,1].map(i=>{const pg=new Geo();pg.add(PR.box(5,.8,.8,true),T([0,-.4,0]),"#f4f6fa");pg.add(PR.box(1.1,.15,7,true),T([.3,0,0]),"#e8ecf2");pg.add(PR.box(.7,1.3,.12,true),T([-2.3,0,0]),i?"#2a7de1":"#d1495b");
+   const pl=new N3(R.mesh(pg),{toon:1,out:.02,noShadow:1,emis:.2});C.dyn.push(pl);return pl});
+  C.upd.push(t=>{gn.p=cn.p=an.p=rn3.p=[cx,cy,cz];gn.r=[.3,t*.07,.1];cn.r=[.3,t*.11,.1];rn3.r=[.35,-t*.05,.2];
+   const ma=t*.16;mo.p=[cx+Math.cos(ma)*44,cy+Math.sin(ma)*12,cz+Math.sin(ma)*44];mo.r=[0,t*.2,0];
+   const sa=t*.34;sat.p=[cx+Math.cos(sa)*28,cy+Math.cos(sa)*20,cz+Math.sin(sa)*28];sat.r=[t*.5,t*.3,0];
+   planes.forEach((pl,i)=>{const a=t*(.22+i*.06)+i*2,rr=33+i*5,tl=i?.5:-.3;pl.p=[cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*tl,cz+Math.sin(a)*rr];pl.r=[tl*.6,-a-TAU/4,0]})});
+  C.sprites.push({t:tx("glow"),c:[cx,cy,cz-8],w:110,h:110,a:.45,tint:[.6,.85,1]})}
+ /* ---- B2 · Exam Room: l'accademia sospesa nell'etere, su una rupe che galleggia tra stelle e nuvole ---- */
+ {const gx=new Geo(),[cx,cy,cz]=PATHZ.B2.c,ST="#f1ebe0",ST2="#d8cdb8";
+  gx.add(PR.cyl(17,0,22,9),T([cx,cy-22,cz]),"#8a7a9a");gx.add(PR.cyl(17.4,17,2,12),T([cx,cy-2,cz]),"#cfc6dc");
+  gx.add(PR.cyl(16.6,16.6,.4,12),T([cx,cy,cz]),"#b9e0c8");
+  gx.add(PR.box(20,8,10,true),T([cx,cy,cz-1.5]),ST);for(let k=0;k<6;k++)gx.add(PR.cyl(.6,.7,8,8),T([cx-8+k*3.2,cy,cz+4.6]),"#ffffff");
+  gx.add(PR.box(22,1.2,12,true),T([cx,cy+8,cz]),ST2);gx.add(PR.prism(22,3.4,3),T([cx,cy+9.2,cz+4.4]),ST);
+  gx.add(PR.cyl(4.2,4.6,3,14),T([cx,cy+9.2,cz-2]),ST);gx.add(PR.sphere(4.3,16,10).filter(t=>t.every(v=>v[1]>-.01)),T([cx,cy+12.2,cz-2]),"#b8a0ff",{smooth:true});gx.add(PR.cyl(.35,.5,3,8),T([cx,cy+16.4,cz-2]),"#d8b04a");
+  for(let k=0;k<4;k++)gw.add(PR.box(1.5,3,.1,true),T([cx-6+k*4,cy+2.4,cz+3.55]),WIN);
+  gx.add(PR.torus(24,.4,40,5),T([cx,cy+6,cz],[TAU/4+.1,0,0]),"#d8b04a");
+  [[-14,-6,4],[12,-9,5],[-4,-14,3.6],[18,-3,3.2],[-20,-12,3]].forEach(([dx,dy,r])=>{gx.add(PR.sphere(r,9,6),T([cx+dx,cy+dy,cz+6],0,[1.6,.7,1]),"#fff4ff");gx.add(PR.sphere(r*.7,8,5),T([cx+dx+r,cy+dy+.6,cz+6],0,[1.4,.7,1]),"#fff4ff")});
+  let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let k=0;k<46;k++){const a=rn()*TAU,r=30+rn()*70,y=cy-20+rn()*80;const s=.4+rn()*.7;gw.add(PR.box(s,s,s,true),T([cx+Math.cos(a)*r,y,cz-30+Math.sin(a)*r*.5],[rn(),rn(),0]),k%5?"#ffffff":"#ffe9a8")}
+  C.sprites.push({t:tx("glow"),c:[cx,cy+8,cz-10],w:130,h:130,a:.6,tint:[.85,.7,1]});C.items.push({m:R.mesh(gx),M:M4.id(),out:.02,emis:.4,noShadow:1})}
  /* il mare aperto fino all'orizzonte (sotto quello dell'isola) */C.items.push({m:R.mesh(new Geo().add(PR.disc(1100,72),T([0,-.6,-120]),C.th.deep||"#1c62b8",{up:true})),M:M4.id(),noShadow:1,noCull:1,wave:1,alpha:.9});
- C.items.push({m:R.mesh(g),M:M4.id(),out:.022});C.items.push({m:R.mesh(gd),M:M4.id()});C.items.push({m:R.mesh(gw),M:M4.id(),emis:teen?1:.55,noShadow:1})}
+ C.items.push({m:R.mesh(g),M:M4.id(),out:.022});C.items.push({m:R.mesh(gd),M:M4.id()});C.items.push({m:R.mesh(gw),M:M4.id(),emis:1,noShadow:1})}
 /* camera del percorso: una posa per ogni livello; si muove morbida (smorzata) verso la posa scelta, con un leggero respiro */
-const PATHPOSE={rest:{at:[1,10,-104],yaw:.08,pitch:.4,dist:290},A1:{at:[2,4,-12],yaw:.22,pitch:.42,dist:150},A2:{at:[42,16,-130],yaw:.12,pitch:.3,dist:100},B1:{at:[-32,20,-196],yaw:.06,pitch:.28,dist:112},B2:{at:[14,46,-284],yaw:.02,pitch:.24,dist:112}};
+const PATHPOSE={rest:{at:[4,40,-150],yaw:.08,pitch:.3,dist:330},A1:{at:[2,4,-12],yaw:.22,pitch:.42,dist:150},A2:{at:[40,16,-168],yaw:.1,pitch:.26,dist:120},B1:{at:[-48,64,-320],yaw:.06,pitch:.1,dist:130},B2:{at:[4,128,-360],yaw:.02,pitch:.06,dist:110}};
 function pathCam(cam,P,dt,el,as){const k=P.focus&&PATHPOSE[P.focus]?P.focus:"rest",G=window.__pcam||PATHPOSE[k],s=P.sm||(P.sm=P.snap?{at:G.at.slice(),yaw:G.yaw,pitch:G.pitch,dist:G.dist*(as<.62?1:as<.85?.92:as<1.15?.82:.72)}:{at:[0,30,60],yaw:.6,pitch:.75,dist:420});P.snap=0;
  const f=1-Math.exp(-dt*(P.focus?2.1:1.25)),dm=as<.62?1:as<.85?.92:as<1.15?.82:.72;
  for(let j=0;j<3;j++)s.at[j]+=(G.at[j]-s.at[j])*f;s.yaw+=(G.yaw-s.yaw)*f;s.pitch+=(G.pitch-s.pitch)*f;s.dist+=(G.dist*dm-s.dist)*f;
@@ -15437,7 +15479,8 @@ function ckCity(){if(ckCity.m)return ckCity.m;let s=7;const R=()=>(s=(s*16807)%2
  for(let x=-8;x<368;){const w=28+R()*30|0,top=250+R()*120|0;mid+=`<rect x="${x}" y="${top}" width="${w}" height="${G-top+4}"/>`;
   for(let wx=x+5;wx<x+w-6;wx+=8)for(let wy=top+7;wy<G-8;wy+=11){const r=R(),d=`M${wx} ${wy}h4v5h-4z`;if(r<.12)my+=d;else if(r<.18)mc+=d;else md+=d}
   const r=R(),cx=x+w/2|0;
-  if(r<.2)roof+=`<g transform="translate(${cx} ${top})"><path d="M-5 0v-6M5 0v-6" stroke="${K}" stroke-width="1.6"/><rect x="-7" y="-15" width="14" height="10" rx="1.5" fill="#3a2370" ${ink(1.6)}/><path d="M-8.5 -15L0 -21L8.5 -15Z" fill="#2b1258" ${ink(1.6)}/><path d="M-4 -12v4M0 -12v4M4 -12v4" stroke="#5b3aa0" stroke-width="1"/></g>`;
+  if(r<.24&&w>30&&top<330)roof+=`<path d="M${x-4} ${top+1}Q${cx} ${top-4} ${x+w+4} ${top+1}L${x+w-3} ${top-6}Q${cx} ${top-9} ${x+3} ${top-6}Z" fill="#c0392b" ${ink(1.8)}/><rect x="${x+6}" y="${top-12}" width="${w-12}" height="7" fill="#7a2a24" ${ink(1.6)}/><path d="M${x+1} ${top-11}Q${cx} ${top-16} ${x+w-1} ${top-11}L${x+w-8} ${top-17}Q${cx} ${top-19} ${x+8} ${top-17}Z" fill="#c0392b" ${ink(1.8)}/><path d="M${cx} ${top-19}v-6" stroke="#ffd23f" stroke-width="1.6"/>`;
+  else if(r<.2)roof+=`<g transform="translate(${cx} ${top})"><path d="M-5 0v-6M5 0v-6" stroke="${K}" stroke-width="1.6"/><rect x="-7" y="-15" width="14" height="10" rx="1.5" fill="#3a2370" ${ink(1.6)}/><path d="M-8.5 -15L0 -21L8.5 -15Z" fill="#2b1258" ${ink(1.6)}/><path d="M-4 -12v4M0 -12v4M4 -12v4" stroke="#5b3aa0" stroke-width="1"/></g>`;
   else if(r<.38)roof+=`<rect x="${x+5}" y="${top-8}" width="${w-10}" height="9" fill="#261150" ${ink(2)}/><rect x="${x+11}" y="${top-14}" width="${Math.max(6,w-22)}" height="7" fill="#261150" ${ink(2)}/>`;
   else if(r<.52)roof+=`<rect x="${x+4}" y="${top-6}" width="9" height="6" fill="#3a2370" ${ink(1.4)}/><rect x="${x+15}" y="${top-5}" width="7" height="5" fill="#3a2370" ${ink(1.4)}/>`;
   else if(r<.6)ant+=`M${x+w*.3|0} ${top}v-${6+R()*10|0}`;
@@ -15456,7 +15499,7 @@ function ckCity(){if(ckCity.m)return ckCity.m;let s=7;const R=()=>(s=(s*16807)%2
  const tower=`<g transform="translate(338 0)"><path d="M-3 96L0 78L3 96Z" fill="#3a2370" ${ink(1.8)}/><path d="M-12 118L0 94L12 118Z" fill="#3a2370" ${ink(2.5)}/><rect x="-12" y="118" width="24" height="40" fill="#2b1258" ${ink(2.5)}/><circle cy="136" r="9" fill="#ffe9a8" ${ink(2.5)}/><path d="M0 136V129.5M0 136l4.5 2" stroke="${K}" stroke-width="1.8" stroke-linecap="round"/><rect x="-15" y="156" width="30" height="${G-156}" fill="url(#ckhd)" ${ink(2.5)}/><path d="M-6 170v18M0 170v18M6 170v18M-6 200v18M0 200v18M6 200v18" stroke="#ffe22e" stroke-width="2" opacity=".7"/></g>`;
  const arena=`<g transform="translate(318 282)"><path d="M-46 0Q-46 -40 0 -44Q46 -40 46 0Z" fill="#2a1a5a" ${ink(3)}/><path d="M-30 0Q-28 -34 0 -44M30 0Q28 -34 0 -44M0 0V-44M-44 -14Q0 -24 44 -14" stroke="#5b3aa0" stroke-width="1.5" fill="none"/>${[-38,-26,-14,-2,10,22,34].map(x=>`<circle cx="${x}" cy="-6" r="2.2" fill="#ffe22e" class="cklit"/>`).join("")}<rect x="-48" y="0" width="96" height="34" fill="#1d0b3d" ${ink(3)}/></g>`;
  const beams=`<path d="M300 246L250 100L270 96Z" fill="#ffe22e" opacity=".16"/><path d="M336 246L376 96L356 92Z" fill="#22e1ff" opacity=".16"/>`;
- const cell=`<g><path d="M228 300L236 238L244 300M230 286H242M232 270H240M234 254H238M230 286L240 270M242 286L232 270M232 270L239 254" stroke="#5b3aa0" stroke-width="2" fill="none"/><circle cx="236" cy="236" r="3" fill="#ff2e88" class="cklit"/><g fill="none" stroke="#22e1ff" stroke-width="2" stroke-linecap="round" class="cklit b"><path d="M226 228q-6 8 0 16M246 228q6 8 0 16"/><path d="M219 222q-10 14 0 28M253 222q10 14 0 28" opacity=".6"/></g></g>`;
+ const cell=`<g><path d="M226 300L236 232L246 300Z" fill="#0a0614" opacity=".35"/><path d="M226 300L236 232L246 300M229 286H243M231 270H241M233 254H239M229 286L241 270M243 286L231 270M231 270L239 254M233 270L238 254" stroke="${K}" stroke-width="3.6" fill="none"/><path d="M226 300L236 232L246 300M229 286H243M231 270H241M233 254H239M229 286L241 270M243 286L231 270M231 270L239 254M233 270L238 254" stroke="#e0344a" stroke-width="2" fill="none"/><path d="M229 286H243M233 254H239" stroke="#fff" stroke-width="2.2"/><rect x="228" y="262" width="16" height="4" fill="#fff" ${ink(1.4)}/><circle cx="236" cy="236" r="3" fill="#ff2e88" class="cklit"/><g fill="none" stroke="#22e1ff" stroke-width="2" stroke-linecap="round" class="cklit b"><path d="M226 228q-6 8 0 16M246 228q6 8 0 16"/><path d="M219 222q-10 14 0 28M253 222q10 14 0 28" opacity=".6"/></g></g>`;
  const hall=`<g transform="translate(12 372)"><path d="M0 22Q57 -16 114 22Z" fill="#3a2370" ${ink(3)}/><path d="M14 16Q57 -6 100 16M34 6V20M57 2V20M80 6V20" stroke="#7a5ad0" stroke-width="1.4" fill="none"/><rect y="22" width="114" height="40" fill="#24104a" ${ink(3)}/>${[14,46,78].map(x=>`<path d="M${x} 62V40q11-12 22 0V62z" fill="#ffb86b" ${ink(2)}/><path d="M${x+11} 32V62" stroke="${K}" stroke-width="1.2"/>`).join("")}<circle cx="57" cy="8" r="7" fill="#ffe9a8" ${ink(2)}/><path d="M57 8V4M57 8l3 1.5" stroke="${K}" stroke-width="1.4"/></g>`;
  const museum=`<g transform="translate(252 0)"><path d="M-2 104L32 86L66 104Z" fill="#e8d9b5" ${ink(2.5)}/><rect x="-2" y="104" width="68" height="7" fill="#e8d9b5" ${ink(2)}/>${[4,18,32,46,58].map(x=>`<rect x="${x}" y="111" width="6" height="34" fill="#f4ead2" ${ink(1.6)}/>`).join("")}<rect x="-6" y="145" width="76" height="6" fill="#cbb98f" ${ink(2)}/><circle cx="32" cy="97" r="3.5" fill="#ffe22e" ${ink(1.2)}/><rect x="18" y="118" width="28" height="12" fill="#ff2e88" ${ink(1.5)}/><text x="32" y="127" text-anchor="middle" font-size="6" font-weight="900" fill="#fff" font-family="system-ui,sans-serif">ART</text></g>`;
  const cafe=`<g transform="translate(6 150) rotate(-6)"><path d="M14 30v14M40 30v14" stroke="${K}" stroke-width="2.5"/><path d="M0 0h54v26h-30l-9 9v-9h-15z" fill="#fff" ${ink(2.5)}/><text x="27" y="17" text-anchor="middle" class="ckneon" fill="#ff2e88" font-size="11">HI!</text></g>`;
@@ -15465,6 +15508,12 @@ function ckCity(){if(ckCity.m)return ckCity.m;let s=7;const R=()=>(s=(s*16807)%2
  const clouds=`<g fill="#fff" opacity=".07"><path d="M40 140q8-14 22-8q8-12 22-2q14-2 14 10H40z"/><path d="M190 60q8-12 20-6q10-10 22 0q12 0 12 10h-54z"/></g>`;
  const park=`<rect x="122" y="502" width="100" height="16" fill="#167a3c" ${ink(2)}/>${tree(134,486,11)}${tree(212,488,10)}<g transform="translate(174 466)"><path d="M0 52V0" stroke="${K}" stroke-width="3.5"/><path d="M0 0" /><path d="M1 4h22l5 5l-5 5H1z" fill="#22e1ff" ${ink(1.6)}/><path d="M-1 16h-20l-5 5l5 5h20z" fill="#ffe22e" ${ink(1.6)}/><path d="M1 28h18l5 5l-5 5H1z" fill="#ff2e88" ${ink(1.6)}/></g><path d="M146 508h18M148 508v6M162 508v6" stroke="${K}" stroke-width="2.5"/>`;
  const shopF=`<g transform="translate(266 400)"><rect width="92" height="118" fill="#3a1670" ${ink(3)}/><rect x="6" y="58" width="80" height="12" fill="#fff" ${ink(2)}/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${6+i*10}" y="58" width="10" height="12" fill="${i%2?"#fff":"#ff2e88"}"/>`).join("")}<path d="M6 70h80" stroke="${K}" stroke-width="2"/><rect x="8" y="74" width="76" height="30" fill="#bfefff" ${ink(2)}/>${[22,46,70].map((x,i)=>`<circle cx="${x}" cy="82" r="3.5" fill="${K}"/><path d="M${x-6} 104l3-18h6l3 18z" fill="${awn[i]}" ${ink(1.4)}/>`).join("")}<g transform="translate(70 20) rotate(8)"><path d="M0 8h16l-2 20H2z" fill="#ffe22e" ${ink(1.8)}/><path d="M4 8q4-8 8 0" fill="none" stroke="${K}" stroke-width="1.8"/></g></g>`;
+ const bridgeF=`<g opacity=".92"><path d="M150 300H360" stroke="${K}" stroke-width="6"/><path d="M150 300H360" stroke="#c0392b" stroke-width="3"/>${[214,302].map(x=>`<path d="M${x-5} 300V222M${x+5} 300V222M${x-5} 236h10M${x-5} 256h10M${x-5} 278h10" stroke="${K}" stroke-width="4.4" fill="none"/><path d="M${x-5} 300V222M${x+5} 300V222M${x-5} 236h10M${x-5} 256h10M${x-5} 278h10" stroke="#d1453b" stroke-width="2.4" fill="none"/>`).join("")}<path d="M150 286Q182 290 209 224Q258 292 297 224Q330 286 360 270" stroke="#d1453b" stroke-width="1.8" fill="none"/>${Array.from({length:22},(_,i)=>{const x=156+i*9.4;return `<path d="M${x} 300v-${6+Math.abs(Math.sin((x-209)/88*Math.PI))*40|0}" stroke="#d1453b" stroke-width=".7" opacity=".7"/>`}).join("")}</g>`;
+ const deco=`<g transform="translate(96 0)"><rect x="-9" y="168" width="18" height="${G-168}" fill="#2b1258" ${ink(2)}/>${[[158,13,10],[150,9,8],[143,6,7]].map(([y,w,hh])=>`<rect x="${-w/2}" y="${y}" width="${w}" height="${hh+.5}" fill="#9aa6c2" ${ink(1.6)}/>`).join("")}<path d="M-6 158Q0 146 6 158M-4 150Q0 141 4 150" fill="none" stroke="#2b1258" stroke-width="1.4"/><path d="M0 143V122" stroke="${K}" stroke-width="2.6"/><path d="M0 143V122" stroke="#d8dde4" stroke-width="1.2"/><path d="M-5 176v300M0 176v300M5 176v300" stroke="#ffe22e" stroke-width="1" stroke-dasharray="3 6" opacity=".5"/></g>`;
+ const vic=`<g>${[["#f2a7c3",0],["#a8e0c8",1],["#ffe08a",2],["#c8b6f0",3]].map(([c,i])=>{const x=100+i*19,b=504-i*0,tp=468-i*4;return `<g><rect x="${x}" y="${tp}" width="18" height="${b-tp}" fill="${c}" ${ink(2)}/><path d="M${x-1} ${tp}L${x+9} ${tp-10}L${x+19} ${tp}Z" fill="${c}" ${ink(2)}/><circle cx="${x+9}" cy="${tp-3.5}" r="2" fill="#fff" ${ink(1)}/><rect x="${x+3}" y="${tp+6}" width="12" height="9" fill="#ffe9a8" ${ink(1.4)}/><path d="M${x+9} ${tp+6}v9" stroke="${K}" stroke-width="1"/><rect x="${x+6}" y="${b-12}" width="6" height="12" fill="#5a3a6a" ${ink(1.2)}/></g>`}).join("")}</g>`;
+ const torii=`<g transform="translate(196 470)"><path d="M4 34V6M24 34V6" stroke="${K}" stroke-width="5"/><path d="M4 34V6M24 34V6" stroke="#e0344a" stroke-width="3"/><path d="M-4 3Q14 -3 32 3L33 -1Q14 -7 -5 -1Z" fill="#e0344a" ${ink(1.6)}/><rect x="0" y="8" width="28" height="3" fill="#e0344a" ${ink(1.2)}/></g>`;
+ const lanterns=`<path d="M115 476Q180 490 257 476" fill="none" stroke="${K}" stroke-width="1"/>${[128,146,164,182,200,218,236].map((x,i)=>{const y=476+Math.sin((x-115)/142*Math.PI)*9|0;return `<g transform="translate(${x} ${y})"><path d="M0 0v2" stroke="${K}" stroke-width="1"/><ellipse cy="6" rx="3.4" ry="4.4" fill="${i%2?"#ffe22e":"#ff4a5a"}" ${ink(1.1)} class="cklit${i%3?"":" b"}"/></g>`}).join("")}`;
+ const vsign=`<g transform="translate(244 432)" style="filter:drop-shadow(0 0 3px #ff2e88)"><rect width="14" height="46" fill="${K}" stroke="#ff2e88" stroke-width="2"/>${["ラ","ー","メ","ン"].map((ch,i)=>`<text x="7" y="${11+i*10.5}" text-anchor="middle" font-size="9" font-weight="900" fill="#ffe22e" font-family="system-ui,sans-serif">${ch}</text>`).join("")}</g>`;
  const traffic=`<g><g transform="translate(0 0)"><rect x="-26" y="-30" width="52" height="32" rx="5" fill="#e0344a" ${ink(2.5)}/><path d="M-26 -14h52" stroke="${K}" stroke-width="2"/>${[-21,-9,3,15].map(x=>`<rect x="${x}" y="-26" width="8" height="8" fill="#ffe9a8" ${ink(1.2)}/><rect x="${x}" y="-11" width="8" height="7" fill="#ffe9a8" ${ink(1.2)}/>`).join("")}<circle cx="-15" cy="3" r="5" fill="${K}"/><circle cx="15" cy="3" r="5" fill="${K}"/></g><animateMotion dur="19s" begin="-6s" repeatCount="indefinite" path="M-70 536H440"/></g>
   <g><rect x="-18" y="-12" width="36" height="13" rx="4" fill="#ffe22e" ${ink(2.2)}/><path d="M-10 -12l4-7h14l4 7" fill="#ffe22e" ${ink(2.2)}/><rect x="-5" y="-22" width="10" height="4" fill="${K}"/><circle cx="-10" cy="2" r="4" fill="${K}"/><circle cx="10" cy="2" r="4" fill="${K}"/><animateMotion dur="9s" begin="-3s" repeatCount="indefinite" path="M420 556H-60"/></g>`;
  const zebra=`<g fill="#fff" opacity=".85">${[0,1,2,3,4].map(i=>`<rect x="${232+i*9}" y="${521}" width="5" height="37"/>`).join("")}</g>`;
@@ -15480,21 +15529,21 @@ function ckCity(){if(ckCity.m)return ckCity.m;let s=7;const R=()=>(s=(s*16807)%2
  <circle cx="268" cy="46" r="24" fill="#ffe22e" ${ink(3)}/><circle cx="268" cy="46" r="22" fill="url(#ckhm)" opacity=".45"/><path d="M252 36a20 20 0 0 1 14-12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
  ${blimp}${beams}
  <rect x="0" y="250" width="360" height="270" fill="url(#ckhm)" opacity=".14"/>
- <g fill="url(#ckhd)">${far}</g>${tower}${wheel}<path d="${ant}" stroke="#4f279c" stroke-width="2"/>
+ <g fill="url(#ckhd)">${far}</g>${bridgeF}${deco}${tower}${wheel}<path d="${ant}" stroke="#4f279c" stroke-width="2"/>
  <g transform="translate(12 74) rotate(-4)"><path d="M14 34v22M70 34v22" stroke="${K}" stroke-width="3"/><rect width="86" height="34" fill="${K}" stroke="#ff2e88" stroke-width="2.5" style="filter:drop-shadow(0 0 5px #ff2e88)"/><text x="43" y="15" text-anchor="middle" class="ckneon" fill="#ffe22e" font-size="11">CIAP</text><text x="43" y="28" text-anchor="middle" class="ckneon" fill="#22e1ff" font-size="11">CITY</text></g>
  ${cafe}${museum}
  ${roof}<g fill="#261150" ${ink(2.5)}>${mid}</g><path d="${md}" fill="#3a2370"/><path d="${my}" fill="#ffe22e" class="cklit"/><path d="${mc}" fill="#22e1ff" class="cklit b"/>
  ${arena}${cell}
  <path d="M80 476V520M220 426V520M100 336V520M210 306V520M60 226V520M200 116V520M290 246V520" stroke="${K}" stroke-width="5"/><path d="M80 476V520M220 426V520M100 336V520M210 306V520M60 226V520M200 116V520M290 246V520" stroke="#5b3aa0" stroke-width="1.5"/>
  <g ${ink(3)}>${near}</g><path d="${nd}" fill="#2c1a55"/><path d="${ny}" fill="#ffe22e" class="cklit c"/><path d="${nc}" fill="#ff2e88" class="cklit"/><path d="${fire}" stroke="#4a2f8a" stroke-width="1.6" fill="none"/>${shops}
- ${hall}${shopF}${park}
+ ${hall}${vic}${shopF}${park}${torii}${lanterns}${vsign}
  ${neon(196,438,"CAFE","#ff2e88")}${neon(282,410,"SHOP","#22e1ff")}${neon(294,256,"ARENA","#ffe22e")}${neon(206,160,"HOTEL","#22e1ff")}${neon(40,400,"METRO","#ff2e88")}
  ${plane}
  <rect x="0" y="504" width="360" height="14" fill="#2a1a4a"/><path d="M0 504H360" stroke="${K}" stroke-width="2"/>${lamp(108,"CAMDEN")}${lamp(250)}${lamp(326,"SOHO")}${person(118,"#22e1ff",16)}${person(236,"#ff2e88",15)}${person(244,"#ffe22e",13)}${person(322,"#8cff5a",16)}
  <rect x="0" y="518" width="360" height="42" fill="#0d0520"/><path d="M0 518H360" stroke="#22e1ff" stroke-width="1.5" opacity=".6"/><path d="M0 540H230M280 540H360" stroke="#ffe22e" stroke-width="2.5" stroke-dasharray="14 10"/>${zebra}
  <g transform="translate(22 486)"><path d="M4 6l4-6h44l4 6" fill="#22e1ff" ${ink(2)}/><rect x="0" y="6" width="58" height="24" rx="3" fill="#ff2e88" ${ink(2.5)}/><rect x="58" y="14" width="14" height="16" rx="2" fill="#ff2e88" ${ink(2.5)}/><rect x="6" y="11" width="30" height="10" fill="#ffe22e" ${ink(2)}/><text x="21" y="19" text-anchor="middle" font-size="6" font-weight="900" fill="${K}" font-family="system-ui,sans-serif">WRAPS</text><circle cx="14" cy="31" r="5" fill="${K}"/><circle cx="56" cy="31" r="5" fill="${K}"/><path d="M-2 -6Q30 4 62 -6" fill="none" stroke="${K}" stroke-width="1"/>${[4,16,28,40,52].map((x,i)=>`<circle cx="${x}" cy="${-4+Math.sin(i)*2|0}" r="2" fill="${awn[i%4]}" class="cklit"/>`).join("")}</g>
  ${traffic}
- <g><rect x="-17" y="-8" width="34" height="14" rx="3" fill="#22e1ff" ${ink(2.5)}/><path d="M-12 -5h6v5h-6zM-3 -5h6v5h-6zM6 -5h6v5h-6z" fill="${K}"/><circle cx="-9" cy="7" r="3.5" fill="${K}"/><circle cx="9" cy="7" r="3.5" fill="${K}"/><animateMotion dur="11s" repeatCount="indefinite" path="M-40 548 H400"/></g>`}
+ <g><path d="M0 -14V-24" stroke="${K}" stroke-width="1.6"/><path d="M-20 -13h40l-2 -3h-36z" fill="#7a2a24" ${ink(1.6)}/><rect x="-18" y="-13" width="36" height="9" fill="#f4ead2" ${ink(2)}/><path d="M-14 -11h5v6h-5zM-6 -11h5v6h-5zM2 -11h5v6h-5zM10 -11h5v6h-5z" fill="#3a8ad0"/><rect x="-19" y="-4" width="38" height="9" rx="1" fill="#c0392b" ${ink(2)}/><text y="3.3" text-anchor="middle" font-size="5.5" font-weight="900" fill="#ffe22e" font-family="system-ui,sans-serif">60</text><circle cx="-11" cy="7" r="3.5" fill="${K}"/><circle cx="11" cy="7" r="3.5" fill="${K}"/><animateMotion dur="13s" repeatCount="indefinite" path="M-40 548 H400"/></g>`}
 function ckRails(){return ["rw","li","sp"].map(k=>{const l=CITY_LINES.find(x=>x.k===k),P=CKPATH[k];
  return `<path d="${P}" fill="none" stroke="#0a0614" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><path d="${P}" fill="none" stroke="${l.c}" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="${P}" fill="none" stroke="#0a0614" stroke-width="1.4" stroke-dasharray="2 6" opacity=".55"/>`}).join("")+
  ["rw","li","sp"].map((k,i)=>{const l=CITY_LINES.find(x=>x.k===k);return `<g><rect x="-12" y="-5.5" width="24" height="11" rx="3" fill="${l.c}" stroke="#0a0614" stroke-width="2"/><path d="M-8 -3h5v3h-5zM3 -3h5v3h-5z" fill="#0a0614"/><animateMotion dur="${12+i*3}s" begin="-${i*4}s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear" path="${CKPATH[k]}"/></g>`}).join("")}
