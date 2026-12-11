@@ -12892,13 +12892,119 @@ function titleScene2(host,par){const run=++RUN;TRUN=run;R.free();for(const kk in
  requestAnimationFrame(fr);window.__t3={cam,par,bad,SW};return true}
 /* ================= LA METRO DI CIAP CITY IN 3D: la città vera (la stessa dell'hub), le tre linee sopraelevate e le fermate delle missioni =================
    M = {stations:[{id,p:[x,y,z],c,st:"dn"|"op"|"lk",cur}], view:{ty,tp,td,ta}, frame(proj,cv)} : il trascinamento e le targhette li gestisce la pagina */
+/* ---------- la metro 3D come la mappa 2D: le stesse 6 zone (ognuna nel suo stile), le stesse 3 linee e fermate, su piattaforme sospese nel multiverso;
+   il percorso dalla missione appena fatta alla prossima è illuminato da frecce che corrono sui binari ---------- */
+function metroWorld(M){const g=new Geo(),gd=new Geo(),gw=new Geo(),K=.5,X=u=>(u-360)*K,Z=v=>(v-520)*K,TRK=16;
+ let sd=17;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647,pick=a=>a[(rn()*a.length)|0];
+ const SIDE=t=>!t.every(p=>Math.abs(p[1]-t[0][1])<1e-4),FZ=b=>b.filter(t=>t.every(p=>p[2]>1e-4)),FX=b=>b.filter(t=>t.every(p=>p[0]>1e-4));
+ const bm=(A,B,th,col,geo)=>{const ex=B[0]-A[0],ey=B[1]-A[1],ez=B[2]-A[2],HL=Math.hypot(ex,ez),LL=Math.hypot(HL,ey);(geo||g).add(PR.box(LL,th,th,true),T([(A[0]+B[0])/2,(A[1]+B[1])/2-th/2,(A[2]+B[2])/2],[0,-Math.atan2(ez,ex),Math.atan2(ey,HL)]),col)};
+ const LINES=CITY_LINES.map(l=>({k:l.k,c:l.c,P:ckParse(CKPATH[l.k]).map(([u,v])=>[X(u),Z(v)])}));
+ const ST=CX_ORDER.map(id=>[X(CKST[id][0]),Z(CKST[id][1])]),CEN=[X(CKCEN[0]),Z(CKCEN[1])];
+ const dSeg=(x,z,a,b)=>{const vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz||1,u=Math.max(0,Math.min(1,((x-a[0])*vx+(z-a[1])*vz)/L2));return Math.hypot(x-a[0]-vx*u,z-a[1]-vz*u)};
+ const nearT=(x,z,r)=>LINES.some(L=>L.P.some((q,k)=>k&&dSeg(x,z,L.P[k-1],q)<r));
+ const capH=(x,z,r,h)=>nearT(x,z,r+11)?Math.min(h,TRK-4):h,okAt=(x,z,r,h)=>!(h>TRK-3&&nearT(x,z,r+11))&&!ST.some(s=>Math.hypot(x-s[0],z-s[1])<r+9)&&Math.hypot(x-CEN[0],z-CEN[1])>r+15;
+ /* le 6 piattaforme: [x0,x1,z0,z1,altezza,suolo,fianco,bordo luminoso] */
+ const D={noir:[-180,-16,-260,-94,0,"#2a2a30","#101014","#e8e8ec"],fut:[-14,180,-260,-60,1.2,"#0a1a3a","#06102a","#22e1ff"],punk:[-180,-16,-92,40,.4,"#efe6d2","#ff2e88","#9cff2e"],
+  wc:[-14,180,-58,40,.2,"#f6e8f2","#c8b6f0","#ff9ab0"],neon:[-180,4,100,262,.6,"#3a1a6e","#1a0a3a","#ff2e88"],baz:[6,180,100,262,1.6,"#f2a65e","#9a4a24","#ffd23f"]};
+ const GY=k=>D[k][4],gAt=(x,z)=>{for(const k in D){const d=D[k];if(x>=d[0]&&x<=d[1]&&z>=d[2]&&z<=d[3])return d[4]}return -1.6};
+ for(const k in D){const [x0,x1,z0,z1,y,top,side,edge]=D[k],w=x1-x0,d=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2;g.add(PR.box(w,y+12,d,true),T([cx,-12,cz]),t=>t.fn[1]>.5?top:side);
+  [[cx,z0,w,.6],[cx,z1,w,.6],[x0,cz,.6,d],[x1,cz,.6,d]].forEach(([ex,ez,ew,ed])=>gw.add(PR.box(ew+.3,.4,ed+.3,true),T([ex,y-.15,ez]),edge))}
+ gd.add(PR.cyl(330,330,.5,40),T([0,-16,0]),"#140a24");
+ const win=(x,y0,z,w,d,h,col,dens)=>{for(let yy=2;yy<h-1.5;yy+=2.6){for(let q=-w/2+1;q<w/2-.8;q+=1.6)if(rn()<dens)gw.add(FZ(PR.box(.8,1.1,.12,true)),T([x+q+.4,y0+yy,z+d/2+.03]),col);
+   for(let q=-d/2+1;q<d/2-.8;q+=1.6)if(rn()<dens*.7)gw.add(FX(PR.box(.12,1.1,.8,true)),T([x+w/2+.03,y0+yy,z+q+.4]),col)}};
+ /* 1) NOIR DOCKS: bianco e nero, spigoli bianchi come l'inchiostro, finestre rade, gru, luna e pioggia */
+ {const y0=GY("noir");for(let x=-172;x<-24;x+=12.5)for(let z=-252;z<-104;z+=13){if(rn()<.15)continue;let xx=x+rn()*3,zz=z+rn()*3,w=6+rn()*4,d=6+rn()*4,h=Math.max(6,8+rn()*rn()*46*(z<-180?1.2:.8));h=capH(xx,zz,w*.6,h);if(!okAt(xx,zz,w*.6,h))continue;
+   g.add(PR.box(w,h,d,true),T([xx,y0,zz]),"#141418");[[-1,1],[1,1],[1,-1],[-1,-1]].forEach(([fx,fz])=>gw.add(PR.box(.24,h,.24,true),T([xx+fx*w/2,y0,zz+fz*d/2]),"#d8d8dc"));gw.add(PR.box(w+.25,.24,d+.25,true).filter(SIDE),T([xx,y0+h-.24,zz]),"#d8d8dc");
+   win(xx,y0,zz,w,d,h,"#f4f4f4",.13);if(h>30&&rn()<.5)gw.add(PR.box(.2,6,.2,true),T([xx,y0+h,zz]),"#d8d8dc")}
+  [[-160,-108],[-66,-106]].forEach(([x,z])=>{if(!okAt(x,z,4,30))return;for(const [a,b] of [[-2,-2],[2,-2],[-2,2],[2,2]])gw.add(PR.box(.4,24,.4,true),T([x+a,y0,z+b]),"#e8e8ec");gw.add(PR.box(5,.5,5,true),T([x,y0+24,z]),"#e8e8ec");gw.add(PR.box(26,.6,.6,true),T([x+8,y0+26,z]),"#e8e8ec");gw.add(PR.box(.15,10,.15,true),T([x+18,y0+16,z]),"#e8e8ec")});
+  gw.add(PR.sphere(13,16,10),T([-120,96,-300]),"#f2f2f2");C.sprites.push({t:tx("glow"),c:[-120,96,-302],w:70,h:70,a:.55});
+  const rg=new Geo();for(let i=0;i<240;i++)rg.add(PR.box(.12,3.4,.12,true),T([-180+rn()*164,rn()*70,-260+rn()*166],[0,0,.22]),"#dfe6f0");const rm=R.mesh(rg),ra=new N3(rm,{emis:1,alpha:.4,noShadow:1}),rb=new N3(rm,{emis:1,alpha:.4,noShadow:1});C.dyn.push(ra,rb);
+  C.upd.push(t=>{const o=(t*38)%70;ra.p=[o*.22,-o,0];rb.p=[(o-70)*.22,70-o,0]})}
+ /* 2) SKYLINE 2099: griglia luminosa, torri sottili con le strisce di luce, anelli sospesi, auto volanti */
+ {const y0=GY("fut");for(let x=-8;x<=176;x+=14)gw.add(PR.box(.2,.06,198,true),T([x,y0+.01,-160]),"#1a6aa8");for(let z=-254;z<=-64;z+=14)gw.add(PR.box(192,.06,.2,true),T([83,y0+.01,z]),"#1a6aa8");
+  for(let x=-6;x<176;x+=13)for(let z=-252;z<-68;z+=14){if(rn()<.25)continue;const xx=x+rn()*3,zz=z+rn()*3,r=2.2+rn()*2.4;let h=capH(xx,zz,r,26+rn()*rn()*80);if(!okAt(xx,zz,r,h))continue;
+   g.add(PR.cyl(r*.86,r,h,10),T([xx,y0,zz]),pick(["#0d2a52","#123a6a","#0f3260","#14406e"]));g.add(PR.sphere(r*.86,10,6).filter(t=>t.some(p=>p[1]>.01)),T([xx,y0+h,zz],0,[1,1.3,1]),"#1a4a80");
+   const sc=pick(["#22e1ff","#22e1ff","#ff8a3a"]);gw.add(PR.box(.4,h-3,.4,true),T([xx,y0+1.5,zz+r*.92]),sc);gw.add(PR.box(.4,h-3,.4,true),T([xx+r*.92,y0+1.5,zz]),sc);
+   for(let yy=8;yy<h-3;yy+=11)gw.add(PR.cyl(r*.9+.15,r*.9+.15,.3,8).filter(SIDE),T([xx,y0+yy,zz]),"#4fe6ff");if(h>60)gd.add(PR.cyl(.1,.3,10,5),T([xx,y0+h+r,zz]),"#bff6ff")}
+  gw.add(PR.torus(34,.6,56,6),T([96,78,-170],[0,0,.08]),"#22e1ff");gw.add(PR.torus(24,.45,48,6),T([96,70,-170],[0,0,-.1]),"#ff8a3a");
+  const cars=[0,1,2,3,4].map(i=>{const cg=new Geo(),c=["#ff8a3a","#22e1ff","#ff2e88","#ffe22e","#22e1ff"][i];cg.add(PR.box(3.6,1.1,1.6,true),T([0,0,0]),c);cg.add(PR.box(1.6,.8,1.3,true),T([.1,1.1,0]),"#bff6ff");cg.add(PR.box(.3,.3,1.8,true),T([-1.9,.3,0]),"#ffffff");const n=new N3(R.mesh(cg),{toon:1,out:.03,noShadow:1,emis:.35});C.dyn.push(n);return n});
+  C.upd.push(t=>cars.forEach((c,i)=>{const s=i%2?1:-1,a=t*(.12+i*.03)*s+i*1.3,rx=40+i*9,rz=28+i*7;c.p=[90+Math.cos(a)*rx,32+i*7+Math.sin(t*.7+i)*2,-165+Math.sin(a)*rz];c.r=[0,-Math.atan2(Math.cos(a)*rz*s,-Math.sin(a)*rx*s),0]}))}
+ /* 3) PUNK MARKET: fogli di carta strappati giganti, palazzi neri con i tetti storti e le finestre fluo, bancarelle, la stella, le lettere ritagliate */
+ {const y0=GY("punk");
+  [[-150,-82,46,32,"#ff2e88",.12],[-100,-80,52,26,"#9cff2e",-.1],[-52,-84,40,30,"#ffe22e",.08]].forEach(([x,z,w,h,c,r])=>{g.add(PR.box(w,h,.8,true),T([x,y0,z],[0,r,0]),c);
+   for(let k=0;k<6;k++){const lx=-w/2+w/12+k*w/6;gd.add(PR.box(w/6,1.8,.9,true),T([x+Math.cos(r)*lx,y0+h-.6+(k%2)*.9,z-Math.sin(r)*lx],[0,r,(k%2?.2:-.15)]),c)}});
+  for(let x=-172;x<-24;x+=12)for(let z=-66;z<30;z+=13){if(rn()<.2)continue;let xx=x+rn()*3,zz=z+rn()*3,w=7+rn()*4,d=6+rn()*3,h=8+rn()*22;h=capH(xx,zz,w*.6,h);if(!okAt(xx,zz,w*.6,h))continue;
+   g.add(PR.box(w,h,d,true),T([xx,y0,zz]),"#141414");g.add(PR.box(w*.6,2.4,d*.9,true),T([xx-w*.15,y0+h,zz],[0,0,(rn()-.5)*.5]),"#141414");gw.add(PR.box(w+.2,.2,d+.2,true).filter(SIDE),T([xx,y0+h-.2,zz]),"#ffffff");
+   for(let k=0;k<4;k++)if(rn()<.7)gw.add(FZ(PR.box(1.6,1.3,.15,true)),T([xx-w/2+1.5+rn()*(w-3),y0+3+rn()*(h-5),zz+d/2+.05],[0,0,(rn()-.5)*.5]),pick(["#ff2e88","#9cff2e","#ffe22e"]))}
+  for(let i=0;i<6;i++){const x=-160+i*24,z=24;if(!okAt(x,z,4,6))continue;gd.add(PR.box(6,3,4,true),T([x,y0,z]),"#3a2a2a");for(let q=0;q<6;q++)gd.add(PR.box(1.05,.5,4.8,true),T([x-2.6+q*1.05,y0+3.3,z]),q%2?"#ffffff":pick(["#ff2e88","#9cff2e","#ffe22e"]))}
+  "PUNKMARKET".split("").forEach((ch,i)=>g.add(PR.box(5,6,1.4,true),T([-170+i*7+(i>3?6:0),y0,36],[0,(rn()-.5)*.4,(rn()-.5)*.3]),["#ff2e88","#9cff2e","#ffe22e","#ffffff","#22e1ff"][i%5]));
+  {const cx=-70,cy=46,cz=-40,P=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?4:10;P.push([cx+Math.cos(a)*r,cy-Math.sin(a)*r])}
+   for(let k=0;k<10;k++){const a=P[k],b=P[(k+1)%10],L=Math.hypot(b[0]-a[0],b[1]-a[1]);gw.add(PR.box(L+.6,.8,.8,true),T([(a[0]+b[0])/2,(a[1]+b[1])/2-.4,cz],[0,0,Math.atan2(b[1]-a[1],b[0]-a[0])]),"#ff2e88")}}}
+ /* 4) WATERCOLOR BAY: casette color pastello, la pagoda rosa, guglie, macchie d'acquerello sospese */
+ {const y0=GY("wc"),PC=["#ffb6d0","#bff0d8","#ffe0a8","#d6c4ff","#b6e0ff","#ffc8a8"];
+  for(let x=-8;x<176;x+=8.5)for(let z=-50;z<36;z+=12){if(rn()<.3)continue;let xx=x+rn()*2,zz=z+rn()*2,w=5.4+rn()*1.6,h=6+rn()*6;h=capH(xx,zz,w*.6,h);if(!okAt(xx,zz,w*.6,h))continue;
+   gd.add(PR.box(w,h,5.6,true),T([xx,y0,zz]),pick(PC));gd.add(PR.prism(w+.6,2.6,6.2),T([xx,y0+h,zz]),pick(["#c27aa0","#8a7ab8","#e08a8a","#7aa0c8"]));
+   for(let yy=1.6;yy<h-1.4;yy+=2.6)for(const q of [-w/4,w/4])gd.add(FZ(PR.box(.9,1.3,.12,true)),T([xx+q,y0+yy,zz+2.83]),"#ffffff")}
+  {const x=24,z=-38;if(okAt(x,z,6,22))for(let k=0;k<4;k++){const w=8-k*1.5,yy=y0+k*4.2;gd.add(PR.box(w*.6,3,w*.6,true),T([x,yy,z]),"#fff0f4");gd.add(PR.cyl(w*.35,w*.8,1.4,4),T([x,yy+3,z],[0,Math.PI/4,0]),"#ff9ab0")}}
+  [[60,-46,"#c8b6f0"],[132,-44,"#b6e0ff"],[170,-30,"#ffd0e0"]].forEach(([x,z,c])=>{const h=24+rn()*8;if(!okAt(x,z,3,h))return;gd.add(PR.cyl(2.2,2.6,h,10),T([x,y0,z]),c);gd.add(PR.cyl(0,2.8,6,10),T([x,y0+h,z]),"#ff9ab0")});
+  [[30,34,-20,18,"#ffb6d0"],[110,40,-40,22,"#b6e0ff"],[160,30,0,16,"#d6c4ff"],[70,28,20,16,"#bff0d8"],[140,46,-50,14,"#ffe0a8"]].forEach(([x,y,z,r,c])=>C.dyn.push(new N3(R.mesh(new Geo().add(PR.sphere(r,14,10),T([0,0,0],0,[1.4,.7,1]),c,{smooth:true})),{p:[x,y,z],alpha:.36,emis:.6,noShadow:1})))}
+ /* il fiume, il ponte rosso con le due linee, la galleria della linea rosa, le barche */
+ C.items.push({m:R.mesh(new Geo().add(PR.box(364,.2,60,true),T([0,-1.6,70]),"#1d6ab0")),M:M4.id(),wave:1,alpha:.92,noShadow:1});gd.add(PR.box(364,8,60,true),T([0,-12,70]),"#0a2a50");
+ {const x0=-6,x1=13,DY=TRK-2.2,RD="#d1453b";g.add(PR.box(24,1.2,56,true),T([3.5,DY,70]),RD);for(const zt of [52,88]){for(const xt of [x0,x1])g.add(PR.box(2.2,TRK+18,2.2,true),T([xt,-2,zt]),RD);g.add(PR.box(x1-x0+2,1.4,1.6,true),T([3.5,TRK+14,zt]),RD);g.add(PR.box(x1-x0+2,1,1.4,true),T([3.5,TRK+6,zt]),RD)}
+  for(const xt of [x0,x1]){const P=[[xt,DY+1.2,40],[xt,TRK+15.5,52],[xt,DY+3,70],[xt,TRK+15.5,88],[xt,DY+1.2,100]];for(let k=1;k<P.length;k++){if(k===2||k===3){for(let i=0;i<8;i++){const u0=i/8,u1=(i+1)/8,f=u=>k===2?[P[1][2]+(P[2][2]-P[1][2])*u,P[1][1]+(P[2][1]-P[1][1])*u*(2-u)]:[P[2][2]+(P[3][2]-P[2][2])*u,P[2][1]+(P[3][1]-P[2][1])*u*u];const a=f(u0),b=f(u1);bm([xt,a[1],a[0]],[xt,b[1],b[0]],.4,RD)}}else bm(P[k-1],P[k],.4,RD)}}}
+ {const x=X(650);g.add(PR.box(8,8,60,true),T([x,TRK-5,70]),"#3a2370");for(let z=44;z<96;z+=6)gw.add(PR.box(1,.3,3,true),T([x,TRK+3.05,z+1.5]),"#ff2e88");for(const z of [41,99])g.add(PR.box(9.4,9.4,2,true),T([x,TRK-5.6,z]),"#2a1a50")}
+ {const bt=[0,1].map(i=>{const bg=new Geo();bg.add(PR.box(7,1.4,2.8,true),T([0,-.4,0]),"#ffffff");if(i)bg.add(PR.prism(.2,5,3.4),T([0,1,0]),"#ffe22e");else bg.add(PR.box(2.6,1.4,2,true),T([-.6,1,0]),"#ff2e88");const n=new N3(R.mesh(bg),{toon:1,out:.03,noShadow:1});C.dyn.push(n);return n});
+  C.upd.push(t=>bt.forEach((b,i)=>{const s=i?-1:1,x=((t*(6+i*2)+i*170)%380)-190;b.p=[s>0?x:-x,Math.sin(t*1.4+i)*.15-1.2,i?58:82];b.r=[0,s>0?0:Math.PI,Math.sin(t*1.1+i)*.04]}))}
+ /* 5) NEON HEIGHTS: facciate viola con le finestre accese, negozi con le tende a righe, insegne al neon, la strada con taxi e il food truck */
+ {const y0=GY("neon"),FC=["#4a2290","#5a2aa8","#3e1c7e","#6a34b8"],AW=["#ff2e88","#22e1ff","#ffe22e","#8cff5a"];
+  gd.add(PR.box(184,.12,12,true),T([-88,y0,252]),"#0d0520");for(let x=-176;x<2;x+=7)gw.add(PR.box(3.6,.06,.4,true),T([x,y0+.13,252]),"#ffe22e");gw.add(PR.box(184,.08,.3,true),T([-88,y0+.13,246]),"#22e1ff");
+  for(let x=-174;x<0;x+=11)for(let z=112;z<236;z+=14){if(rn()<.15)continue;let xx=x+rn()*2,zz=z+rn()*2,w=7+rn()*3.5,d=7+rn()*3,h=10+rn()*rn()*40;h=capH(xx,zz,w*.6,h);if(!okAt(xx,zz,w*.6,h))continue;
+   g.add(PR.box(w,h,d,true),T([xx,y0,zz]),pick(FC));win(xx,y0,zz,w,d,h,pick(["#ffe22e","#ff9ad0","#9ff4ff"]),.42);
+   if(zz>218){gw.add(PR.box(w-1,2.2,.15,true),T([xx,y0+.3,zz+d/2+.05]),"#ffb86b");const c=pick(AW);for(let q=0;q<Math.floor(w/1.4);q++)gd.add(PR.box(1.4,.5,1.6,true),T([xx-w/2+.7+q*1.4,y0+2.6,zz+d/2+.7]),q%2?"#ffffff":c)}
+   if(h>16&&rn()<.4){const nc=pick(["#ff2e88","#22e1ff","#ffe22e"]);if(rn()<.5)gw.add(PR.box(Math.min(w-1,7),2.4,.3,true),T([xx,y0+h*.6,zz+d/2+.2]),nc);else gw.add(PR.box(1.4,Math.min(10,h*.5),.3,true),T([xx+w/2-.9,y0+h*.3,zz+d/2+.3]),nc)}}
+  const veh=[0,1,2,3].map(i=>{const cg=new Geo();if(!i){cg.add(PR.box(6,3,2.6,true),T([0,.4,0]),"#ff2e88");cg.add(PR.box(6.2,.5,2.8,true),T([0,3.4,0]),"#22e1ff");cg.add(PR.box(2,1.2,.1,true),T([0,1.6,1.35]),"#ffe22e")}else{cg.add(PR.box(3.6,1.1,1.7,true),T([0,.3,0]),"#ffd21e");cg.add(PR.box(1.9,.8,1.5,true),T([-.1,1.4,0]),"#2a3040");cg.add(PR.box(.8,.4,.6,true),T([0,2.2,0]),"#f4f6fa")}
+   for(const [wx,wz] of [[-1.3,.9],[1.3,.9],[-1.3,-.9],[1.3,-.9]])cg.add(PR.cyl(.45,.45,.3,8),T([wx*(i?1:1.6),.45,wz*(i?1:1.4)],[Math.PI/2,0,0]),"#0a0614");const n=new N3(R.mesh(cg),{toon:1,out:.03,noShadow:1});C.dyn.push(n);return n});
+  C.upd.push(t=>veh.forEach((v,i)=>{const dir=i%2?1:-1,q=(t*(i?13:7)+i*47)%180,x=dir>0?-178+q:2-q;v.p=[x,y0+.12,252+(dir>0?2.2:-2.2)];v.r=[0,dir>0?0:Math.PI,0]}))}
+ /* 6) BAZAAR HILLS: case colorate con le finestre ad arco, cupole a cipolla, lucine tra i tetti, la ruota panoramica */
+ {const y0=GY("baz"),BC=["#2ec4b6","#ff5fa8","#ffd23f","#8a5cf6","#ff8a3a"],LC=["#ff2e88","#ffe22e","#22e1ff","#8cff5a","#ff8a3a"],tops=[];
+  for(let x=10;x<176;x+=9)gd.add(PR.box(2.4,.1,2.4,true),T([x,y0,257],[0,Math.PI/4,0]),"#ffd23f");
+  for(let x=12;x<176;x+=13)for(let z=112;z<244;z+=16){if(rn()<.18)continue;let xx=x+rn()*2,zz=z+rn()*2,w=9+rn()*3,d=8,h=12+rn()*18;h=capH(xx,zz,w*.6,h);if(!okAt(xx,zz,w*.6,h+8))continue;
+   g.add(PR.box(w,h,d,true),T([xx,y0,zz]),pick(BC));gd.add(PR.box(w+.5,.6,d+.5,true),T([xx,y0+h,zz]),"#fff4dc");
+   for(let yy=2.4;yy<h-2.5;yy+=4.2)for(let q=-w/2+1.8;q<w/2-1;q+=2.6){gd.add(FZ(PR.box(1.4,2,.15,true)),T([xx+q,y0+yy,zz+d/2+.05]),"#fff4dc");gd.add(FZ(PR.box(.9,.5,.15,true)),T([xx+q,y0+yy+2,zz+d/2+.05]),"#fff4dc")}
+   if(rn()<.45){const r=Math.min(w,d)*.36;gd.add(PR.cyl(r*.7,r*.7,1,10),T([xx,y0+h+.6,zz]),"#fff4dc");g.add(PR.sphere(r,12,8),T([xx,y0+h+1.4+r*.8,zz],0,[1,1.25,1]),pick(["#ff5fa8","#2ec4b6","#ffd23f","#b388ff"]));gd.add(PR.cyl(0,.5,3,6),T([xx,y0+h+1.4+r*2,zz]),"#ffd23f")}
+   tops.push([xx,y0+h+.4,zz])}
+  for(let i=1;i<tops.length;i++){const a=tops[i-1],b=tops[i];if(Math.hypot(a[0]-b[0],a[2]-b[2])>20)continue;for(let k=1;k<6;k++){const u=k/6,sag=Math.sin(u*Math.PI)*3;gw.add(PR.box(.7,.7,.7,true),T([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u-sag,a[2]+(b[2]-a[2])*u]),LC[k%5])}}
+  {const wg=new Geo(),R0=12,wx=112,wz=108,wy=y0+R0+3;wg.add(PR.torus(R0,.35,32,5),T([0,0,0],[Math.PI/2,0,0]),"#fff4dc");for(let k=0;k<6;k++)wg.add(PR.box(R0*2,.2,.2,true),T([0,-.1,0],[0,0,k*Math.PI/6]),"#fff4dc");for(let k=0;k<12;k++){const a=k*Math.PI/6;wg.add(PR.box(1.4,1.4,1.4,true),T([Math.cos(a)*R0,Math.sin(a)*R0-.7,0]),LC[k%5])}
+   if(okAt(wx,wz,R0,30)){const wn=new N3(R.mesh(wg),{p:[wx,wy,wz],toon:1,out:.03,emis:.3,noShadow:1});C.dyn.push(wn);C.upd.push(t=>{wn.p=[wx,wy,wz];wn.r=[0,0,t*.15]});for(const s of [-1,1])g.add(PR.box(.7,wy-y0,.7,true),T([wx+s*3,y0,wz],[0,0,s*-.22]),"#fff4dc")}}}
+ /* CIAP CENTRAL: lo scambio delle tre linee */
+ {const [x,z]=CEN,y=TRK;g.add(PR.cyl(11,11,1.2,20),T([x,y-2.2,z]),"#f4f6fa");["#22e1ff","#ff2e88","#ffe22e"].forEach((c,k)=>gw.add(PR.cyl(12.2,12.2,.5,24).filter(SIDE),T([x,y+3.6-k*.8,z]),c));g.add(PR.cyl(12,12,.8,20),T([x,y+4.4,z]),"#f4f6fa");
+  g.add(PR.sphere(6,14,8).filter(t=>t.every(p=>p[1]>-.01)),T([x,y+5.2,z]),"#bfe8ff");for(let k=0;k<8;k++){const a=k*Math.PI/4;gd.add(PR.box(.5,6,.5,true),T([x+Math.cos(a)*10.5,y-1.6,z+Math.sin(a)*10.5]),"#4a4f5a")}
+  gd.add(PR.cyl(2,2.6,y-2-gAt(x,z),10),T([x,gAt(x,z),z]),"#6a6f7a");C.sprites.push({t:tx("glow"),c:[x,y+4,z],w:46,h:46,a:.5})}
+ /* i binari sopraelevati (come i percorsi della mappa 2D) e i treni */
+ LINES.forEach((L,li)=>{const P=L.P;for(let k=1;k<P.length;k++){const a=P[k-1],b=P[k],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),rot=-Math.atan2(dz,dx),mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;if(len<.01)continue;
+   g.add(PR.box(len,1.6,7,true),T([mx,TRK-1.6,mz],[0,rot,0]),"#0a0614");gw.add(PR.box(len+.1,.3,5,true),T([mx,TRK+.02,mz],[0,rot,0]),L.c);
+   for(let s=6;s<len;s+=14){const px=a[0]+dx*s/len,pz=a[1]+dz*s/len;if(pz>40&&pz<100)continue;const gy=gAt(px,pz);gd.add(PR.box(1.6,TRK-1.6-gy,1.6,true),T([px,gy,pz]),"#4a4f5a")}}
+  P.forEach(q=>{g.add(PR.cyl(3.5,3.5,1.6,16),T([q[0],TRK-1.6,q[1]]),"#0a0614");gw.add(PR.cyl(2.5,2.5,.3,16),T([q[0],TRK+.02,q[1]]),L.c)});
+  const seg=[];let tot=0;for(let k=1;k<P.length;k++){const len=Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]);if(len<.01)continue;seg.push([P[k-1],P[k],len,tot]);tot+=len}
+  const at=d=>{d=Math.max(0,Math.min(tot-.01,d));let q=seg[seg.length-1];for(const s of seg)if(d<s[3]+s[2]){q=s;break}const u=(d-q[3])/q[2];return [q[0][0]+(q[1][0]-q[0][0])*u,q[0][1]+(q[1][1]-q[0][1])*u,-Math.atan2(q[1][1]-q[0][1],q[1][0]-q[0][0])]};
+  const cars=[0,1,2].map(()=>{const tg=new Geo();tg.add(PR.box(5,2.2,2.1,true),T([0,0,0]),"#f4f6fa");tg.add(PR.box(5.02,.6,2.14,true),T([0,.3,0]),L.c);tg.add(PR.box(5.02,.7,2.16,true),T([0,1.2,0]),"#2a3040");const n=new N3(R.mesh(tg),{toon:1,out:.03,noShadow:1,emis:.3});C.dyn.push(n);return n});
+  C.upd.push(t=>{const sp=.07+li*.018,ph=li*1.7,u=(1-Math.cos(t*sp+ph))/2,dir=Math.sin(t*sp+ph)>=0?1:-1;cars.forEach((c,j)=>{const q=at(u*(tot-16)+8-dir*j*5.3);c.p=[q[0],TRK+.3,q[1]];c.r=[0,q[2],0]})})});
+ /* il percorso della prossima missione: nastro luminoso e frecce che corrono dalla fermata appena fatta alla prossima */
+ if(M.route&&M.route.length>1){const R3=M.route.map(([u,v])=>[X(u),Z(v)]),seg=[];let tot=0;for(let k=1;k<R3.length;k++){const len=Math.hypot(R3[k][0]-R3[k-1][0],R3[k][1]-R3[k-1][1]);if(len<.01)continue;seg.push([R3[k-1],R3[k],len,tot]);tot+=len}
+  if(tot>2){const rib=new Geo();seg.forEach(([a,b,len])=>rib.add(PR.box(len+2.6,.3,3.2,true),T([(a[0]+b[0])/2,TRK+3.4,(a[1]+b[1])/2],[0,-Math.atan2(b[1]-a[1],b[0]-a[0]),0]),"#ffffff"));C.dyn.push(new N3(R.mesh(rib),{emis:1,alpha:.7,noShadow:1}));
+   const chg=new Geo();chg.add(PR.box(3.6,.5,1.1,true),T([-1.2,0,1.2],[0,Math.PI/4,0]),"#ffffff");chg.add(PR.box(3.6,.5,1.1,true),T([-1.2,0,-1.2],[0,-Math.PI/4,0]),"#ffffff");const chm=R.mesh(chg);
+   const nCh=Math.max(4,Math.min(30,Math.round(tot/10))),chs=[...Array(nCh)].map(()=>{const n=new N3(chm,{emis:1,noShadow:1});C.dyn.push(n);return n});
+   const at=d=>{let q=seg[seg.length-1];for(const s of seg)if(d<=s[3]+s[2]){q=s;break}const u=(d-q[3])/q[2];return [q[0][0]+(q[1][0]-q[0][0])*u,q[0][1]+(q[1][1]-q[0][1])*u,-Math.atan2(q[1][1]-q[0][1],q[1][0]-q[0][0])]};
+   C.upd.push(t=>chs.forEach((c,i)=>{const q=at(((i/nCh)*tot+t*10)%tot);c.p=[q[0],TRK+3.8+Math.sin(t*4+i)*.2,q[1]];c.r=[0,q[2],0]}));
+   gw.add(PR.torus(7,.6,24,4),T([R3[0][0],TRK+3.4,R3[0][1]]),"#ffe22e");{const e=R3[R3.length-1],sp={t:tx("glow"),c:[e[0],TRK+6,e[1]],w:40,h:40,a:.8,tint:hex("#ffe22e")};C.sprites.push(sp);C.upd.push(t=>{sp.w=sp.h=36+8*Math.sin(t*3)})}}}
+ pushGeo(g,{out:.022},120);pushGeo(gd,{},120);pushGeo(gw,{emis:1,noShadow:1},120)}
 function metroScene(host,M){if(!want())return false;try{ensure()}catch(e){return false}try{return metroScene2(host,M)}catch(err){console.error("metro3d",err);return false}}
 function metroScene2(host,M){const run=++RUN;TRUN=run;R.free();for(const kk in TX)delete TX[kk];SEED=4242;
  C={wi:-1,k:"metro",th:{water:null,deep:"#163068",shallow:"#2f7f9a"},items:[],dyn:[],sprites:[],upd:[],g:new Geo(),gs:new Geo(),gn:new Geo(),nodes:[],pts:[],occ:[]};C.rawH=()=>-8;C.H=C.rawH;
- const E=R.env;Object.assign(E,{near:2,far:900,olPx:.55,haze:0,sunF:null,L:V3.norm([.55,.3,.62]),sun:hex("#ffc08a"),top:hex("#121a4a"),hor:hex("#e8866e"),bot:hex("#5a3458"),sunC:hex("#ffb27a"),fog:hex("#7a5276"),fogN:240,fogF:640,stars:.8,aur:0,noShadow:true,shSpan:86,shEvery:6});
+ const E=R.env;Object.assign(E,{near:2,far:1600,olPx:.55,haze:0,sunF:null,L:V3.norm([.55,.3,.62]),sun:hex("#ffc08a"),top:hex("#121a4a"),hor:hex("#e8866e"),bot:hex("#5a3458"),sunC:hex("#ffb27a"),fog:hex("#7a5276"),fogN:620,fogF:1450,stars:.8,aur:0,noShadow:true,shSpan:86,shEvery:6});
  E.sky=mixc(E.top,"#e8866e",.3);E.ground=hex("#5a3458");
- pathWorlds({teen:true,only:1});
- {const sg={t:tx("glow"),c:V3.add([60,0,-200],V3.sc(E.L,330)),w:150,h:150,a:.5};C.sprites.push(sg)}
+ metroWorld(M);
+ {const sg={t:tx("glow"),c:V3.add([0,0,-60],V3.sc(E.L,620)),w:150,h:150,a:.5};C.sprites.push(sg)}
  /* le fermate: banchina bianca, pensilina nel colore della linea, colonne e insegna luminosa; quella dove si gioca adesso pulsa */
  const gs=new Geo(),ge=new Geo();
  (M.stations||[]).forEach(q=>{const [x,y,z]=q.p,lk=q.st==="lk",c=lk?"#6a6480":q.c,Mx=T([x,y,z],[0,q.r||0,0]),A=(G,tr,p,col)=>G.add(tr,M4.mul(Mx,T(p)),col);
@@ -15200,6 +15306,32 @@ const CITY={
 .ck3ctl button{width:40px;height:40px;background:#ffe22e;color:#0a0614;border:3px solid #0a0614;box-shadow:3px 3px 0 #0a0614;font-weight:900;font-size:20px;line-height:1;cursor:pointer}
 .ck3hint{position:absolute;left:8px;bottom:10px;z-index:3000;background:rgba(10,6,20,.82);color:#fff;font-weight:800;font-size:11px;padding:5px 9px;border:2px solid #22e1ff;transition:opacity .5s}
 .ck3hint.off{opacity:0}
+.ck3n{position:absolute;left:-9px;top:-10px;width:18px;height:18px;border-radius:50%;background:#fff;color:#0a0614;border:2px solid #0a0614;font:900 10.5px/14px system-ui,sans-serif;text-align:center;letter-spacing:0}
+.ck3tag.cur .ck3n{background:#ff2e88;color:#fff}
+.ck3dl{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;white-space:nowrap;will-change:transform;font-weight:900;font-size:12px;letter-spacing:.08em;padding:3px 8px;z-index:1;opacity:.9}
+@media (max-width:560px){.ck3dl{font-size:10px!important;padding:2px 6px}.ck3dl[data-d=punk] i{font-size:10.5px!important;padding:0 2px}.ck3tag.lk b{display:none}.ck3tag.lk{padding-right:4px}.ck3tag:not(.cur){font-size:10px}}
+.ck3dl[data-d=noir]{font-family:"Courier New",monospace;background:#0a0a0c;color:#fff;border:2px solid #fff;box-shadow:3px 3px 0 #000}
+.ck3dl[data-d=fut]{font-family:var(--title);background:#06102a;color:#ff9a4a;border:2px solid #22e1ff;box-shadow:0 0 12px #22e1ff;text-shadow:0 0 6px #ff8a3a}
+.ck3dl[data-d=punk]{background:none;padding:0;letter-spacing:0}.ck3dl[data-d=punk] i{display:inline-block;font-style:normal;font-family:Impact,var(--title),sans-serif;font-size:13px;padding:1px 3px;margin:0 1px;transform:rotate(var(--r));border:1.5px solid #0a0614}
+.ck3dl[data-d=punk] i:nth-child(3n+1){background:#ff2e88;color:#fff}.ck3dl[data-d=punk] i:nth-child(3n+2){background:#9cff2e;color:#0a0614}.ck3dl[data-d=punk] i:nth-child(3n){background:#fff;color:#0a0614}
+.ck3dl[data-d=wc]{font-family:Georgia,serif;font-style:italic;letter-spacing:.02em;font-size:13px;background:rgba(255,255,255,.92);color:#d0568a;border-radius:14px;border:2px solid #ffb6d0}
+.ck3dl[data-d=neon]{font-family:var(--title);background:#14062a;color:#ff5fb0;border:2px solid #ff2e88;border-radius:6px;box-shadow:0 0 12px #ff2e88;text-shadow:0 0 7px #ff2e88}
+.ck3dl[data-d=baz]{font-family:Georgia,serif;font-size:13px;background:#7a2a10;color:#ffd23f;border:2px solid #ffd23f;border-radius:10px 10px 2px 2px}
+.ck3dl[data-d=river]{font-family:Georgia,serif;font-style:italic;color:#dff4ff;background:none;text-shadow:0 1px 3px #0a2a50;font-size:12px}
+.ck3dl[data-d=gal]{font-size:9.5px;background:#3a2370;color:#fff;border:1.5px solid #ff2e88}
+.cktrip{background:#0a0614;border:3px solid #0a0614;box-shadow:5px 5px 0 rgba(10,6,20,.35);padding:9px 10px 8px;margin:0 0 12px;color:#fff}
+.cktriph{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}.cktriph b{font-family:var(--title);font-size:14px;letter-spacing:.08em;color:#ffe22e}.cktriph small{font-weight:800;font-size:11px;opacity:.8}
+.cktripr{display:flex;gap:6px}.ckgiro{flex:1;min-width:0;background:#1d1433;border:2px solid #3b3357;border-radius:6px;padding:4px 4px 6px;text-align:center}
+.ckgiro small{display:block;font-weight:900;font-size:9.5px;letter-spacing:.08em;opacity:.75;margin-bottom:4px}.ckgiro>div{display:flex;align-items:center;justify-content:center}
+.ckdl{flex:1;max-width:10px;height:3px;background:#3b3357}
+.ckdot{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid var(--lc);background:#0a0614;color:#fff;font:900 13px/1 system-ui,sans-serif;display:grid;place-items:center;padding:0;cursor:pointer;position:relative}
+.ckdot.dn{background:var(--lc);border-color:#fff}.ckdot.dn em{font-style:normal;color:#0a0614;font-weight:900;font-size:13px}
+.ckdot.lk{opacity:.5;border-style:dashed}
+.ckdot.cur{width:36px;height:36px;border-color:#ffe22e;box-shadow:0 0 0 3px #ff2e88,0 0 14px #ffe22e;animation:ck3b 1.4s ease-in-out infinite}
+.ckdav{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff;display:block}.ckdav svg{display:block;width:100%;height:100%}
+.cktripp{margin:7px 2px 0;font-size:11.5px;line-height:1.35;font-weight:700;opacity:.92}
+.ckrt{display:block;font-style:normal;font-weight:800;font-size:11.5px;line-height:1.25;margin-top:3px;opacity:.85}
+@media (prefers-reduced-motion: reduce){.ckdot.cur{animation:none}}
 .ckpanel:has(.ck3) .ckdrag{display:none!important}
 .ck3sw{position:absolute;right:6px;top:6px;z-index:3001;background:#ff2e88;color:#fff;border:3px solid #0a0614;font-weight:900;font-size:10.5px;letter-spacing:.04em;padding:4px 8px;box-shadow:3px 3px 0 #0a0614;cursor:pointer}
 .ckpanel .ck3sw~.ckzoom{top:40px}
@@ -15903,24 +16035,42 @@ const ckFit=()=>{try{return localStorage.getItem("ckfit")==="1"}catch(e){return 
 function ckCenter(id){const sc=$("#ckscroll");if(!sc||sc.classList.contains("fit"))return;const p=CKST[id||"food"];requestAnimationFrame(()=>{const k=sc.scrollWidth/CKW;sc.scrollLeft=p[0]*k-sc.clientWidth/2;sc.scrollTop=p[1]*k-sc.clientHeight/2})}
 /* ---------- la metro in 3D: la città vera vista dall'alto, le tre linee sopraelevate, una fermata per missione ----------
    le fermate stanno sui binari della città 3D (stesse coordinate della metro sopraelevata dell'hub) */
-const CK3={food:[-52,15,-170,0],dirs:[18,19,-168,0],shop:[182,17,-172,0],station:[14,34,-232,-.85],voice:[42,27,-200,-.85],tickets:[136,13,-154,-.2],chat:[70,40,-246,TAU4()],email:[70,29,-206,TAU4()],signs:[70,13,-158,TAU4()]};
-function TAU4(){return Math.PI/2}
+/* il plastico 3D usa la stessa pianta della mappa 2D (1 unità = 2 pixel): fermata sui binari, girata lungo la sua linea */
+const ckParse=ckPts,CKCEN=[367,520];
+const CK3=(()=>{const o={};for(const id of CX_ORDER){const q=CKST[id],P=ckParse(CKPATH[cxLine(id).k]);let best=1e9,rot=0;
+ for(let i=1;i<P.length;i++){const [ax,ay]=P[i-1],[bx,by]=P[i],L=Math.hypot(bx-ax,by-ay)||1e-6;let u=((q[0]-ax)*(bx-ax)+(q[1]-ay)*(by-ay))/(L*L);u=Math.max(0,Math.min(1,u));const d=Math.hypot(ax+(bx-ax)*u-q[0],ay+(by-ay)*u-q[1]);if(d<best-1e-3){best=d;rot=-Math.atan2(by-ay,bx-ax)}}
+ o[id]=[(q[0]-360)*.5,17.2,(q[1]-520)*.5,rot]}return o})();
+/* il viaggio: dalla missione fatta per ultima alla prossima. Sulla stessa linea si resta sul treno; se la linea cambia si va fino a Ciap Central e lì si cambia */
+function ckAt(P,q){let acc=0,best=1e9,at=0;for(let i=1;i<P.length;i++){const [ax,ay]=P[i-1],[bx,by]=P[i],L=Math.hypot(bx-ax,by-ay)||1e-6;let u=((q[0]-ax)*(bx-ax)+(q[1]-ay)*(by-ay))/(L*L);u=Math.max(0,Math.min(1,u));const d=Math.hypot(ax+(bx-ax)*u-q[0],ay+(by-ay)*u-q[1]);if(d<best){best=d;at=acc+L*u}acc+=L}return at}
+function ckPt(P,d){let acc=0;for(let i=1;i<P.length;i++){const L=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);if(d<=acc+L||i===P.length-1){const u=L?Math.max(0,Math.min(1,(d-acc)/L)):0;return [P[i-1][0]+(P[i][0]-P[i-1][0])*u,P[i-1][1]+(P[i][1]-P[i-1][1])*u]}acc+=L}return P[0].slice()}
+function ckSub(P,a,b){const cum=[0];for(let i=1;i<P.length;i++)cum.push(cum[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const o=[ckPt(P,a)];
+ if(a<b){for(let i=0;i<P.length;i++)if(cum[i]>a&&cum[i]<b)o.push(P[i])}else{for(let i=P.length-1;i>=0;i--)if(cum[i]<a&&cum[i]>b)o.push(P[i])}o.push(ckPt(P,b));return o}
+function ckPrev(){let p=null;for(const id of CX_ORDER)if(cxDone(id))p=id;return p}
+function ckRoute(nxt){if(!nxt||!CKST[nxt])return null;const ln=cxLine(nxt),P=ckParse(CKPATH[ln.k]),to=ckAt(P,CKST[nxt]),prev=ckPrev();
+ if(!prev||prev===nxt)return {pts:ckSub(P,ckAt(P,CKCEN),to),txt:`Parti da Ciap Central con la linea ${ln.n}`};
+ const pl=cxLine(prev),nm=CITY[prev].st;
+ if(pl.k===ln.k)return {pts:ckSub(P,ckAt(P,CKST[prev]),to),txt:`Da ${nm}: resta sulla linea ${ln.n}`};
+ const Q=ckParse(CKPATH[pl.k]);return {pts:ckSub(Q,ckAt(Q,CKST[prev]),ckAt(Q,CKCEN)).concat(ckSub(P,ckAt(P,CKCEN),to)),txt:`Da ${nm}: linea ${pl.n} fino a Ciap Central, poi cambia con la linea ${ln.n}`}}
+/* i cartelli dei quartieri nel plastico 3D, nello stile dei cartelli della mappa 2D */
+const CK3D=[["noir","NOIR DOCKS",[-112,6,-96]],["fut","SKYLINE 2099",[118,8,-66]],["punk","PUNK MARKET",[-100,6,38]],["wc","Watercolor Bay",[110,6,38]],["river","~ CIAP RIVER ~",[-140,2,84]],["gal","GALLERIA",[152,24,96]],["neon","NEON HEIGHTS",[-100,6,262]],["baz","Bazaar Hills",[84,6,262]]];
 const ck3Can=()=>{try{return typeof W3D!=="undefined"&&W3D.want&&W3D.want()&&!W3D.broken}catch(e){return false}};
 const ck3On=()=>{if(!ck3Can())return false;try{return localStorage.getItem("ck3")!=="0"}catch(e){return true}};
 function ck3HTML(nxt){const me=kxMe();
- return `<div class="ck3" id="ck3"><div class="ck3host" id="ck3host"></div><div class="ck3tags">${CX_ORDER.map(id=>{const l=cxLine(id),dn=cxDone(id),op=cxOpen(id),cur=id===nxt,gr=dn?kxGrade(cxPct(id))||"C":"";
-  return `<button class="ck3tag ${dn?"dn":op?"op":"lk"} ${cur?"cur":""}" data-m="${id}" style="--lc:${l.c}" aria-label="${esc(CITY[id].st)}">${cur?`<span class="ck3av">${kxFace(me,30)}</span>`:`<i>${CKIC[id]}</i>`}<b>${esc(CITY[id].st)}</b>${dn?`<em class="g${gr}">${gr}</em>`:op?(cur?`<u>VAI!</u>`:""):`<s>🔒</s>`}</button>`}).join("")}</div>
+ return `<div class="ck3" id="ck3"><div class="ck3host" id="ck3host"></div><div class="ck3tags">${CK3D.map(([k,t])=>`<span class="ck3dl" data-d="${k}">${k==="punk"?t.split("").map((ch,i)=>ch===" "?" ":`<i style="--r:${(i*37%11-5)*1.6}deg">${ch}</i>`).join(""):esc(t)}</span>`).join("")}${CX_ORDER.map((id,ix)=>{const l=cxLine(id),dn=cxDone(id),op=cxOpen(id),cur=id===nxt,gr=dn?kxGrade(cxPct(id))||"C":"";
+  return `<button class="ck3tag ${dn?"dn":op?"op":"lk"} ${cur?"cur":""}" data-m="${id}" style="--lc:${l.c}" aria-label="Tappa ${ix+1}: ${esc(CITY[id].st)}"><span class="ck3n">${ix+1}</span>${cur?`<span class="ck3av">${kxFace(me,30)}</span>`:`<i>${CKIC[id]}</i>`}<b>${esc(CITY[id].st)}</b>${dn?`<em class="g${gr}">${gr}</em>`:op?(cur?`<u>VAI!</u>`:""):`<s>🔒</s>`}</button>`}).join("")}</div>
   <div class="ck3ctl"><button data-z="-1" aria-label="Avvicina">＋</button><button data-z="1" aria-label="Allontana">－</button><button data-z="0" aria-label="Rimetti la vista">⟲</button></div>
   <div class="ck3hint" id="ck3hint">👆 trascina per girare la città · tocca una fermata</div></div>`}
 function ck3Bind(nxt){const box=$("#ck3"),host=$("#ck3host");if(!box||!host)return;const L={sp:"#22e1ff",li:"#ff2e88",rw:"#ffe22e"};
  const stations=CX_ORDER.map(id=>{const q=CK3[id];return {id,p:[q[0],q[1],q[2]],r:q[3],c:cxLine(id).c,st:cxDone(id)?"dn":cxOpen(id)?"op":"lk",cur:id===nxt}});
  const tags=[...box.querySelectorAll(".ck3tag")].map(b=>{const q=CK3[b.dataset.m];return {b,p:[q[0],q[1]+9,q[2]],v:-1}});
- const n=nxt&&CK3[nxt],HOME={ty:-1.4,tp:.98,td:285,ta:[58,4,-200]};
- const M={stations,view:Object.assign({},HOME,{ta:HOME.ta.slice()}),frame(proj,cv){const W=cv.clientWidth,H=cv.clientHeight;
+ const dls=[...box.querySelectorAll(".ck3dl")].map(b=>({b,p:(CK3D.find(d=>d[0]===b.dataset.d)||[0,0,[0,0,0]])[2],v:-1}));
+ const HOME={ty:0,tp:1.08,td:640,ta:[0,0,10]};
+ const M={stations,route:(ckRoute(nxt)||{}).pts,view:Object.assign({},HOME,{ta:HOME.ta.slice()}),frame(proj,cv){const W=cv.clientWidth,H=cv.clientHeight;
+  for(const t of dls){const q=proj(t.p);const ok=!!q&&q[0]>-60&&q[0]<W+60&&q[1]>-10&&q[1]<H+10;if(ok)t.b.style.transform=`translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-50%)`;if(ok!==t.v){t.v=ok;t.b.style.visibility=ok?"visible":"hidden"}}
   for(const t of tags){const q=proj(t.p);const ok=!!q&&q[0]>-30&&q[0]<W+30&&q[1]>-10&&q[1]<H+20;if(ok){t.b.style.transform=`translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-100%)`;t.b.style.zIndex=String(Math.round(q[1]))}if(ok!==t.v){t.v=ok;t.b.style.visibility=ok?"visible":"hidden"}}}};
- let ok=false;try{ok=W3D.metroScene(host,M)}catch(e){ok=false}
+ let ok=false;window.__v=M.view;try{ok=W3D.metroScene(host,M)}catch(e){ok=false}
  if(!ok){try{localStorage.setItem("ck3","0")}catch(e){}setTimeout(cityMap,0);return}
- const V=M.view,clampP=p=>Math.max(.24,Math.min(1.25,p)),clampD=d=>Math.max(110,Math.min(380,d));
+ const V=M.view,clampP=p=>Math.max(.24,Math.min(1.25,p)),clampD=d=>Math.max(120,Math.min(780,d));
  box.querySelectorAll(".ck3ctl button").forEach(b=>b.onclick=e=>{e.stopPropagation();const z=+b.dataset.z;try{SFX.tap&&SFX.tap()}catch(_){}if(!z){V.ty=HOME.ty;V.tp=HOME.tp;V.td=HOME.td;V.ta=HOME.ta.slice()}else V.td=clampD(V.td*(z<0?.78:1.28))});
  const P=new Map();let moved=0,pinch=0,lastT=0;const hint=$("#ck3hint");
  box.addEventListener("pointerdown",e=>{if(e.target.closest(".ck3ctl"))return;P.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(P.size===2){const [a,b]=[...P.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}},{passive:true});
@@ -15941,7 +16091,7 @@ function ckMiniBind(){const sc=$("#ckscroll"),mm=$("#ckmini"),v=$("#ckmv");if(!s
 function cityMap(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel()}catch(e){}const c=cefr();if(c.trk!=="A2"){c.trk="A2";save()}
  if(!c.cav)return kxLook(cityMap);
  const nxt=cxNext(),nDone=CX_ORDER.filter(cxDone).length,me=kxMe(),rk=kxRank();
- const stn=id=>{const [x,y,lx,ly]=CKST[id],l=cxLine(id),dn=cxDone(id),op=cxOpen(id),cur=id===nxt,nm=CITY[id].st.toUpperCase(),w=nm.length*8+12;
+ const stn=id=>{const [x,y,lx,ly]=CKST[id],l=cxLine(id),dn=cxDone(id),op=cxOpen(id),cur=id===nxt,nm=(CX_ORDER.indexOf(id)+1)+" · "+CITY[id].st.toUpperCase(),w=nm.length*8+12;
   return `<g class="ckst ${dn?"dn":op?"op":"lk"} ${cur?"cur":""}" data-m="${id}" transform="translate(${x} ${y})"><g class="sti">
    ${cur?`<polygon class="ckburst" points="${ckBurst(12,31,21)}" fill="#ffe22e" stroke="#0a0614" stroke-width="2.5"/>`:""}
    ${cur?`<circle r="19" fill="${me.bg}" stroke="#0a0614" stroke-width="3"/><g clip-path="url(#ckpinc)"><svg x="-19" y="-19" width="38" height="38" viewBox="16 9 68 68">${kxFig(me)}</svg></g><circle r="19" fill="none" stroke="#0a0614" stroke-width="3.5"/><g transform="translate(15 13)"><circle r="8.5" fill="#fff" stroke="#0a0614" stroke-width="2.2"/><text y="3.6" text-anchor="middle" font-size="10">${CKIC[id]}</text></g>`
@@ -15951,13 +16101,18 @@ function cityMap(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel(
    <circle r="27" fill="transparent"/></g></g>`};
  const card=id=>{const M=CITY[id],l=cxLine(id),dn=cxDone(id),op=cxOpen(id),gr=kxGrade(cxPct(id))||"C",n=CX_ORDER.indexOf(id)+1;
   return `<button class="cxm ${op?"":"lk"} ${id===nxt?"nx":""}" data-m="${id}" style="--lc:${l.c}"><i class="cknum">#${n}</i>${id===nxt?`<i class="ckvai">VAI!</i>`:""}<span class="cxe">${CKIC[id]}</span><span class="cxt"><b>${esc(M.t)}</b><small>${op?esc(M.can):"Si apre dopo la missione prima"}</small></span><span class="cxr">${dn?`<i class="kxgr g${gr}">${gr}</i>`:op?"▶":"🔒"}</span></button>`};
- const nl=nxt&&cxLine(nxt);
+ const nl=nxt&&cxLine(nxt),rt=ckRoute(nxt);
+ /* il tuo viaggio: 3 giri da 3 tappe, in ogni giro una fermata per linea (parlare, ascoltare, leggere e scrivere) */
+ const trip=`<div class="cktrip"><div class="cktriph"><b>IL TUO VIAGGIO</b><small>${nDone}/9 tappe</small></div><div class="cktripr">${[0,1,2].map(r=>`<div class="ckgiro"><small>GIRO ${r+1}</small><div>${CX_ORDER.slice(r*3,r*3+3).map((id,j)=>{const ix=r*3+j,l=cxLine(id),dn=cxDone(id),op=cxOpen(id),cur=id===nxt,gr=dn?kxGrade(cxPct(id))||"C":"";
+   return `<button class="ckdot ${dn?"dn":op?"op":"lk"} ${cur?"cur":""}" data-m="${id}" style="--lc:${l.c}" aria-label="Tappa ${ix+1}: ${esc(CITY[id].t)}">${cur?`<span class="ckdav">${kxFace(me,30)}</span>`:dn?`<em class="g${gr}">${gr}</em>`:`<span>${ix+1}</span>`}</button>`}).join('<i class="ckdl"></i>')}</div></div>`).join("")}</div>
+  <p class="cktripp">In ogni giro fai una fermata per linea: <b style="color:#22e1ff">parlare</b>, <b style="color:#ff2e88">ascoltare</b>, <b style="color:#ffe22e">leggere e scrivere</b>. Una fermata si apre quando hai finito quella prima sulla stessa linea.</p></div>`;
  app.innerHTML=`<div class="cx ck"><div class="cxc">
   <div class="cktop"><button class="tback" id="cxback" aria-label="Torna ai 4 mondi"><b>←</b><small>4 MONDI</small></button><div class="ckmast"><small>A2 · QUARTIERE 1 · EPISODIO ${Math.min(9,nDone+1)}</small><h1>CIAP CITY</h1></div><span class="ckpill">${nDone}/9</span></div>
   <button class="ckme" id="cklook" aria-label="Cambia personaggio"><span class="ckmeav">${kxFace(me,56)}</span><span class="ckmet"><small>${esc((S.name||"").toUpperCase())} · GRADO</small><b>${rk.n}</b><i class="ckmeb"><u style="width:${rk.bar}%"></u></i><em>${rk.next?`${rk.pts} punti · ancora ${rk.need} per ${rk.next}`:`${rk.pts} punti · grado massimo!`}</em></span><span class="ckmech">CAMBIA<br>LOOK</span></button>
+  ${trip}
   <div class="ckpanel"><span class="ckcorner">La metro delle missioni</span>${ck3Can()?`<button class="ck3sw" id="ck3sw" aria-label="Cambia tipo di mappa">${ck3On()?"🗺️ MAPPA 2D":"🏙️ CITTÀ 3D"}</button>`:""}${ck3On()?ck3HTML(nxt):`<button class="ckzoom" id="ckzoom" aria-label="Cambia zoom della mappa">${ckFit()?"🔍 INGRANDISCI":"🗺️ TUTTA LA CITTÀ"}</button>${ckMini()}<div class="ckscroll${ckFit()?" fit":""}" id="ckscroll"><svg viewBox="0 0 ${CKW} ${CKH}" role="img" aria-label="Mappa di Ciap City"><defs><clipPath id="ckpinc"><circle r="17.5"/></clipPath></defs>${ckCity()}${ckRails()}${CX_ORDER.map(stn).join("")}</svg></div>`}
    <div class="cklg">${CITY_LINES.map(l=>`<span><i style="background:${l.c}"></i>${l.n}</span>`).join("")}<span><i style="background:#fff;border-radius:4px"></i>Scambio</span><span><i style="background:repeating-linear-gradient(90deg,#ff2e88 0 3px,#0a0614 3px 6px)"></i>Galleria</span><span class="ckdrag"${ckFit()?" hidden":""}>👆 trascina per esplorare</span></div></div>
-  ${nxt?`<button class="ckgo" id="ckgo" style="--lc:${nl.c}"><span class="e">${CKIC[nxt]}</span><span><small>PROSSIMA FERMATA · ${esc(nl.n.toUpperCase())}</small><b>${esc(CITY[nxt].t)}</b></span><span class="pl">▶</span></button>`
+  ${nxt?`<button class="ckgo" id="ckgo" style="--lc:${nl.c}"><span class="e">${CKIC[nxt]}</span><span><small>TAPPA ${CX_ORDER.indexOf(nxt)+1} DI 9 · LINEA ${esc(nl.n.toUpperCase())}</small><b>${esc(CITY[nxt].t)}</b>${rt?`<i class="ckrt">🚇 ${esc(rt.txt)}</i>`:""}</span><span class="pl">▶</span></button>`
    :`<div class="ckgo done"><span class="e">🏆</span><span><small>QUARTIERE 1 COMPLETATO</small><b>La Prova A2 arriva con il prossimo quartiere</b></span></div>`}
   <div class="ckcol"><h3>📚 LA TUA COLLEZIONE <small>${nDone}/9 copertine</small></h3><div class="ckcolr">${CX_ORDER.map(id=>`<button class="ckcov" data-m="${id}" aria-label="Copertina ${CX_ORDER.indexOf(id)+1}">${kxCover(id)}</button>`).join("")}</div>
    <p class="ckcolp">Ogni missione superata sblocca una copertina. Il voto (S, A, B, C) vale punti grado: S 4 · A 3 · B 2 · C 1. Rifai una missione per migliorare il voto.</p></div>
@@ -16481,7 +16636,7 @@ const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claud
  put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
  last:Date.now(),
  body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
-  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v176",
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v177",
    pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
  send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
  init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
