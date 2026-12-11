@@ -15777,9 +15777,9 @@ function pathHub(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel(
  const hub=app.querySelector(".hub"),host=$("#hub3d");
  const on=(id,f)=>{const b=$("#"+id);if(b)b.onclick=()=>{try{SFX.unlock();SFX.tap&&SFX.tap()}catch(e){}f()}};
  on("hme",whoScreen);on("hset",hubMenu);on("hcity",cityMap);on("hprova",provaIntro);on("hmap",cityMap);
- on("hgo",()=>{if(trk==="A2"){if(cx)missionIntro(cx);else cityMap();return}say("Welcome back, "+S.name+"!");if(nx){S.world=nx.world;save();worldMap(nx.world)}else overworld()});
+ on("hgo",()=>{if(trk==="A2"){cityMap();return}say("Welcome back, "+S.name+"!");if(nx){S.world=nx.world;save();worldMap(nx.world)}else overworld()});
  /* tocco su un livello: la camera vola fin lì, poi si entra (o si apre la scheda) */
- const act=k=>{if(k==="A1")return title();if(k==="A2")return pass?(trk==="A2"&&cx?missionIntro(cx):cityMap()):provaIntro();soon(k)};
+ const act=k=>{if(k==="A1")return title();if(k==="A2")return pass?cityMap():provaIntro();soon(k)};
  app.querySelectorAll(".htag").forEach(b=>b.onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}const k=b.dataset.k,P=HUB3;
   if(!P||!P.live)return act(k);if(P.busy)return;P.busy=1;P.focus=k;P.acted=0;setTimeout(()=>{if(HUB3!==P)return;P.busy=0;P.acted=performance.now();act(k)},1150)});
  hubPlace();requestAnimationFrame(hubPlace);try{document.fonts&&document.fonts.ready.then(hubPlace)}catch(e){}
@@ -16587,7 +16587,7 @@ const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claud
  put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
  last:Date.now(),
  body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
-  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v181",
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v182",
    pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
  send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
  init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
