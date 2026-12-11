@@ -13319,10 +13319,15 @@ function pathWorlds(P){const teen=!!P.teen,g=new Geo(),gw=new Geo(),gd=new Geo()
  /* in tasselli: il motore salta quelli fuori inquadratura e toglie i contorni a quelli lontani */pushGeo(g,{out:.022},44);pushGeo(gd,{},44);pushGeo(gw,{emis:1,noShadow:1},44)}
 /* camera del percorso: una posa per ogni livello; si muove morbida (smorzata) verso la posa scelta, con un leggero respiro */
 const PATHPOSE={rest:{at:[-6,66,-200],yaw:.1,pitch:.24,dist:400},A1:{at:[2,4,-12],yaw:.22,pitch:.42,dist:150},A2:{at:[86,46,-214],yaw:.14,pitch:.27,dist:300},B1:{at:[-86,128,-560],yaw:.06,pitch:.1,dist:210},B2:{at:[-22,190,-660],yaw:.02,pitch:.06,dist:125}};
-function pathCam(cam,P,dt,el,as){const k=P.focus&&PATHPOSE[P.focus]?P.focus:"rest",G=window.__pcam||PATHPOSE[k],s=P.sm||(P.sm=P.snap?{at:G.at.slice(),yaw:G.yaw,pitch:G.pitch,dist:G.dist*(as<.62?1:as<.85?.92:as<1.15?.82:.72)}:{at:[0,30,60],yaw:.6,pitch:.75,dist:420});P.snap=0;
- const f=1-Math.exp(-dt*(P.focus?2.1:1.25)),dm=as<.62?1:as<.85?.92:as<1.15?.82:.72;
+/* dove guarda la camera: il livello toccato, oppure il punto del percorso scelto con lo swipe (0 = isola … 3 = sala d'esame), oppure la vista d'insieme; più rotazione e zoom delle dita */
+const PATHL=["A1","A2","B1","B2"];
+function pathPose(P){let G;if(P.focus&&PATHPOSE[P.focus])return PATHPOSE[P.focus];
+ if(P.ut!=null){const u=Math.max(0,Math.min(3,P.ut)),i=Math.min(2,Math.floor(u)),f=u-i,a=PATHPOSE[PATHL[i]],b=PATHPOSE[PATHL[i+1]];G={at:a.at.map((v,j)=>v+(b.at[j]-v)*f),yaw:a.yaw+(b.yaw-a.yaw)*f,pitch:a.pitch+(b.pitch-a.pitch)*f,dist:a.dist+(b.dist-a.dist)*f}}else G=PATHPOSE.rest;
+ return (P.yo||(P.zo&&P.zo!==1))?{at:G.at,yaw:G.yaw+(P.yo||0),pitch:G.pitch,dist:G.dist*(P.zo||1)}:G}
+function pathCam(cam,P,dt,el,as){const G=window.__pcam||pathPose(P),s=P.sm||(P.sm=P.snap?{at:G.at.slice(),yaw:G.yaw,pitch:G.pitch,dist:G.dist*(as<.62?1:as<.85?.92:as<1.15?.82:.72)}:{at:[0,30,60],yaw:.6,pitch:.75,dist:420});P.snap=0;
+ const f=1-Math.exp(-dt*(P.drag?7:P.focus?2.1:P.ut!=null||P.yo||P.zo!==1&&P.zo?3:1.25)),dm=as<.62?1:as<.85?.92:as<1.15?.82:.72;
  for(let j=0;j<3;j++)s.at[j]+=(G.at[j]-s.at[j])*f;s.yaw+=(G.yaw-s.yaw)*f;s.pitch+=(G.pitch-s.pitch)*f;s.dist+=(G.dist*dm-s.dist)*f;
- const br=P.focus?0:1;cam.yaw=s.yaw+Math.sin(el*.13)*.035*br;cam.pitch=s.pitch+Math.sin(el*.21)*.01*br;cam.dist=s.dist;cam.at=s.at.slice();
+ const br=P.focus||P.ut!=null||P.drag||P.yo?0:1;cam.yaw=s.yaw+Math.sin(el*.13)*.035*br;cam.pitch=s.pitch+Math.sin(el*.21)*.01*br;cam.dist=s.dist;cam.at=s.at.slice();
  const cp=Math.cos(cam.pitch);cam.eye=V3.add(cam.at,[Math.sin(cam.yaw)*cp*cam.dist,Math.sin(cam.pitch)*cam.dist,Math.cos(cam.yaw)*cp*cam.dist])}
 function titleStop(){if(TRUN===RUN)RUN++}
 /* banco di prova per i modelli (usato dai test visivi) */
@@ -15136,6 +15141,16 @@ const CITY={
 .hsgrp{width:100%;display:flex;flex-direction:column;gap:5px;text-align:left}.hsgrp>small{font-size:11.5px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:#8a83a6}
 .hmpanel{max-height:calc(100dvh - 24px);overflow-y:auto}.hslist.two .hsrow{padding:8px 9px;font-size:15px;gap:6px}.hslist.two .hsrow span{width:22px;font-size:18px}
 .hub3d{position:absolute;inset:0;opacity:0;transition:opacity .9s}.hub3d.on{opacity:1}
+.hub.is3d{touch-action:none}
+.hrail{position:absolute;right:8px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:4;display:none;flex-direction:column;gap:7px}
+.hub.is3d .hrail{display:flex}
+.hrail button{position:relative;width:46px;height:38px;border-radius:12px;border:2.5px solid var(--line);background:rgba(255,255,255,.94);color:var(--ink);font-weight:900;font-size:14px;box-shadow:0 3px 0 var(--line);padding:0;cursor:pointer}
+.hrail button.lk{opacity:.62}.hrail button.on{background:#ffd23f;transform:scale(1.08)}
+.hrav{position:absolute;left:-10px;top:-8px;width:20px;height:20px;border-radius:50%;overflow:hidden;border:2px solid var(--line);background:#fff}.hrav svg,.hrav img{display:block;width:100%;height:100%}
+.hub.teen .hrail button{background:rgba(16,20,60,.86);color:#fff;border:1.5px solid rgba(255,255,255,.3);box-shadow:none;backdrop-filter:blur(4px)}
+.hub.teen .hrail button.on{background:#3cf0c5;color:#0e1330;border-color:#3cf0c5;box-shadow:0 0 14px rgba(60,240,197,.5)}
+.hhint{position:absolute;left:50%;transform:translateX(-50%);top:calc(62px + env(safe-area-inset-top));z-index:3;display:none;background:rgba(10,12,40,.82);color:#fff;font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .6s}
+.hub.is3d .hhint{display:block}.hhint.off{opacity:0}
 /* entrando in Ciap City la scena diventa un fumetto: retino di puntini magenta e ciano sfalsati, bordo d'inchiostro */
 .hub3d::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(circle,rgba(255,46,136,.55) 0 1.1px,transparent 1.6px) 0 0/7px 7px,radial-gradient(circle,rgba(34,225,255,.45) 0 1.1px,transparent 1.6px) 3.5px 3.5px/7px 7px;box-shadow:inset 0 0 0 5px #0a0614,inset 0 0 90px rgba(255,46,136,.35)}
 .hub3d.cfoc::after{opacity:.6}.hub3d.off{display:none}
@@ -15842,6 +15857,8 @@ function pathHub(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel(
   <svg class="hubsc" viewBox="0 0 390 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${teen?hubTeen(trk,lk):hubKid(trk,lk)}</svg>
   <div class="hubtop"><button class="hchip" id="hme" aria-label="Cambia giocatore">${AV(30)}<b>${esc(S.name)}</b><em>${trk}</em></button><span class="grow"></span>${trk==="A2"?`<span class="hchip s">🏙️ ${kxRank().n}</span>`:`<span class="hchip s">⭐ ${totalStars()}</span>`}${S.streak&&S.streak.n?`<span class="hchip s">🔥 ${S.streak.n}</span>`:""}<button class="hchip s hmenu" id="hset" aria-label="Menu">☰</button></div>
   <div class="htags">${["B2","B1","A2","A1"].map(k=>`<button class="htag ${k===trk?"on":lk(k)?"lk":""}" data-k="${k}" data-x="${HZ[k].tag[0]}" data-y="${HZ[k].tag[1]}">${k===trk?`<span class="htav">${AV(22)}</span>`:""}${tl[k]}</button>`).join("")}<div class="hpin" data-x="${HZ[trk].pin[0]}" data-y="${HZ[trk].pin[1]}">${AV(34)}</div></div>
+  <div class="hrail" id="hrail" aria-label="Vai a un livello">${["B2","B1","A2","A1"].map(k=>`<button data-r="${k}" class="${k===trk?"me":""} ${lk(k)?"lk":""}">${k===trk?`<span class="hrav">${AV(18)}</span>`:""}${k}</button>`).join("")}<button data-r="all" class="on" aria-label="Vedi tutti i livelli">⤢</button></div>
+  <div class="hhint" id="hhint">👆 trascina su e giù per muoverti · pizzica per lo zoom</div>
   <div class="hgo"><button class="hrow" id="hgo">${go}</button>${side}</div></div></div>`;
  const hub=app.querySelector(".hub"),host=$("#hub3d");
  const on=(id,f)=>{const b=$("#"+id);if(b)b.onclick=()=>{try{SFX.unlock();SFX.tap&&SFX.tap()}catch(e){}f()}};
@@ -15859,8 +15876,28 @@ function pathHub(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel(
    const box=app.querySelector(".hubc");if(!box)return;const r=box.getBoundingClientRect(),cr=cv.getBoundingClientRect(),tp=box.querySelector(".hubtop").getBoundingClientRect().bottom,bt=box.querySelector(".hgo").getBoundingClientRect().top;
    app.querySelectorAll(".htag").forEach(e=>{const q=P.pts&&proj(P.pts[e.dataset.k]);const X=q&&q[0]+cr.left,Y=q&&q[1]+cr.top;const vis=!!q&&X>-40&&X<innerWidth+40&&Y>tp+14&&Y<bt-14&&!(P.focus&&P.focus!==e.dataset.k);
     e.style.opacity=vis?1:0;e.style.pointerEvents=vis?"auto":"none";if(q){e.style.left=(X-r.left)+"px";e.style.top=(Y-r.top)+"px"}})};
-  requestAnimationFrame(()=>setTimeout(()=>{if(HUB3!==P||!host.isConnected)return;let ok=false;try{ok=W3D.titleScene(host,{x:0,y:0,path:P})}catch(e){ok=false}if(!ok)HUB3=null},40))}}catch(e){HUB3=null}
+  requestAnimationFrame(()=>setTimeout(()=>{if(HUB3!==P||!host.isConnected)return;let ok=false;try{ok=W3D.titleScene(host,{x:0,y:0,path:P})}catch(e){ok=false}if(!ok)HUB3=null},40));
+  hubGest(hub,P,trk)}}catch(e){HUB3=null}
  scrollTo(0,0)}
+/* le dita sulla schermata dei livelli: su e giù = ci si sposta lungo il percorso (isola → città → mondo → sala d'esame), destra e sinistra = si gira, pizzico o rotella = zoom.
+   Quando si lascia, la camera si ferma sul livello più vicino. A destra la colonna A1·A2·B1·B2 porta subito a un livello, ⤢ rimette la vista con tutti */
+function hubGest(hub,P,trk){const HPL=["A1","A2","B1","B2"],rail=hub.querySelector("#hrail"),hint=hub.querySelector("#hhint"),pts=new Map();let mv=0,pinch=0,lastDrag=0,vert=0;
+ const hideHint=()=>{if(hint)hint.classList.add("off")};setTimeout(hideHint,6000);
+ const startU=()=>{if(P.ut==null)P.ut=Math.max(0,HPL.indexOf(trk))};
+ const skip=e=>e.target.closest(".hubtop,.hgo,.hrail,.modal");
+ hub.addEventListener("pointerdown",e=>{if(skip(e)||!P.live)return;pts.set(e.pointerId,[e.clientX,e.clientY]);mv=0;vert=0;if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}},{passive:true});
+ hub.addEventListener("pointermove",e=>{const o=pts.get(e.pointerId);if(!o||HUB3!==P)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size>=2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch>0)P.zo=Math.max(.45,Math.min(1.7,(P.zo||1)*pinch/Math.max(1,d)));pinch=d;mv=99;P.focus=null;hideHint();return}
+  mv+=Math.abs(dx)+Math.abs(dy);if(mv<8)return;if(!P.drag){P.drag=1;P.focus=null;hideHint();vert=Math.abs(dy)>Math.abs(dx)?1:0}
+  if(Math.abs(dy)>Math.abs(dx)*.6){startU();P.ut=Math.max(-.15,Math.min(3.15,P.ut-dy/(innerHeight*.42)))}
+  P.yo=Math.max(-1,Math.min(1,(P.yo||0)-dx*.005))},{passive:true});
+ const up=e=>{if(!pts.delete(e.pointerId))return;if(pts.size<2)pinch=0;if(pts.size===0){if(P.drag){lastDrag=performance.now();if(P.ut!=null)P.ut=Math.max(0,Math.min(3,Math.round(P.ut)))}P.drag=0}};
+ hub.addEventListener("pointerup",up);hub.addEventListener("pointercancel",up);
+ hub.addEventListener("wheel",e=>{if(skip(e))return;e.preventDefault();P.zo=Math.max(.45,Math.min(1.7,(P.zo||1)*(e.deltaY>0?1.1:.9)));P.focus=null},{passive:false});
+ hub.addEventListener("click",e=>{if(performance.now()-lastDrag<300&&!skip(e)){e.stopPropagation();e.preventDefault()}},true);
+ if(rail)rail.querySelectorAll("button").forEach(b=>b.onclick=e=>{e.stopPropagation();try{SFX.tap&&SFX.tap()}catch(_){}P.focus=null;P.yo=0;P.zo=1;const k=b.dataset.r;P.ut=k==="all"?null:HPL.indexOf(k);hideHint()});
+ /* la colonna segue dove sei */
+ const tick=()=>{if(HUB3!==P||!hub.isConnected)return;requestAnimationFrame(tick);const k=P.focus||(P.ut==null?"all":HPL[Math.max(0,Math.min(3,Math.round(P.ut)))]);if(k!==tick.k){tick.k=k;rail&&rail.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.r===k))}};tick()}
 /* riserva senza 3D: il disegno sta tutto tra la barra in alto e la scheda in basso; le etichette seguono i punti del disegno */
 function hubPlace(){const box=app.querySelector(".hubc"),sv=box&&box.querySelector(".hubsc");if(!sv)return;const top=box.querySelector(".hubtop"),card=box.querySelector(".hgo"),r=box.getBoundingClientRect();
  const t=top.getBoundingClientRect().bottom-r.top+4,b=r.bottom-card.getBoundingClientRect().top+6;sv.style.top=t+"px";sv.style.height=Math.max(120,r.height-t-b)+"px";
@@ -16636,7 +16673,7 @@ const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claud
  put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
  last:Date.now(),
  body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
-  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v177",
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v178",
    pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
  send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
  init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
