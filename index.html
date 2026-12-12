@@ -2581,7 +2581,7 @@ const SFX={
 /* ================= MUSICA DI SOTTOFONDO (facoltativa): mai uguale, generata al momento.
    Accordi morbidi che cambiano piano piano e una melodia pentatonica a passi, volume basso; si abbassa quando parla la voce. ================= */
 let MUS=null;
-function musicOn(){return !!S.music&&!!S.sfx}
+function musicOn(){return false}/* la musica di sottofondo è stata tolta: restano solo gli effetti sonori */
 function musicStart(){if(MUS||!musicOn())return;try{audioCtx()}catch(e){return}const a=AC,bus=a.createGain();bus.gain.value=0;bus.connect(AU.in);bus.gain.linearRampToValueAtTime(.55,a.currentTime+3);
  const keys=[261.63,293.66,246.94,220];const prog=[[0,4,7],[-3,0,4],[5,9,12],[-5,-1,2]];let step=0,bar=0,root=pk(keys),last=4;
  const voice=(f,t,d,v,k)=>{const n=a.currentTime+t,g=a.createGain();g.connect(bus);const o=a.createOscillator();o.type=k==="pad"?"sine":"triangle";o.frequency.value=f;o.connect(g);
@@ -2635,7 +2635,7 @@ function title(){G=null;
   <div style="flex:1;min-height:26vh"></div>
   <div class="duo">${S.started?avatarImg(S.av,96,"m-wave"):""}${ciapImg(S.started?104:118,"wave")}</div>
   <button class="btn neonb" id="go" style="font-size:22px;padding:14px 30px"><span class="start"><i>▶</i> ${S.started?"CONTINUA":"START"}</span></button>
-  <div class="row" style="justify-content:center"><button class="link" id="par">Area genitori</button><button class="link" id="snd">Suoni: ${S.sfx?"sì":"no"}</button><button class="link" id="mus">Musica: ${S.music?"sì":"no"}</button></div>
+  <div class="row" style="justify-content:center"><button class="link" id="par">Area genitori</button><button class="link" id="snd">Suoni: ${S.sfx?"sì":"no"}</button></div>
  </div>`;
  $("#go").onclick=()=>{SFX.unlock();say(S.started?"Welcome back, "+S.name+"!":"Hello! Let's play!");S.started?overworld():chooseGender()};
  skyline();$("#par").onclick=parents;$("#snd").onclick=()=>{S.sfx=!S.sfx;save();musicSync();title()};$("#mus")&&($("#mus").onclick=()=>{S.music=!S.music;if(S.music&&!S.sfx)S.sfx=true;save();musicSync();if(S.music)SFX.unlock();title()});
@@ -3784,7 +3784,7 @@ function titleTron(){G=null;try{closeModal()}catch(e){}const st=S.started;const 
    <div class="tstage"><div class="tbub">${st?`Pront{a|o}? <b>Let's go!</b>`:`<b>Hello!</b> Vieni con me?`}</div>
     <div class="duo">${st?avatarImg(S.av,96,"m-wave"):""}${ciapImg(st?104:118,"wave")}</div><div class="tshadow"></div></div>
    <button class="btn neonb" id="go"><span class="start"><i>▶</i> ${st?"CONTINUA":"START"}</span></button>
-   <div class="row tlinks"><button class="link" id="par">Area genitori</button><button class="link" id="snd">Suoni: ${S.sfx?"sì":"no"}</button><button class="link" id="mus">Musica: ${S.music?"sì":"no"}</button></div>
+   <div class="row tlinks"><button class="link" id="par">Area genitori</button><button class="link" id="snd">Suoni: ${S.sfx?"sì":"no"}</button></div>
    <button class="tcue" id="cue">Scopri i ${nW} mondi<i>⌄</i></button>
   </section>
   <section class="tworlds" id="tw">
@@ -3835,7 +3835,7 @@ function title(){G=null;try{closeModal()}catch(e){}const st=S.started;const nW=W
   :[["scopri","🌍","25 mondi",0],["par","👪","Genitori",0],["teach","👩‍🏫","Insegnanti",0]];
  app.innerHTML=`<div class="t3d" id="t3d" aria-hidden="true"><div class="t3fb"><i></i><i></i><i></i></div></div><div class="screen tpage3">
   <section class="h3">
-   <div class="tbar3">${st?`<button class="tme" id="me">${avatarImg(S.av,34)}<b>${esc(S.name)}</b><span>⭐ ${totalStars()}</span></button>`:`<span></span>`}<button class="tsnd" id="snd" aria-label="Suoni">${S.sfx?"🔊":"🔇"}</button><button class="tsnd tmus" id="mus" aria-label="Musica" title="Musica di sottofondo" style="opacity:${S.music?1:.55}">🎵</button></div>
+   <div class="tbar3">${st?`<button class="tme" id="me">${avatarImg(S.av,34)}<b>${esc(S.name)}</b><span>⭐ ${totalStars()}</span></button>`:`<span></span>`}<button class="tsnd" id="snd" aria-label="Suoni">${S.sfx?"🔊":"🔇"}</button></div>
    ${st?"":`<h1 class="logo3"><span class="a">CIAP</span><span class="b">ENGLISH</span></h1>
    <div class="tag3">Impara l'inglese girando il mondo, partendo da Vigevano</div>`}
    <div class="grow"></div>
@@ -15823,7 +15823,7 @@ function hubMenu(){const A1=cefr().A1,pass=!!(A1&&A1.pass),a2=hubTrack()==="A2",
  modal(`<h2 style="margin:0;font-size:22px">☰ Menu</h2>
   <div class="hsgrp"><small>Gioca</small><div class="hslist two">${it("hm_isl","🏝️","Mondi")}${a2?it("hm_map","🚇","Ciap City"):""}${it("hm_rip","🔁","Ripasso",due||"")}${it("hm_alb","📖","Album")}${it("hm_shop","🛍️","Negozio")}</div></div>
   <div class="hsgrp"><small>Percorso</small><div class="hslist two">${it("hm_test","🎯","Test di livello")}${it("hm_prova","🎓","Prova A1",pass?"✓":"")}${pass?it("hm_cert","📜","Attestato"):""}</div></div>
-  <div class="hsgrp"><small>Altro</small><div class="hslist two">${it("hm_who","👥","Giocatore")}${it("hm_snd",S.sfx?"🔊":"🔇","Suoni",S.sfx?"sì":"no")}${it("hm_mus","🎵","Musica",S.music?"sì":"no")}${it("hm_par","👪","Genitori")}${it("hm_teach","👩‍🏫","Insegnanti")}</div></div>
+  <div class="hsgrp"><small>Altro</small><div class="hslist two">${it("hm_who","👥","Giocatore")}${it("hm_snd",S.sfx?"🔊":"🔇","Suoni",S.sfx?"sì":"no")}${it("hm_par","👪","Genitori")}${it("hm_teach","👩‍🏫","Insegnanti")}</div></div>
   <div class="row" style="justify-content:center"><button class="btn w" data-close>Chiudi</button></div>`,
  m=>{m.querySelector(".panel").classList.add("hmpanel");const on=(id,f)=>{const b=m.querySelector("#"+id);if(b)b.onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}f()}};const cl=f=>()=>{closeModal();f()};
   on("hm_isl",cl(title));on("hm_map",cl(cityMap));on("hm_alb",cl(()=>album(S.world||0)));on("hm_shop",cl(shop));
@@ -16587,7 +16587,7 @@ const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claud
  put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
  last:Date.now(),
  body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
-  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v184",
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v185",
    pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
  send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
  init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
