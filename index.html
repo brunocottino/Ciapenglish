@@ -2518,7 +2518,7 @@ const worldOpen=w=>{if(S.unlockAll||wpos(w)<openFrom()||starsOf(w,0)>0)return tr
 const worldNext=w=>{const n=WORLD_ORDER[wpos(w)+1];return n==null?null:n};
 /* ---- difficoltà: età + regolazione genitori + adattamento automatico ---- */
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const AGE_BASE={6:1,7:1,8:2,9:3,10:3,11:4,12:4,13:4,14:4,15:4,16:4};/* asticella alta: dagli 8-9 anni più scrittura e dettati */
+const AGE_BASE={6:1,7:1,8:2,9:3,10:3,11:4,12:4,13:4,14:4,15:4,16:4,17:4};/* asticella alta: dagli 8-9 anni più scrittura e dettati */
 const DIFF_NAMES=["Molto facile","Facile","Normale","Difficile","Molto difficile"];
 function diffLevel(){return clamp((AGE_BASE[S.age]??2)+(S.diffAdj||0)+(S.autoDiff?(S.autoOff||0):0),0,4)}
 function mech(w){return clamp(WORLDS[w].st+diffLevel()-2,-1,3)}
@@ -2715,7 +2715,7 @@ function chooseGender(){crStart(true);
 function chooseAge(){crStart(true);
  app.innerHTML=`<div class="screen center" style="gap:18px">${crTimerHTML()}
   <div class="guide" style="max-width:460px">${ciapImg(70,"n","talk")}<div class="say"><span class="who">CIAPIN</span>Quanti anni hai? Così preparo il gioco giusto per te!</div></div>
-  <div class="agegrid">${[6,7,8,9,10,11,12,13,14,15,16].map(n=>`<button class="agebtn" data-a="${n}">${avatarImg({...S.av,age:n},40)}<b>${n}</b></button>`).join("")}</div>
+  <div class="agegrid">${[6,7,8,9,10,11,12,13,14,15,16,17].map(n=>`<button class="agebtn" data-a="${n}">${avatarImg({...S.av,age:n},40)}<b>${n}</b></button>`).join("")}</div>
   <p class="tag" style="color:#cfc6ff">Anni</p></div>`;
  app.querySelectorAll(".agebtn").forEach(b=>b.onclick=()=>{S.age=+b.dataset.a;SFX.unlock();save();CR_STEP=0;creator(true)});
 }
@@ -3220,7 +3220,7 @@ function parentPanel(){SCR="par";const acc=S.ok+S.ko?Math.round(S.ok/(S.ok+S.ko)
   <div class="hud"><button class="iconbtn" id="back" aria-label="Indietro">◀</button><h2 class="white" style="font-size:20px">Area genitori</h2></div>
   ${progressHTML()}
   <div class="panel" data-pt="1"><span class="lbl">Età e difficoltà</span>
-   <div class="row">${[6,7,8,9,10,11,12,13,14,15,16].map(n=>`<button class="chip ${S.age===n?"on":""}" data-age="${n}">${n} anni</button>`).join("")}</div>
+   <div class="row">${[6,7,8,9,10,11,12,13,14,15,16,17].map(n=>`<button class="chip ${S.age===n?"on":""}" data-age="${n}">${n} anni</button>`).join("")}</div>
    <span class="lbl">Regola la difficoltà</span>
    <div class="row">${[[-2,"Molto più facile"],[-1,"Più facile"],[0,"Come l'età"],[1,"Più difficile"],[2,"Molto più difficile"]].map(([v,t])=>`<button class="chip ${(S.diffAdj||0)===v?"on":""}" data-adj="${v}">${t}</button>`).join("")}</div>
    <div class="toggle"><span>Difficoltà automatica (si adatta ai risultati, come Duolingo)</span><button class="btn sm ${S.autoDiff?"":"w"}" id="ad">${S.autoDiff?"SÌ":"NO"}</button></div>
@@ -3314,7 +3314,7 @@ function snapDay(){try{const st=stageStats(),d=today();S.snap=S.snap||{};S.snap[
  const ks=Object.keys(S.snap).sort();if(ks.length>420)ks.slice(0,ks.length-420).forEach(k=>delete S.snap[k]);
  if(S.hist){const hk=Object.keys(S.hist).sort();if(hk.length>420)hk.slice(0,hk.length-420).forEach(k=>delete S.hist[k])}}catch(e){}}
 function lvlName(sc){if(sc>=3.97)return "Esperti completato · A2+ / B1";const i=Math.floor(sc),p=Math.round((sc-i)*100);return `${PG_ST[i][0]} ${p<15?"appena iniziato":p<70?"in corso":"quasi completato"} · ${PG_ST[i][1]}`}
-function ageTxt(a){if(a<6)return "meno di 6 anni";if(a>=16)return "16 anni o più";const y=Math.floor(a),f=a-y;return f<.25?`${y} anni`:f<.75?`${y} anni e mezzo`:`quasi ${y+1} anni`}
+function ageTxt(a){if(a<6)return "meno di 6 anni";if(a>=17)return "17 anni o più";const y=Math.floor(a),f=a-y;return f<.25?`${y} anni`:f<.75?`${y} anni e mezzo`:`quasi ${y+1} anni`}
 function histSum(from,to){/* giorni [from,to) contati all'indietro da oggi */let n=0,ok=0,days=0;const sk={},sg={};for(let i=from;i<to;i++){const h=(S.hist||{})[pgDay(i)];if(!h)continue;days++;n+=h.n;ok+=h.ok;for(const k in h.sk){const a=sk[k]||(sk[k]=[0,0]);a[0]+=h.sk[k][0];a[1]+=h.sk[k][1]}for(const k in h.sg||{}){const a=sg[k]||(sg[k]=[0,0]);a[0]+=h.sg[k][0];a[1]+=h.sg[k][1]}}return {n,ok,days,sk,sg,acc:n?ok/n:null}}
 function snapAt(daysAgo){const ks=Object.keys(S.snap||{}).sort(),lim=pgDay(daysAgo);let best=null;for(const k of ks){if(k<=lim)best=k;else break}return best?{d:best,...S.snap[best]}:ks.length?{d:ks[0],...S.snap[ks[0]],first:1}:null}
 function playDays(from,to){let n=0;for(let i=from;i<to;i++)if((S.days[pgDay(i)]||0)>=60||(S.hist||{})[pgDay(i)])n++;return n}
@@ -16646,7 +16646,7 @@ const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claud
  put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
  last:Date.now(),
  body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
-  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v187",
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v188",
    pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
  send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
  init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
