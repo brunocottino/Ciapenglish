@@ -16,7 +16,21 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html,body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html,body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* rotella impostazioni */
+.ckgear{flex:none;width:44px;height:44px;border-radius:12px;background:#ffe22e;border:3px solid #0a0614;box-shadow:3px 3px 0 #0a0614;font-size:21px;line-height:1;cursor:pointer;padding:0}
+.hubtop>.hchip{flex-shrink:1;min-width:0}.hubtop>.hchip.hmenu{flex:none;justify-content:center;min-width:42px}
+.hubtop>#hme b{min-width:0;flex-shrink:1;overflow:hidden;text-overflow:ellipsis}.hubtop>#hme em,.hubtop>#hme svg{flex:none}.hubtop>#hme{min-width:76px}
+.hubtop>.hchip.s:not(.hmenu){flex:none}.hubtop>.hchip.s.hrank{flex:none;display:block;overflow:hidden;text-overflow:ellipsis;line-height:30px}.hrank i{font-style:normal}
+@media(max-width:440px){.hubtop{gap:5px}.hubtop>#hme b{display:none}.hubtop>.hrank~.hstreak{display:none}.hubtop>.hchip.s.hrank{flex:0 1 auto;min-width:60px;font-size:13px;padding:5px 9px}.hubtop .hri{display:none}}
+.gsrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#f4f1ff;border:2px solid #d9d2ff;border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;color:#1a1440;min-height:52px;cursor:pointer}
+.gsrow>span{font-size:22px;width:28px;text-align:center;flex:none}.gsrow b{flex:1;font-weight:800}
+.gsrow em{font-style:normal;font-weight:900;font-size:14px;border-radius:99px;padding:4px 12px;background:#cfcfd8;color:#333}.gsrow em.on{background:#3cf0c5;color:#0e1330}
+.gsrow i{font-style:normal;font-size:20px;opacity:.6}
+.gsrate{display:flex;gap:6px;flex-wrap:wrap;padding:2px 0 0 38px}.gsrate button{font:inherit;font-size:14px;font-weight:800;border-radius:99px;border:2px solid #d9d2ff;background:#fff;padding:7px 12px;cursor:pointer;color:#1a1440}.gsrate button.on{background:#6c4cff;border-color:#6c4cff;color:#fff}
+.gslist{display:flex;flex-direction:column;gap:8px;width:100%}.gsnote{font-size:13px;color:#6b6790;margin:0;text-align:left}
+.gsflash{outline:4px solid #ffe22e;outline-offset:3px;transition:outline-color 1.4s}
+</style>
 </head>
 <body>
 <meta charset="utf-8">
@@ -3891,7 +3905,7 @@ function title(){G=null;try{closeModal()}catch(e){}const st=S.started;const nW=W
   :[["scopri","🌍","25 mondi",0],["par","👪","Genitori",0],["teach","👩‍🏫","Insegnanti",0]];
  app.innerHTML=`<div class="t3d" id="t3d" aria-hidden="true"><div class="t3fb"><i></i><i></i><i></i></div></div><div class="screen tpage3">
   <section class="h3">
-   <div class="tbar3">${st?`<button class="tme" id="me">${avatarImg(S.av,34)}<b>${esc(S.name)}</b><span>⭐ ${totalStars()}</span></button>`:`<span></span>`}<button class="tsnd" id="snd" aria-label="Suoni">${S.sfx?"🔊":"🔇"}</button></div>
+   <div class="tbar3">${st?`<button class="tme" id="me">${avatarImg(S.av,34)}<b>${esc(S.name)}</b><span>⭐ ${totalStars()}</span></button>`:`<span></span>`}<button class="tsnd" id="snd" aria-label="Impostazioni">⚙️</button></div>
    ${st?"":`<h1 class="logo3"><span class="a">CIAP</span><span class="b">ENGLISH</span></h1>
    <div class="tag3">Impara l'inglese girando il mondo, partendo da Vigevano</div>`}
    <div class="grow"></div>
@@ -3917,7 +3931,7 @@ function title(){G=null;try{closeModal()}catch(e){}const st=S.started;const nW=W
  const scrollW=()=>{const t=$("#tw");t&&t.scrollIntoView({behavior:"smooth",block:"start"})};$("#cue").onclick=scrollW;
  const on=(id,f)=>{const b=$("#dk_"+id);if(b)b.onclick=()=>{SFX.unlock();SFX.tap&&SFX.tap();f()}};
  on("mondi",overworld);on("rip",()=>{if(!due){tell("Nessuna parola da ripassare adesso: ottimo lavoro! Torna più tardi.","happy");return}review()});on("alb",()=>album(S.world||0));on("bag",bagScreen);on("shop",shop);on("par",parents);on("scopri",scrollW);
- $("#snd").onclick=()=>{S.sfx=!S.sfx;save();musicSync();$("#snd").textContent=S.sfx?"🔊":"🔇"};$("#mus")&&($("#mus").onclick=()=>{S.music=!S.music;if(S.music&&!S.sfx){S.sfx=true;$("#snd").textContent="🔊"}save();musicSync();$("#mus").style.opacity=S.music?1:.55;toastTop(S.music?"🎵 Musica di sottofondo accesa":"Musica spenta")});
+ $("#snd").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}gearOpen()};$("#mus")&&($("#mus").onclick=()=>{S.music=!S.music;if(S.music&&!S.sfx){S.sfx=true;$("#snd").textContent="🔊"}save();musicSync();$("#mus").style.opacity=S.music?1:.55;toastTop(S.music?"🎵 Musica di sottofondo accesa":"Musica spenta")});
  const me=$("#me");if(me)me.onclick=overworld;
  app.querySelectorAll(".twc").forEach(b=>b.onclick=()=>worldPeek(+b.dataset.w));
  /* ogni carosello parte dal mondo in corso */
@@ -15828,14 +15842,14 @@ function pathHub(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel(
   :pass?`<button class="hside" id="hcity">Ciap City ▶</button>`:ready?`<button class="hside hot" id="hprova">🎓 Prova A1</button>`:`<button class="hside" id="hprova"><span>🎓 Prova A1</span><i class="hbar"><u style="width:${Math.min(100,wd/20*100)}%"></u></i><em>${wd}/20</em></button>`;
  app.innerHTML=`<div class="hub ${teen?"teen":"kid"}"><div class="hub3d" id="hub3d"></div><div class="hubc">
   <svg class="hubsc" viewBox="0 0 390 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${teen?hubTeen(trk,lk):hubKid(trk,lk)}</svg>
-  <div class="hubtop"><button class="hchip" id="hme" aria-label="Cambia giocatore">${AV(30)}<b>${esc(S.name)}</b><em>${trk}</em></button><span class="grow"></span>${trk==="A2"?`<span class="hchip s">🏙️ ${kxRank().n}</span>`:`<span class="hchip s">⭐ ${totalStars()}</span>`}${S.streak&&S.streak.n?`<span class="hchip s">🔥 ${S.streak.n}</span>`:""}<button class="hchip s hmenu" id="hset" aria-label="Menu">☰</button></div>
+  <div class="hubtop"><button class="hchip" id="hme" aria-label="Cambia giocatore">${AV(30)}<b>${esc(S.name)}</b><em>${trk}</em></button><span class="grow"></span>${trk==="A2"?`<span class="hchip s hrank"><i class="hri">🏙️ </i>${kxRank().n}</span>`:`<span class="hchip s">⭐ ${totalStars()}</span>`}${S.streak&&S.streak.n?`<span class="hchip s hstreak">🔥 ${S.streak.n}</span>`:""}<button class="hchip s hmenu" id="hgear" aria-label="Impostazioni">⚙️</button><button class="hchip s hmenu" id="hset" aria-label="Menu">☰</button></div>
   <div class="htags">${["B2","B1","A2","A1"].map(k=>`<button class="htag ${k===trk?"on":lk(k)?"lk":""}" data-k="${k}" data-x="${HZ[k].tag[0]}" data-y="${HZ[k].tag[1]}">${k===trk?`<span class="htav">${AV(22)}</span>`:""}${tl[k]}</button>`).join("")}<div class="hpin" data-x="${HZ[trk].pin[0]}" data-y="${HZ[trk].pin[1]}">${AV(34)}</div></div>
   <div class="hrail" id="hrail" aria-label="Vai a un livello">${["B2","B1","A2","A1"].map(k=>`<button data-r="${k}" class="${k===trk?"me":""} ${lk(k)?"lk":""}">${k===trk?`<span class="hrav">${AV(18)}</span>`:""}${k}</button>`).join("")}<button data-r="all" class="on" aria-label="Vedi tutti i livelli">⤢</button></div>
   <div class="hhint" id="hhint">👆 trascina su e giù per muoverti · pizzica per lo zoom</div>
   <div class="hgo"><button class="hrow" id="hgo">${go}</button>${side}</div></div></div>`;
  const hub=app.querySelector(".hub"),host=$("#hub3d");
  const on=(id,f)=>{const b=$("#"+id);if(b)b.onclick=()=>{try{SFX.unlock();SFX.tap&&SFX.tap()}catch(e){}f()}};
- on("hme",whoScreen);on("hset",hubMenu);on("hcity",cityMap);on("hprova",provaIntro);on("hmap",cityMap);
+ on("hme",whoScreen);on("hgear",gearOpen);on("hset",hubMenu);on("hcity",cityMap);on("hprova",provaIntro);on("hmap",cityMap);
  on("hgo",()=>{if(trk==="A2"){cityMap();return}say("Welcome back, "+S.name+"!");if(nx){S.world=nx.world;save();worldMap(nx.world)}else overworld()});
  /* tocco su un livello: la camera vola fin lì, poi si entra (o si apre la scheda) */
  const act=k=>{if(k==="A1")return title();if(k==="A2")return pass?cityMap():(S.age||0)>=11?a2AgeOffer():provaIntro();soon(k)};
@@ -15882,15 +15896,52 @@ function hubMenu(){const A1=cefr().A1,pass=!!(A1&&A1.pass),a2=hubTrack()==="A2",
  modal(`<h2 style="margin:0;font-size:22px">☰ Menu</h2>
   <div class="hsgrp"><small>Gioca</small><div class="hslist two">${it("hm_isl","🏝️","Mondi")}${a2?it("hm_map","🚇","Ciap City"):""}${it("hm_rip","🔁","Ripasso",due||"")}${it("hm_alb","📖","Album")}${it("hm_shop","🛍️","Negozio")}</div></div>
   <div class="hsgrp"><small>Percorso</small><div class="hslist two">${it("hm_test","🎯","Test di livello")}${it("hm_prova","🎓","Prova A1",pass?"✓":"")}${pass?it("hm_cert","📜","Attestato"):""}</div></div>
-  <div class="hsgrp"><small>Altro</small><div class="hslist two">${it("hm_who","👥","Giocatore")}${it("hm_snd",S.sfx?"🔊":"🔇","Suoni",S.sfx?"sì":"no")}${it("hm_par","👪","Genitori")}${it("hm_teach","👩‍🏫","Insegnanti")}</div></div>
+  <div class="hsgrp"><small>Altro</small><div class="hslist two">${it("hm_set","⚙️","Impostazioni")}${it("hm_who","👥","Giocatore")}</div></div>
   <div class="row" style="justify-content:center"><button class="btn w" data-close>Chiudi</button></div>`,
  m=>{m.querySelector(".panel").classList.add("hmpanel");const on=(id,f)=>{const b=m.querySelector("#"+id);if(b)b.onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}f()}};const cl=f=>()=>{closeModal();f()};
   on("hm_isl",cl(title));on("hm_map",cl(cityMap));on("hm_alb",cl(()=>album(S.world||0)));on("hm_shop",cl(shop));
   on("hm_rip",()=>{closeModal();if(!due){tell("Nessuna parola da ripassare adesso: ottimo lavoro! Torna più tardi.","happy");return}review()});
   on("hm_test",cl(levelTestIntro));on("hm_prova",cl(provaIntro));on("hm_cert",certA1);on("hm_who",whoScreen);
-  on("hm_snd",()=>{S.sfx=!S.sfx;save();try{musicSync()}catch(e){}hubMenu()});on("hm_mus",()=>{S.music=!S.music;if(S.music&&!S.sfx)S.sfx=true;save();try{musicSync()}catch(e){}hubMenu()});
-  on("hm_par",cl(parents));on("hm_teach",cl(()=>{try{teacherArea()}catch(e){}}))})}
+  on("hm_set",gearOpen)})}
 const hubSettings=hubMenu;
+/* ---------- ⚙️ impostazioni: una sola rotella per tutto ----------
+   parte libera (suoni, maiuscolo, voce, chi gioca) + parte genitori, dietro la moltiplicazione */
+function gearGate(then){const a=6+Math.random()*4|0,b=6+Math.random()*4|0;
+ modal(`<h2 style="font-size:20px;margin:0">🔒 Solo per i grandi</h2><p style="margin:0">Quanto fa ${a} × ${b}?</p><input id="pg" class="name" inputmode="numeric" style="text-align:center" autocomplete="off"><div class="row" style="justify-content:center"><button class="btn w" id="gback">Indietro</button><button class="btn" id="pok">Entra</button></div>`,
+  m=>{const i=m.querySelector("#pg");i.focus();const go=()=>{if(+i.value===a*b){closeModal();then()}else{i.value="";i.placeholder="Riprova"}};m.querySelector("#pok").onclick=go;m.querySelector("#gback").onclick=gearOpen;i.onkeydown=e=>{if(e.key==="Enter")go()}})}
+function gearPar(tab,sel){gearGate(()=>{AD_PT=tab;parentPanel();if(!sel)return;
+ setTimeout(()=>{const t=document.querySelector("#adrules "+sel);const p=t&&(t.closest(".panel")||t);if(!p)return;const tb=document.querySelector(".adpar .adtabs"),off=(tb&&getComputedStyle(tb).position==="sticky"?tb.offsetHeight:0)+14;const y=p.getBoundingClientRect().top+scrollY-off;scrollTo({top:Math.max(0,y),behavior:"smooth"});p.classList.add("gsflash");setTimeout(()=>p.classList.remove("gsflash"),1600)},80)})}
+function gearOpen(){const rates=[[.8,"Lenta"],[.92,"Normale"],[1.02,"Veloce"]],r=S.rate||.92;
+ const yn=(id,ic,l,v)=>`<button class="gsrow" id="${id}"><span>${ic}</span><b>${l}</b><em class="${v?"on":""}">${v?"SÌ":"NO"}</em></button>`;
+ const go=(id,ic,l)=>`<button class="gsrow" id="${id}"><span>${ic}</span><b>${l}</b><i>›</i></button>`;
+ modal(`<h2 style="margin:0;font-size:22px">⚙️ Impostazioni</h2>
+  <div class="hsgrp"><small>Per te</small><div class="gslist">
+   ${yn("gs_snd","🔊","Suoni",S.sfx)}
+   ${yn("gs_caps","🔠","Scrivi in STAMPATO MAIUSCOLO",S.caps)}
+   <div class="gsrow" style="flex-wrap:wrap;cursor:default"><span>🗣️</span><b>Velocità della voce</b><div class="gsrate" style="width:100%">${rates.map(([v,t])=>`<button data-gr="${v}" class="${r===v?"on":""}">${t}</button>`).join("")}<button id="gs_try">🔊 Prova</button></div></div>
+   ${go("gs_who","👥","Chi gioca")}
+  </div></div>
+  <div class="hsgrp"><small>Per i genitori 🔒</small><div class="gslist">
+   ${go("gs_age","🎂","Età e difficoltà")}
+   ${go("gs_voice","🎙️","Voce e accento inglese")}
+   ${go("gs_time","⏳","Tempo di gioco al giorno")}
+   ${go("gs_more","🔓","Mondi aperti e altre opzioni")}
+   ${go("gs_prog","📊","Progressi")}
+   ${go("gs_teach","👩‍🏫","Area insegnanti")}
+  </div><p class="gsnote">Per entrare serve una moltiplicazione: così le impostazioni dei grandi restano ai grandi.</p></div>
+  <div class="row" style="justify-content:center"><button class="btn w" data-close>Chiudi</button></div>`,
+ m=>{m.querySelector(".panel").classList.add("hmpanel");const tap=()=>{try{SFX.tap&&SFX.tap()}catch(e){}};
+  const on=(id,f)=>{const b=m.querySelector("#"+id);if(b)b.onclick=()=>{tap();f(b)}};
+  const flip=(b,v)=>{const e=b.querySelector("em");e.textContent=v?"SÌ":"NO";e.classList.toggle("on",!!v)};
+  on("gs_snd",b=>{S.sfx=!S.sfx;save();try{musicSync()}catch(e){}flip(b,S.sfx)});
+  on("gs_caps",b=>{S.caps=!S.caps;save();try{applyCaps()}catch(e){}flip(b,S.caps)});
+  m.querySelectorAll("[data-gr]").forEach(b=>b.onclick=()=>{S.rate=+b.dataset.gr;save();m.querySelectorAll("[data-gr]").forEach(x=>x.classList.toggle("on",x===b));say("This is my new speed.")});
+  on("gs_try",()=>say("Hello "+(S.name||"")+"! Let's learn English together."));
+  on("gs_who",()=>{closeModal();whoScreen()});
+  on("gs_age",()=>gearPar(3,"[data-age]"));on("gs_voice",()=>gearPar(3,"[data-rate]"));on("gs_time",()=>gearPar(3,"[data-lim]"));
+  on("gs_more",()=>gearPar(3,"#ua"));on("gs_prog",()=>gearPar(0,""));
+  on("gs_teach",()=>{try{teacherArea()}catch(e){console.error(e)}})})}
+
 function soon(k){const t={B1:["Ciap World","Viaggi, podcast, interviste e dibattiti con l'AI. Si apre dopo Ciap City (A2)."],B2:["Exam Room","Simulazioni d'esame a tempo con le 4 abilità e il livello stimato. Si apre dopo il B1."]}[k];
  modal(`<h2 style="margin:0">🔒 ${k} · ${t[0]}</h2><p style="margin:0;font-size:16px">${t[1]}</p><p class="muted" style="margin:0">In costruzione: arriva nei prossimi aggiornamenti.</p><div class="row" style="justify-content:center"><button class="btn" data-close>Ok</button></div>`)}
 
@@ -16120,7 +16171,7 @@ function cityMap(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel(
    return `<button class="ckdot ${dn?"dn":op?"op":"lk"} ${cur?"cur":""}" data-m="${id}" style="--lc:${l.c}" aria-label="Tappa ${ix+1}: ${esc(CITY[id].t)}">${cur?`<span class="ckdav">${kxFace(me,30)}</span>`:dn?`<em class="g${gr}">${gr}</em>`:`<span>${ix+1}</span>`}</button>`}).join('<i class="ckdl"></i>')}</div></div>`).join("")}</div>
   <p class="cktripp">In ogni giro fai una fermata per linea: <b style="color:#22e1ff">parlare</b>, <b style="color:#ff2e88">ascoltare</b>, <b style="color:#ffe22e">leggere e scrivere</b>. Una fermata si apre quando hai finito quella prima sulla stessa linea.</p></div>`;
  app.innerHTML=`<div class="cx ck"><div class="cxc">
-  <div class="cktop"><button class="tback" id="cxback" aria-label="Torna ai 4 mondi"><b>←</b><small>4 MONDI</small></button><div class="ckmast"><small>A2 · QUARTIERE 1 · EPISODIO ${Math.min(9,nDone+1)}</small><h1>CIAP CITY</h1></div><span class="ckpill">${nDone}/9</span></div>
+  <div class="cktop"><button class="tback" id="cxback" aria-label="Torna ai 4 mondi"><b>←</b><small>4 MONDI</small></button><div class="ckmast"><small>A2 · QUARTIERE 1 · EPISODIO ${Math.min(9,nDone+1)}</small><h1>CIAP CITY</h1></div><span class="ckpill">${nDone}/9</span><button class="ckgear" id="ckgear" aria-label="Impostazioni">⚙️</button></div>
   <button class="ckme" id="cklook" aria-label="Cambia personaggio"><span class="ckmeav">${kxFace(me,56)}</span><span class="ckmet"><small>${esc((S.name||"").toUpperCase())} · GRADO</small><b>${rk.n}</b><i class="ckmeb"><u style="width:${rk.bar}%"></u></i><em>${rk.next?`${rk.pts} punti · ancora ${rk.need} per ${rk.next}`:`${rk.pts} punti · grado massimo!`}</em></span><span class="ckmech">CAMBIA<br>LOOK</span></button>
   ${trip}
   <div class="ckpanel"><span class="ckcorner">La metro delle missioni</span>${ck3Can()?`<button class="ck3sw" id="ck3sw" aria-label="Cambia tipo di mappa">${ck3On()?"🗺️ MAPPA 2D":"🏙️ CITTÀ 3D"}</button>`:""}${ck3On()?ck3HTML(nxt):`<button class="ckzoom" id="ckzoom" aria-label="Cambia zoom della mappa">${ckFit()?"🔍 INGRANDISCI":"🗺️ TUTTA LA CITTÀ"}</button>${ckMini()}<div class="ckscroll${ckFit()?" fit":""}" id="ckscroll"><svg viewBox="0 0 ${CKW} ${CKH}" role="img" aria-label="Mappa di Ciap City"><defs><clipPath id="ckpinc"><circle r="17.5"/></clipPath></defs>${ckCity()}${ckRails()}${CX_ORDER.map(stn).join("")}</svg></div>`}
@@ -16133,7 +16184,7 @@ function cityMap(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel(
   ${kxB1()}
   <div class="ckdos"><h3>📁 Cosa so fare</h3>${nDone?CX_ORDER.filter(cxDone).map(id=>`<div><i>✓</i>${esc(CITY[id].can)}</div>`).join(""):`<div>Ogni missione completata aggiunge al dossier una cosa che sai fare in inglese, come nei descrittori del livello A2.</div>`}</div>
  </div></div>`;
- $("#cxback").onclick=pathHub;if($("#ckzoom")){ckCenter(nxt);ckMiniBind();$("#ckzoom").onclick=()=>{const f=!ckFit();try{localStorage.setItem("ckfit",f?"1":"0")}catch(e){}$("#ckscroll").classList.toggle("fit",f);$("#ckmini").hidden=f;$("#ckzoom").textContent=f?"🔍 INGRANDISCI":"🗺️ TUTTA LA CITTÀ";const dg=app.querySelector(".ckdrag");if(dg)dg.hidden=f;ckCenter(nxt)};}ck3Bind(nxt);if($("#ck3sw"))$("#ck3sw").onclick=()=>{try{localStorage.setItem("ck3",ck3On()?"0":"1")}catch(e){}try{SFX.tap&&SFX.tap()}catch(e){}cityMap()};$("#cklook").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}kxLook(cityMap)};if($("#ckgo")&&nxt)$("#ckgo").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}missionIntro(nxt)};
+ $("#cxback").onclick=pathHub;$("#ckgear").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}gearOpen()};if($("#ckzoom")){ckCenter(nxt);ckMiniBind();$("#ckzoom").onclick=()=>{const f=!ckFit();try{localStorage.setItem("ckfit",f?"1":"0")}catch(e){}$("#ckscroll").classList.toggle("fit",f);$("#ckmini").hidden=f;$("#ckzoom").textContent=f?"🔍 INGRANDISCI":"🗺️ TUTTA LA CITTÀ";const dg=app.querySelector(".ckdrag");if(dg)dg.hidden=f;ckCenter(nxt)};}ck3Bind(nxt);if($("#ck3sw"))$("#ck3sw").onclick=()=>{try{localStorage.setItem("ck3",ck3On()?"0":"1")}catch(e){}try{SFX.tap&&SFX.tap()}catch(e){}cityMap()};$("#cklook").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}kxLook(cityMap)};if($("#ckgo")&&nxt)$("#ckgo").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}missionIntro(nxt)};
  app.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.m;if(!cxOpen(id)){try{SFX.no()}catch(e){}toastTop("🔒 Prima completa la missione precedente di questa linea");return}try{SFX.tap&&SFX.tap()}catch(e){}missionIntro(id)}));
  scrollTo(0,0)}
 /* ---------- Ciap City · esercizi extra: quando rigiochi una missione, alcuni esercizi cambiano (stessa abilità, stessa grammatica, situazioni nuove) ---------- */
@@ -16649,7 +16700,7 @@ const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claud
  put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
  last:Date.now(),
  body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
-  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v189",
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v190",
    pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
  send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
  init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
