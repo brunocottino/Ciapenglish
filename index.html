@@ -15842,7 +15842,7 @@ function pathHub(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel(
   :pass?`<button class="hside" id="hcity">Ciap City ▶</button>`:ready?`<button class="hside hot" id="hprova">🎓 Prova A1</button>`:`<button class="hside" id="hprova"><span>🎓 Prova A1</span><i class="hbar"><u style="width:${Math.min(100,wd/20*100)}%"></u></i><em>${wd}/20</em></button>`;
  app.innerHTML=`<div class="hub ${teen?"teen":"kid"}"><div class="hub3d" id="hub3d"></div><div class="hubc">
   <svg class="hubsc" viewBox="0 0 390 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${teen?hubTeen(trk,lk):hubKid(trk,lk)}</svg>
-  <div class="hubtop"><button class="hchip" id="hme" aria-label="Cambia giocatore">${AV(30)}<b>${esc(S.name)}</b><em>${trk}</em></button><span class="grow"></span>${trk==="A2"?`<span class="hchip s hrank"><i class="hri">🏙️ </i>${kxRank().n}</span>`:`<span class="hchip s">⭐ ${totalStars()}</span>`}${S.streak&&S.streak.n?`<span class="hchip s hstreak">🔥 ${S.streak.n}</span>`:""}<button class="hchip s hmenu" id="hgear" aria-label="Impostazioni">⚙️</button><button class="hchip s hmenu" id="hset" aria-label="Menu">☰</button></div>
+  <div class="hubtop"><button class="hchip" id="hme" aria-label="Cambia giocatore">${AV(30)}<b>${esc(S.name)}</b><em>${trk}</em></button><span class="grow"></span>${trk==="A2"?`<span class="hchip s hrank"><i class="hri">🏙️ </i>${kxRank().n}</span>`:`<span class="hchip s">⭐ ${totalStars()}</span>`}${S.streak&&S.streak.n?`<span class="hchip s hstreak">🔥 ${S.streak.n}</span>`:""}<button class="hchip s hmenu" id="hgear" aria-label="Impostazioni">⚙️</button><button class="hchip s hmenu" id="hset" aria-label="Dove vuoi andare">☰</button></div>
   <div class="htags">${["B2","B1","A2","A1"].map(k=>`<button class="htag ${k===trk?"on":lk(k)?"lk":""}" data-k="${k}" data-x="${HZ[k].tag[0]}" data-y="${HZ[k].tag[1]}">${k===trk?`<span class="htav">${AV(22)}</span>`:""}${tl[k]}</button>`).join("")}<div class="hpin" data-x="${HZ[trk].pin[0]}" data-y="${HZ[trk].pin[1]}">${AV(34)}</div></div>
   <div class="hrail" id="hrail" aria-label="Vai a un livello">${["B2","B1","A2","A1"].map(k=>`<button data-r="${k}" class="${k===trk?"me":""} ${lk(k)?"lk":""}">${k===trk?`<span class="hrav">${AV(18)}</span>`:""}${k}</button>`).join("")}<button data-r="all" class="on" aria-label="Vedi tutti i livelli">⤢</button></div>
   <div class="hhint" id="hhint">👆 trascina su e giù per muoverti · pizzica per lo zoom</div>
@@ -15893,16 +15893,14 @@ addEventListener("resize",()=>{if(app&&app.querySelector(".hub"))hubPlace()});
 /* il menu: tutto quello che prima erano pulsanti sulla pagina */
 function hubMenu(){const A1=cefr().A1,pass=!!(A1&&A1.pass),a2=hubTrack()==="A2",due=(()=>{try{return srsDue().length}catch(e){return 0}})();
  const it=(id,ic,l,x)=>`<button class="hsrow" id="${id}"><span>${ic}</span><b>${l}</b>${x!=null&&x!==""?`<em>${x}</em>`:""}</button>`;
- modal(`<h2 style="margin:0;font-size:22px">☰ Menu</h2>
+ modal(`<h2 style="margin:0;font-size:22px">☰ Dove vuoi andare?</h2>
   <div class="hsgrp"><small>Gioca</small><div class="hslist two">${it("hm_isl","🏝️","Mondi")}${a2?it("hm_map","🚇","Ciap City"):""}${it("hm_rip","🔁","Ripasso",due||"")}${it("hm_alb","📖","Album")}${it("hm_shop","🛍️","Negozio")}</div></div>
   <div class="hsgrp"><small>Percorso</small><div class="hslist two">${it("hm_test","🎯","Test di livello")}${it("hm_prova","🎓","Prova A1",pass?"✓":"")}${pass?it("hm_cert","📜","Attestato"):""}</div></div>
-  <div class="hsgrp"><small>Altro</small><div class="hslist two">${it("hm_set","⚙️","Impostazioni")}${it("hm_who","👥","Giocatore")}</div></div>
   <div class="row" style="justify-content:center"><button class="btn w" data-close>Chiudi</button></div>`,
  m=>{m.querySelector(".panel").classList.add("hmpanel");const on=(id,f)=>{const b=m.querySelector("#"+id);if(b)b.onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}f()}};const cl=f=>()=>{closeModal();f()};
   on("hm_isl",cl(title));on("hm_map",cl(cityMap));on("hm_alb",cl(()=>album(S.world||0)));on("hm_shop",cl(shop));
   on("hm_rip",()=>{closeModal();if(!due){tell("Nessuna parola da ripassare adesso: ottimo lavoro! Torna più tardi.","happy");return}review()});
-  on("hm_test",cl(levelTestIntro));on("hm_prova",cl(provaIntro));on("hm_cert",certA1);on("hm_who",whoScreen);
-  on("hm_set",gearOpen)})}
+  on("hm_test",cl(levelTestIntro));on("hm_prova",cl(provaIntro));on("hm_cert",certA1);})}
 const hubSettings=hubMenu;
 /* ---------- ⚙️ impostazioni: una sola rotella per tutto ----------
    parte libera (suoni, maiuscolo, voce, chi gioca) + parte genitori, dietro la moltiplicazione */
@@ -16700,7 +16698,7 @@ const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claud
  put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
  last:Date.now(),
  body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
-  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v190",
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v191",
    pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
  send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
  init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
