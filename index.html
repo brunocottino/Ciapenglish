@@ -249,6 +249,9 @@ h1,h2,h3{margin:0;font-family:var(--title);font-weight:400;line-height:1.15;text
 @keyframes starIn{from{transform:scale(0) rotate(-90deg)}}
 .modal{position:fixed;inset:0;background:rgba(15,12,40,.8);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
 .modal .panel{max-width:440px;width:100%;text-align:center;align-items:center;animation:pop .3s}
+/* finestre più alte dello schermo (telefoni piccoli): scorrono dentro, i bottoni restano raggiungibili */
+.modal .panel{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.modal .panel>*{flex-shrink:0}
+.kxsay{width:40px!important;height:40px!important;font-size:17px!important}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px}
 .tabs button{flex:none;border:3px solid var(--line);border-radius:14px;background:#fff;padding:4px;box-shadow:0 4px 0 var(--line)}
 .tabs button.on{background:var(--sun)}
@@ -16646,7 +16649,7 @@ const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claud
  put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
  last:Date.now(),
  body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
-  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v188",
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v189",
    pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
  send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
  init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
