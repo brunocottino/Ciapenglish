@@ -45,6 +45,22 @@
 .kxsctx{color:#fff;font-size:15px;line-height:1.4;background:rgba(255,255,255,.08);border-left:4px solid #22e1ff;padding:8px 10px;text-align:left}
 .kxsctx u{text-decoration:none;color:#ffe22e;font-weight:900}
 .kxsopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kxsopts .kxopt{margin:0}
+.kxsheet{max-height:86dvh;overflow-y:auto}.kxshh{display:flex;align-items:center;gap:8px}.kxshh small{flex:1;min-width:0}
+.kxshx{flex:none;width:38px;height:38px;border:3px solid #0a0614;background:#2a1660;color:#fff;font-weight:900;font-size:16px;padding:0}
+.kxshp{flex:none;border:3px solid #0a0614;background:#ffe22e;color:#0a0614;font-weight:900;font-size:13.5px;padding:7px 10px;box-shadow:2px 2px 0 #22e1ff}
+.kxopt.on{background:#ffe22e}.kxopt.used{opacity:.5;box-shadow:none}.kxopt.used::after{content:" · già usata";font-size:12px;font-weight:700;color:#5b4a8a}
+.kxsopts.one{grid-template-columns:1fr}.kxsgd .kxopt{font-size:15px;padding:9px 11px;line-height:1.3}
+.kxsgd .kxsctx{display:flex;flex-direction:column;gap:3px;font-size:14px}.kxsgd .kxsctx>div{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.kxsgd .kxsctx b{color:#ff8cc0}.kxsgd .kxsctx .me b{color:#22e1ff}.kxsgd .kxsctx .nx{opacity:.7}
+@media (min-width:600px){.kxsopts.one{grid-template-columns:1fr 1fr}}
+@media (min-width:760px){.kx .kxsheet{max-width:760px}}
+.kxhp{flex:none;display:flex;align-items:center;gap:5px;background:#2a1660;color:#ffe22e;border:3px solid #0a0614;box-shadow:3px 3px 0 #22e1ff;font-weight:900;font-size:14px;padding:9px 11px}
+.kxhp i{font-style:normal;font-size:17px;line-height:1}.kxhp[hidden]{display:none}.kxhp:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #22e1ff}
+.kxhp.nudge{background:#ffe22e;color:#0a0614;animation:kxnud .9s ease-in-out 4}@keyframes kxnud{50%{transform:scale(1.1) rotate(-3deg)}}
+.kxbody button.gone{opacity:.2;text-decoration:line-through;box-shadow:none;pointer-events:none}
+.kxhl{animation:kxhl 1.6s ease-out}@keyframes kxhl{0%,40%{box-shadow:0 0 0 4px #ffe22e}}
+.kxin.hp{background:#fff6c2!important;border-color:#e0b800!important}.kxin.sel{box-shadow:0 0 0 3px #ffe22e}
+.kxstart{background:#fff6c2;color:#0a0614;border:3px solid #0a0614;box-shadow:3px 3px 0 #ffe22e;padding:9px 11px;margin:10px 0;font-size:14.5px;line-height:1.45;font-weight:700}
+.kxstart b{display:block;font-size:12px;letter-spacing:.5px;color:#a3006b;margin-bottom:2px}.kxstart i{font-style:normal;font-weight:900}.kxstart span{display:inline-block;background:#fff;border:2px solid #0a0614;padding:0 6px;margin:2px 1px;font-weight:900}
 
 /* missioni: sul telefono la scena è più bassa, così l'esercizio comincia subito */
 @media (max-width:600px){.kxscene svg{height:96px}.kxbub{margin-top:12px;font-size:15px;padding:7px 44px 7px 11px}.kxrub{margin:8px 0 8px}.kxrub b{margin-top:2px;font-size:14.5px}.kxcap{font-size:11.5px}}
@@ -15573,9 +15589,6 @@ button.ckgo:active{transform:rotate(-1deg) translate(3px,3px);box-shadow:2px 2px
 .kxl.me.empty{background:rgba(255,255,255,.06);border-style:dashed;border-color:#cdbff5;color:#cdbff5;box-shadow:none;font-weight:700;font-size:13.5px}
 .kxl.me.sel{border:3px solid #ffe22e;background:rgba(255,226,46,.14);color:#ffe22e;box-shadow:0 0 0 3px rgba(255,226,46,.25)}
 .kxl.me.ok{background:#8cff9a}.kxl.me.no{background:#ff9cc4}.kxl .cor{display:block;margin-top:5px;font-size:13.5px;color:#0a4a22;background:#d8ffe0;padding:2px 6px}
-.kxpool{display:flex;flex-direction:column;gap:7px;margin-top:16px;padding-top:12px;border-top:3px dashed rgba(255,255,255,.25)}
-.kxpool button{background:#fff;color:#0a0614;border:3px solid #0a0614;box-shadow:3px 3px 0 #ff2e88;padding:8px 10px;font-weight:800;font-size:14.5px;text-align:left}
-.kxpool button.used{opacity:.28;box-shadow:none}
 .kxads{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .kxad{background:#fff;color:#0a0614;border:3px solid #0a0614;box-shadow:3px 3px 0 #22e1ff;padding:7px 9px;font-size:13.5px;font-weight:700;line-height:1.3}
 .kxad b{display:flex;align-items:center;gap:6px;font-weight:900;font-size:14px;margin-bottom:3px}.kxad b i{flex:none;font-style:normal;font-family:var(--title);font-size:12px;background:#0a0614;color:#ffe22e;width:20px;height:20px;display:grid;place-items:center}
@@ -16330,8 +16343,8 @@ for(const k in CITY)CITY[k].steps=CITY[k].tasks;
 const KX_SK={R:["READING","Leggere","#22e1ff"],L:["LISTENING","Ascoltare","#ff2e88"],W:["WRITING","Scrivere","#ffe22e"],S:["SPEAKING","Parlare","#8cff5a"],G:["GRAMMAR","Grammatica","#b388ff"]};
 const KX_RUB={tfn:["Read the text. Are the sentences True, False or Doesn't say?","Leggi il testo: le frasi sono vere, false, o il testo non lo dice?"],
  mcloze:["Choose the correct word or phrase for each gap.","Tocca ogni spazio e scegli l'opzione giusta."],
- cloze:["Write ONE word in each gap.","Scrivi UNA sola parola in ogni spazio."],
- notes:["Listen and complete the notes. You can listen twice.","Ascolta e completa gli appunti. Puoi ascoltare solo due volte."],
+ cloze:["Write ONE word in each gap.","Scrivi UNA sola parola in ogni spazio. Bloccato? 💡 Aiuto ti dà 3 scelte."],
+ notes:["Listen and complete the notes. You can listen twice.","Ascolta e completa gli appunti. Puoi ascoltare solo due volte. Bloccato? 💡 Aiuto ti dà 3 scelte."],
  lquiz:["Listen to the conversation and answer the questions. You can listen twice.","Ascolta la conversazione e rispondi. Puoi ascoltare solo due volte."],
  gapdlg:["Complete the conversation. There are two extra answers.","Completa il dialogo: tocca uno spazio vuoto e scegli la battuta. Due battute sono di troppo."],
  mmatch:["Match each item to the best option. There are extra options.","Abbina ogni elemento all'opzione giusta: alcune opzioni sono di troppo."],
@@ -16621,8 +16634,54 @@ function kxBindPlayer(b,n,play,dur){let left=n;const pb=b.querySelector("#kxpb")
 const kxDur=t=>1200+String(t).length*62;
 const kxTrans=h=>`<details class="kxtr"><summary>📜 Leggi la trascrizione</summary><div>${h}</div></details>`;
 const kxWhy=(why,res)=>why&&why.length?`<div class="kxwhyl"><b>PERCHÉ</b>${why.map((w,k)=>`<div class="${res[k]?"ok":"no"}">${k+1}. ${esc(w)}</div>`).join("")}</div>`:"";
+const KX_FAM=[["some","any","many","a few","much","a little","a lot of","no"],["few","little","many","much","a lot"],["a","an","the","some","any"],
+ ["go","going","went","gone","been"],["is","are","was","were","am","be","been"],["have","has","had","having"],["will","would","shall","going to"],["'ll","'re","'ve","'s","'d"],["aren't","isn't","don't","doesn't","hasn't"],
+ ["in","on","at","to","from","for","of","by","with","into"],["across","along","over","through","past","between","opposite"],["down","up","along","across"],["left","right","straight"],
+ ["if","when","unless","because","so","but","although","and","once","after","before","while"],["who","which","where","whose","what","when"],["never","ever","yet","already","just","still","always"],
+ ["finish","finished","finishing","finishes"],["live","lived","living","lives"],["eat","ate","eaten","eating"],["see","saw","seen","seeing"],["build","built","building","builded"],
+ ["hear","heard","hearing","hears"],["walk","walked","walking","walks"],["meet","met","meeting","meets"],["rain","rains","rained","raining"],["cheap","cheaper","cheapest","more cheap"],["good","better","best","well"],
+ ["must","mustn't","have to","don't have to","can't"],["front of","front to","front at","front"],["had","have","would have","has"]];
+const KX_DM={"some":["much","any"],"some|information":["many","a few"],"few":["little","lot"],"any":["some","many"],"much":["many","some"],"a":["an","much"],"are":["is","will"],"will":["is","are"],"going":["go","went"],
+ "never":["ever","yet"],"have":["has","am"],"went":["go","have gone"],"was":["is","were"],"yet":["never","just"],"at":["to","on"],"along":["between","at"],"across":["between","at"],"left":["straight","across"],"between":["next","across"],
+ "if":["because","so"],"so":["because","if"],"but":["if","or"],"is":["will be","are"],"in":["on","to","for"],"which":["who","where","what"],"who":["where","what","whose"],"when":["so","but"],"from":["in","to","at"],"many":["some","any"],
+ "aren't":["don't","doesn't"],"been":["go","going"],"has lived":["is living","lived"],"finished":["finishing","finishes"],"have you ever eaten":["Have you ever ate","Did you ever eaten"],"saw":["see","seen"],"front of":["front to","front at"],
+ "was walking":["were walking","was walk"],"go":["went","to go"],"meeting":["to meet","met"],"rains":["rain","rained"],"hearing":["heard","hears"],"dear sir/madam":["Hey teacher,","Hi there,"],"cheaper":["more cheaper","cheapest"],
+ "best":["most good","goodest"],"had":["have","would had"],"don't have to":["mustn't","doesn't have to"],"built":["builded","building"],"of":["in","with"],"to":["can","be","in"],
+ "cards":["cash","coins"],"back":["front","middle"],"cinema":["bus station","beach"],"king":["Queen","Church"],"strike":["storm","accident"],"swimming":["football","school"],"playing football":["watching football","playing tennis"],
+ "skate park":["sports centre","car park"],"mia":["Emma","his sister"],"camera":["phone","football"],"adult":["older friend","ID card"],"park":["Road","Square"],"phone":["tablet","paper"],"water":["food","snacks"]};
+function kxDis(ans,acc,ctx,more,n){n=n||2;const lo=x=>String(x).toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?]+$/,"").trim(),A=new Set((acc||[ans]).map(lo)),out=[],
+  cap=/^[A-Z]/.test(ans),fx=x=>cap?x.charAt(0).toUpperCase()+x.slice(1):x,add=x=>{x=String(x||"").replace(/[.!?]+$/,"").replace(/,$/,"").trim();if(x&&!A.has(lo(x))&&!out.some(y=>lo(y)===lo(x)))out.push(fx(x))};
+ const al=lo(ans),tk=al.split(" "),last=tk[tk.length-1],pre=tk.slice(0,-1).join(" "),cx=String(ctx||"").toLowerCase(),ck=Object.keys(KX_DM).find(key=>key.startsWith(al+"|")&&cx.includes(key.split("|")[1]));
+ (KX_DM[ck]||KX_DM[al]||[]).forEach(add);
+ let f=KX_FAM.find(g=>g[0]===al)||KX_FAM.find(g=>g.includes(al));if(f)f.forEach(add);else if(pre){f=KX_FAM.find(g=>g.includes(last));if(f)f.forEach(x=>add(pre+" "+x))}
+ shuffle((more||[]).slice()).forEach(add);["the","to","it"].forEach(add);return out.slice(0,n)}
+const KX_NW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50};
+const KX_STOP=new Set("about after again also aren't because before change could didn't doesn't don't from going have here isn't it's just let's listen look more must only other please really should since some than that their them then there these they this those today very want we're what when where which while will with would you're your".split(" "));
+function kxNoteDis(T,k){const acc=T.f[k][1],a=String(acc[0]),au=fillN(T.audio),la=au.toLowerCase(),pad=x=>String(x).padStart(2,"0"),c=(KX_DM[a.toLowerCase()]||[]).slice();
+ const nums=[...new Set((la.match(/[a-z]+|\d+/g)||[]).map(w=>/^\d+$/.test(w)?+w:KX_NW[w]).filter(x=>x!=null))];
+ let m;if(m=a.match(/^(\d{1,2}):(\d{2})$/)){const h=+m[1],mi=+m[2];T.f.forEach((f,j)=>{if(j!==k&&/^\d{1,2}:\d{2}$/.test(f[1][0]))c.push(f[1][0])});
+  c.push(`${h}:${pad((mi+15)%60)}`,`${h===23?22:h===12?1:h+1}:${pad(mi)}`,`${h}:${pad((mi+45)%60)}`)}
+ else if(m=a.match(/^(\d+)\.(\d{2})$/)){const w=+m[1],A1=nums.filter(x=>x!==w&&x<=30).map(x=>`${x}.${m[2]}`),A2=nums.filter(x=>x>=10&&x<60&&x!==+m[2]).map(x=>`${w}.${pad(x)}`);for(let j=0;j<Math.max(A1.length,A2.length);j++){if(A1[j])c.push(A1[j]);if(A2[j])c.push(A2[j])}c.push(`${w+1}.${m[2]}`,`${w}.${pad((+m[2]+25)%100)}`)}
+ else if(/^\d+$/.test(a)){const v=+a;nums.filter(x=>x!==v&&x<=Math.max(10,v*2.5)).sort((x,y)=>Math.abs(x-v)-Math.abs(y-v)).forEach(x=>c.push(String(x)));c.push(String(v+1),String(v+2))}
+ else{const sp=a.includes(" "),ow=T.f.filter((f,j)=>j!==k&&!/\d/.test(f[1][0])&&f[1][0].includes(" ")===sp).map(f=>f[1][0]),capd=x=>new RegExp("\\b"+x.charAt(0).toUpperCase()+x.slice(1)+"\\b").test(au)&&!new RegExp("\\b"+x+"\\b").test(au);
+  if(a.includes(" ")){(au.match(/\b[A-Z][a-z]+ [A-Z][a-z]+\b/g)||[]).forEach(x=>c.push(x));ow.filter(x=>x.includes(" ")).forEach(x=>c.push(x))}
+  const nn=shuffle([...new Set((la.match(/\b(?:the|a|an|my|our|your|his|her|no) ([a-z']{4,})/g)||[]).map(x=>x.split(" ")[1]))]),cw=shuffle([...new Set(la.match(/\b[a-z']{4,}\b/g)||[])]);
+  shuffle(ow.concat(nn)).concat(cw).forEach(x=>{if(!KX_STOP.has(x)&&!(x in KX_NW)&&(sp||!x.includes(" "))&&!capd(x))c.push(x)})}
+ const disp=x=>{const i=la.indexOf(String(x).toLowerCase());return i>=0&&!/\d/.test(x)?au.substr(i,String(x).length):x},out=[];
+ for(const x of c){if(out.length>=2)break;if(!kxEq(x,acc)&&!out.some(y=>kxN(y)===kxN(x))&&!kxNear(x,acc))out.push(disp(x))}
+ return shuffle([disp(a),...out])}
+function kxCtx(b,sel,f){try{const cl=b.querySelector(".kxdoc").cloneNode(true);cl.querySelectorAll(sel).forEach(g=>{const v=f(+g.dataset.g);g.replaceWith(v==null?"\u2063":v)});const t=cl.textContent.replace(/\s+/g," ");return esc((t.split(/(?<=[.!?])\s+/).find(x=>x.includes("\u2063"))||"").trim()).replace("\u2063","<u>_____</u>")}catch(e){return ""}}
+function kxSheet(b,anchor,head,ctx,opts,pick,o){o=o||{};const root=b.closest(".kx");root.querySelectorAll(".kxsheet").forEach(x=>x.remove());const sh=document.createElement("div");sh.className="kxsheet"+(o.cls?" "+o.cls:"");
+ sh.innerHTML=`<div class="kxshh"><small>${head}</small>${o.help?`<button class="kxshp" data-h>💡 Aiuto</button>`:""}<button class="kxshx" data-x aria-label="Chiudi">✕</button></div>${ctx?`<div class="kxsctx">${ctx}</div>`:""}<div class="kxsopts${o.one?" one":""}">${opts.map(p=>`<button class="kxopt${p.c?" "+p.c:""}" data-v="${esc(String(p.v))}">${p.h}</button>`).join("")}</div>`;
+ root.appendChild(sh);kxKeepVis(b,anchor,sh);
+ sh.querySelector("[data-x]").onclick=()=>{sh.remove();pick(null)};const h=sh.querySelector("[data-h]");if(h)h.onclick=()=>{if(KX&&KX.help)KX.help()};
+ sh.querySelectorAll(".kxopt").forEach(x=>x.onclick=()=>{sh.remove();pick(x.dataset.v)});return sh}
+function kxFlash(el){if(!el)return;kxSee(el);el.classList.remove("kxhl");void el.offsetWidth;el.classList.add("kxhl");setTimeout(()=>el.classList.remove("kxhl"),1700)}
+function kxGone(btns,keep){const w=btns.filter(x=>!keep(x)),g=shuffle(w).slice(0,Math.max(0,w.length-1));g.forEach(x=>{x.classList.add("gone");x.disabled=true});return g}
+function kxStart(T){const m=fillN(T.model||"").split(" "),st=m.slice(0,Math.min(7,Math.max(4,Math.ceil(m.length/6)))).join(" "),ws=T.pts.map(p=>p[1].find(x=>!/^re:|^\?+$/.test(x))).filter(Boolean).map(x=>{const i=m.join(" ").toLowerCase().indexOf(x.toLowerCase());return i>=0?m.join(" ").substr(i,x.length):x}),q=T.pts.some(p=>/^\?+$/.test(p[1][0]));
+ return `<div class="kxstart"><b>💡 AIUTO</b>Puoi iniziare così: <i>«${esc(st)}…»</i>${ws.length?`<br>Parole utili: ${ws.map(x=>`<span>${esc(x)}</span>`).join(" ")}`:""}${q?`<br>Ricorda di fare almeno una domanda ❓`:""}</div>`}
 const KXT={
- tfn(T,b,api){const ans=T.items.map(()=>null);
+ tfn(T,b,api){const ans=T.items.map(()=>null),hk={};
   b.innerHTML=`<div class="kxdoc"><div class="kxdh">${esc(T.title||"")}</div>${T.text.map((s,k)=>`<span class="kxs" data-s="${k}">${esc(fillN(s))}</span> `).join("")}</div>
    <div class="kxtf">${T.items.map((it,k)=>`<div class="kxtfi" data-k="${k}"><p><b>${k+1}</b>${esc(it[0])}</p><div class="kxtfb">${[["T","True"],["F","False"],["N","Doesn't say"]].map(([v,l])=>`<button data-v="${v}">${l}</button>`).join("")}</div><div class="kxwhy"></div></div>`).join("")}</div>`;
   b.querySelectorAll(".kxtfi").forEach(r=>r.querySelectorAll("button").forEach(x=>x.onclick=()=>{if(r.classList.contains("done"))return;r.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y===x));ans[+r.dataset.k]=x.dataset.v;try{SFX.tap&&SFX.tap()}catch(e){}api.ready(ans.every(Boolean))}));
@@ -16630,73 +16689,108 @@ const KXT={
     r.querySelector(".kxwhy").innerHTML=it[2]>=0?`🔎 Nel testo: «${esc(fillN(T.text[it[2]]))}»`:"🔎 Il testo non ne parla: la risposta è «Doesn't say».";
     r.onclick=()=>{b.querySelectorAll(".kxs").forEach(s=>s.classList.toggle("hl",+s.dataset.s===it[2]))}});
     return {s:ok/T.items.length,msg:`${ok}/${T.items.length} giuste · tocca una frase per vedere la prova nel testo`}},
+   help(){const ks=T.items.map((x,k)=>k).filter(k=>!hk[k]);let k=ks.find(k=>!ans[k]);if(k==null)k=ks[0];if(k==null)return "Hai già usato l'aiuto su tutte le frasi.";hk[k]=1;
+    const r=b.querySelector(`.kxtfi[data-k="${k}"]`);kxGone([...r.querySelectorAll("button")],x=>x.dataset.v===T.items[k][1]).forEach(x=>{if(x.classList.contains("on")){x.classList.remove("on");ans[k]=null}});api.ready(ans.every(Boolean));kxFlash(r);return 1/T.items.length},
    solve(){T.items.forEach((it,k)=>b.querySelector(`.kxtfi[data-k="${k}"] [data-v="${it[1]}"]`).click())}}},
  mcloze(T,b,api){const G0=[];let html=kxParse(fillN(T.text),o=>{const k=G0.length;G0.push({a:o[0],o:shuffle(o.slice()),v:null});return `<button class="kxgap" data-g="${k}"><i>${k+1}</i><span>· · · · ·</span></button>`});
-  b.innerHTML=`<div class="kxdoc kxtxt">${html}</div><div id="kxw"></div>`;const root=b.closest(".kx");
-  const open=k=>{root.querySelectorAll(".kxsheet").forEach(x=>x.remove());b.querySelectorAll(".kxgap").forEach(x=>x.classList.toggle("sel",+x.dataset.g===k));
-   const sh=document.createElement("div");sh.className="kxsheet";const ctx=(()=>{try{const cl=b.querySelector(".kxdoc").cloneNode(true);cl.querySelectorAll(".kxgap").forEach(g=>g.replaceWith(+g.dataset.g===k?"\u2063":(G0[+g.dataset.g].v||"…")));const t=cl.textContent.replace(/\s+/g," ");return esc((t.split(/(?<=[.!?])\s+/).find(x=>x.includes("\u2063"))||"").trim()).replace("\u2063","<u>_____</u>")}catch(e){return ""}})();
-   sh.innerHTML=`<small>Spazio ${k+1}: scegli</small>${ctx?`<div class="kxsctx">${ctx}</div>`:""}<div class="kxsopts">${G0[k].o.map((o,i)=>`<button class="kxopt" data-i="${i}">${esc(o)}</button>`).join("")}</div><button class="kxsm w" data-x>Chiudi</button>`;root.appendChild(sh);kxKeepVis(b,b.querySelector(`.kxgap[data-g="${k}"]`),sh);
-   sh.querySelector("[data-x]").onclick=()=>{sh.remove();b.querySelectorAll(".kxgap").forEach(x=>x.classList.remove("sel"))};
-   sh.querySelectorAll(".kxopt").forEach(x=>x.onclick=()=>{G0[k].v=G0[k].o[+x.dataset.i];const gb=b.querySelector(`.kxgap[data-g="${k}"]`);gb.querySelector("span").textContent=G0[k].v;gb.classList.add("f");sh.remove();gb.classList.remove("sel");try{SFX.tap&&SFX.tap()}catch(e){}
-    api.ready(G0.every(g=>g.v));const nx=G0.findIndex(g=>!g.v);if(nx>=0)setTimeout(()=>open(nx),160)})};
+  b.innerHTML=`<div class="kxdoc kxtxt">${html}</div><div id="kxw"></div>`;const root=b.closest(".kx"),hk={};let cur=-1;
+  const gap=k=>b.querySelector(`.kxgap[data-g="${k}"]`);
+  const open=k=>{cur=k;b.querySelectorAll(".kxgap").forEach(x=>x.classList.toggle("sel",+x.dataset.g===k));
+   const os=G0[k].o.map((o,i)=>({v:i,h:esc(o),c:G0[k].v===o?"on":""})).filter(p=>!(hk[k]||[]).includes(p.v));
+   kxSheet(b,gap(k),`Spazio ${k+1}: scegli`,kxCtx(b,".kxgap",j=>j===k?null:(G0[j].v||"…")),os,v=>{cur=-1;const gb=gap(k);gb.classList.remove("sel");if(v===null)return;
+    G0[k].v=G0[k].o[+v];gb.querySelector("span").textContent=G0[k].v;gb.classList.add("f");try{SFX.tap&&SFX.tap()}catch(e){}
+    api.ready(G0.every(g=>g.v));const nx=G0.findIndex(g=>!g.v);if(nx>=0)setTimeout(()=>{if(b.isConnected&&!b.classList.contains("chk"))open(nx)},160)},{help:!hk[k]})};
   b.querySelectorAll(".kxgap").forEach(x=>x.onclick=()=>{if(!b.classList.contains("chk"))open(+x.dataset.g)});
-  return {check(){b.classList.add("chk");root.querySelectorAll(".kxsheet").forEach(x=>x.remove());const res=G0.map((g,k)=>{const ok=g.v===g.a,gb=b.querySelector(`.kxgap[data-g="${k}"]`);gb.classList.add(ok?"ok":"no");if(!ok)gb.querySelector("span").innerHTML=`<s>${esc(g.v)}</s> <em>${esc(g.a)}</em>`;return ok});
+  return {check(){b.classList.add("chk");root.querySelectorAll(".kxsheet").forEach(x=>x.remove());const res=G0.map((g,k)=>{const ok=g.v===g.a,gb=gap(k);gb.classList.add(ok?"ok":"no");if(!ok)gb.querySelector("span").innerHTML=`<s>${esc(g.v)}</s> <em>${esc(g.a)}</em>`;return ok});
     b.querySelector("#kxw").innerHTML=kxWhy(T.why,res);const ok=res.filter(Boolean).length;return {s:ok/G0.length,msg:`${ok}/${G0.length} spazi giusti`}},
-   solve(){G0.forEach((g,k)=>{g.v=g.a;b.querySelector(`.kxgap[data-g="${k}"] span`).textContent=g.a});api.ready(true)}}},
+   help(){let k=cur>=0&&!hk[cur]?cur:G0.findIndex((g,i)=>!g.v&&!hk[i]);if(k<0)k=G0.findIndex((g,i)=>!hk[i]);if(k<0)return "Hai già usato l'aiuto su tutti gli spazi.";
+    const w=G0[k].o.map((o,i)=>i).filter(i=>G0[k].o[i]!==G0[k].a);hk[k]=shuffle(w).slice(0,w.length-1);
+    if(G0[k].v&&hk[k].some(i=>G0[k].o[i]===G0[k].v)){G0[k].v=null;const gb=gap(k);gb.classList.remove("f");gb.querySelector("span").textContent="· · · · ·";api.ready(false)}
+    open(k);return 1/G0.length},
+   solve(){G0.forEach((g,k)=>{g.v=g.a;gap(k).querySelector("span").textContent=g.a});api.ready(true)}}},
  cloze(T,b,api){const G0=[];const html=kxParse(fillN(T.text),o=>{const k=G0.length;G0.push(o);return `<input class="kxin" data-g="${k}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:${Math.max(4,o[0].length)+3}ch" aria-label="Spazio ${k+1}" placeholder="${k+1}">`});
-  b.innerHTML=`<div class="kxdoc kxtxt">${html}</div><div id="kxw"></div>`;const ins=[...b.querySelectorAll(".kxin")];
-  ins.forEach((x,i)=>{x.oninput=()=>api.ready(ins.every(y=>y.value.trim()));x.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();(ins[i+1]||x).focus()}}});
+  b.innerHTML=`<div class="kxdoc kxtxt">${html}</div><div id="kxw"></div>`;const ins=[...b.querySelectorAll(".kxin")],hk={};let lastF=-1,lastB=0;
+  ins.forEach((x,i)=>{x.oninput=()=>{x.classList.remove("hp");api.ready(ins.every(y=>y.value.trim()))};x.onfocus=()=>{lastF=i};x.onblur=()=>{lastB=Date.now()};x.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();(ins[i+1]||x).focus()}}});
   return {check(){const res=ins.map((x,k)=>{const v=x.value.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?]/g,""),ok=G0[k].some(a=>a.toLowerCase()===v);x.disabled=true;x.classList.add(ok?"ok":"no");if(!ok)x.insertAdjacentHTML("afterend",`<b class="kxcor">${esc(G0[k][0])}</b>`);return ok});
     b.querySelector("#kxw").innerHTML=kxWhy(T.why,res);const ok=res.filter(Boolean).length;return {s:ok/ins.length,msg:`${ok}/${ins.length} parole giuste`}},
+   help(){const a=document.activeElement,foc=ins.indexOf(a);let k=[foc,lastF].find(j=>j>=0&&!hk[j]&&!ins[j].value.trim());if(k==null)k=ins.findIndex((x,i)=>!x.value.trim()&&!hk[i]);if(k<0)k=[foc,lastF].find(j=>j>=0&&!hk[j]);if(k==null||k<0)k=ins.findIndex((x,i)=>!hk[i]);
+    if(k<0)return "Hai già usato l'aiuto su tutti gli spazi.";const x=ins[k],ans=G0[k][0],os=shuffle([ans,...kxDis(ans,G0[k],fillN(T.text),G0.map(g=>g[0]))]).map(v=>({v,h:esc(v)}));
+    try{if(foc>=0)a.blur()}catch(e){}x.classList.add("sel");
+    setTimeout(()=>{if(!b.isConnected||x.disabled)return;kxSheet(b,x,`💡 Spazio ${k+1}: quale parola va qui?`,kxCtx(b,".kxin",j=>j===k?null:(ins[j].value.trim()||"…")),os,v=>{x.classList.remove("sel");if(v===null||x.disabled)return;
+     hk[k]=1;x.value=v;x.classList.add("hp");try{SFX.tap&&SFX.tap()}catch(e){}api.charge(1/ins.length);api.ready(ins.every(y=>y.value.trim()))})},foc>=0||Date.now()-lastB<700?300:0);return 0},
    solve(){ins.forEach((x,k)=>x.value=G0[k][0]);api.ready(true)}}},
  notes(T,b,api){b.innerHTML=kxPlayer("Messaggio audio",2)+`<div class="kxnote"><h4>📝 ${esc(T.title||"NOTES")}</h4>${T.f.map((f,k)=>`<div class="kxnr"><label for="kxf${k}">${esc(f[0])}</label><input class="kxin" id="kxf${k}" data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`).join("")}</div><div id="kxw"></div>`;
-  const P=kxBindPlayer(b,2,()=>say(T.audio),kxDur(T.audio)),ins=[...b.querySelectorAll(".kxin")];ins.forEach(x=>x.oninput=()=>api.ready(ins.every(y=>y.value.trim())));
+  const P=kxBindPlayer(b,2,()=>say(T.audio),kxDur(T.audio)),ins=[...b.querySelectorAll(".kxin")],hk={};let lastF=-1,lastB=0;ins.forEach((x,i)=>{x.oninput=()=>{x.classList.remove("hp");api.ready(ins.every(y=>y.value.trim()))};x.onfocus=()=>{lastF=i};x.onblur=()=>{lastB=Date.now()}});
   return {check(){const res=ins.map((x,k)=>{const ex=kxEq(x.value,T.f[k][1]),ok=ex||kxNear(x.value,T.f[k][1]);x.disabled=true;x.classList.add(ok?"ok":"no");if(!ok)x.insertAdjacentHTML("afterend",`<b class="kxcor">${esc(T.f[k][1][0])}</b>`);else if(!ex)x.insertAdjacentHTML("afterend",`<b class="kxcor kxsp">si scrive: ${esc(T.f[k][1][0])}</b>`);return ok});P.reveal();
     b.querySelector("#kxw").innerHTML=kxTrans(esc(T.audio));const ok=res.filter(Boolean).length;return {s:ok/ins.length,msg:`${ok}/${ins.length} informazioni giuste`}},
+   help(){const a=document.activeElement,foc=ins.indexOf(a);let k=[foc,lastF].find(j=>j>=0&&!hk[j]&&!ins[j].value.trim());if(k==null)k=ins.findIndex((x,i)=>!x.value.trim()&&!hk[i]);if(k<0)k=[foc,lastF].find(j=>j>=0&&!hk[j]);if(k==null||k<0)k=ins.findIndex((x,i)=>!hk[i]);
+    if(k<0)return "Hai già usato l'aiuto su tutte le righe.";const x=ins[k],os=kxNoteDis(T,k).map(v=>({v,h:esc(v)}));
+    try{if(foc>=0)a.blur()}catch(e){}x.classList.add("sel");
+    setTimeout(()=>{if(!b.isConnected||x.disabled)return;kxSheet(b,x,`💡 Ascolta bene e scegli`,`<b>${esc(T.f[k][0])}</b> <u>_____</u>`,os,v=>{x.classList.remove("sel");if(v===null||x.disabled)return;
+     hk[k]=1;x.value=v;x.classList.add("hp");try{SFX.tap&&SFX.tap()}catch(e){}api.charge(1/ins.length);api.ready(ins.every(y=>y.value.trim()))})},foc>=0||Date.now()-lastB<700?300:0);return 0},
    solve(){ins.forEach((x,k)=>x.value=T.f[k][1][0]);api.ready(true)}}},
- lquiz(T,b,api){const Q=T.qs.map(q=>({a:q[1],o:shuffle(q.slice(1)),v:null})),txt=T.lines.map(l=>l[1]).join(" ");
+ lquiz(T,b,api){const Q=T.qs.map(q=>({a:q[1],o:shuffle(q.slice(1)),v:null})),txt=T.lines.map(l=>l[1]).join(" "),hk={};
   b.innerHTML=kxPlayer("Conversazione: "+esc(T.who.A)+" e "+esc(T.who.B),2)+Q.map((q,k)=>`<div class="kxq" data-k="${k}"><p>${k+1}. ${esc(T.qs[k][0])}</p><div class="opts">${q.o.map(o=>`<button>${esc(o)}</button>`).join("")}</div></div>`).join("")+`<div id="kxw"></div>`;
   const P=kxBindPlayer(b,2,()=>kxDlg(T.lines),kxDur(txt)+T.lines.length*400);
   b.querySelectorAll(".kxq").forEach(r=>r.querySelectorAll("button").forEach(x=>x.onclick=()=>{if(r.classList.contains("done"))return;r.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y===x));Q[+r.dataset.k].v=x.textContent;api.ready(Q.every(q=>q.v))}));
   return {check(){let ok=0;Q.forEach((q,k)=>{const r=b.querySelector(`.kxq[data-k="${k}"]`),g=q.v===q.a;if(g)ok++;r.classList.add("done",g?"ok":"no");[...r.querySelectorAll("button")].find(x=>x.textContent===q.a).classList.add("right")});P.reveal();
     b.querySelector("#kxw").innerHTML=kxTrans(T.lines.map(([w,t])=>`<p><b>${esc(T.who[w])}:</b> ${esc(t)}</p>`).join(""));return {s:ok/Q.length,msg:`${ok}/${Q.length} risposte giuste`}},
+   help(){const ks=Q.map((x,k)=>k).filter(k=>!hk[k]);let k=ks.find(k=>!Q[k].v);if(k==null)k=ks[0];if(k==null)return "Hai già usato l'aiuto su tutte le domande.";hk[k]=1;
+    const r=b.querySelector(`.kxq[data-k="${k}"]`);kxGone([...r.querySelectorAll("button")],x=>x.textContent===Q[k].a).forEach(x=>{if(x.classList.contains("on")){x.classList.remove("on");Q[k].v=null}});api.ready(Q.every(q=>q.v));kxFlash(r);return 1/Q.length},
    solve(){Q.forEach((q,k)=>[...b.querySelectorAll(`.kxq[data-k="${k}"] button`)].find(x=>x.textContent===q.a).click())}}},
- gapdlg(T,b,api){const ng=T.lines.filter(l=>l[0]==="you").length,fill=Array(ng).fill(null),ord=shuffle(T.pool.map((p,i)=>i));let sel=0;
-  b.innerHTML=`<div class="kxdl">${T.lines.map(([w,t])=>w==="you"?`<div class="kxl me empty" data-g="${t}"><b>${kxFace(kxMe(),20,"kxfm")} TU · ${t+1}</b><span>tocca qui, poi scegli la battuta</span></div>`:`<div class="kxl npc"><b>${esc(w.toUpperCase())}</b>${esc(fillN(t))}</div>`).join("")}</div><div class="kxpool">${ord.map(i=>`<button data-p="${i}">${esc(T.pool[i])}</button>`).join("")}</div>`;
-  const draw=()=>{b.querySelectorAll(".kxl.me").forEach(e=>{const g=+e.dataset.g,v=fill[g];e.classList.toggle("empty",v===null);e.classList.toggle("sel",g===sel&&!b.classList.contains("chk"));e.querySelector(":scope>span").textContent=v===null?(g===sel?"↓ scegli una battuta qui sotto":"tocca qui, poi scegli la battuta"):T.pool[v]});
-   b.querySelectorAll(".kxpool button").forEach(x=>x.classList.toggle("used",fill.includes(+x.dataset.p)));api.ready(fill.every(v=>v!==null))};
-  b.querySelectorAll(".kxl.me").forEach(e=>e.onclick=()=>{if(b.classList.contains("chk"))return;const g=+e.dataset.g;if(fill[g]!==null&&sel===g)fill[g]=null;sel=g;draw()});
-  b.querySelectorAll(".kxl.npc").forEach(e=>e.onclick=()=>say(e.lastChild.textContent,.95));
-  b.querySelectorAll(".kxpool button").forEach(x=>x.onclick=()=>{if(b.classList.contains("chk"))return;const p=+x.dataset.p;const was=fill.indexOf(p);if(was>=0)fill[was]=null;fill[sel]=p;try{SFX.tap&&SFX.tap()}catch(e){}const nx=fill.indexOf(null);if(nx>=0)sel=nx;draw()});draw();
-  return {check(){b.classList.add("chk");const res=fill.map((v,g)=>v===g);b.querySelectorAll(".kxl.me").forEach(e=>{const g=+e.dataset.g;e.classList.remove("sel");e.classList.add(res[g]?"ok":"no");if(!res[g])e.insertAdjacentHTML("beforeend",`<span class="cor">✓ ${esc(T.pool[g])}</span>`)});
+ gapdlg(T,b,api){const ng=T.lines.filter(l=>l[0]==="you").length,fill=Array(ng).fill(null),ord=shuffle(T.pool.map((p,i)=>i)),root=b.closest(".kx"),hk={};let cur=-1;
+  b.innerHTML=`<div class="kxdl">${T.lines.map(([w,t])=>w==="you"?`<div class="kxl me empty" data-g="${t}" role="button" tabindex="0"><b>${kxFace(kxMe(),20,"kxfm")} TU · ${t+1}</b><span></span></div>`:`<div class="kxl npc"><b>${esc(w.toUpperCase())}</b>${esc(fillN(t))}</div>`).join("")}</div>`;
+  const slot=g=>b.querySelector(`.kxl.me[data-g="${g}"]`);
+  const draw=()=>{b.querySelectorAll(".kxl.me").forEach(e=>{const g=+e.dataset.g,v=fill[g];e.classList.toggle("empty",v===null);e.classList.toggle("sel",g===cur&&!b.classList.contains("chk"));e.querySelector(":scope>span").textContent=v===null?(g===cur?"✍️ scegli qui sotto…":"👆 tocca e scegli cosa dici"):T.pool[v]});api.ready(fill.every(v=>v!==null))};
+  const ctx=g=>{const li=T.lines.findIndex(l=>l[0]==="you"&&l[1]===g),ln=(l,c)=>l&&l[0]!=="you"?`<div class="${c}"><b>${esc(l[0])}:</b> ${esc(fillN(l[1]))}</div>`:"";return `${ln(T.lines[li-1],"pv")}<div class="me"><b>TU:</b> <u>_____</u></div>${ln(T.lines[li+1],"nx")}`};
+  const open=g=>{cur=g;draw();const os=ord.filter(p=>!(hk[g]||[]).includes(p)).map(p=>({v:p,h:esc(T.pool[p]),c:fill[g]===p?"on":fill.includes(p)?"used":""}));
+   kxSheet(b,slot(g),`Cosa rispondi? · battuta ${g+1}`,ctx(g),os,v=>{cur=-1;if(v!==null){const p=+v,was=fill.indexOf(p);if(was>=0)fill[was]=null;fill[g]=p;try{SFX.tap&&SFX.tap()}catch(e){}}draw();
+    if(v!==null){const nx=fill.indexOf(null);if(nx>=0)setTimeout(()=>{if(b.isConnected&&!b.classList.contains("chk"))open(nx)},180)}},{one:1,help:!hk[g],cls:"kxsgd"})};
+  b.querySelectorAll(".kxl.me").forEach(e=>{e.onclick=()=>{if(!b.classList.contains("chk"))open(+e.dataset.g)};e.onkeydown=ev=>{if(ev.key==="Enter")e.click()}});
+  b.querySelectorAll(".kxl.npc").forEach(e=>e.onclick=()=>say(e.lastChild.textContent,.95));draw();
+  return {check(){b.classList.add("chk");cur=-1;root.querySelectorAll(".kxsheet").forEach(x=>x.remove());const res=fill.map((v,g)=>v===g);b.querySelectorAll(".kxl.me").forEach(e=>{const g=+e.dataset.g;e.classList.remove("sel");e.classList.add(res[g]?"ok":"no");if(!res[g])e.insertAdjacentHTML("beforeend",`<span class="cor">✓ ${esc(T.pool[g])}</span>`)});
     const ok=res.filter(Boolean).length;try{kxDlg(T.lines.map(([w,t])=>w==="you"?["B",T.pool[t]]:["A",t]))}catch(e){}return {s:ok/ng,msg:`${ok}/${ng} battute giuste · ascolta il dialogo completo`}},
+   help(){let g=cur>=0&&!hk[cur]?cur:fill.findIndex((v,i)=>v===null&&!hk[i]);if(g<0)g=fill.findIndex((v,i)=>!hk[i]);if(g<0)return "Hai già usato l'aiuto su tutte le battute.";
+    const w=ord.filter(p=>p!==g);hk[g]=shuffle(w).slice(0,w.length-1);if(fill[g]!==null&&hk[g].includes(fill[g]))fill[g]=null;open(g);return 1/ng},
    solve(){for(let g=0;g<ng;g++)fill[g]=g;draw()}}},
- mmatch(T,b,api){const L="ABCDEFG",ans=T.people.map(()=>null);
+ mmatch(T,b,api){const L="ABCDEFG",ans=T.people.map(()=>null),hk={};
   b.innerHTML=`<div class="kxdh kxdh2">${esc(T.title||"")}</div><div class="kxads">${T.opts.map((o,i)=>`<div class="kxad"><b><i>${L[i]}</i>${esc(o[0])}</b>${esc(o[1])}</div>`).join("")}</div>
    <div class="kxppl">${T.people.map((p,k)=>`<div class="kxpp" data-k="${k}"><p><b>${esc(p[0])}</b>${esc(p[1])}</p><div class="kxlt">${T.opts.map((o,i)=>`<button data-i="${i}">${L[i]}</button>`).join("")}</div></div>`).join("")}</div>`;
   b.querySelectorAll(".kxpp").forEach(r=>r.querySelectorAll("button").forEach(x=>x.onclick=()=>{if(r.classList.contains("done"))return;r.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y===x));ans[+r.dataset.k]=+x.dataset.i;try{SFX.tap&&SFX.tap()}catch(e){}api.ready(ans.every(v=>v!==null))}));
   return {check(){let ok=0;T.people.forEach((p,k)=>{const r=b.querySelector(`.kxpp[data-k="${k}"]`),g=ans[k]===p[2];if(g)ok++;r.classList.add("done",g?"ok":"no");r.querySelector(`[data-i="${p[2]}"]`).classList.add("right")});return {s:ok/T.people.length,msg:`${ok}/${T.people.length} abbinamenti giusti`}},
+   help(){const ks=T.people.map((x,k)=>k).filter(k=>!hk[k]);let k=ks.find(k=>ans[k]===null);if(k==null)k=ks[0];if(k==null)return "Hai già usato l'aiuto su tutte le persone.";hk[k]=1;
+    const r=b.querySelector(`.kxpp[data-k="${k}"]`);kxGone([...r.querySelectorAll("button")],x=>+x.dataset.i===T.people[k][2]).forEach(x=>{if(x.classList.contains("on")){x.classList.remove("on");ans[k]=null}});api.ready(ans.every(v=>v!==null));kxFlash(r);return 1/T.people.length},
    solve(){T.people.forEach((p,k)=>b.querySelector(`.kxpp[data-k="${k}"] [data-i="${p[2]}"]`).click())}}},
- fix(T,b,api){let k=0;const sc=[];api.hide();
-  const run=()=>{const it=T.items[k],w=it[0].split(" "),[s0,s1]=it[1];let miss=0,found=false;
+ fix(T,b,api){let k=0,H=null;const sc=[];api.hide();
+  const run=()=>{const it=T.items[k],w=it[0].split(" "),[s0,s1]=it[1];let miss=0,found=false,nar=false,mc=false,over=false;
    b.innerHTML=`<div class="kxdots">${T.items.map((x,i)=>`<i class="${i<k?(sc[i]>=1?"ok":"no"):i===k?"cur":""}"></i>`).join("")}</div><div class="kxfx"><div class="n">FRASE ${k+1} DI ${T.items.length}</div><div class="kxws">${w.map((x,i)=>`<button class="kxw" data-i="${i}">${esc(x)}</button>`).join("")}</div><div class="kxfxa" id="kxfa"><span class="kxhint">👆 Tocca la parola sbagliata</span></div><div class="kxres" id="kxfr"></div></div>`;
-   const fin=(fixed)=>{const s=(found&&miss===0?.5:0)+(fixed?.5:0);sc.push(s);const good=w.slice(0,s0).concat(it[2][0]?[it[2][0]]:[]).concat(w.slice(s1+1)).join(" ");
+   const fin=(fixed)=>{if(over)return;over=true;b.closest(".kx").querySelectorAll(".kxsheet").forEach(x=>x.remove());const s=(found&&miss===0?.5:0)+(fixed?.5:0);sc.push(s);const good=w.slice(0,s0).concat(it[2][0]?[it[2][0]]:[]).concat(w.slice(s1+1)).join(" ");
     b.querySelector("#kxfa").innerHTML="";b.querySelector("#kxfr").innerHTML=`<div class="${fixed?"good":"bad"}">${fixed?"✓ Corretto!":"✗ Non proprio."} <b>${esc(good)}</b></div><div class="kxwhy2">💡 ${esc(it[3])}</div><button class="kxsm" id="kxfn">${k<T.items.length-1?"Prossima frase ▶":"Fine ✓"}</button>`;
     if(fixed){try{SFX.ok()}catch(e){}}else{try{SFX.no()}catch(e){}}kxSee(b.querySelector(".kxfx"));
     b.querySelector("#kxfn").onclick=()=>{k++;if(k<T.items.length)run();else{const t=sc.reduce((a,x)=>a+x,0)/sc.length;api.done(t,`${sc.filter(x=>x>=1).length}/${sc.length} frasi perfette`)}}};
    const fixUI=()=>{for(let i=s0;i<=s1;i++)b.querySelector(`.kxw[data-i="${i}"]`).classList.add("bad");
     b.querySelector("#kxfa").innerHTML=`<input id="kxfi" placeholder="Scrivi la correzione…" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="kxsm" id="kxfo">Correggi</button><button class="kxsm w" id="kxfd">🗑 Togli la parola</button>`;
     const inp=b.querySelector("#kxfi"),go=v=>fin(kxEq(v,it[2].map(x=>x||"")));b.querySelector("#kxfo").onclick=()=>{if(inp.value.trim())go(inp.value)};inp.onkeydown=e=>{if(e.key==="Enter"&&inp.value.trim())go(inp.value)};b.querySelector("#kxfd").onclick=()=>go("");kxSee(b.querySelector(".kxfx"))};
-   b.querySelectorAll(".kxw").forEach(x=>x.onclick=()=>{if(found||miss>=2)return;const i=+x.dataset.i;if(i>=s0&&i<=s1){found=true;try{SFX.tap&&SFX.tap()}catch(e){}fixUI()}else{miss++;try{SFX.no()}catch(e){}x.classList.add("miss");setTimeout(()=>x.classList.remove("miss"),400);if(miss>=2){b.querySelector("#kxfa").innerHTML="";fixUI();b.querySelector(".kxfx .n").textContent="L'ERRORE ERA QUI: ORA CORREGGILO"}}})};
-  run();return {solve(){const it=T.items[k];b.querySelector(`.kxw[data-i="${it[1][0]}"]`).click();if(it[2][0])b.querySelector("#kxfi").value=it[2][0];(it[2][0]?b.querySelector("#kxfo"):b.querySelector("#kxfd")).click();b.querySelector("#kxfn").click()}}},
- mapl(T,b,api){let k=0;const sc=[];api.hide();
-  const run=()=>{const [aud,tg]=T.rounds[k];let done=false;
+   const wrong=w.slice(s0,s1+1).join(" ").replace(/[.,!?]+$/,""),N=T.items.length;
+   H=()=>{if(over)return "Tocca «"+(k<T.items.length-1?"Prossima frase":"Fine")+"» per andare avanti.";
+    if(!found&&miss<2){if(nar)return "Ho già ristretto la ricerca: l'errore è tra le parole rimaste.";nar=true;const sz=s1-s0+3,lo=Math.max(0,Math.min(s0-Math.floor(Math.random()*3),w.length-sz)),hi=lo+sz-1;
+     b.querySelectorAll(".kxw").forEach(x=>{const i=+x.dataset.i;if(i<lo||i>hi){x.classList.add("gone");x.disabled=true}});const hn=b.querySelector(".kxhint");if(hn)hn.textContent="💡 L'errore è tra le parole rimaste: toccalo!";return .5/N}
+    if(mc)return "Hai già usato l'aiuto per questa correzione.";
+    const ok=it[2][0]||"",os=shuffle([{v:ok,h:ok?esc(ok.replace(/[.,!?]+$/,"")):"🗑 Togli «"+esc(wrong)+"»"},...kxDis(ok||wrong,it[2].map(x=>x||wrong).concat([wrong]),it[0],[]).map(v=>({v,h:esc(v)}))]);
+    const inp=b.querySelector("#kxfi");try{inp&&inp.blur()}catch(e){}
+    setTimeout(()=>{if(over||!b.isConnected)return;kxSheet(b,b.querySelector(".kxws"),"💡 Con cosa sostituisci «"+esc(wrong)+"»?",esc(w.slice(0,s0).join(" "))+" <u>_____</u> "+esc(w.slice(s1+1).join(" ")),os,v=>{if(v===null||over)return;mc=true;api.charge(.5/N);fin(kxEq(v,it[2].map(x=>x||"")))})},inp&&document.activeElement===inp?280:0);return 0};
+   b.querySelectorAll(".kxw").forEach(x=>x.onclick=()=>{if(found||miss>=2||x.disabled)return;const i=+x.dataset.i;if(i>=s0&&i<=s1){found=true;try{SFX.tap&&SFX.tap()}catch(e){}fixUI()}else{miss++;api.nudge();try{SFX.no()}catch(e){}x.classList.add("miss");setTimeout(()=>x.classList.remove("miss"),400);if(miss>=2){b.querySelector("#kxfa").innerHTML="";fixUI();b.querySelector(".kxfx .n").textContent="L'ERRORE ERA QUI: ORA CORREGGILO"}}})};
+  run();return {help(){return H?H():""},solve(){const it=T.items[k];b.querySelector(`.kxw[data-i="${it[1][0]}"]`).click();if(it[2][0])b.querySelector("#kxfi").value=it[2][0];(it[2][0]?b.querySelector("#kxfo"):b.querySelector("#kxfd")).click();b.querySelector("#kxfn").click()}}},
+ mapl(T,b,api){let k=0,H=null;const sc=[];api.hide();
+  const run=()=>{const [aud,tg]=T.rounds[k];let done=false,ht=false;
+   H=()=>{if(done)return "Tocca «"+(k<T.rounds.length-1?"Prossimo percorso":"Fine")+"» per andare avanti.";if(ht)return "Il testo è già sotto il lettore: leggilo e segui la strada sulla mappa.";ht=true;
+    const pl=b.querySelector("#kxpl");if(pl){pl.insertAdjacentHTML("afterend",`<div class="kxstart"><b>💡 AIUTO · LEGGI LE INDICAZIONI</b>${esc(aud)}</div>`);kxFlash(pl.nextElementSibling)}return 1/T.rounds.length};
    b.innerHTML=`<div class="kxdots">${T.rounds.map((x,i)=>`<i class="${i<k?(sc[i]?"ok":"no"):i===k?"cur":""}"></i>`).join("")}</div>${kxPlayer(`Percorso ${k+1} di ${T.rounds.length}`,2)}${kxMapSvg("pick")}<div class="kxres" id="kxmr"></div>`;
    kxBindPlayer(b,2,()=>say(aud),kxDur(aud));
-   b.querySelectorAll(".kxmb").forEach(g=>g.onclick=()=>{if(done)return;done=true;const ok=g.dataset.l===tg;sc.push(ok?1:0);g.classList.add(ok?"ok":"no");if(!ok)b.querySelector(`.kxmb[data-l="${tg}"]`).classList.add("ok");try{ok?SFX.ok():SFX.no()}catch(e){}
+   b.querySelectorAll(".kxmb").forEach(g=>g.onclick=()=>{if(done)return;done=true;const ok=g.dataset.l===tg;sc.push(ok?1:0);if(!ok)api.nudge();g.classList.add(ok?"ok":"no");if(!ok)b.querySelector(`.kxmb[data-l="${tg}"]`).classList.add("ok");try{ok?SFX.ok():SFX.no()}catch(e){}
     b.querySelector("#kxmr").innerHTML=`<div class="${ok?"good":"bad"}">${ok?"✓ Trovato!":"✗ Era la "+tg+"."}</div>${kxTrans(esc(aud))}<button class="kxsm" id="kxmn">${k<T.rounds.length-1?"Prossimo percorso ▶":"Fine ✓"}</button>`;
     b.querySelector("#kxmn").onclick=()=>{k++;if(k<T.rounds.length)run();else api.done(sc.reduce((a,x)=>a+x,0)/sc.length,`${sc.filter(Boolean).length}/${sc.length} posti trovati`)}})};
-  run();return {solve(){const g=b.querySelector(`.kxmb[data-l="${T.rounds[k][1]}"]`);g.dispatchEvent(new MouseEvent("click",{bubbles:true}));b.querySelector("#kxmn").click()}}},
+  run();return {help(){return H?H():""},solve(){const g=b.querySelector(`.kxmb[data-l="${T.rounds[k][1]}"]`);g.dispatchEvent(new MouseEvent("click",{bubbles:true}));b.querySelector("#kxmn").click()}}},
  write(T,b,api){b.innerHTML=`<div class="kxprompt">✍️ ${esc(T.prompt)}</div><textarea class="kxta" id="kxta" placeholder="Write in English…" autocapitalize="sentences" spellcheck="false"></textarea>
    <div class="kxwc"><span>Parole: <b id="kxwn">0</b> / ${T.min}–${T.max}</span><span>Checklist</span></div><div class="kxck">${T.pts.map((p,i)=>`<span data-i="${i}">${esc(p[0])}</span>`).join("")}</div><div id="kxw"></div>`;
   const ta=b.querySelector("#kxta"),upd=()=>{const v=ta.value,n=kxWords(v),wn=b.querySelector("#kxwn");wn.textContent=n;wn.className=n>=T.min&&n<=T.max?"ok":n>T.max?"over":"";
@@ -16704,6 +16798,7 @@ const KXT={
   return {check(){const v=ta.value,n=kxWords(v),met=T.pts.filter(p=>p[1].some(x=>kxHas(v,x))).length,len=n>=T.min&&n<=T.max?1:n>=T.min*.8?.5:0;ta.readOnly=true;
     b.querySelector("#kxw").innerHTML=`<div class="kxmodel"><b>UNA RISPOSTA MODELLO</b>${esc(fillN(T.model))} <button class="kxsay" data-say="${esc(fillN(T.model))}">🔊</button></div>`;
     return {s:(met+len)/(T.pts.length+1),msg:`${met}/${T.pts.length} punti della checklist${len<1?" · lunghezza da rivedere":""}`}},
+   help(){if(b.querySelector(".kxstart"))return "L'aiuto è già qui sopra: usa quelle parole nel tuo messaggio.";b.querySelector(".kxprompt").insertAdjacentHTML("afterend",kxStart(T));kxFlash(b.querySelector(".kxstart"));return .4},
    solve(){ta.value=fillN(T.model);upd()}}},
  role(T,b,api){const can=!!SRec&&MIC_STATE!=="blocked";let txt="",rec=null,busy=false;
   b.innerHTML=`${T.map?kxMapSvg("show",T.map):""}<div class="kxrole">${can?`<button class="kxmic" id="kxmic" aria-label="Parla">🎤</button><div class="kxst" id="kxrs">Tocca il microfono e rispondi (almeno ${T.min} parole). Tocca di nuovo per fermare.</div>`:`<div class="kxst">Il microfono non è disponibile qui: scrivi la risposta come la diresti.</div>`}
@@ -16721,6 +16816,7 @@ const KXT={
   return {check(){try{rec&&rec.abort()}catch(e){}ta.readOnly=true;const n=kxWords(txt),met=T.pts.filter(p=>p[1].some(x=>kxHas(txt,x))).length,len=n>=T.min?1:n>=T.min*.6?.5:0;const m=b.querySelector("#kxmic");if(m)m.disabled=true;
     b.querySelector("#kxw").innerHTML=`<div class="kxmodel"><b>COSÌ POTRESTI RISPONDERE</b>${esc(fillN(T.model))} <button class="kxsay" data-say="${esc(fillN(T.model))}">🔊</button></div>`;
     return {s:(met+len)/(T.pts.length+1),msg:`${met}/${T.pts.length} punti · ${n} parole`}},
+   help(){if(b.querySelector(".kxstart"))return "L'aiuto è già qui sopra: prova a usare quelle parole.";b.querySelector(".kxrole").insertAdjacentHTML("beforebegin",kxStart(T));kxFlash(b.querySelector(".kxstart"));return .4},
    solve(){const t=b.querySelector("#kxtw");if(t)t.click();ta.value=fillN(T.model);txt=ta.value;upd()}}}};
 /* --- il motore --- */
 /* tiene in vista un blocco dentro la pagina della missione (che scorre da sola) */
@@ -16733,8 +16829,9 @@ function kxKeepVis(b,gap,sh){if(!gap||!sh)return;requestAnimationFrame(()=>{cons
 function mission(id){const M=CITY[id];if(!M)return;G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel()}catch(e){}
  const l=cxLine(id),n=CX_ORDER.indexOf(id)+1;KX={id,M,i:-1,res:[],cur:null};
  app.innerHTML=`<div class="cx ck kx">${kxDefs()}<div class="kxtop"><button class="cxb ckb" id="kxx" aria-label="Esci">✕</button><div class="kxtt"><small style="color:${l.c}">MISSIONE #${n} · ${esc(M.st.toUpperCase())}</small><b>${esc(M.t)}</b><div class="ckstrip" id="kxstrip">${M.tasks.map(t=>`<i></i>`).join("")}</div></div><span class="kxsc" id="kxsc">—</span></div>
-  <div class="kxpages" id="kxpages"></div><div class="kxbar" id="kxbar"><div class="kxbari"><div class="kxfb" id="kxfb"></div><button class="kxgo" id="kxgo" disabled>Controlla</button></div></div></div>`;
- $("#kxx").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}window.KX_SLOW=false;KX=null;cityMap()};
+  <div class="kxpages" id="kxpages"></div><div class="kxbar" id="kxbar"><div class="kxbari"><button class="kxhp" id="kxhp" hidden aria-label="Aiuto"><i>💡</i><span>Aiuto</span></button><div class="kxfb" id="kxfb"></div><button class="kxgo" id="kxgo" disabled>Controlla</button></div></div></div>`;
+ $("#kxx").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}window.KX_SLOW=false;if(KX)clearTimeout(KX.nt);KX=null;cityMap()};
+ {const r=app.querySelector(".kx"),pk=()=>{if(KX&&KX.poke)KX.poke()};r.addEventListener("pointerdown",pk,true);r.addEventListener("input",pk,true)}
  app.querySelector(".kx").addEventListener("click",e=>{const s=e.target.closest(".kxsay");if(s)say(s.dataset.say,.92)});kxNext()}
 function kxNext(){if(!KX)return;KX.i++;window.KX_SLOW=false;try{speechSynthesis.cancel()}catch(e){}const M=KX.M,i=KX.i,T0=M.tasks[i],host=$("#kxpages");if(!host)return;
  app.querySelectorAll("#kxstrip i").forEach((e,k)=>e.className=k<i?"dn":k===i?"cur":"");app.querySelectorAll(".kxsheet").forEach(x=>x.remove());
@@ -16742,12 +16839,18 @@ function kxNext(){if(!KX)return;KX.i++;window.KX_SLOW=false;try{speechSynthesis.
  if(!T0)return kxEnd();
  const sk=KX_SK[T0.sk],rub=KX_RUB[T0.t],pg=document.createElement("div");pg.className="kxpage in";
  pg.innerHTML=`${kxScene(M,T0)}<div class="kxrub"><span class="kxsk" style="--c:${sk[2]}">${sk[0]} · ${i+1}/${M.tasks.length}</span><b>${rub[0]}</b><small>${rub[1]}</small></div><div class="kxbody"></div>`;host.appendChild(pg);
- const go=$("#kxgo"),fb=$("#kxfb");go.hidden=false;go.disabled=true;go.className="kxgo";go.textContent="Controlla";fb.innerHTML="";let fin=false;
- const api={ready(v){if(!fin)go.disabled=!v},hide(){go.hidden=true},done(s,msg){if(fin)return;fin=true;KX.res[i]={sk:T0.sk,s};
+ const go=$("#kxgo"),fb=$("#kxfb"),hp=$("#kxhp");go.hidden=false;go.disabled=true;go.className="kxgo";go.textContent="Controlla";fb.innerHTML="";let fin=false;
+ KX.hpw=0;KX.hpn=0;clearTimeout(KX.nt);hp.classList.remove("nudge");hp.hidden=true;
+ const arm=ms=>{clearTimeout(KX.nt);KX.nt=setTimeout(()=>{if(KX&&KX.i===i&&!fin&&!hp.hidden)hp.classList.add("nudge")},ms)};
+ const api={ready(v){if(!fin)go.disabled=!v},hide(){go.hidden=true},nudge(){if(!fin&&!hp.hidden)hp.classList.add("nudge")},
+  charge(w){if(fin||!(w>0))return;KX.hpw+=w;KX.hpn++;hp.classList.remove("nudge");if(!S.hpTip){S.hpTip=1;try{save()}catch(e){}toastTop("💡 Aiuto usato: quella risposta vale metà punti. Usalo quando sei davvero bloccato!")}},
+  done(s,msg){if(fin)return;fin=true;clearTimeout(KX.nt);hp.hidden=true;hp.classList.remove("nudge");if(KX.hpn){s=s*(1-Math.min(.5,KX.hpw*.5));msg=(msg||"")+` · 💡 ${KX.hpn} ${KX.hpn>1?"aiuti":"aiuto"}`}KX.res[i]={sk:T0.sk,s};
    const good=s>=.85,mid=s>=.5;try{mxPow(good||mid,good?null:mid?["NOT BAD!","OK!","GOOD!"]:null)}catch(e){}try{good?(SFX.win?SFX.win():SFX.ok()):mid?SFX.ok():SFX.no()}catch(e){}haptic(good?30:15);
    fb.innerHTML=`<b class="${good?"g":mid?"m":"b"}">${Math.round(s*100)}%</b> ${esc(msg||"")}`;const r=KX.res.filter(Boolean);$("#kxsc").textContent=Math.round(r.reduce((a,x)=>a+x.s,0)/r.length*100)+"%";
    go.hidden=false;go.disabled=false;go.className="kxgo nx";go.textContent=i<M.tasks.length-1?"Avanti ▶":"Risultati ▶";go.onclick=()=>kxNext()}};
- KX.cur=KXT[T0.t](T0,pg.querySelector(".kxbody"),api);
+ KX.cur=KXT[T0.t](T0,pg.querySelector(".kxbody"),api);hp.hidden=!KX.cur.help;
+ KX.poke=()=>{if(!hp.classList.contains("nudge"))arm(35000)};const pr=KX.res[i-1];arm(pr&&pr.s<.5?12000:35000);
+ KX.help=hp.onclick=()=>{if(fin||!KX||!KX.cur.help)return;const r=KX.cur.help();hp.classList.remove("nudge");if(typeof r==="string"){if(r)toastTop(r)}else if(r>0)api.charge(r)};
  go.onclick=()=>{if(fin||!KX.cur.check)return;const r=KX.cur.check();api.done(r.s,r.msg)};pg.scrollTop=0}
 function kxEnd(){const c=cefr(),id=KX.id,M=KX.M,R=KX.res.filter(Boolean),pct=R.length?R.reduce((a,x)=>a+x.s,0)/R.length:0,P=Math.round(pct*100),g=kxGrade(P),pass=!!g,n=CX_ORDER.indexOf(id)+1;
  const prevP=cxPct(id),prevG=kxGrade(prevP),first=pass&&!prevG,better=pass&&!first&&P>prevP&&g!==prevG,best=Math.max(prevP,P),r0=kxRank();
@@ -16797,7 +16900,7 @@ const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claud
  put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
  last:Date.now(),
  body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
-  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v193",
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v194",
    pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
  send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
  init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
