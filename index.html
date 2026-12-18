@@ -30,6 +30,21 @@
 .gsrate{display:flex;gap:6px;flex-wrap:wrap;padding:2px 0 0 38px}.gsrate button{font:inherit;font-size:14px;font-weight:800;border-radius:99px;border:2px solid #d9d2ff;background:#fff;padding:7px 12px;cursor:pointer;color:#1a1440}.gsrate button.on{background:#6c4cff;border-color:#6c4cff;color:#fff}
 .gslist{display:flex;flex-direction:column;gap:8px;width:100%}.gsnote{font-size:13px;color:#6b6790;margin:0;text-align:left}
 .gsflash{outline:4px solid #ffe22e;outline-offset:3px;transition:outline-color 1.4s}
+
+/* editor del personaggio di città */
+.kxedb{display:block;width:100%;margin:0;font:inherit;font-weight:900;font-size:16px;padding:12px;background:#fff;color:#0a0614;border:3px solid #0a0614;box-shadow:4px 4px 0 #0a0614;cursor:pointer}
+.kxepw{position:sticky;top:0;z-index:3;margin:0 -14px;padding:8px 14px 10px;background:#1a0b3d;border-bottom:3px solid #0a0614;box-shadow:0 8px 14px rgba(0,0,0,.35)}
+.kxeprev{width:118px;margin:0 auto;border:4px solid #0a0614;background:var(--bg);background-image:radial-gradient(rgba(10,6,20,.18) 1.2px,transparent 1.4px);background-size:7px 7px;box-shadow:5px 5px 0 #0a0614;overflow:hidden}
+.kxeprev svg{display:block;width:100%;height:auto;margin-bottom:-4px}
+.kxer{margin:10px 0}.kxer small{display:block;color:#ffe22e;font-weight:900;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.kxesw{display:flex;flex-wrap:wrap;gap:8px}.kxesw .sw{width:40px;height:40px;border-radius:50%;background:var(--c);border:3px solid #0a0614;box-shadow:2px 2px 0 #0a0614;cursor:pointer;padding:0}
+.kxesw .sw.on{outline:3px solid #fff;outline-offset:2px}
+.kxech{display:flex;flex-wrap:wrap;gap:7px}.kxech button{font:inherit;font-weight:800;font-size:14px;padding:9px 12px;background:#fff;color:#0a0614;border:3px solid #0a0614;cursor:pointer;min-height:42px}
+.kxech button.on{background:#ffe22e;box-shadow:3px 3px 0 #0a0614}
+/* tendina delle scelte: la frase resta sempre leggibile */
+.kxsctx{color:#fff;font-size:15px;line-height:1.4;background:rgba(255,255,255,.08);border-left:4px solid #22e1ff;padding:8px 10px;text-align:left}
+.kxsctx u{text-decoration:none;color:#ffe22e;font-weight:900}
+.kxsopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kxsopts .kxopt{margin:0}
 </style>
 </head>
 <body>
@@ -3905,7 +3920,7 @@ function title(){G=null;try{closeModal()}catch(e){}const st=S.started;const nW=W
   :[["scopri","🌍","25 mondi",0],["par","👪","Genitori",0],["teach","👩‍🏫","Insegnanti",0]];
  app.innerHTML=`<div class="t3d" id="t3d" aria-hidden="true"><div class="t3fb"><i></i><i></i><i></i></div></div><div class="screen tpage3">
   <section class="h3">
-   <div class="tbar3">${st?`<button class="tme" id="me">${avatarImg(S.av,34)}<b>${esc(S.name)}</b><span>⭐ ${totalStars()}</span></button>`:`<span></span>`}<button class="tsnd" id="snd" aria-label="Impostazioni">⚙️</button></div>
+   <div class="tbar3">${st?`<button class="tme" id="me">${myFace(34)}<b>${esc(S.name)}</b><span>⭐ ${totalStars()}</span></button>`:`<span></span>`}<button class="tsnd" id="snd" aria-label="Impostazioni">⚙️</button></div>
    ${st?"":`<h1 class="logo3"><span class="a">CIAP</span><span class="b">ENGLISH</span></h1>
    <div class="tag3">Impara l'inglese girando il mondo, partendo da Vigevano</div>`}
    <div class="grow"></div>
@@ -15790,7 +15805,7 @@ function hubTeen(cur,lk){const z=k=>`class="hz ${k===cur?"cur":""}" ${lk(k)?'fil
 function profInfo(p,cur){const s=p.id===cur?S:profRead(p.id),c=(s&&s.cefr)||{},a2=c.trk==="A2"&&c.A1&&c.A1.pass,st=(s&&s.stars)||{};
  const wd=WORLDS.reduce((n,W,i)=>n+(i!==CIAPW&&(+st[i+"-9"]||0)>0?1:0),0),md=Object.values(c.city||{}).filter(x=>x>0).length;
  const days=Object.keys((s&&s.days)||{}).sort(),lastD=days[days.length-1],ago=lastD?Math.round((new Date(today())-new Date(lastD))/864e5):null;
- return {s,age:s&&s.age,a2,cav:a2&&c.cav,rank:a2?kxRank(c).n:"",pass:!!(c.A1&&c.A1.pass),stars:Object.values(st).reduce((x,y)=>x+(+y||0),0)||(p.stars||0),streak:s&&s.streak&&s.streak.n||0,started:!!(s&&s.started),
+ return {s,age:s&&s.age,a2,cav:!!(c.A1&&c.A1.pass)&&c.cav,rank:a2?kxRank(c).n:"",pass:!!(c.A1&&c.A1.pass),stars:Object.values(st).reduce((x,y)=>x+(+y||0),0)||(p.stars||0),streak:s&&s.streak&&s.streak.n||0,started:!!(s&&s.started),
   prog:a2?md/9:Math.min(1,wd/20),progT:a2?`${md}/9 missioni`:`${wd}/20 mondi`,ago,agoT:ago==null?"":ago<=0?"oggi":ago===1?"ieri":ago<7?`${ago} giorni fa`:ago<30?`${Math.round(ago/7)} sett. fa`:"tempo fa"}}
 /* lo sfondo: tramonto, e all'orizzonte le sagome del percorso (isola, città, mondo, accademia) */
 const WHO_BG=`<svg class="qwbg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
@@ -15810,7 +15825,7 @@ function whoScreen(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cance
  const d=profData(),many=d.list.length>6,[gIt,gEn]=whoGreet(),R0=40,CIR=2*Math.PI*R0;
  const card=(p,i)=>{const I=profInfo(p,d.cur),sz=many?64:84,k=!I.started?"nw":I.a2?"a2":"a1";
   return `<button class="qwcard ${k}" data-pid="${p.id}" style="--d:${120+i*70}ms">${p.id===d.cur&&I.started?`<i class="qwlast">di nuovo tu?</i>`:""}
-   <span class="qwring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="${R0}" class="bg"/><circle cx="48" cy="48" r="${R0}" class="fg" style="stroke-dasharray:${(CIR*I.prog).toFixed(1)} ${CIR.toFixed(1)}"/></svg><span class="qwav">${I.cav?kxFace(KX_AV.find(a=>a.id===I.cav)||KX_AV[0],sz):profAv(p,sz)}</span>${I.started?`<i class="qwlv">${I.a2?"A2":"A1"}</i>`:""}</span>
+   <span class="qwring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="${R0}" class="bg"/><circle cx="48" cy="48" r="${R0}" class="fg" style="stroke-dasharray:${(CIR*I.prog).toFixed(1)} ${CIR.toFixed(1)}"/></svg><span class="qwav">${I.cav?kxFace(kxOf(I.s),sz):profAv(p,sz)}</span>${I.started?`<i class="qwlv">${I.a2?"A2":"A1"}</i>`:""}</span>
    <b class="qwn">${esc(p.name)}</b>
    <span class="qwwhere">${!I.started?"✨ Pronto a partire":I.a2?"🏙️ Ciap City":"🏝️ L'isola di Ciapin"}</span>
    ${I.started?`<span class="qwprog">${I.progT}</span><span class="qwst"><span>${I.a2?`🏙️ ${I.rank}`:`⭐ ${I.stars}`}</span>${I.streak?`<span class="fire">🔥 ${I.streak}</span>`:""}${I.agoT?`<span>🕒 ${I.agoT}</span>`:""}</span>`:`<span class="qwprog">tocca per iniziare</span>`}</button>`};
@@ -15832,7 +15847,7 @@ const hubTeenStyle=()=>hubTrack()==="A2"||(S.age||0)>=11;
 let HUB3=null;
 function pathHub(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel()}catch(e){}window.__profAsked=1;HUB3=null;
  const c=cefr(),trk=hubTrack(),teen=hubTeenStyle(),pass=!!(c.A1&&c.A1.pass),ready=provaReady(),wd=wDoneN();
- const nx=nextLevelAction(),cx=cxNext(),nDone=CX_ORDER.filter(cxDone).length,a2av=trk==="A2"&&c.cav,AV=sz=>a2av?kxFace(kxMe(),sz):avatarImg(S.av,sz);
+ const nx=nextLevelAction(),cx=cxNext(),nDone=CX_ORDER.filter(cxDone).length,a2av=pass&&c.cav,AV=sz=>a2av?kxFace(kxMe(),sz):avatarImg(S.av,sz);
  const a2ok=pass||(S.age||0)>=11,lk=k=>k==="B1"||k==="B2"||(k==="A2"&&!a2ok);
  const tl={A1:"A1 · L'isola di Ciapin",A2:a2ok?"A2 · Ciap City":"🔒 A2 · Ciap City",B1:"🔒 B1 · Ciap World",B2:"🔒 B2 · Exam Room"};
  const go=trk==="A2"
@@ -16482,7 +16497,28 @@ const KX_AV=[
 function kxFromAv(av,g){av=av||{};const f=(g||av.gender)==="f",H={long:"long",tails:"braids",ponytail:"pony",bob:f?"long":"curly",bun:"bun",short:f?"pony":"fade",curly:"curly",spiky:"fade"},O={tshirt:"bomber",hoodie:"hoodie",dress:"jacket"};
  const sh=av.shirt||"#ff5c8a",BG=["#22e1ff","#ff2e88","#ffe22e","#8cff5a","#b388ff","#ff7a1a"];let hsh=0;for(const ch of sh)hsh=(hsh*31+ch.charCodeAt(0))>>>0;
  return {id:"me",n:"IO DALL'ISOLA",bg:BG[hsh%BG.length],sk:av.skin||"#f0c8a0",hc:av.hair||"#3a2416",h:H[av.style]||(f?"long":"fade"),top:sh,o:O[av.top]||"hoodie",a2:"#fff",eye:"rnd",ey:av.eyes||"#5a3a2a",lash:f?1:0,ear:f?1:0,mo:"grin",br:"up",no:f?"btn":undefined,hp:av.acc==="headphones"?"neck":undefined,hpc:"#ffe22e"}}
-const kxMe=()=>{const c=cefr();return c.cav==="me"?kxFromAv(S.av,S.gender):KX_AV.find(a=>a.id===c.cav)||KX_AV[0]};
+function kxOf(s){s=s||S;const c=(s&&s.cefr)||{};return c.cav==="cu"&&c.cavx?c.cavx:c.cav&&c.cav!=="me"&&KX_AV.find(a=>a.id===c.cav)||kxFromAv(s.av,s.gender)}
+const kxMe=()=>{cefr();return kxOf(S)};
+/* la faccia del giocatore, uguale ovunque: dopo la Prova A1 (o l'ingresso in città) è quella di Ciap City */
+function myFace(sz){const c=S.cefr||{};return c.A1&&c.A1.pass&&c.cav?kxFace(kxMe(),sz):avatarImg(S.av,sz)}
+
+/* tastiera aperta sul telefono: la domanda resta leggibile sopra la casella (prima restava visibile solo la fine della frase) */
+(function(){let t0=0,el=null;const box=x=>x.closest(".card,.kxfx,.kxnote,.kxdoc")||x;
+ const fit=()=>{if(!el||document.activeElement!==el||Date.now()-t0>1600)return;const vv=window.visualViewport,H=vv?vv.height:innerHeight,b=box(el),sc=kxScroller(el),win=sc===document.scrollingElement;
+  /* quanto copre in basso un bottone fisso (es. CONTROLLA) */
+  let ob=0;try{let z=document.elementFromPoint(innerWidth/2,Math.min(innerHeight,H)-3);while(z&&z!==document.body){if(getComputedStyle(z).position==="fixed"&&!z.contains(el)){ob=z.getBoundingClientRect().height;break}z=z.parentElement}}catch(e){}
+  const vTop=win?0:Math.max(0,sc.getBoundingClientRect().top),vBot=(win?H:Math.min(H,sc.getBoundingClientRect().bottom))-(win?ob:0)-8;
+  const ib=(el.closest(".typebox")||el).getBoundingClientRect().bottom;
+  /* prima scelta: tutta la scheda; poi: dalla frase in giù (senza figura); infine: la casella al centro */
+  const cands=b===el?[]:[b].concat([...b.children].filter(c=>c.offsetHeight&&!c.classList.contains("pic")).slice(0,1));
+  let d=null;for(const c of cands){const t=c.getBoundingClientRect().top;if(ib-t<=vBot-vTop-8){d=t-vTop-8;break}}
+  if(d===null){const r=el.getBoundingClientRect();d=r.top-(vTop+vBot)/2+r.height/2}
+  if(d>2){const tgt=win?document.body:sc,room=sc.scrollHeight-sc.clientHeight-sc.scrollTop;if(d>room){tgt.style.paddingBottom=Math.ceil(d-room+8)+"px";padEl=tgt}}
+  if(Math.abs(d)>2)sc.scrollBy({top:Math.round(d)})};
+ let padEl=null;document.addEventListener("focusout",()=>setTimeout(()=>{const a=document.activeElement;if(padEl&&!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))){padEl.style.paddingBottom="";padEl=null}},250));
+ document.addEventListener("focusin",e=>{const x=e.target;if(!x||!x.matches||!x.matches('input:not([type=hidden]):not([type=file]):not([type=checkbox]):not([type=password]),textarea'))return;
+  if(x.closest(".modal")||!x.closest(".card,.kx"))return;try{if(!matchMedia("(pointer:coarse)").matches)return}catch(err){return}el=x;t0=Date.now();setTimeout(fit,350);setTimeout(fit,750)});
+ if(window.visualViewport)visualViewport.addEventListener("resize",()=>{setTimeout(fit,40);setTimeout(fit,320)})})();
 const kxFace=(o,sz,cls)=>`<span class="kxface ${cls||""}" style="width:${sz}px;height:${sz}px;background:${o.bg||"#fff"}"><svg viewBox="16 9 68 68" aria-hidden="true">${kxFig(o)}</svg></span>`;
 /* voti e gradi al posto di stelle e monete */
 const KX_GR=[["S",90,4],["A",80,3],["B",65,2],["C",55,1]];
@@ -16504,12 +16540,34 @@ function kxCover(id,big){const M=CITY[id],n=CX_ORDER.indexOf(id)+1,l=cxLine(id),
 function kxLook(after){G=null;try{closeModal()}catch(e){}const c=cefr();let pick=c.cav||"me";const ME=kxFromAv(S.av,S.gender),first=!c.cav,fm=S.gender==="f";
  app.innerHTML=`<div class="cx ck kxlook"><div class="cxc"><div class="cktop"><button class="cxb ckb" id="lkback" aria-label="Indietro">←</button><div class="ckmast"><small>CIAP CITY · IL TUO PERSONAGGIO</small><h1>CHI SEI?</h1></div></div>
   ${first?`<div class="kxevo"><span class="kxevo1">${avatarImg(S.av,92)}<small>SULL'ISOLA</small></span><b class="kxevoa">➜</b><span class="kxevo2" style="--bg:${ME.bg}"><svg viewBox="0 4 100 116" aria-hidden="true">${kxFig(ME)}</svg><small>IN CITTÀ</small></span><p><b>${esc(S.name||"")} è cresciut${fm?"a":"o"}!</b> Nella città si parla un inglese più grande: ecco ${fm?"la":"il"} ${esc(S.name||"")} di Ciap City. Puoi tenere questo look o sceglierne un altro.</p></div>`:""}
-  <p class="kxlkp">Scegli chi sarai nelle missioni di Ciap City. Puoi cambiarlo quando vuoi dalla mappa.</p>
-  <div class="kxlkg">${[ME].concat(KX_AV).map(a=>`<button class="kxlkc ${a.id===pick?"on":""}" data-a="${a.id}" style="--bg:${a.bg}"><svg viewBox="0 4 100 116" aria-hidden="true">${kxFig(a)}</svg><b>${a.n}</b></button>`).join("")}</div>
+  <p class="kxlkp">Scegli chi sarai nelle missioni di Ciap City, poi con ✏️ cambi faccia, capelli e vestiti. Puoi cambiarlo quando vuoi dalla mappa.</p>
+  <button class="kxedb" id="lked">✏️ Personalizza il personaggio scelto</button>
+  <div class="kxlkg">${(c.cavx?[c.cavx]:[]).concat([ME],KX_AV).map(a=>`<button class="kxlkc ${a.id===pick?"on":""}" data-a="${a.id}" style="--bg:${a.bg}"><svg viewBox="0 4 100 116" aria-hidden="true">${kxFig(a)}</svg><b>${a.n}</b></button>`).join("")}</div>
   <button class="ckgo kxlkgo" id="lkgo" ${pick?"":"disabled"}><span class="e">🏙️</span><span><small>${esc(S.name||"").toUpperCase()}</small><b>Questo sono io!</b></span><span class="pl">▶</span></button></div></div>`;
  app.querySelectorAll(".kxlkc").forEach(b=>b.onclick=()=>{pick=b.dataset.a;app.querySelectorAll(".kxlkc").forEach(x=>x.classList.toggle("on",x===b));$("#lkgo").disabled=false;try{SFX.tap&&SFX.tap()}catch(e){}haptic(12)});
  $("#lkback").onclick=()=>{if(c.cav)after();else pathHub()};
- $("#lkgo").onclick=()=>{if(!pick)return;c.cav=pick;save();try{SFX.ok&&SFX.ok()}catch(e){}after()};scrollTo(0,0)}
+ $("#lkgo").onclick=()=>{if(!pick)return;c.cav=pick;save();try{SFX.ok&&SFX.ok()}catch(e){}after()};
+ $("#lked").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}kxEdit(pick==="cu"&&c.cavx?c.cavx:pick==="me"?ME:KX_AV.find(a=>a.id===pick)||ME,after)};scrollTo(0,0)}
+/* l'editor del personaggio di città: si parte dal look scelto e si cambia tutto */
+const KXE={sk:["#f6d7bd","#f0c8a0","#d8a27a","#c68a62","#8a5a3c","#4a2c1c"],hc:["#151012","#3a2416","#8a3a1a","#c9a050","#e8d9a8","#7b3fe0","#ff5fa8"],
+ h:[["fade","Corti"],["buzz","Rasati"],["curly","Ricci"],["long","Lunghi"],["pony","Coda"],["braids","Treccine"],["bun","Chignon"],["capb","Cappellino"]],
+ eye:[["rnd","Tondi"],["alm","A mandorla"],["sharp","Decisi"],["half","Sognanti"],["joy","Felici"],["wink","Occhiolino"]],ey:["#5b3a22","#3a7bd5","#2e9a5a","#151012"],
+ mo:[["grin","Sorriso"],["open","Allegro"],["smirk","Furbo"],["lips","Labbra"],["flat","Serio"]],o:[["hoodie","Felpa"],["bomber","Bomber"],["jacket","Giacca"]],
+ top:["#e8343f","#ffcc22","#2b5bd7","#7b3fe0","#2fae5a","#ff5fa8","#1d1b2e","#22c4e0"],bg:["#22e1ff","#ff2e88","#ffe22e","#8cff5a","#b388ff","#ff7a1a"],
+ x:[["g","👓 Occhiali"],["fr","Lentiggini"],["lash","Ciglia lunghe"],["ear","Orecchini"],["hp","🎧 Cuffie"]]};
+function kxEdit(base,after){const c=cefr(),o=Object.assign({},base,{id:"cu",n:"IL MIO LOOK"});if(!o.cap)o.cap="#1a1a24";
+ const sw=(k,t,arr)=>`<div class="kxer"><small>${t}</small><div class="kxesw">${arr.map(v=>`<button data-k="${k}" data-v="${v}" class="sw ${o[k]===v?"on":""}" style="--c:${v}" aria-label="${t}"></button>`).join("")}</div></div>`;
+ const ch=(k,t,arr)=>`<div class="kxer"><small>${t}</small><div class="kxech">${arr.map(([v,l])=>`<button data-k="${k}" data-v="${v}" class="${o[k]===v?"on":""}">${l}</button>`).join("")}</div></div>`;
+ app.innerHTML=`<div class="cx ck kxlook kxed"><div class="cxc"><div class="cktop"><button class="cxb ckb" id="edback" aria-label="Indietro">←</button><div class="ckmast"><small>CIAP CITY · IL TUO PERSONAGGIO</small><h1>IL TUO LOOK</h1></div></div>
+  <div class="kxepw"><div class="kxeprev" id="kxep" style="--bg:${o.bg}"><svg viewBox="0 4 100 116" aria-hidden="true">${kxFig(o)}</svg></div></div>
+  ${sw("sk","Pelle",KXE.sk)}${ch("h","Capelli",KXE.h)}${sw("hc","Colore dei capelli",KXE.hc)}${ch("eye","Occhi",KXE.eye)}${sw("ey","Colore degli occhi",KXE.ey)}${ch("mo","Bocca",KXE.mo)}${ch("o","Vestito",KXE.o)}${sw("top","Colore del vestito",KXE.top)}
+  <div class="kxer"><small>Extra</small><div class="kxech">${KXE.x.map(([k,l])=>`<button data-x="${k}" class="${o[k]?"on":""}">${l}</button>`).join("")}</div></div>${sw("bg","Sfondo",KXE.bg)}
+  <button class="ckgo kxlkgo" id="edok"><span class="e">✔</span><span><small>${esc(S.name||"").toUpperCase()}</small><b>Salva il mio look</b></span><span class="pl">▶</span></button></div></div>`;
+ const draw=()=>{const pv=$("#kxep");pv.style.setProperty("--bg",o.bg);pv.querySelector("svg").innerHTML=kxFig(o)};
+ app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{o[b.dataset.k]=b.dataset.v;app.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(x=>x.classList.toggle("on",x===b));try{SFX.tap&&SFX.tap()}catch(e){}draw()});
+ app.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const k=b.dataset.x;if(o[k])delete o[k];else o[k]=k==="hp"?"neck":1;if(k==="hp")o.hpc=o.hpc||"#ffe22e";b.classList.toggle("on",!!o[k]);try{SFX.tap&&SFX.tap()}catch(e){}draw()});
+ $("#edback").onclick=()=>kxLook(after);
+ $("#edok").onclick=()=>{c.cavx=o;c.cav="cu";save();try{SFX.ok&&SFX.ok()}catch(e){}toastTop("✔ Look salvato!");kxLook(after)};scrollTo(0,0)}
 function kxScene(M,T){const sc=M.scene;
  return `<div class="kxscene"><svg viewBox="0 0 360 150" aria-hidden="true">${kxBg(sc)}<g transform="translate(98 8) scale(.9)">${kxProp(sc)}</g><g transform="translate(84 56) scale(-.8 .8)">${kxFig(kxMe())}</g><g transform="translate(262 37) scale(.94)">${kxFig(M.npc.look)}</g></svg>${T.cap?`<div class="kxcap">${esc(fillN(T.cap))}</div>`:""}<span class="kxnm me">${esc(S.name||"TU")}</span><span class="kxnm">${esc(M.npc.n)}</span></div>
   ${T.say?`<div class="kxbub"><b>${esc(M.npc.n.toUpperCase())}</b>${esc(fillN(T.say))}<button class="kxsay" data-say="${esc(fillN(T.say))}" aria-label="Ascolta">🔊</button></div>`:""}`}
@@ -16543,7 +16601,8 @@ const KXT={
  mcloze(T,b,api){const G0=[];let html=kxParse(fillN(T.text),o=>{const k=G0.length;G0.push({a:o[0],o:shuffle(o.slice()),v:null});return `<button class="kxgap" data-g="${k}"><i>${k+1}</i><span>· · · · ·</span></button>`});
   b.innerHTML=`<div class="kxdoc kxtxt">${html}</div><div id="kxw"></div>`;const root=b.closest(".kx");
   const open=k=>{root.querySelectorAll(".kxsheet").forEach(x=>x.remove());b.querySelectorAll(".kxgap").forEach(x=>x.classList.toggle("sel",+x.dataset.g===k));
-   const sh=document.createElement("div");sh.className="kxsheet";sh.innerHTML=`<small>Spazio ${k+1}: scegli</small>${G0[k].o.map((o,i)=>`<button class="kxopt" data-i="${i}">${esc(o)}</button>`).join("")}<button class="kxsm w" data-x>Chiudi</button>`;root.appendChild(sh);
+   const sh=document.createElement("div");sh.className="kxsheet";const ctx=(()=>{try{const cl=b.querySelector(".kxdoc").cloneNode(true);cl.querySelectorAll(".kxgap").forEach(g=>g.replaceWith(+g.dataset.g===k?"\u2063":(G0[+g.dataset.g].v||"…")));const t=cl.textContent.replace(/\s+/g," ");return esc((t.split(/(?<=[.!?])\s+/).find(x=>x.includes("\u2063"))||"").trim()).replace("\u2063","<u>_____</u>")}catch(e){return ""}})();
+   sh.innerHTML=`<small>Spazio ${k+1}: scegli</small>${ctx?`<div class="kxsctx">${ctx}</div>`:""}<div class="kxsopts">${G0[k].o.map((o,i)=>`<button class="kxopt" data-i="${i}">${esc(o)}</button>`).join("")}</div><button class="kxsm w" data-x>Chiudi</button>`;root.appendChild(sh);kxKeepVis(b,b.querySelector(`.kxgap[data-g="${k}"]`),sh);
    sh.querySelector("[data-x]").onclick=()=>{sh.remove();b.querySelectorAll(".kxgap").forEach(x=>x.classList.remove("sel"))};
    sh.querySelectorAll(".kxopt").forEach(x=>x.onclick=()=>{G0[k].v=G0[k].o[+x.dataset.i];const gb=b.querySelector(`.kxgap[data-g="${k}"]`);gb.querySelector("span").textContent=G0[k].v;gb.classList.add("f");sh.remove();gb.classList.remove("sel");try{SFX.tap&&SFX.tap()}catch(e){}
     api.ready(G0.every(g=>g.v));const nx=G0.findIndex(g=>!g.v);if(nx>=0)setTimeout(()=>open(nx),160)})};
@@ -16590,11 +16649,11 @@ const KXT={
    b.innerHTML=`<div class="kxdots">${T.items.map((x,i)=>`<i class="${i<k?(sc[i]>=1?"ok":"no"):i===k?"cur":""}"></i>`).join("")}</div><div class="kxfx"><div class="n">FRASE ${k+1} DI ${T.items.length}</div><div class="kxws">${w.map((x,i)=>`<button class="kxw" data-i="${i}">${esc(x)}</button>`).join("")}</div><div class="kxfxa" id="kxfa"><span class="kxhint">👆 Tocca la parola sbagliata</span></div><div class="kxres" id="kxfr"></div></div>`;
    const fin=(fixed)=>{const s=(found&&miss===0?.5:0)+(fixed?.5:0);sc.push(s);const good=w.slice(0,s0).concat(it[2][0]?[it[2][0]]:[]).concat(w.slice(s1+1)).join(" ");
     b.querySelector("#kxfa").innerHTML="";b.querySelector("#kxfr").innerHTML=`<div class="${fixed?"good":"bad"}">${fixed?"✓ Corretto!":"✗ Non proprio."} <b>${esc(good)}</b></div><div class="kxwhy2">💡 ${esc(it[3])}</div><button class="kxsm" id="kxfn">${k<T.items.length-1?"Prossima frase ▶":"Fine ✓"}</button>`;
-    if(fixed){try{SFX.ok()}catch(e){}}else{try{SFX.no()}catch(e){}}
+    if(fixed){try{SFX.ok()}catch(e){}}else{try{SFX.no()}catch(e){}}kxSee(b.querySelector(".kxfx"));
     b.querySelector("#kxfn").onclick=()=>{k++;if(k<T.items.length)run();else{const t=sc.reduce((a,x)=>a+x,0)/sc.length;api.done(t,`${sc.filter(x=>x>=1).length}/${sc.length} frasi perfette`)}}};
    const fixUI=()=>{for(let i=s0;i<=s1;i++)b.querySelector(`.kxw[data-i="${i}"]`).classList.add("bad");
     b.querySelector("#kxfa").innerHTML=`<input id="kxfi" placeholder="Scrivi la correzione…" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="kxsm" id="kxfo">Correggi</button><button class="kxsm w" id="kxfd">🗑 Togli la parola</button>`;
-    const inp=b.querySelector("#kxfi"),go=v=>fin(kxEq(v,it[2].map(x=>x||"")));b.querySelector("#kxfo").onclick=()=>{if(inp.value.trim())go(inp.value)};inp.onkeydown=e=>{if(e.key==="Enter"&&inp.value.trim())go(inp.value)};b.querySelector("#kxfd").onclick=()=>go("")};
+    const inp=b.querySelector("#kxfi"),go=v=>fin(kxEq(v,it[2].map(x=>x||"")));b.querySelector("#kxfo").onclick=()=>{if(inp.value.trim())go(inp.value)};inp.onkeydown=e=>{if(e.key==="Enter"&&inp.value.trim())go(inp.value)};b.querySelector("#kxfd").onclick=()=>go("");kxSee(b.querySelector(".kxfx"))};
    b.querySelectorAll(".kxw").forEach(x=>x.onclick=()=>{if(found||miss>=2)return;const i=+x.dataset.i;if(i>=s0&&i<=s1){found=true;try{SFX.tap&&SFX.tap()}catch(e){}fixUI()}else{miss++;try{SFX.no()}catch(e){}x.classList.add("miss");setTimeout(()=>x.classList.remove("miss"),400);if(miss>=2){b.querySelector("#kxfa").innerHTML="";fixUI();b.querySelector(".kxfx .n").textContent="L'ERRORE ERA QUI: ORA CORREGGILO"}}})};
   run();return {solve(){const it=T.items[k];b.querySelector(`.kxw[data-i="${it[1][0]}"]`).click();if(it[2][0])b.querySelector("#kxfi").value=it[2][0];(it[2][0]?b.querySelector("#kxfo"):b.querySelector("#kxfd")).click();b.querySelector("#kxfn").click()}}},
  mapl(T,b,api){let k=0;const sc=[];api.hide();
@@ -16631,6 +16690,13 @@ const KXT={
     return {s:(met+len)/(T.pts.length+1),msg:`${met}/${T.pts.length} punti · ${n} parole`}},
    solve(){const t=b.querySelector("#kxtw");if(t)t.click();ta.value=fillN(T.model);txt=ta.value;upd()}}}};
 /* --- il motore --- */
+/* tiene in vista un blocco dentro la pagina della missione (che scorre da sola) */
+function kxScroller(el){let p=el&&el.parentElement;while(p&&p!==document.body){const y=getComputedStyle(p).overflowY;if((y==="auto"||y==="scroll")&&p.scrollHeight>p.clientHeight+2)return p;p=p.parentElement}return document.scrollingElement}
+function kxSee(el){if(!el)return;requestAnimationFrame(()=>{const sc=kxScroller(el),win=sc===document.scrollingElement,r=el.getBoundingClientRect(),top=win?0:sc.getBoundingClientRect().top,bot=win?innerHeight:sc.getBoundingClientRect().bottom;
+ if(r.bottom>bot-8||r.top<top+8){const d=r.height>bot-top-16?r.top-top-8:r.bottom<=bot-8?r.top-top-8:r.bottom-bot+12;sc.scrollBy({top:Math.round(d),behavior:"smooth"})}})}
+function kxKeepVis(b,gap,sh){if(!gap||!sh)return;requestAnimationFrame(()=>{const sc=kxScroller(gap);const st=Math.min(innerHeight,sh.parentNode.getBoundingClientRect().bottom)-sh.offsetHeight;b.style.paddingBottom=sh.offsetHeight+"px";
+ const r=gap.getBoundingClientRect(),top=sc===document.scrollingElement?0:sc.getBoundingClientRect().top;let d=0;if(r.bottom>st-16)d=r.bottom-(st-16);else if(r.top<top+8)d=r.top-top-8;if(d)sc.scrollBy({top:Math.round(d),behavior:"smooth"});
+ new MutationObserver((m,ob)=>{if(!sh.isConnected){b.style.paddingBottom="";ob.disconnect()}}).observe(sh.parentNode,{childList:true})})}
 function mission(id){const M=CITY[id];if(!M)return;G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel()}catch(e){}
  const l=cxLine(id),n=CX_ORDER.indexOf(id)+1;KX={id,M,i:-1,res:[],cur:null};
  app.innerHTML=`<div class="cx ck kx">${kxDefs()}<div class="kxtop"><button class="cxb ckb" id="kxx" aria-label="Esci">✕</button><div class="kxtt"><small style="color:${l.c}">MISSIONE #${n} · ${esc(M.st.toUpperCase())}</small><b>${esc(M.t)}</b><div class="ckstrip" id="kxstrip">${M.tasks.map(t=>`<i></i>`).join("")}</div></div><span class="kxsc" id="kxsc">—</span></div>
@@ -16698,7 +16764,7 @@ const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claud
  put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
  last:Date.now(),
  body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
-  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v191",
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v192",
    pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
  send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
  init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
