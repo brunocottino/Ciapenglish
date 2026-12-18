@@ -45,6 +45,25 @@
 .kxsctx{color:#fff;font-size:15px;line-height:1.4;background:rgba(255,255,255,.08);border-left:4px solid #22e1ff;padding:8px 10px;text-align:left}
 .kxsctx u{text-decoration:none;color:#ffe22e;font-weight:900}
 .kxsopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kxsopts .kxopt{margin:0}
+
+/* missioni: sul telefono la scena è più bassa, così l'esercizio comincia subito */
+@media (max-width:600px){.kxscene svg{height:96px}.kxbub{margin-top:12px;font-size:15px;padding:7px 44px 7px 11px}.kxrub{margin:8px 0 8px}.kxrub b{margin-top:2px;font-size:14.5px}.kxcap{font-size:11.5px}}
+@media (max-width:600px) and (max-height:700px){.kxscene svg{height:80px}}
+/* missioni sul tablet: colonna più larga e testo più grande */
+@media (min-width:760px){.kxtop,.kxpages,.kxbari{max-width:760px}.kxpage{padding:6px 18px 32px}.kxpage>.kxbub,.kxpage>.kxrub,.kxpage>.kxbody{zoom:1.14}.kxscene svg{max-height:230px}.kxsheet{max-width:760px}.kxsheet .kxopt{font-size:18px}.kxsctx{font-size:17px}}
+.kxslow{display:inline-block;margin:4px 0 2px;font:inherit;font-size:12.5px;font-weight:900;padding:4px 10px;border:2px solid #0a0614;background:#fff;color:#0a0614;cursor:pointer;align-self:flex-start}
+.kxslow.on{background:#22e1ff;box-shadow:2px 2px 0 #0a0614}
+.kxpi{display:flex;flex-direction:column;align-items:flex-start}
+.kxcor.kxsp{background:#22e1ff;color:#0a0614}
+/* città: la prossima missione sempre a portata di pollice */
+.ckfab{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:20;display:flex;align-items:center;gap:10px;max-width:min(92vw,520px);width:max-content;font:inherit;font-weight:900;font-size:15px;color:#0a0614;background:#ffe22e;border:3px solid #0a0614;box-shadow:4px 4px 0 #ff2e88;padding:10px 14px;cursor:pointer;transition:transform .25s ease-out}
+.ckfab.on{transform:translate(-50%,0)}.ckfab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ckfab i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:#ff2e88;color:#fff;display:grid;place-items:center;border:2px solid #0a0614}
+.ckall{margin:0}.ckall>summary{list-style:none;cursor:pointer;font-weight:900;font-size:16px;color:#fff;background:#120833;border:3px solid #0a0614;box-shadow:4px 4px 0 #22e1ff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+.ckall>summary::-webkit-details-marker{display:none}.ckall>summary::after{content:"▾";font-size:18px}.ckall[open]>summary::after{content:"▴"}.ckall>.cxln{margin-top:14px}
+@media (min-width:760px){.cx .cxc{max-width:720px}}
+/* spazi da toccare più grandi (dito, non mouse) */
+.kxgap{min-height:34px;padding:2px 8px;cursor:pointer}.kxtxt{line-height:2.25}
+.cx.ck .cxc{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -2628,7 +2647,7 @@ function sayPrep(t,cheer){let x=String(t).replace(/\{N\}/g,S.name||"").replace(/
  x=x.replace(/\bPE\b/g,"P.E.").replace(/\bIT\b(?=\s|$|[.,!?])/g,"I.T.").replace(/\bTV\b/g,"T.V.").replace(/°\s?C\b/g," degrees").replace(/\s?×\s?/g," times ").replace(/\s?÷\s?/g," divided by ").replace(/\s[−-]\s/g," minus ").replace(/\s\+\s/g," plus ").replace(/\s=\s/g," equals ");
  x=x.replace(/\s*(\.\.\.|…)\s*/g," ... ").replace(/[«»"“”]/g,"").replace(/\s+/g," ").trim();
  if(cheer&&!/[.!?]$/.test(x))x+="!";else if(!/[.!?,]$/.test(x))x+=".";return x}
-function say(t,rate){try{if(!window.speechSynthesis){audioHelp();return}const s=speechSynthesis;const base=S.rate||.92;const cheer=/[!]\s*$/.test(t)||/^(well done|great|perfect|super|amazing|brilliant|awesome|cool|yes|hello|hi|welcome|wow|time)/i.test(t.trim());const r=rate&&rate<.7?base*.7:base*(cheer?1.04:1);
+function say(t,rate){try{if(!window.speechSynthesis){audioHelp();return}const s=speechSynthesis;const base=(S.rate||.92)*(window.KX_SLOW?.8:1);const cheer=/[!]\s*$/.test(t)||/^(well done|great|perfect|super|amazing|brilliant|awesome|cool|yes|hello|hi|welcome|wow|time)/i.test(t.trim());const r=rate&&rate<.7?base*.7:base*(cheer?1.04:1);
  const txt=sayPrep(t,cheer);musicDuck(Math.min(6,1+txt.length/14));
  const go=()=>{const u=new SpeechSynthesisUtterance(txt);UTT=u;const v=voice();u.lang=v?v.lang:"en-GB";if(v)u.voice=v;u.rate=r;u.pitch=rate&&rate<.7?1:(cheer?1.06:1.02);u.volume=1;let started=false;
   u.onstart=()=>{started=true;SAY_FAIL=0};u.onerror=ev=>{if(ev.error!=="interrupted"&&ev.error!=="canceled"){SAY_FAIL++;if(SAY_FAIL>=2)audioHelp()}};
@@ -14892,13 +14911,13 @@ const CITY={
     lines:[["Sam","Hi there! What can I get you?"],["you",0],["Sam","Sorry, we haven't got any chicken left. We've only got veggie or beef."],["you",1],["Sam","Good choice. Anything to drink?"],["you",2],["Sam","We've got some, but it isn't very cold, I'm afraid."],["you",3]],
     pool:["Could I have the chicken wrap, please?","Oh, that's a shame. I'll have the veggie one, then.","Have you got any sparkling water?","That's fine. I'll take it anyway.","I'd like a chicken wrap, then.","Yes, I've got some."]},
    {t:"mcloze",sk:"G",say:"Read my tips before you order!",
-    text:"SAM'S TIPS: There aren't [[many|much|a lot|any]] tables here, so come early. We only make [[a few|a little|much|any]] desserts every day, and they go fast! Don't put [[too much|too many|a few|many]] chilli sauce on your wrap: it's really hot. If you have [[any|some|a|much]] questions about allergies, just ask.",
+    text:"SAM'S TIPS: There aren't [[many|much|a little|a lot]] tables here, so come early. We only make [[a few|a little|much|any]] desserts every day, and they go fast! Don't put [[too much|too many|a few|many]] chilli sauce on your wrap: it's really hot. If you have [[any|a|much|a little]] questions about allergies, just ask.",
     why:["«Tables» è numerabile: many.","«Desserts» numerabile: a few = alcuni.","«Sauce» non numerabile: too much.","Nelle domande e con «if» si usa any."]},
    {t:"notes",sk:"L",say:"Listen, I'll tell you today's specials.",title:"TODAY'S SPECIALS",
     audio:"Today's specials are a Mexican burrito for seven pounds fifty and a Thai curry for nine pounds. If you're a student, you get fifteen percent off. We close at half past four today, because it's Sunday. Oh, and we only take cards, no cash.",
     f:[["Burrito: £",["7.50","7.5","7,50"]],["Thai curry: £",["9","9.00","nine"]],["Student discount (%)",["15","fifteen"]],["Closing time",["4:30","4.30","16:30","16.30","half past four"]],["Payment: only",["cards","card","by card"]]]},
    {t:"fix",sk:"G",say:"Mmm… something's wrong in these sentences.",
-    items:[["Can I have an information about the menu?",[3,3],["some","any"],"«Information» non è numerabile: some information."],["How much sandwiches do you want?",[1,1],["many"],"«Sandwiches» è plurale e numerabile: how many."],["There isn't any chairs left.",[1,1],["aren't","are not"],"«Chairs» è plurale: there aren't."]]},
+    items:[["Can I have an information about the menu?",[3,3],["some","any",""],"«Information» non è numerabile: some information (oppure togli «an»)."],["How much sandwiches do you want?",[1,1],["many"],"«Sandwiches» è plurale e numerabile: how many."],["There isn't any chairs left.",[1,1],["aren't","are not"],"«Chairs» è plurale: there aren't."]]},
    {t:"role",sk:"S",say:"So, is this your first time in London? What do you think of it so far?",min:12,
     pts:[["Dici se è la prima volta",["first","second","time","been","never"]],["Dai un'opinione",["think","love","like","amazing","great","big","busy","beautiful","expensive","crowded","cool"]],["Spieghi perché",["because","but","so"]]],
     model:"Yes, it's my first time here! I think London is amazing, but it's very busy and quite expensive."},
@@ -14974,7 +14993,7 @@ const CITY={
   tasks:[
    {t:"notes",sk:"L",say:"Hi, it's Jake! Change of plans…",cap:"Il vocale dura 30 secondi. Puoi ascoltarlo solo due volte.",title:"SATURDAY – NEW PLAN",
     audio:"Hi, it's Jake. Listen, change of plans for Saturday. We were going to meet at the bus station, but there's a strike, so the buses aren't running. Let's meet outside the cinema on King Street instead, at a quarter to ten. My mum's driving us to the beach, so you don't need money for the bus. Oh, and bring your swimming things, because the water park next to the beach is open this weekend. Text me if you can't come!",
-    f:[["Meeting place: outside the",["cinema","the cinema"]],["Street name: … Street",["king"]],["Time",["9:45","9.45","09:45","quarter to ten","a quarter to ten"]],["No buses because of a",["strike"]],["Bring your … things",["swimming","swim"]]]},
+    f:[["Meeting place: outside the",["cinema","the cinema"]],["Street name: … Street",["king","king street"]],["Time",["9:45","9.45","09:45","quarter to ten","a quarter to ten"]],["No buses because of a",["strike"]],["Bring your … things",["swimming","swim"]]]},
    {t:"lquiz",sk:"L",say:"My sister Mia always has an opinion…",who:{A:"Mia",B:"Jake"},
     lines:[["A","Are you taking your new friend to the water park? It's really expensive, you know."],["B","I know, but Mum got two free tickets at work."],["A","Lucky you! Last time I went, I was waiting in the queue for an hour when it started to rain."],["B","Well, the forecast says it'll be sunny all weekend."]],
     qs:[["Come ha avuto i biglietti Jake?","Glieli ha regalati il lavoro della mamma","Li ha comprati online","Glieli ha dati Mia"],["Che cosa è successo a Mia l'ultima volta?","Ha piovuto mentre era in fila","Ha perso il biglietto","Il parco era chiuso"],["Che tempo farà?","Sole tutto il weekend","Pioggia sabato","Nuvoloso e poi sole"]]},
@@ -15002,13 +15021,13 @@ const CITY={
     text:"[[Dear Sir or Madam|Hi guys|Hey there|Dear friend]], I am writing [[to ask|for asking|that I ask|for ask]] for some information about your photography course. [[Could you tell me|Tell me|I want know|You tell me]] whether the price includes equipment? [[I look forward to hearing from you.|See ya!|Write me soon.|Bye bye!]] [[Yours faithfully|Love|XOXO|Cheers]], {N}",
     why:["Non conosci il nome: Dear Sir or Madam.","Scopo: I am writing TO + verbo.","Richiesta cortese: Could you tell me…?","Chiusura formale tipica.","Con «Dear Sir or Madam» si chiude con Yours faithfully."]},
    {t:"cloze",sk:"G",say:"Complete the rest of the email.",
-    text:"I would like to join the course on 15th June. [[If]] it rains, will we still take photos outside? I am 13, [[so]] I think I can get the student price. I have a smartphone, [[but|although|though]] I do not have a real camera. If the course [[is]] full, please put me on the waiting list.",
+    text:"I would like to join the course on 15th June. [[If|When]] it rains, will we still take photos outside? I am 13, [[so]] I think I can get the student price. I have a smartphone, [[but|although|though]] I do not have a real camera. If the course [[is]] full, please put me on the waiting list.",
     why:["First conditional: if + presente.","Conseguenza: so.","Contrasto: but / although.","First conditional: if + presente (is)."]},
    {t:"write",sk:"W",prompt:"Scrivi tu l'email completa a Ms Lee (40–70 parole): saluto formale, perché scrivi, almeno DUE domande (es. orario, cosa portare) e chiusura formale.",min:40,max:70,
     pts:[["Saluto formale",["dear"]],["Scopo dell'email",["writing to","would like","i am writing","i'm writing"]],["Almeno due domande",["??"]],["Chiusura formale",["yours","regards","best wishes","look forward"]]],
     model:"Dear Ms Lee, I am writing to book a place on the photography course in June. Could you tell me what time the classes start? Do I need to bring a laptop, or is a smartphone enough? I look forward to hearing from you. Yours sincerely, {N}"},
    {t:"fix",sk:"G",say:"One mistake per sentence. Find it!",
-    items:[["I am writing for ask some information.",[3,3],["to"],"I am writing TO ask."],["If it will rain, we will stay inside.",[2,2],[""],"Nella frase con if (first conditional) non si usa will."],["I look forward to hear from you.",[4,4],["hearing"],"Look forward to + -ing."]]}]},
+    items:[["I am writing for ask some information.",[3,3],["to"],"I am writing TO ask."],["If it will rain, we will stay inside.",[2,3],["rains","rains,"],"Nella frase con if (first conditional) si usa il presente: if it rains."],["I look forward to hear from you.",[4,4],["hearing"],"Look forward to + -ing."]]}]},
  shop:{t:"Shopping a Oxford Street",st:"Negozio",min:10,scene:"shop",focus:"comparativi e superlativi · too / enough · reclami e rimborsi",
   npc:{n:"Zoe",role:"commessa",look:{sk:"#f5d0b5",h:"pony",hc:"#e8c25a",top:"#ff2e88",o:"jacket",a2:"#fff",bc:"#8a6a2a",eye:"rnd",ey:"#3a8ad0",lash:1,mo:"lips",lc:"#ff5f9a",br:"thin",no:"btn"}},
   brief:"Regali da comprare e un paio di scarpe da restituire. Devi confrontare, scegliere e far valere i tuoi diritti.",
@@ -15068,7 +15087,7 @@ const CITY={
    {t:"mmatch",sk:"R",say:"Read the signs around the museum.",title:"WHAT DO THE SIGNS MEAN?",people:[["Cartello 1","WONDERLAB: Under-7s must be with an adult at all times.",0],["Cartello 2","Last admission 17:15. Galleries close at 17:50.",1],["Cartello 3","Flash photography is not permitted.",2],["Cartello 4","Gallery 5 is closed today for repairs.",4]],
     opts:[["A","Young children can't be here alone."],["B","You can't go in after a quarter past five."],["C","You can take pictures, but without flash."],["D","You must pay to take photographs."],["E","You can't visit one room today."]]},
    {t:"cloze",sk:"G",say:"Write a postcard to your grandma!",
-    text:"Dear Grandma, I'm having a great time [[in]] London! Yesterday we went to the Natural History Museum, [[which]] is huge. I have [[never]] seen such a big skeleton! Tomorrow we [[are|'re]] going to visit the Tower of London. I'll tell you everything [[when|after]] I get home. Love, {N}",
+    text:"Dear Grandma, I'm having a great time [[in]] London! Yesterday we went to the Natural History Museum, [[which]] is huge. I have [[never]] seen such a big skeleton! Tomorrow we [[are|'re]] going to visit the Tower of London. I'll tell you everything [[when|after|once]] I get home. Love, {N}",
     why:["IN + città.","Relativa per cose: which.","Present perfect con never.","Futuro con going to: are going to.","When + presente per il futuro."]},
    {t:"write",sk:"W",prompt:"Scrivi alla tua classe (40–60 parole) com'è andato lo scambio a Londra: il posto più bello, una cosa che hai fatto, una cosa che farai e come ti senti.",min:40,max:60,
     pts:[["Il posto migliore",["best","favourite","most"]],["Una cosa al passato",["visited","went","saw","was","tried","ate"]],["Una cosa al futuro",["going to","will","'ll","tomorrow","next"]],["Come ti senti e perché",["because","happy","sad","excited","tired","miss"]]],
@@ -15573,7 +15592,7 @@ button.ckgo:active{transform:rotate(-1deg) translate(3px,3px);box-shadow:2px 2px
 .kxw{border:2.5px solid #0a0614;background:#f1ecff;padding:5px 8px;font-weight:800;font-size:17px;border-radius:3px;color:#0a0614}
 .kxw.bad{background:#ff2e88;color:#fff;text-decoration:line-through}.kxw.miss{animation:ckshake .35s;background:#ffc2d8}
 .kxfxa{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.kxhint{font-weight:800;color:#6a5a8a;font-size:14px}
-.kxfxa input{flex:1 1 100%;font:inherit;font-size:17px;font-weight:800;padding:9px 10px;border:3px solid #0a0614;outline:none;color:#0a0614}
+.kxfxa input{flex:1 1 100%;font:inherit;font-size:17px;font-weight:800;padding:9px 10px;border:3px solid #0a0614;outline:none;color:#0a0614;background:#fff;caret-color:#ff2e88;border-radius:0}.kxfxa input::placeholder{color:#7a7390;font-weight:700}.kxfxa input:focus{box-shadow:0 0 0 3px #22e1ff}
 .kxsm{background:#ffe22e;color:#0a0614;border:3px solid #0a0614;box-shadow:3px 3px 0 #0a0614;padding:8px 12px;font-weight:900;font-size:14px}.kxsm.w{background:#fff}
 .kxres{margin-top:10px;font-weight:800;font-size:15px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.kxres .good{color:#0a7a3c}.kxres .bad{color:#b0184a}
 .kxpage>.kxbody>.kxres .good{color:#22e1ff}.kxpage>.kxbody>.kxres .bad{color:#ff8ab8}
@@ -16200,6 +16219,14 @@ function cityMap(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel(
  $("#cxback").onclick=pathHub;$("#ckgear").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}gearOpen()};if($("#ckzoom")){ckCenter(nxt);ckMiniBind();$("#ckzoom").onclick=()=>{const f=!ckFit();try{localStorage.setItem("ckfit",f?"1":"0")}catch(e){}$("#ckscroll").classList.toggle("fit",f);$("#ckmini").hidden=f;$("#ckzoom").textContent=f?"🔍 INGRANDISCI":"🗺️ TUTTA LA CITTÀ";const dg=app.querySelector(".ckdrag");if(dg)dg.hidden=f;ckCenter(nxt)};}ck3Bind(nxt);if($("#ck3sw"))$("#ck3sw").onclick=()=>{try{localStorage.setItem("ck3",ck3On()?"0":"1")}catch(e){}try{SFX.tap&&SFX.tap()}catch(e){}cityMap()};$("#cklook").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}kxLook(cityMap)};if($("#ckgo")&&nxt)$("#ckgo").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}missionIntro(nxt)};
  app.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.m;if(!cxOpen(id)){try{SFX.no()}catch(e){}toastTop("🔒 Prima completa la missione precedente di questa linea");return}try{SFX.tap&&SFX.tap()}catch(e){}missionIntro(id)}));
  scrollTo(0,0)}
+
+/* città: prima la prossima missione, poi la mappa; elenco completo richiudibile sul telefono; bottone fisso quando il principale esce dallo schermo */
+{const f0=cityMap;cityMap=function(){const r=f0.apply(this,arguments);try{const c=app.querySelector(".cx.ck .cxc");if(c&&!c.dataset.ord){c.dataset.ord=1;const me=c.querySelector(".ckme"),go=c.querySelector("#ckgo"),trip=c.querySelector(".cktrip");
+  if(me&&go)me.after(go);
+  const ls=[...c.querySelectorAll(":scope>.cxln")];if(ls.length){const d=document.createElement("details");d.className="ckall";d.open=innerWidth>=760;d.innerHTML=`<summary>📋 Tutte le 9 missioni, linea per linea</summary>`;ls[0].before(d);ls.forEach(x=>d.appendChild(x))}
+  document.querySelectorAll(".ckfab").forEach(x=>x.remove());
+  if(go&&"IntersectionObserver" in window){const t=(go.querySelector("b")||{}).textContent||"Prossima missione";const fab=document.createElement("button");fab.className="ckfab";fab.innerHTML=`<i>▶</i><span>${esc(t)}</span>`;fab.onclick=()=>go.click();app.querySelector(".cx.ck").appendChild(fab);
+   const io=new IntersectionObserver(es=>es.forEach(e=>fab.classList.toggle("on",!e.isIntersecting&&e.boundingClientRect.top<0)),{threshold:0});io.observe(go)}}}catch(e){console.error(e)}return r}}
 /* ---------- Ciap City · esercizi extra: quando rigiochi una missione, alcuni esercizi cambiano (stessa abilità, stessa grammatica, situazioni nuove) ---------- */
 const CX_EXTRA={
  food:[
@@ -16208,7 +16235,7 @@ const CX_EXTRA={
    qs:[["Che problema c'è con i burger vegetariani?","Ne restano pochi e hanno il formaggio","Sono finiti","Costano troppo"],["Perché le patatine sono gratis?","È una studentessa ed è prima delle due","È il suo compleanno","Il burger è freddo"],["Che cosa chiede alla fine?","Un po' più di ketchup","Un bicchiere d'acqua","Lo scontrino"]]},
   {t:"tfn",sk:"R",say:"Look at our menu board!",title:"SAM'S STREET FOOD",
    text:["All our wraps are made fresh every morning with local bread.","We haven't got any nuts in the kitchen, but some sauces contain milk.","Hot drinks are £2.50. Cold drinks are £2, and water is free if you bring your own bottle.","There aren't many seats, so most people eat in the park across the road.","Card only. Sorry, no cash!"],
-   items:[["The bread comes from a local bakery.","T",0],["Some sauces have nuts in them.","F",1],["You can get free water with your own bottle.","T",2],["The park is behind the market.","N",-1],["You can pay with coins.","F",4]]},
+   items:[["The wraps are made every morning.","T",0],["Some sauces have nuts in them.","F",1],["You can get free water with your own bottle.","T",2],["The park is behind the market.","N",-1],["You can pay with coins.","F",4]]},
   {t:"cloze",sk:"G",say:"Help me write the shopping list!",cap:"Una parola per spazio.",
    text:"We need [[some]] onions and a [[few]] tomatoes. We haven't got [[any]] rice left. How [[much]] cheese is there in the fridge? There's only [[a]] little.",
    why:["Frase affermativa: some.","«Tomatoes» numerabile: a few.","Frase negativa: any.","«Cheese» non numerabile: how much.","Un po' di (non numerabile): a little."]}],
@@ -16244,7 +16271,7 @@ const CX_EXTRA={
  voice:[
   {t:"notes",sk:"L",say:"Here's another voice message!",title:"JAKE'S PLAN",
    audio:"Hey! Sorry I didn't answer, I was playing football when you called. So, how about meeting at the skate park on Saturday? Let's say at half past two. My cousin Mia is coming too. Why don't you bring your camera? The light is amazing in the afternoon.",
-   f:[["Jake was … when you called",["playing football","playing"]],["Place",["skate park","the skate park"]],["Time",["2:30","2.30","14:30","14.30","half past two"]],["Who is coming too",["mia","his cousin","cousin mia"]],["Bring your …",["camera"]]]},
+   f:[["Jake was … when you called",["playing football","playing"]],["Place",["skate park","the skate park"]],["Time",["2:30","2.30","14:30","14.30","half past two"]],["Who is coming too",["mia","his cousin","cousin mia","his cousin mia","jake's cousin","jake's cousin mia"]],["Bring your …",["camera"]]]},
   {t:"fix",sk:"G",say:"Check my story before I post it!",
    items:[["While I walked home, it started to rain.",[2,2],["was walking"],"Azione in corso interrotta: past continuous (was walking)."],["Why don't we going to the cinema?",[3,3],["go"],"Dopo «Why don't we» il verbo va alla forma base: go."],["How about meet at six?",[2,2],["meeting"],"Dopo «How about» si usa la forma -ing."]]},
   {t:"tfn",sk:"R",say:"Read the group chat!",title:"WEEKEND PLANS",
@@ -16313,8 +16340,13 @@ const KX_RUB={tfn:["Read the text. Are the sentences True, False or Doesn't say?
  write:["Write your answer. Include all the points.","Scrivi la risposta e includi tutti i punti della lista."],
  role:["Answer the question with complete sentences.","Rispondi a voce (oppure per iscritto) con frasi complete."]};
 let KX=null,KXU=0;
-const kxN=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/£/g,"").replace(/,/g,".").replace(/[!?;:"«»()]/g," ").replace(/\.$/,"").replace(/\s+/g," ").trim().replace(/^the /,"");
-function kxEq(v,list){const a=kxN(v);return list.some(x=>{const b=kxN(fillN(x));if(a===b)return true;const fa=parseFloat(a),fb=parseFloat(b);return /^[\d.:]+$/.test(a)&&/^[\d.:]+$/.test(b)&&!a.includes(":")&&!b.includes(":")&&fa===fb})}
+const kxN=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/£/g,"").replace(/%|\bper ?cent\b/g,"").replace(/,/g,".").replace(/[!?;:"«»()]/g," ").replace(/\.$/,"").replace(/\s+/g," ").trim().replace(/^the /,"").replace(/\s*\b(minutes?|mins?|pounds?|metres?|meters?)$/,"").trim();
+/* orari scritti in modi diversi: 4:30, 4.30, 4 30, 4.30pm, 16:30 sono la stessa cosa */
+function kxTime(s){s=String(s).toLowerCase().replace(/o'?clock/,"").replace(/\s+/g," ").trim();const pm=/p\.?\s?m\.?$/.test(s);s=s.replace(/\s*[ap]\.?\s?m\.?$/,"").trim();const m=s.match(/^(\d{1,2})(?:[:. ](\d{2}))?$/);if(!m)return null;let h=+m[1];const mi=+(m[2]||0);if(h>24||mi>59)return null;if(pm&&h<12)h+=12;return (h%12)*60+mi}
+function kxLev(a,b){if(Math.abs(a.length-b.length)>1)return 9;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let pr=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,pr+(a[i-1]===b[j-1]?0:1));pr=t}}return d[b.length]}
+/* negli appunti di ascolto una lettera sbagliata in una parola lunga non è un errore di comprensione */
+function kxNear(v,list){const a=kxN(v);return a.length>=5&&list.some(x=>{const b=kxN(fillN(x));return b.length>=5&&/^[a-z' ]+$/.test(b)&&kxLev(a,b)<=1})}
+function kxEq(v,list){const a=kxN(v);return list.some(x=>{const b=kxN(fillN(x));if(a===b)return true;const ta=kxTime(v),tb=kxTime(fillN(x));if(ta!=null&&tb!=null&&ta===tb&&/[:.]|[ap]\.?\s?m|o'?clock/i.test(String(v)+" "+String(x)))return true;const fa=parseFloat(a),fb=parseFloat(b);return /^[\d.:]+$/.test(a)&&/^[\d.:]+$/.test(b)&&!a.includes(":")&&!b.includes(":")&&fa===fb})}
 function kxHas(txt,k){const t=" "+String(txt).toLowerCase().replace(/[’‘`]/g,"'")+" ";
  if(k==="?")return /\?/.test(t);if(k==="??")return (t.match(/\?/g)||[]).length>=2;if(k.startsWith("re:"))return new RegExp(k.slice(3),"i").test(t);if(k[0]==="'")return t.includes(k);
  return new RegExp("(^|[^a-z'])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^a-z]|$)").test(t)}
@@ -16322,7 +16354,7 @@ const kxParse=(txt,fn)=>{let out="",last=0,m;const re=/\[\[([^\]]+)\]\]/g;while(
 const kxWords=s=>String(s).trim().split(/\s+/).filter(w=>/[a-z0-9]/i.test(w)).length;
 function kxDlg(lines,rate){try{const s=speechSynthesis;s.cancel();const all=s.getVoices().filter(v=>/^en/i.test(v.lang)),v1=voice(),v2=all.find(v=>v1&&v.name!==v1.name&&/gb|us|au|ie/i.test(v.lang))||v1;
  try{musicDuck(Math.min(30,4+lines.join(" ").length/14))}catch(e){}
- setTimeout(()=>lines.forEach(([w,t])=>{const u=new SpeechSynthesisUtterance(sayPrep(fillN(t))),vv=w==="A"?v1:v2;if(vv)u.voice=vv;u.lang=vv?vv.lang:"en-GB";u.rate=(S.rate||.92)*(rate||1);u.pitch=w==="A"?1.12:(v1===v2?.8:.98);s.speak(u)}),120)}catch(e){}}
+ setTimeout(()=>lines.forEach(([w,t])=>{const u=new SpeechSynthesisUtterance(sayPrep(fillN(t))),vv=w==="A"?v1:v2;if(vv)u.voice=vv;u.lang=vv?vv.lang:"en-GB";u.rate=(S.rate||.92)*(rate||1)*(window.KX_SLOW?.8:1);u.pitch=w==="A"?1.12:(v1===v2?.8:.98);s.speak(u)}),120)}catch(e){}}
 /* --- le scene a fumetto --- */
 const KX_PAL={day:["#3d9df0","#8fd0ff","#fff1c2","#9a8fe0","#5a4aa8"],dusk:["#3a1670","#c2187a","#ff9a6e","#6a2a9a","#2b1260"],night:["#0f0630","#2a1260","#6a1a7a","#2b1258","#1a0a3a"]};
 const KX_SCN={food:"day",dirs:"day",signs:"day",shop:"dusk",station:"dusk",voice:"dusk",tickets:"night",chat:"night",email:"night"};
@@ -16569,7 +16601,7 @@ function kxEdit(base,after){const c=cefr(),o=Object.assign({},base,{id:"cu",n:"I
  $("#edback").onclick=()=>kxLook(after);
  $("#edok").onclick=()=>{c.cavx=o;c.cav="cu";save();try{SFX.ok&&SFX.ok()}catch(e){}toastTop("✔ Look salvato!");kxLook(after)};scrollTo(0,0)}
 function kxScene(M,T){const sc=M.scene;
- return `<div class="kxscene"><svg viewBox="0 0 360 150" aria-hidden="true">${kxBg(sc)}<g transform="translate(98 8) scale(.9)">${kxProp(sc)}</g><g transform="translate(84 56) scale(-.8 .8)">${kxFig(kxMe())}</g><g transform="translate(262 37) scale(.94)">${kxFig(M.npc.look)}</g></svg>${T.cap?`<div class="kxcap">${esc(fillN(T.cap))}</div>`:""}<span class="kxnm me">${esc(S.name||"TU")}</span><span class="kxnm">${esc(M.npc.n)}</span></div>
+ return `<div class="kxscene"><svg viewBox="0 0 360 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${kxBg(sc)}<g transform="translate(98 8) scale(.9)">${kxProp(sc)}</g><g transform="translate(84 56) scale(-.8 .8)">${kxFig(kxMe())}</g><g transform="translate(262 37) scale(.94)">${kxFig(M.npc.look)}</g></svg>${T.cap?`<div class="kxcap">${esc(fillN(T.cap))}</div>`:""}<span class="kxnm me">${esc(S.name||"TU")}</span><span class="kxnm">${esc(M.npc.n)}</span></div>
   ${T.say?`<div class="kxbub"><b>${esc(M.npc.n.toUpperCase())}</b>${esc(fillN(T.say))}<button class="kxsay" data-say="${esc(fillN(T.say))}" aria-label="Ascolta">🔊</button></div>`:""}`}
 /* --- la mappa di Westminster per gli esercizi di indicazioni --- */
 const KXMAP={A:[318,190,38,60],B:[4,100,38,50],C:[198,100,38,50],D:[318,100,38,50],E:[4,8,38,52],F:[200,8,80,52]};
@@ -16582,9 +16614,10 @@ function kxMapSvg(mode,target){const road=`<g fill="#f4efe2" stroke="#0a0614" st
   :L===target?`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#22e1ff" stroke="#0a0614" stroke-width="3"/><text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" class="kxlm">PHARMACY</text></g>`:`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#d8d2c4" stroke="#0a0614" stroke-width="2.5"/>`).join("");
  return `<div class="kxmap"><svg viewBox="0 0 360 260">${road}${land}${lt}<g transform="translate(180 246)"><path d="M0-16L10 0H4V12H-4V0H-10Z" fill="#ff2e88" stroke="#0a0614" stroke-width="2.5"/></g><text x="196" y="254" class="kxyou">YOU</text></svg></div>`}
 /* --- i tipi di esercizio --- */
-const kxPlayer=(label,n)=>`<div class="kxplay" id="kxpl"><button class="kxpb" id="kxpb" aria-label="Ascolta">▶</button><div class="kxpi"><b>${label}</b><span id="kxpn">Ascolti rimasti: ${n}</span><div class="kxwave">${Array.from({length:18},(_,i)=>`<i style="animation-delay:${(i*53)%600}ms"></i>`).join("")}</div></div></div>`;
-function kxBindPlayer(b,n,play,dur){let left=n;const pb=b.querySelector("#kxpb"),pl=b.querySelector("#kxpl");
- pb.onclick=()=>{if(left<=0)return;left--;b.querySelector("#kxpn").textContent=left?`Ascolti rimasti: ${left}`:"Ascolti finiti";pb.disabled=true;pl.classList.add("on");play();setTimeout(()=>{pl.classList.remove("on");pb.disabled=left<=0},dur)};return {reveal(){pb.disabled=false;left=99;b.querySelector("#kxpn").textContent="Riascolta quando vuoi"}}}
+const kxPlayer=(label,n)=>`<div class="kxplay" id="kxpl"><button class="kxpb" id="kxpb" aria-label="Ascolta">▶</button><div class="kxpi"><b>${label}</b><span id="kxpn">Ascolti rimasti: ${n}</span><button class="kxslow" id="kxslow" aria-pressed="false">🐢 Più lento</button><div class="kxwave">${Array.from({length:18},(_,i)=>`<i style="animation-delay:${(i*53)%600}ms"></i>`).join("")}</div></div></div>`;
+function kxBindPlayer(b,n,play,dur){let left=n;const pb=b.querySelector("#kxpb"),pl=b.querySelector("#kxpl"),sl=b.querySelector("#kxslow");window.KX_SLOW=false;
+ if(sl)sl.onclick=()=>{window.KX_SLOW=!window.KX_SLOW;sl.classList.toggle("on",window.KX_SLOW);sl.setAttribute("aria-pressed",window.KX_SLOW);try{SFX.tap&&SFX.tap()}catch(e){}};
+ pb.onclick=()=>{if(left<=0)return;left--;b.querySelector("#kxpn").textContent=left?`Ascolti rimasti: ${left}`:"Ascolti finiti";pb.disabled=true;pl.classList.add("on");play();setTimeout(()=>{pl.classList.remove("on");pb.disabled=left<=0},dur*(window.KX_SLOW?1.3:1))};return {reveal(){pb.disabled=false;left=99;b.querySelector("#kxpn").textContent="Riascolta quando vuoi"}}}
 const kxDur=t=>1200+String(t).length*62;
 const kxTrans=h=>`<details class="kxtr"><summary>📜 Leggi la trascrizione</summary><div>${h}</div></details>`;
 const kxWhy=(why,res)=>why&&why.length?`<div class="kxwhyl"><b>PERCHÉ</b>${why.map((w,k)=>`<div class="${res[k]?"ok":"no"}">${k+1}. ${esc(w)}</div>`).join("")}</div>`:"";
@@ -16618,7 +16651,7 @@ const KXT={
    solve(){ins.forEach((x,k)=>x.value=G0[k][0]);api.ready(true)}}},
  notes(T,b,api){b.innerHTML=kxPlayer("Messaggio audio",2)+`<div class="kxnote"><h4>📝 ${esc(T.title||"NOTES")}</h4>${T.f.map((f,k)=>`<div class="kxnr"><label for="kxf${k}">${esc(f[0])}</label><input class="kxin" id="kxf${k}" data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`).join("")}</div><div id="kxw"></div>`;
   const P=kxBindPlayer(b,2,()=>say(T.audio),kxDur(T.audio)),ins=[...b.querySelectorAll(".kxin")];ins.forEach(x=>x.oninput=()=>api.ready(ins.every(y=>y.value.trim())));
-  return {check(){const res=ins.map((x,k)=>{const ok=kxEq(x.value,T.f[k][1]);x.disabled=true;x.classList.add(ok?"ok":"no");if(!ok)x.insertAdjacentHTML("afterend",`<b class="kxcor">${esc(T.f[k][1][0])}</b>`);return ok});P.reveal();
+  return {check(){const res=ins.map((x,k)=>{const ex=kxEq(x.value,T.f[k][1]),ok=ex||kxNear(x.value,T.f[k][1]);x.disabled=true;x.classList.add(ok?"ok":"no");if(!ok)x.insertAdjacentHTML("afterend",`<b class="kxcor">${esc(T.f[k][1][0])}</b>`);else if(!ex)x.insertAdjacentHTML("afterend",`<b class="kxcor kxsp">si scrive: ${esc(T.f[k][1][0])}</b>`);return ok});P.reveal();
     b.querySelector("#kxw").innerHTML=kxTrans(esc(T.audio));const ok=res.filter(Boolean).length;return {s:ok/ins.length,msg:`${ok}/${ins.length} informazioni giuste`}},
    solve(){ins.forEach((x,k)=>x.value=T.f[k][1][0]);api.ready(true)}}},
  lquiz(T,b,api){const Q=T.qs.map(q=>({a:q[1],o:shuffle(q.slice(1)),v:null})),txt=T.lines.map(l=>l[1]).join(" ");
@@ -16683,7 +16716,7 @@ const KXT={
     try{rec=new SRec()}catch(e){MIC_STATE="blocked";return}busy=true;rec.lang="en-GB";rec.continuous=true;rec.interimResults=true;const base=txt?txt+" ":"";m.classList.add("rec");b.querySelector("#kxrs").textContent="Ti ascolto… tocca di nuovo quando hai finito.";
     rec.onresult=ev=>{let s="";for(let i=0;i<ev.results.length;i++)s+=ev.results[i][0].transcript+" ";txt=(base+s).trim();hd.textContent=txt;upd()};
     rec.onerror=ev=>{if(["not-allowed","service-not-allowed","audio-capture"].includes(ev.error)){MIC_STATE="blocked";const t=b.querySelector("#kxtw");if(t)t.click()}};
-    rec.onend=()=>{busy=false;m.classList.remove("rec");MIC_STATE=txt?"ok":MIC_STATE;b.querySelector("#kxrs").textContent=txt?"Puoi aggiungere altro col microfono, oppure tocca Controlla.":"Non ti ho sentito: parla forte e vicino al telefono."};
+    rec.onend=()=>{busy=false;m.classList.remove("rec");MIC_STATE=txt?"ok":MIC_STATE;b.querySelector("#kxrs").textContent=txt?"Puoi aggiungere altro col microfono, oppure tocca Controlla.":"Non ti ho sentito: parla forte e vicino al telefono.";const tw=b.querySelector("#kxtw");if(tw&&txt)tw.textContent="✏️ Il telefono ha capito male? Correggi"};
     try{rec.start()}catch(e){busy=false}setTimeout(()=>{if(busy)try{rec.stop()}catch(e){}},40000)}}
   return {check(){try{rec&&rec.abort()}catch(e){}ta.readOnly=true;const n=kxWords(txt),met=T.pts.filter(p=>p[1].some(x=>kxHas(txt,x))).length,len=n>=T.min?1:n>=T.min*.6?.5:0;const m=b.querySelector("#kxmic");if(m)m.disabled=true;
     b.querySelector("#kxw").innerHTML=`<div class="kxmodel"><b>COSÌ POTRESTI RISPONDERE</b>${esc(fillN(T.model))} <button class="kxsay" data-say="${esc(fillN(T.model))}">🔊</button></div>`;
@@ -16691,7 +16724,7 @@ const KXT={
    solve(){const t=b.querySelector("#kxtw");if(t)t.click();ta.value=fillN(T.model);txt=ta.value;upd()}}}};
 /* --- il motore --- */
 /* tiene in vista un blocco dentro la pagina della missione (che scorre da sola) */
-function kxScroller(el){let p=el&&el.parentElement;while(p&&p!==document.body){const y=getComputedStyle(p).overflowY;if((y==="auto"||y==="scroll")&&p.scrollHeight>p.clientHeight+2)return p;p=p.parentElement}return document.scrollingElement}
+function kxScroller(el){let p=el&&el.parentElement;while(p&&p!==document.body){const y=getComputedStyle(p).overflowY;if(y==="auto"||y==="scroll")return p;p=p.parentElement}return document.scrollingElement}
 function kxSee(el){if(!el)return;requestAnimationFrame(()=>{const sc=kxScroller(el),win=sc===document.scrollingElement,r=el.getBoundingClientRect(),top=win?0:sc.getBoundingClientRect().top,bot=win?innerHeight:sc.getBoundingClientRect().bottom;
  if(r.bottom>bot-8||r.top<top+8){const d=r.height>bot-top-16?r.top-top-8:r.bottom<=bot-8?r.top-top-8:r.bottom-bot+12;sc.scrollBy({top:Math.round(d),behavior:"smooth"})}})}
 function kxKeepVis(b,gap,sh){if(!gap||!sh)return;requestAnimationFrame(()=>{const sc=kxScroller(gap);const st=Math.min(innerHeight,sh.parentNode.getBoundingClientRect().bottom)-sh.offsetHeight;b.style.paddingBottom=sh.offsetHeight+"px";
@@ -16701,9 +16734,9 @@ function mission(id){const M=CITY[id];if(!M)return;G=null;try{closeModal()}catch
  const l=cxLine(id),n=CX_ORDER.indexOf(id)+1;KX={id,M,i:-1,res:[],cur:null};
  app.innerHTML=`<div class="cx ck kx">${kxDefs()}<div class="kxtop"><button class="cxb ckb" id="kxx" aria-label="Esci">✕</button><div class="kxtt"><small style="color:${l.c}">MISSIONE #${n} · ${esc(M.st.toUpperCase())}</small><b>${esc(M.t)}</b><div class="ckstrip" id="kxstrip">${M.tasks.map(t=>`<i></i>`).join("")}</div></div><span class="kxsc" id="kxsc">—</span></div>
   <div class="kxpages" id="kxpages"></div><div class="kxbar" id="kxbar"><div class="kxbari"><div class="kxfb" id="kxfb"></div><button class="kxgo" id="kxgo" disabled>Controlla</button></div></div></div>`;
- $("#kxx").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}KX=null;cityMap()};
+ $("#kxx").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}window.KX_SLOW=false;KX=null;cityMap()};
  app.querySelector(".kx").addEventListener("click",e=>{const s=e.target.closest(".kxsay");if(s)say(s.dataset.say,.92)});kxNext()}
-function kxNext(){if(!KX)return;KX.i++;try{speechSynthesis.cancel()}catch(e){}const M=KX.M,i=KX.i,T0=M.tasks[i],host=$("#kxpages");if(!host)return;
+function kxNext(){if(!KX)return;KX.i++;window.KX_SLOW=false;try{speechSynthesis.cancel()}catch(e){}const M=KX.M,i=KX.i,T0=M.tasks[i],host=$("#kxpages");if(!host)return;
  app.querySelectorAll("#kxstrip i").forEach((e,k)=>e.className=k<i?"dn":k===i?"cur":"");app.querySelectorAll(".kxsheet").forEach(x=>x.remove());
  host.querySelectorAll(".kxpage").forEach(p=>{p.classList.remove("in");p.classList.add("out");setTimeout(()=>p.remove(),400)});
  if(!T0)return kxEnd();
@@ -16725,7 +16758,7 @@ function kxEnd(){const c=cefr(),id=KX.id,M=KX.M,R=KX.res.filter(Boolean),pct=R.l
  pg.innerHTML=`<div class="kxend"><div class="kxbig"><svg viewBox="-80 -60 160 120"><polygon points="${ckBurst(16,78,54,.72,.3)}" fill="${pass?"#ffe22e":"#ff2e88"}"/></svg><b>${P}%</b></div>
   <h2>${pass?"MISSIONE COMPIUTA!":"NON ANCORA…"}</h2>
   ${pass?`<div class="kxcovw">${kxCover(id,1)}<span class="kxcovtag">${first?"NUOVA COPERTINA!":better?"VOTO MIGLIORATO!":"NELLA TUA COLLEZIONE"}</span></div>`:""}
-  <p class="kxendp">${pass?(first?`Copertina #${n} sbloccata con voto <b>${g}</b>.`:better?`Da ${prevG} a <b>${g}</b>: la copertina si aggiorna.`:`Voto di oggi <b>${g}</b> · il tuo record resta <b>${kxGrade(best)}</b> (${best}%).`):"Per passare serve almeno il 55% (voto C). Qui si allena il livello B1: riprova, adesso sai dove sono le trappole."}</p>
+  <p class="kxendp">${pass?(first?`Copertina #${n} sbloccata con voto <b>${g}</b>.`:better?`Da ${prevG} a <b>${g}</b>: la copertina si aggiorna.`:`Voto di oggi <b>${g}</b> · il tuo record resta <b>${kxGrade(best)}</b> (${best}%).`):"Per passare serve almeno il 55% (voto C). Qui si allena l'inglese A2, già vicino al B1: riprova, adesso sai dove sono le trappole."}</p>
   <div class="kxgrl">${KX_GR.map(([L,q])=>`<span class="${L===g?"on":""}"><b>${L}</b>${q}%+</span>`).join("")}</div>
   ${up?`<div class="kxrankup"><small>NUOVO GRADO A CIAP CITY</small><b>${r1.n}</b></div>`:""}
   <div class="kxskl"><b class="kxskh">LE TUE ABILITÀ IN QUESTA MISSIONE</b>${skl.map(([k,v])=>`<div class="kxskr"><span>${KX_SK[k][1]}</span><i><u style="width:${v}%;--c:${KX_SK[k][2]}"></u></i><b>${v}%</b></div>`).join("")}</div>
@@ -16764,7 +16797,7 @@ const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claud
  put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
  last:Date.now(),
  body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
-  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v192",
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v193",
    pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
  send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
  init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
