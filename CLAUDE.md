@@ -11,6 +11,7 @@
 | Data | Versione |
 |---|---|
 | 2026-12-13 | v188 |
+| 2026-12-21 | v196 |
 
 ## Altre regole
 - Non dare lo zip a ogni miglioramento.
