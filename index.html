@@ -13195,14 +13195,15 @@ function ciapCity(o){o=o||{};/* lite: la città vista da lontano nel percorso de
  const SIDE=t=>!t.every(p=>Math.abs(p[1]-t[0][1])<1e-4),FZ=b=>b.filter(t=>t.every(p=>p[2]>1e-4)),FX=b=>b.filter(t=>t.every(p=>p[0]>1e-4));
  const bm=(A,B,th,col,geo)=>{const ex=B[0]-A[0],ey=B[1]-A[1],ez=B[2]-A[2],HL=Math.hypot(ex,ez),LL=Math.hypot(HL,ey);(geo||g).add(PR.box(LL,th,th,true),T([(A[0]+B[0])/2,(A[1]+B[1])/2-th/2,(A[2]+B[2])/2],[0,-Math.atan2(ez,ex),Math.atan2(ey,HL)]),col)};
  /* il terreno: costa sud con la spiaggia, costa ovest con le banchine, il fiume che si allarga verso il mare, colline a est, montagne a nord */
- const bay=x=>14*Math.sin(x*.017+.4)+8*Math.sin(x*.043+2),bayD=x=>14*.017*Math.cos(x*.017+.4)+8*.043*Math.cos(x*.043+2),zS=x=>282+bay(x)+3*Math.sin(x*.04)+2*Math.sin(x*.11+1),xW=z=>-197+5*Math.sin(z*.05)+3*Math.sin(z*.13),xE=z=>404+14*Math.sin(z*.02);
+ const bay=x=>14*Math.sin(x*.017+.4)+8*Math.sin(x*.043+2),bayD=x=>14*.017*Math.cos(x*.017+.4)+8*.043*Math.cos(x*.043+2),zS=x=>282+bay(x)+3*Math.sin(x*.04)+2*Math.sin(x*.11+1),xW=z=>-197+5*Math.sin(z*.05)+3*Math.sin(z*.13),xE=z=>404+14*Math.sin(z*.02),zN=x=>-484+9*Math.sin(x*.021+1)+5*Math.sin(x*.07),smin=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k/4};
  const zR=x=>70+7*Math.sin(x*.035+.5),wR=x=>(19+Math.max(0,-130-x)*.35)*(1-.6*ss(150,215,x));
  /* le due colline di Bazaar Hills: il palazzo in cima a una, le case che salgono sull'altra */
  const HB=[[50,226,26,9],[128,236,22,7]],hillB=(x,z)=>{if(z<150||x<-40||x>200)return 0;let s=0;for(const [cx,cz,r,hh] of HB){const d2=((x-cx)**2+(z-cz)**2)/(r*r);if(d2<6)s+=hh*Math.exp(-d2)}return s*(1-ss(230,246,z-bay(x)))};
- const H=(x,z)=>{const ds=zS(x)-z,dw=x-xW(z),de=xE(z)-x,dc=Math.min(ds,dw,de);if(dc<0)return Math.max(-7,-1.2+dc*.16);
+ /* un'isola vera, come quella di Ciapin: anche a nord le montagne scendono nel mare, e gli angoli sono arrotondati */
+ const H=(x,z)=>{const ds=zS(x)-z,dw=x-xW(z),de=xE(z)-x,dn=z-zN(x),dc=Math.min(ds,smin(dw,dn,70),smin(de,dn,70));if(dc<0)return Math.max(-7,-1.2+dc*.16);
   let h=B0;if(ds<=Math.min(dw,de)&&x>-178&&ds<24)h=Math.min(B0,-.7+ds/14*1.6);
   h+=36*ss(186,290,x)*(.75+.25*Math.sin(z*.031))*Math.min(1,de/70)+5*ss(40,186,x)*ss(98,124,z)*(1-ss(248,260,z));
-  h+=34*ss(-266,-336,z)*(.8+.2*Math.sin(x*.025))+26*ss(-330,-420,z);
+  h+=(34*ss(-266,-336,z)*(.8+.2*Math.sin(x*.025))+26*ss(-330,-420,z))*ss(0,72,dc);
   h+=(ss(186,230,x)+ss(-266,-300,z))*5*(fbm(x*.03,z*.03)-.5)+hillB(x,z);
   if(x<222){const d=Math.abs(z-zR(x)),w=wR(x);if(d<w)h=Math.min(h,-3.2+d/w*1.6);else if(d<w+3)h=Math.min(h,B0)}
   return h};
@@ -13210,7 +13211,9 @@ function ciapCity(o){o=o||{};/* lite: la città vista da lontano nel percorso de
  const LINES=CITY_LINES.map(l=>({k:l.k,c:l.c,P:ckParse(CKPATH[l.k]).map(([u,v])=>[X(u),Z(v)])}));
  const ST=CX_ORDER.map(id=>[X(CKST[id][0]),Z(CKST[id][1])]),CEN=[X(CKCEN[0]),Z(CKCEN[1])];
  const dSeg=(x,z,a,b)=>{const vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz||1,u=Math.max(0,Math.min(1,((x-a[0])*vx+(z-a[1])*vz)/L2));return Math.hypot(x-a[0]-vx*u,z-a[1]-vz*u)};
- const nearT=(x,z,r)=>LINES.some(L=>L.P.some((q,k)=>k&&dSeg(x,z,L.P[k-1],q)<r));
+ /* le linee curve hanno tanti tratti: si guardano solo quelli nelle celle vicine */
+ const TSG=new Map(),TC=24;LINES.forEach(L=>L.P.forEach((q,k)=>{if(!k)return;const a=L.P[k-1];for(let i=Math.floor((Math.min(a[0],q[0])-26)/TC);i<=Math.floor((Math.max(a[0],q[0])+26)/TC);i++)for(let j=Math.floor((Math.min(a[1],q[1])-26)/TC);j<=Math.floor((Math.max(a[1],q[1])+26)/TC);j++){const kk=i*4096+j;let A=TSG.get(kk);if(!A)TSG.set(kk,A=[]);A.push([a,q])}}));
+ const nearT=(x,z,r)=>{if(r>26)return LINES.some(L=>L.P.some((q,k)=>k&&dSeg(x,z,L.P[k-1],q)<r));const A=TSG.get(Math.floor(x/TC)*4096+Math.floor(z/TC));return !!A&&A.some(([a,b])=>dSeg(x,z,a,b)<r)};
  /* i viali tra i quartieri (al posto dei bordi) e la strada lungo il fiume */
  const onRoad=(x,z,r)=>z>247+bay(x)-r||Math.abs(Math.abs(z-zR(x))-wR(x)-6)<3+r;
  /* i quartieri non sono rettangoli: confini ondulati, angoli arrotondati, bordo esterno sfrangiato che sfuma nei prati */
@@ -13523,10 +13526,12 @@ function ciapCity(o){o=o||{};/* lite: la città vista da lontano nel percorso de
   g.add(PR.sphere(6,14,8).filter(t=>t.every(p=>p[1]>-.01)),T([x,y+5.2,z]),"#bfe8ff");for(let k=0;k<8;k++){const a=k*Math.PI/4;gd.add(PR.box(.5,6,.5,true),T([x+Math.cos(a)*10.5,y-1.6,z+Math.sin(a)*10.5]),"#4a4f5a")}
   gd.add(PR.cyl(2,2.6,y-2-H(x,z),10),T([x,H(x,z),z]),"#6a6f7a");SP({t:tx("glow"),c:[x,y+4,z],w:46,h:46,a:.5})}
  /* i binari sopraelevati (come i percorsi della mappa 2D) e i treni */
- LINES.forEach((L,li)=>{const P=L.P;for(let k=1;k<P.length;k++){const a=P[k-1],b=P[k],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),rot=-Math.atan2(dz,dx),mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;if(len<.01)continue;
-   g.add(PR.box(len,1.6,7,true),T([mx,TRK-1.6,mz],[0,rot,0]),"#0a0614");gw.add(PR.box(len+.1,.3,5,true),T([mx,TRK+.02,mz],[0,rot,0]),L.c);
-   for(let s=6;s<len;s+=14){const px=a[0]+dx*s/len,pz=a[1]+dz*s/len;const gy=H(px,pz);if(gy<.2)continue;gd.add(PR.box(1.6,TRK-1.6-gy,1.6,true),T([px,gy,pz]),"#4a4f5a")}}
-  P.forEach(q=>{g.add(PR.cyl(3.5,3.5,1.6,16),T([q[0],TRK-1.6,q[1]]),"#0a0614");gw.add(PR.cyl(2.5,2.5,.3,16),T([q[0],TRK+.02,q[1]]),L.c)});
+ LINES.forEach((L,li)=>{const P=L.P;let run=0,nxP=6;for(let k=1;k<P.length;k++){const a=P[k-1],b=P[k],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz),rot=-Math.atan2(dz,dx),mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;if(len<.01)continue;
+   /* la curva è fatta di tratti corti: ognuno si allunga un poco così le giunture non si vedono; due fili di luce sui bordi, come le insegne di Miami */
+   g.add(PR.box(len+.9,1.6,7,true),T([mx,TRK-1.6,mz],[0,rot,0]),"#0a0614");gw.add(PR.box(len+.6,.3,4.2,true),T([mx,TRK+.02,mz],[0,rot,0]),L.c);
+   for(const sd of LITE?[]:[-3.55,3.55]){const q=rp(mx,mz,rot,0,sd);gw.add(PR.box(len+.9,.35,.3,true),T([q[0],TRK-1.2,q[1]],[0,rot,0]),L.c)}
+   while(nxP<run+len){const u=(nxP-run)/len,px=a[0]+dx*u,pz=a[1]+dz*u,gy=H(px,pz);if(gy>=.2)gd.add(PR.box(1.6,TRK-1.6-gy,1.6,true),T([px,gy,pz],[0,rot,0]),"#4a4f5a");nxP+=14}run+=len}
+  for(const q of [P[0],P[P.length-1]]){g.add(PR.cyl(3.5,3.5,1.6,16),T([q[0],TRK-1.6,q[1]]),"#0a0614");gw.add(PR.cyl(2.5,2.5,.3,16),T([q[0],TRK+.02,q[1]]),L.c)}
   const seg=[];let tot=0;for(let k=1;k<P.length;k++){const len=Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]);if(len<.01)continue;seg.push([P[k-1],P[k],len,tot]);tot+=len}
   const at=d=>{d=Math.max(0,Math.min(tot-.01,d));let q=seg[seg.length-1];for(const s of seg)if(d<s[3]+s[2]){q=s;break}const u=(d-q[3])/q[2];return [q[0][0]+(q[1][0]-q[0][0])*u,q[0][1]+(q[1][1]-q[0][1])*u,-Math.atan2(q[1][1]-q[0][1],q[1][0]-q[0][0])]};
   const cars=[0,1,2].map(()=>{const tg=new Geo();tg.add(PR.box(5,2.2,2.1,true),T([0,0,0]),"#f4f6fa");tg.add(PR.box(5.02,.6,2.14,true),T([0,.3,0]),L.c);tg.add(PR.box(5.02,.7,2.16,true),T([0,1.2,0]),"#2a3040");const n=new N3(R.mesh(tg),{toon:1,out:.03,noShadow:1,emis:.3});DY(n);return n});
@@ -13565,32 +13570,32 @@ function ciapCity(o){o=o||{};/* lite: la città vista da lontano nel percorso de
   const wn=new N3(R.mesh(wg),{p:[px,wy,wz],toon:1,out:.03,emis:.35,noShadow:1});DY(wn);C.upd.push(t=>{wn.r=[0,0,t*.15]});for(const s of [-1,1])g.add(PR.box(.8,wy-2.6,.8,true),T([px+s*3.6,2.6,wz],[0,0,s*-.22]),"#fff4dc");
   let pv=null;for(let k=0;k<=24;k++){const z=268+PZ+k*2.4,y=4+3.5*Math.sin(k*.55)**2+k*.12,q=[px-2.2,y,z];if(pv)bm(pv,q,.45,"#ff2e88");if(k%3===0)gd.add(PR.box(.3,y-2.6,.3,true),T([px-2.2,2.6,z]),"#f4f0ea");pv=q}}
  /* le colline: boschi e casette colorate (Bazaar Hills che sale), le montagne innevate dietro */
- {const GR=["#3f7a40","#4f8a4a","#2f6a3a","#5a9a50"],HC=["#ff9ab0","#7ae0d8","#ffd23f","#b388ff","#ff8a3a","#f4f0ea"];
+ {const GR=["#3f9a4a","#4faa50","#2f8a40","#5ab85a"],HC=["#ff9ab0","#7ae0d8","#ffd23f","#b388ff","#ff8a3a","#f4f0ea"];
   for(let i=0;i<520;i++){const x=-250+rn()*660,z=-440+rn()*740;if(x>-188&&x<188&&z>-268&&z<266)continue;const h=H(x,z);if(h<2.2||h>64||x<xW(z)+6)continue;
    if(!free(x,z,2.5))continue;if(x>186&&z>-240&&z<250&&rn()<.32){const w=3+rn()*1.6,r=rn()*.6;gd.add(PR.box(w,2.6,3,true),T([x,h-.4,z],[0,r,0]),pick(HC));gd.add(PR.prism(w+.5,1.5,3.4),T([x,h+2.2,z],[0,r,0]),pick(["#c8442f","#8a5cf6","#2ec4b6"]))}
    else{const s=.8+rn()*.7;gd.add(PR.cyl(0,1.9*s,5.5*s,6),T([x,h-.4,z]),pick(GR))}}
-  const pk=(x,z,r,hh,rot)=>{const y=H(x,z)-3;gd.add(PR.cyl(0,r,hh,9),T([x,y,z],[0,rot,0]),"#6f7f98");gd.add(PR.cyl(0,r*.38,hh*.38+.8,9),T([x,y+hh*.62,z],[0,rot,0]),"#eef2f8")};
+  const pk=(x,z,r,hh,rot)=>{const y=H(x,z)-3;gd.add(PR.cyl(0,r,hh,9),T([x,y,z],[0,rot,0]),"#8a90a8");gd.add(PR.cyl(0,r*.38,hh*.38+.8,9),T([x,y+hh*.62,z],[0,rot,0]),"#f6f9ff")};
   [[-226,-392,50,50],[-128,-404,58,60],[-18,-410,50,48],[96,-406,62,62],[212,-396,54,52],[322,-378,46,42]].forEach(([x,z,r,hh],i)=>{pk(x,z,r,hh,i);pk(x+r*.55,z+8,r*.62,hh*.68,i+1);pk(x-r*.6,z+6,r*.55,hh*.6,i+2)})}
  /* i parchi tra i quartieri: alberi tondi e a cono lungo i confini */
- {const TG=["#2f7a3a","#3f8a44","#4f9a4a","#2a6a40","#5aa84e"];for(let x=-190;x<192;x+=6.5)for(let z=-272;z<264;z+=6.5){const xx=x+(rn()-.5)*3.4,zz=z+(rn()-.5)*3.4;if(rn()<.4||DIST(xx,zz)!=="park")continue;
+ {const TG=["#3f9a4a","#4faa50","#5ab85a","#2f8a40","#6ac25e"];for(let x=-190;x<192;x+=6.5)for(let z=-272;z<264;z+=6.5){const xx=x+(rn()-.5)*3.4,zz=z+(rn()-.5)*3.4;if(rn()<.4||DIST(xx,zz)!=="park")continue;
    if(!free(xx,zz,2)||onRoad(xx,zz,1)||nearT(xx,zz,5)||ST.some(q=>Math.hypot(xx-q[0],zz-q[1])<9)||Math.hypot(xx-CEN[0],zz-CEN[1])<15)continue;const y=H(xx,zz)-.2;if(y<.3)continue;const sc=.8+rn()*.6;
    if(rn()<.55){gd.add(PR.cyl(.25*sc,.35*sc,1.8*sc,5),T([xx,y,zz]),"#6a4a30");gd.add(PR.sphere(2*sc,7,5),T([xx,y+2.8*sc,zz]),pick(TG))}else gd.add(PR.cyl(0,1.9*sc,5.4*sc,6),T([xx,y,zz]),pick(TG));own(xx,zz,1.8)}}
  /* il bordo luminoso di ogni quartiere, nel suo colore: da lontano si vedono sei sagome diverse */
- {const BC={noir:"#ffffff",fut:"#22e1ff",punk:"#ff2e88",wc:"#7dffc8",neon:"#b06cff",baz:"#ffc02e"},S=2.6;for(let x=-192;x<194;x+=S)for(let z=-272;z<266;z+=S){const k=DIST(x,z);if(!BC[k])continue;
+ {const BC={noir:"#ffffff",fut:"#22f0ff",punk:"#ff3ea5",wc:"#5dffc0",neon:"#c070ff",baz:"#ffb21e"},S=2.6;for(let x=-192;x<194;x+=S)for(let z=-272;z<266;z+=S){const k=DIST(x,z);if(!BC[k])continue;
    if([[S,0],[-S,0],[0,S],[0,-S]].every(([a,b])=>DIST(x+a,z+b)===k))continue;if(onRoad(x,z,0)||ST.some(q=>Math.hypot(x-q[0],z-q[1])<5))continue;const y=H(x,z);if(y<.2)continue;gw.add(PR.box(S*.96,1.1,S*.96,true).filter(t=>!t.every(p=>p[1]<.01)),T([x,y+.02,z]),BC[k])}}
  /* il suolo: un'unica superficie colorata quartiere per quartiere (come nella mappa 2D), spiaggia, prati, boschi, roccia e neve */
- {const X0=-300,X1=440,Z0=-444,Z1=336,DX=7.4,DZ=7.4,tris=[];for(let x=X0;x<X1;x+=DX)for(let z=Z0;z<Z1;z+=DZ){const a=[x,H(x,z),z],b=[x+DX,H(x+DX,z),z],c=[x+DX,H(x+DX,z+DZ),z+DZ],d=[x,H(x,z+DZ),z+DZ];tris.push([a,b,c],[a,c,d])}
+ {const X0=-300,X1=440,Z0=-512,Z1=336,DX=7.4,DZ=7.4,tris=[];for(let x=X0;x<X1;x+=DX)for(let z=Z0;z<Z1;z+=DZ){const a=[x,H(x,z),z],b=[x+DX,H(x+DX,z),z],c=[x+DX,H(x+DX,z+DZ),z+DZ],d=[x,H(x,z+DZ),z+DZ];tris.push([a,b,c],[a,c,d])}
   gd.add(tris,null,t=>{const y=(t[0][1]+t[1][1]+t[2][1])/3,x=(t[0][0]+t[1][0]+t[2][0])/3,z=(t[0][2]+t[1][2]+t[2][2])/3,n=t.fn[1];
-   if(y<-.2)return y>-1.8?"#7cc8bc":"#3a7a98";
-   if(z>236+bay(x)&&y<.74)return "#f0dcaa";
-   const D=DIST(x,z);if(D){const f=fbm(x*.06,z*.06)>.5;return D==="river"?"#b8b0a4":D==="noir"?(f?"#3c3c42":"#2a2a30"):D==="punk"?(f?"#ff8cc4":"#ff74b6"):D==="fut"?(f?"#b4c4da":"#a6b8d0"):D==="wc"?(f?"#efe4fa":"#e2f2ea"):D==="green"?"#7aa860":D==="park"?(f?"#4f9a46":"#5aa850"):D==="drive"?"#3a3640":D==="neon"?(f?"#40207a":"#38196c"):(f?"#f1cf8c":"#e9c07a")}
-   if(n<.72)return y>46?"#9a96a0":"#8a8070";if(y>60)return "#eef2f8";if(y<1.6)return "#c8bf9a";return fbm(x*.05,z*.05)>.52?"#4f8a4a":"#6fa058"},{up:true})}
+   if(y<-.2)return y>-1.8?"#4fd6e2":y>-4.5?"#2f9ad0":"#1c62b8";
+   if(z>236+bay(x)&&y<.74)return "#f2d9a2";
+   const D=DIST(x,z);if(D){const f=fbm(x*.06,z*.06)>.5;return D==="river"?"#b8b0a4":D==="noir"?(f?"#3c3c42":"#2a2a30"):D==="punk"?(f?"#ff8cc4":"#ff74b6"):D==="fut"?(f?"#b4c4da":"#a6b8d0"):D==="wc"?(f?"#efe4fa":"#e2f2ea"):D==="green"?"#7cc25a":D==="park"?(f?"#6ab04e":"#7cc25a"):D==="drive"?"#3a3640":D==="neon"?(f?"#40207a":"#38196c"):(f?"#f1cf8c":"#e9c07a")}
+   if(n<.72)return y>46?"#b9c2d0":"#9a8a6a";if(y>60)return "#f6f9ff";if(y<1.6)return "#f2d9a2";const q=fbm(x*.05,z*.05);return q<.42?"#7cc25a":q<.6?"#6ab04e":"#8ccc62"},{up:true})}
  /* i viali tra i quartieri e la strada lungo il fiume */
  {const RC="#2a2a32",seg=(a,b,w)=>{const dx=b[0]-a[0],dz=b[1]-a[1];gd.add(PR.box(Math.hypot(dx,dz)+.4,.12,w,true),T([(a[0]+b[0])/2,B0+.02,(a[1]+b[1])/2],[0,-Math.atan2(dz,dx),0]),RC)},
-   curve=(f,t0,t1,w,vert)=>{const P=[];for(let t=t0;t<=t1+.01;t+=6)P.push(vert?[f(t),t]:[t,f(t)]);for(let i=1;i<P.length;i++)seg(P[i-1],P[i],w);for(let i=0;i<P.length;i++){const a=P[i],b=P[Math.min(i+1,P.length-1)],c=P[Math.max(i-1,0)];if(i%1===0&&i<P.length-1)gw.add(PR.box(.3,.05,3,true),T([(a[0]+b[0])/2,B0+.15,(a[1]+b[1])/2],[0,-Math.atan2(b[1]-a[1],b[0]-a[0])+Math.PI/2,0]),"#ffe22e")}};
+   curve=(f,t0,t1,w,vert)=>{const P=[];for(let t=t0;t<=t1+.01;t+=6)P.push(vert?[f(t),t]:[t,f(t)]);for(let i=1;i<P.length;i++)seg(P[i-1],P[i],w);for(let i=0;i<P.length;i++){const a=P[i],b=P[Math.min(i+1,P.length-1)],c=P[Math.max(i-1,0)];if(i%1===0&&i<P.length-1)gw.add(PR.box(.3,.05,3,true),T([(a[0]+b[0])/2,B0+.15,(a[1]+b[1])/2],[0,-Math.atan2(b[1]-a[1],b[0]-a[0])+Math.PI/2,0]),i%2?"#22e1ff":"#ff3ea5")}};
   for(const s of [-1,1]){let pv=null;for(let x=-182;x<=190;x+=6){const z=zR(x)+s*(wR(x)+6),q=[x,z];if(pv){const dx=q[0]-pv[0],dz=q[1]-pv[1];gd.add(PR.box(Math.hypot(dx,dz)+.3,.12,6,true),T([(q[0]+pv[0])/2,B0+.02,(q[1]+pv[1])/2],[0,-Math.atan2(dz,dx),0]),RC)}pv=q}}
 }
- if(o.sea)C.items.push({m:R.mesh(new Geo().add(PR.disc(1500,72),T([60,0,-60]),"#1d64b0",{up:true})),M:M4.id(),wave:1,alpha:.8,noShadow:1,noCull:1});
+ if(o.sea)C.items.push({m:R.mesh(new Geo().add(PR.disc(1500,72),T([60,0,-60]),"#1c62b8",{up:true})),M:M4.id(),wave:1,alpha:.8,noShadow:1,noCull:1});
  /* NOIR DOCKS si disegna in bianco e nero: i suoi triangoli (quartiere e moli sul mare) vanno in geometrie a parte, col grigio acceso nel motore */
  const NC=new Map(),inN=(x,z)=>{if(!(x<60&&z<60))return false;const i=Math.floor(x/3),j=Math.floor(z/3),k=i*8192+j;let v=NC.get(k);if(v===undefined){const cx=i*3+1.5,cz=j*3+1.5;v=DIST(cx,cz)==="noir"||(cz<-120&&cz>-290&&cx<xW(cz)+3&&cx>xW(cz)-75);NC.set(k,v)}return v},NS=[g,gd,gw].map(q=>q.part(inN));
  if(OX||OZ)for(const q of [g,gd,gw,...NS]){const p=q.p;for(let i=0;i<p.length;i+=3){p[i]+=OX;p[i+2]+=OZ}}
@@ -13600,8 +13605,8 @@ function ciapCity(o){o=o||{};/* lite: la città vista da lontano nel percorso de
 function metroScene(host,M){if(!want())return false;try{ensure()}catch(e){return false}try{return metroScene2(host,M)}catch(err){console.error("metro3d",err);return false}}
 function metroScene2(host,M){const run=++RUN;TRUN=run;R.free();for(const kk in TX)delete TX[kk];SEED=4242;
  C={wi:-1,k:"metro",th:{water:null,deep:"#163068",shallow:"#2f7f9a"},items:[],dyn:[],sprites:[],upd:[],g:new Geo(),gs:new Geo(),gn:new Geo(),nodes:[],pts:[],occ:[]};C.rawH=()=>-8;C.H=C.rawH;
- const E=R.env;Object.assign(E,{cullPx:0,shEvery:0,near:2,far:1900,olPx:.55,haze:0,sunF:null,L:V3.norm([.55,.42,.62]),sun:hex("#ffd2a8"),top:hex("#1c2a6e"),hor:hex("#f0907a"),bot:hex("#5a3458"),sunC:hex("#ffb27a"),fog:hex("#8a5a7e"),fogN:620,fogF:1450,stars:.8,aur:0,noShadow:true,shSpan:86,shEvery:6});
- E.sky=mixc(E.top,"#f0a08a",.42);E.ground=hex("#6e4c6c");
+ const E=R.env;Object.assign(E,{cullPx:0,shEvery:0,near:2,far:1900,olPx:.55,haze:0,sunF:null,L:V3.norm([.55,.42,.62]),sun:hex("#ffd0d8"),top:hex("#22105a"),hor:hex("#ff5fa2"),bot:hex("#3a1e5e"),sunC:hex("#ffa060"),fog:hex("#9a5096"),fogN:620,fogF:1450,stars:.8,aur:0,noShadow:true,shSpan:86,shEvery:6});
+ E.sky=mixc(E.top,"#ff8fc0",.42);E.ground=hex("#5a3a70");
  ciapCity({sea:1,route:M.route});
  {const sg={t:tx("glow"),c:V3.add([0,0,-60],V3.sc(E.L,620)),w:150,h:150,a:.5};C.sprites.push(sg)}
  /* le fermate: banchina bianca, pensilina nel colore della linea, colonne e insegna luminosa; quella dove si gioca adesso pulsa */
@@ -16403,7 +16408,14 @@ function certA1(){const c=cefr().A1;if(!c)return;const d=new Date(c.d||Date.now(
 /* Ciap City · la mappa grande (720×1040): sei quartieri, ognuno in uno stile diverso; tre linee a 45° che si incrociano a CIAP CENTRAL */
 const CKW=720,CKH=1040;
 const CKST={food:[120,900,0,-30],dirs:[367,770,-80,4],shop:[520,250,70,4],station:[100,520,0,34],voice:[560,520,0,-30],tickets:[650,880,0,36],chat:[110,170,0,34],email:[300,170,0,-30],signs:[520,916,0,36]};
-const CKPATH={sp:"M120 900H230L360 770V520L520 360V250",li:"M100 520H560L650 610V880",rw:"M110 170H300L374 244V770L520 916"};
+/* le tre linee non sono più righe e angoli: curve morbide (spline) che passano per tutte le fermate.
+   Restano dritti solo i tratti dove serve: sul Golden Gate (x 360 e 374), nella galleria sotto il fiume (x 650) e l'incrocio a Ciap Central */
+const ckSpl=Q=>{const o=[Q[0]];for(let i=0;i<Q.length-1;i++){const p0=Q[Math.max(0,i-1)],p1=Q[i],p2=Q[i+1],p3=Q[Math.min(Q.length-1,i+2)],n=Math.max(1,Math.ceil(Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/12));
+  for(let k=1;k<=n;k++){const t=k/n,t2=t*t,t3=t2*t;o.push([0,1].map(j=>.5*(2*p1[j]+(p2[j]-p0[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(3*p1[j]-p0[j]-3*p2[j]+p3[j])*t3)))}}
+ return "M"+o.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" L")};
+const CKPATH={sp:ckSpl([[120,900],[180,940],[255,925],[320,870],[355,815],[360,770],[360,700],[360,620],[361,560],[372,512],[410,468],[470,420],[512,350],[520,250]]),
+ li:ckSpl([[100,520],[150,552],[220,566],[290,545],[367,520],[440,498],[505,492],[560,520],[612,556],[650,610],[650,665],[650,725],[662,800],[650,880]]),
+ rw:ckSpl([[110,170],[170,132],[240,138],[300,170],[340,230],[364,310],[374,390],[374,460],[374,540],[374,620],[374,700],[374,770],[392,838],[448,892],[520,916]])};
 const CKIC={food:"🌯",dirs:"🧭",shop:"👕",station:"🚆",voice:"🎧",tickets:"🎫",chat:"💬",email:"✉️",signs:"🪧"};
 const ckBurst=(n,R,r,ry=1,jit=0)=>Array.from({length:n*2},(_,k)=>{const a=k*Math.PI/n-Math.PI/2,q=(k%2?r:R)*(1+(jit?(((k*37)%11)/11-.5)*jit:0));return (Math.cos(a)*q).toFixed(1)+","+(Math.sin(a)*q*ry).toFixed(1)}).join(" ");
 /* la pianta dei quartieri per la mappa 2D (la stessa del plastico 3D): maschere morbide dei sei quartieri, prati/parchi/fiume/lungomare sotto, alberi nei parchi */
@@ -17330,7 +17342,7 @@ const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claud
  put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
  last:Date.now(),
  body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
-  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v199",
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v200",
    pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
  send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
  init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
