@@ -13219,11 +13219,15 @@ function ciapCity(o){o=o||{};/* lite: la città vista da lontano nel percorso de
  const HB=[[50,226,26,9],[128,236,22,7]],hillB=(x,z)=>{if(z<150||x<-40||x>200)return 0;let s=0;for(const [cx,cz,r,hh] of HB){const d2=((x-cx)**2+(z-cz)**2)/(r*r);if(d2<6)s+=hh*Math.exp(-d2)}return s*(1-ss(230,246,z-bay(x)))};
  /* un'isola vera, come quella di Ciapin: anche a nord le montagne scendono nel mare, e gli angoli sono arrotondati */
  const dC=ckDC;
+ const LK=[248,72];
  const H=(x,z)=>{const ds=zS(x)-z,dw=x-xW(z),de=xE(z)-x,dc=dC(x,z);if(dc<0)return Math.max(-7,-1.2+dc*.16);
   let h=B0;if(ds<=Math.min(dw,de)&&x>-178&&ds<24)h=Math.min(B0,-.7+ds/14*1.6);
   h+=36*ss(186,290,x)*(.75+.25*Math.sin(z*.031))*Math.min(1,de/70)+5*ss(40,186,x)*ss(98,124,z)*(1-ss(248,260,z));
-  h+=(34*ss(-338,-398,z)*(.8+.2*Math.sin(x*.025))+26*ss(-385,-455,z))*ss(0,72,dc);
+  /* le montagne vere: creste a rumore "ridged", picchi e valli, che scendono nel mare ai lati */
+  {const m=ss(-336,-392,z)*ss(0,80,dc);if(m>0){const r=1-Math.abs(2*fbm(x*.0105+2.3,z*.0105+5.1)-1),r2=1-Math.abs(2*fbm(x*.024+7,z*.024+1)-1);h+=m*(26+62*r*r+20*r2*r2*r)}}
   h+=(ss(186,230,x)+ss(-338,-370,z))*5*(fbm(x*.03,z*.03)-.5)+hillB(x,z);
+  /* il fiume nasce da un lago tra le colline, dove cade la cascata */
+  {const d=Math.hypot((x-LK[0])/1.3,z-LK[1]);if(d<23)h=Math.min(h,-3.4+d/23*1.8);else if(d<46)h=Math.min(h,B0+(d-23)*(d-23)*.06)}
   if(x<222){const d=Math.abs(z-zR(x)),w=wR(x);if(d<w)h=Math.min(h,-3.2+d/w*1.6);else if(d<w+3)h=Math.min(h,B0)}
   return h};
  /* l'Ocean Drive segue la costa vera: per ogni x il punto a 27,5 dal mare, anche dove la costa piega verso nord; dove non c'è posto la strada finisce */
@@ -13293,12 +13297,6 @@ function ciapCity(o){o=o||{};/* lite: la città vista da lontano nel percorso de
  {const x=24,z=-372,y=yb(x,z,6);[[0,16,7,5],[16,13,5,3.4],[29,11,3.4,2],[40,10,2,1],[50,10,1,.35]].forEach(([y0,hh,b0,b1],k)=>{g.add(PR.cyl(b1,b0,hh,4),T([x,y+y0,z],[0,TAU/8,0]),k%2?WH:RD)});
   gw.add(PR.box(5.6,1.6,5.6,true),T([x,y+15,z],[0,TAU/8,0]),WIN);gw.add(PR.box(3.6,1.2,3.6,true),T([x,y+28.5,z],[0,TAU/8,0]),WIN);gd.add(PR.cyl(.1,.25,10,5),T([x,y+60,z]),WH);own(x,z,9)}
  {const x=-84,z=-288,y=yb(x,z,3);g.add(PR.cyl(2.4,2.6,15,12),T([x,y,z]),"#f2ece0");g.add(PR.cyl(2.8,2.8,1,12),T([x,y+15,z]),"#e0d8c8");for(let k=0;k<8;k++){const a=k*TAU/8;gw.add(PR.box(.5,1.6,.3,true),T([x+Math.cos(a)*2.45,y+12.5,z+Math.sin(a)*2.45],[0,-a+TAU/4,0]),WIN)}own(x,z,6)}
- /* il quartiere giapponese sulla collina est: il castello, la pagoda a cinque piani, i torii, le case di legno e i ciliegi */
- {const x=226,z=-150,y=yb(x,z,6);g.add(PR.cyl(8.2,10.4,6,4),T([x,y,z],[0,TAU/8,0]),"#9a948a");let yy=y+6;[[10,4.2],[8,3.6],[6,3.2],[4.2,2.8]].forEach(([w,hh])=>{g.add(PR.box(w,hh,w*.8,true),T([x,yy,z]),"#f6f2ea");gw.add(PR.box(w+.3,.6,w*.8+.3,true),T([x,yy+hh*.45,z]),WIN);flare(x,yy+hh,z,w*1.05,"#3a4a52");yy+=hh+w*.25});gd.add(PR.box(.5,1.2,.5,true),T([x-1.2,yy,z]),GOLD);gd.add(PR.box(.5,1.2,.5,true),T([x+1.2,yy,z]),GOLD);own(x,z,13)}
- {const x=204,z=-46,y=yb(x,z,4);for(let k=0;k<5;k++){const w=6.4-k*.9,yy=y+k*3.6;g.add(PR.box(w*.62,2.6,w*.62,true),T([x,yy,z]),"#8a2a24");flare(x,yy+2.6,z,w)}gd.add(PR.cyl(.1,.25,5,6),T([x,y+18.4,z]),GOLD);own(x,z,6)}
- torii(200,yb(200,-104,2),-104,.9,TAU/4);own(200,-104,5);torii(-206,-1.4,zR(-206),.8,TAU/4);
- for(let z=-206;z<=-90;z+=7)for(let x=196;x<=262;x+=7){const xx=x+(rn()-.5)*1.4,zz=z+(rn()-.5)*1.4;if(!free(xx,zz,3)||rn()<.22)continue;const y=yb(xx,zz,2.4);if(y>40)continue;own(xx,zz,3);
-  if(rn()<.25){gd.add(PR.cyl(.25,.35,2,5),T([xx,y,zz]),"#6a4a30");g.add(PR.sphere(1.8,7,5),T([xx,y+2.6,zz],0,[1,.8,1]),"#f7b6cf");continue}const w=4.6+rn()*1.4,hh=2.6+rn()*2.4;g.add(PR.box(w,hh,w*.8,true),T([xx,y,zz]),rn()<.5?"#e8dcc4":"#a8784a");flare(xx,y+hh,zz,w*1.05,"#2f3640");gw.add(PR.box(w*.5,.8,w*.8+.3,true),T([xx,y+1,zz]),WIN)}
  /* Miami: le palazzine art déco pastello col neon in prima fila su Ocean Drive (davanti a Neon Heights) */
  {const PC=["#ffd1e3","#bff3e8","#fff0b8","#d8ccff","#ffd8b8","#c8f0ff"];for(let i=0,x=Math.max(-170,XS0+6);x<=-8;x+=9.5,i++){const z=zO(x)-14.5,ro=-Math.atan(zOD(x)),R=[0,ro,0];if(dC(x,z)<34)continue;if(nearT(x,z,6))continue;const y=B0,hh=6+(i%3)*1.8,c=PC[i%PC.length],nc=i%2?"#22e1ff":"#ff2e88",Q=(a,b)=>{const P=rp(x,z,ro,a,b);return P};
    g.add(PR.box(8,hh,6.4,true),T([x,y,z],R),c);let P=Q(-1.8,1.6);g.add(PR.box(3.2,hh+2.4,3.2,true),T([P[0],y,P[1]],R),c);gd.add(PR.box(8.3,.5,6.7,true),T([x,y+hh,z],R),"#f4f0ea");
@@ -13307,13 +13305,11 @@ function ciapCity(o){o=o||{};/* lite: la città vista da lontano nel percorso de
  {const xm=xW(-36)-14;gd.add(PR.box(1.8,.5,56,true),T([xm,-.05,-36]),"#c8b89a");gd.add(PR.box(14,.5,1.8,true),T([xm+7,-.05,-64]),"#c8b89a");
   for(let i=0;i<7;i++){const fz=-60+i*7.6;gd.add(PR.box(8,.45,1,true),T([xm-4.6,-.05,fz]),"#c8b89a");yacht(xm-5,fz+3.4,TAU/4,.9+((i*5)%3)*.12,["#1f3a6a","#0a0614","#2a7de1","#c8443b","#1f3a6a","#3a4a5a","#ff2e88"][i])}}
  /* la funicolare che sale da Bazaar Hills sulla collina est, con la vettura rossa */
- {const zf=176,pts=[];for(let k=0;k<=24;k++){const x=184+k*5;pts.push([x,H(x,zf)+.15,zf])}
+ {const zf=176,pts=[];for(let k=0;k<=24;k++){const x=184+k*5;if(k>4&&dC(x,zf)<16)break;pts.push([x,H(x,zf)+.15,zf])}
+  {const [bx,by,bz]=pts[pts.length-1];gd.add(PR.cyl(6,6.4,.8,14),T([bx+5,by-.6,bz]),"#e8dcc4");for(let k=0;k<14;k++){const a=k/14*TAU;gd.add(PR.box(.2,1.2,.2,true),T([bx+5+Math.cos(a)*6,by,bz+Math.sin(a)*6]),"#f4f0ea")}g.add(PR.box(3.4,2.6,3,true),T([bx+6,by,bz-2]),"#f4ead4");gd.add(PR.prism(4,1.4,3.6),T([bx+6,by+2.6,bz-2]),"#c9443b");gd.add(PR.cyl(0,2.4,.8,10),T([bx+3,by+3.2,bz+2.4]),"#ffd23f");gd.add(PR.cyl(.06,.06,3.2,4),T([bx+3,by,bz+2.4]),"#5a5a66");own(bx+5,bz,7)}
   for(let k=1;k<pts.length;k++)rd(pts[k-1],pts[k],2.2,"#5a5048");
   const cg=new Geo();cg.add(PR.box(4.4,2.2,2.6,true),T([0,0,0]),"#c9443b");cg.add(PR.box(4.5,.5,2.7,true),T([0,2.2,0]),"#f4ead4");cg.add(PR.box(4.46,.8,2.66,true),T([0,1.1,0]),"#ffe9a8");
   const cc=new N3(R.mesh(cg),{toon:1,out:.03,noShadow:1});DY(cc);C.upd.push(t=>{const u=(1-Math.cos(t*.12))/2,f=u*(pts.length-1.01),i=Math.floor(f),q=f-i,a=pts[i],b=pts[i+1];cc.p=[a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q+.3,zf];cc.r=[0,0,Math.atan2(b[1]-a[1],b[0]-a[0])]})}
- /* la strada a zig-zag tra le aiuole fiorite sulla collina (come Lombard Street) */
- {const P=[];for(let i=0;i<=10;i++){const x=232+i*4,z=96+(i%2?5:-5);P.push([x,H(x,z)+.35,z])}for(let k=1;k<P.length;k++)rd(P[k-1],P[k],2.6,"#a85a48");
-  P.forEach((q,k)=>{for(const s of [-2.6,2.6])gd.add(PR.sphere(.6,5,4),T([q[0],q[1]+.2,q[2]+s]),k%2?"#ff5fa8":"#b388ff")})}
  /* il ponte strallato verde acqua che parte dalla costa est e sparisce nel mare */
  {const TL="#4fc9b8",B=[430,420],A=coastPt(230,140,200,280,2),dx=B[0]-A[0],dz=B[1]-A[1],L=Math.hypot(dx,dz),rot=-Math.atan2(dz,dx),nx=-dz/L,nz=dx/L,DD=8,TH=40;
   g.add(PR.box(L+4,1.3,5,true),T([(A[0]+B[0])/2,DD,(A[1]+B[1])/2],[0,rot,0]),"#d8dde4");gd.add(PR.box(L+4,.3,3.6,true),T([(A[0]+B[0])/2,DD+1.35,(A[1]+B[1])/2],[0,rot,0]),"#4a4f5a");
@@ -13695,11 +13691,18 @@ function ciapCity(o){o=o||{};/* lite: la città vista da lontano nel percorso de
   let pv=null;for(let k=0;k<=24;k++){const z=268+PZ+k*2.4,y=4+3.5*Math.sin(k*.55)**2+k*.12,q=[px-2.2,y,z];if(pv)bm(pv,q,.45,"#ff2e88");if(k%3===0)gd.add(PR.box(.3,y-2.6,.3,true),T([px-2.2,2.6,z]),"#f4f0ea");pv=q}}
  /* le colline: boschi e casette colorate (Bazaar Hills che sale), le montagne innevate dietro */
  {const GR=["#3f9a4a","#4faa50","#2f8a40","#5ab85a"],HC=["#ff9ab0","#7ae0d8","#ffd23f","#b388ff","#ff8a3a","#f4f0ea"];
-  for(let i=0;i<(LITE?480:820);i++){const x=-250+rn()*660,z=-480+rn()*780;if(DIST(x,z))continue;const h=H(x,z);if(h<(z<-280&&x<200?.4:2.2)||h>64||x<xW(z)+6)continue;
-   if(!free(x,z,2.5))continue;if(x>186&&z>-240&&z<250&&rn()<.32){const w=3+rn()*1.6,r=rn()*.6;gd.add(PR.box(w,2.6,3,true),T([x,h-.4,z],[0,r,0]),pick(HC));gd.add(PR.prism(w+.5,1.5,3.4),T([x,h+2.2,z],[0,r,0]),pick(["#c8442f","#8a5cf6","#2ec4b6"]))}
-   else{const s=.8+rn()*.7;gd.add(PR.cyl(0,1.9*s,5.5*s,6),T([x,h-.4,z]),pick(GR))}}
-  const pk=(x,z,r,hh,rot)=>{const y=H(x,z)-3;gd.add(PR.cyl(0,r,hh,9),T([x,y,z],[0,rot,0]),"#8a90a8");gd.add(PR.cyl(0,r*.38,hh*.38+.8,9),T([x,y+hh*.62,z],[0,rot,0]),"#f6f9ff")};
-  [[-170,-408,46,46],[-128,-440,58,60],[-18,-446,50,48],[96,-442,62,62],[212,-424,54,52],[290,-380,46,42]].forEach(([x,z,r,hh],i)=>{pk(x,z,r,hh,i);pk(x+r*.55,z+8,r*.62,hh*.68,i+1);pk(x-r*.6,z+6,r*.55,hh*.6,i+2)})}
+  /* boschi veri: pini a due piani in alto, alberi tondi (qualcuno già d'autunno) in basso, a macchie dove il rumore lo vuole; nelle radure i fiori */
+  const PN=["#2f7a44","#3a8a4a","#25683a","#33804a"],DC=["#4faa50","#5ab85a","#6ac25e","#3f9a4a","#7cc25a"],AU=["#e8a23a","#d8703a","#d8b040"];
+  const pine=(x,y,z,s)=>{const c=pick(PN);gd.add(PR.cyl(0,2.2*s,4.4*s,6),T([x,y,z],[0,rn()*3,0]),c);gd.add(PR.cyl(0,1.5*s,3.2*s,6),T([x,y+2.9*s,z],[0,rn()*3,0]),c)};
+  const leafy=(x,y,z,s)=>{gd.add(PR.cyl(.25*s,.38*s,2.2*s,4),T([x,y-.2,z]),"#7a5a3a");const c=pick(rn()<.12?AU:DC);gd.add(PR.sphere(2.1*s,6,4),T([x,y+2.9*s,z]),c);if(rn()<.4)gd.add(PR.sphere(1.4*s,5,4),T([x+1.1*s,y+2.3*s,z+.5*s]),c)};
+  for(let i=0;i<(LITE?2200:5200);i++){const x=-250+rn()*660,z=-480+rn()*780;if(DIST(x,z))continue;const h=H(x,z);if(h<(z<-280&&x<200?.4:2.2)||h>54||x<xW(z)+6)continue;
+   const dens=fbm(x*.016+3,z*.016+7);if(rn()>dens*dens*3.4){if(!LITE&&dens<.42&&h<24&&rn()<.25&&free(x,z,1.2))for(let k=0;k<5;k++)gd.add(PR.sphere(.4,5,3),T([x+(rn()-.5)*3,H(x,z)+.2,z+(rn()-.5)*3]),pick(["#ff5c8a","#ffd23f","#ffffff","#b48cff"]));continue}
+   if(!free(x,z,2.2))continue;const s=.9+rn()*.7;if(h>26||z<-330||rn()<.35)pine(x,h-.4,z,s);else leafy(x,h-.4,z,s);own(x,z,1.6)}
+  /* la cascata che scende dalla collina nel lago, la schiuma e il ruscello sopra */
+  {const tx0=292,tz=LK[1],ty=H(tx0,tz),bx=279;for(let s2=-3;s2<=3;s2++)bm([tx0,ty+.4,tz+s2*1.3],[bx,.3,tz+s2*1.5],.95,s2%2?"#e8f8ff":"#bfeaff",gw);
+   for(let k=0;k<12;k++)gd.add(PR.sphere(1+rn()*.9,6,4),T([bx-1-rn()*4,.2,tz+(rn()-.5)*11],0,[1,.5,1]),"#ffffff");
+   let px=tx0,pz=tz;for(let k=0;k<9;k++){const nx=px+4,nz=pz+2.4*Math.sin(k*.8);if(dC(nx,nz)<6)break;const y1=H(px,pz)+.25,y2=H(nx,nz)+.25;bm([px,y1,pz],[nx,y2,nz],.2,"#6cd8f0",gw);px=nx;pz=nz}
+   const mist=new N3(R.mesh(new Geo().add(PR.sphere(5,10,6),T([0,0,0],0,[1.2,.5,1.4]),"#ffffff",{smooth:true})),{p:[bx-2,1.6,tz],alpha:.3,emis:.8,noShadow:1});DY(mist);C.upd.push(t=>{const q=1+.08*Math.sin(t*2.2);mist.s=[q,q,q]});own(bx,tz,6)}}
  /* i parchi tra i quartieri: alberi tondi e a cono lungo i confini */
  {const TG=["#3f9a4a","#4faa50","#5ab85a","#2f8a40","#6ac25e"];for(let x=-224;x<234;x+=6.5)for(let z=-352;z<264;z+=6.5){const xx=x+(rn()-.5)*3.4,zz=z+(rn()-.5)*3.4;if(rn()<.4||DIST(xx,zz)!=="park")continue;
    if(!free(xx,zz,2)||onRoad(xx,zz,1)||nearT(xx,zz,5)||ST.some(q=>Math.hypot(xx-q[0],zz-q[1])<9)||Math.hypot(xx-CEN[0],zz-CEN[1])<15)continue;const y=H(xx,zz)-.2;if(y<.3)continue;const sc=.8+rn()*.6;
@@ -13713,7 +13716,7 @@ function ciapCity(o){o=o||{};/* lite: la città vista da lontano nel percorso de
    if(y<-.2)return y>-1.8?"#4fd6e2":y>-4.5?"#2f9ad0":"#1c62b8";
    if(z>zR(x)+wR(x)+30&&dC(x,z)<46&&y<.74)return "#f2d9a2";
    const D=DIST(x,z);if(D){const f=fbm(x*.06,z*.06)>.5;return D==="river"?"#b8b0a4":D==="noir"?(f?"#3c3c42":"#2a2a30"):D==="punk"?(f?"#c4ff8a":"#b4fa7a"):D==="fut"?(f?"#b4c4da":"#a6b8d0"):D==="wc"?(f?"#b4ffd0":"#a4f8c4"):D==="green"?"#7cc25a":D==="park"?(f?"#6ab04e":"#7cc25a"):D==="drive"?"#3a3640":D==="neon"?(f?"#40207a":"#38196c"):(f?"#d6a468":"#cc9a5e")}
-   if(n<.72)return y>46?"#b9c2d0":"#9a8a6a";if(y>60)return "#f6f9ff";if(y<1.6&&dC(x,z)<30)return "#f2d9a2";const q=fbm(x*.05,z*.05);return q<.42?"#7cc25a":q<.6?"#6ab04e":"#8ccc62"},{up:true})}
+   if(y>64||(y>56&&n>.6))return "#f6f9ff";if(n<.72)return y>40?(y>54?"#a8b0c2":"#5e6678"):y>14?"#6e7466":"#7a9a5a";if(y>34)return n>.86?"#5f9a52":"#4f8a4a";if(y<1.6&&dC(x,z)<30)return "#f2d9a2";const q=fbm(x*.05,z*.05);return q<.42?"#7cc25a":q<.6?"#6ab04e":"#8ccc62"},{up:true})}
  /* i viali tra i quartieri e la strada lungo il fiume */
  {const RC="#2a2a32",seg=(a,b,w)=>{const dx=b[0]-a[0],dz=b[1]-a[1];gd.add(PR.box(Math.hypot(dx,dz)+.4,.12,w,true),T([(a[0]+b[0])/2,B0+.02,(a[1]+b[1])/2],[0,-Math.atan2(dz,dx),0]),RC)},
    curve=(f,t0,t1,w,vert)=>{const P=[];for(let t=t0;t<=t1+.01;t+=6)P.push(vert?[f(t),t]:[t,f(t)]);for(let i=1;i<P.length;i++)seg(P[i-1],P[i],w);for(let i=0;i<P.length;i++){const a=P[i],b=P[Math.min(i+1,P.length-1)],c=P[Math.max(i-1,0)];if(i%1===0&&i<P.length-1)gw.add(PR.box(.3,.05,3,true),T([(a[0]+b[0])/2,B0+.15,(a[1]+b[1])/2],[0,-Math.atan2(b[1]-a[1],b[0]-a[0])+Math.PI/2,0]),i%2?"#22e1ff":"#ff3ea5")}};
@@ -17473,7 +17476,7 @@ const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claud
  put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
  last:Date.now(),
  body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
-  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v204",
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v205",
    pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
  send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
  init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
