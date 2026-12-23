@@ -13707,15 +13707,16 @@ function ciapCity(o){o=o||{};/* lite: la città vista da lontano nel percorso de
  {const TG=["#3f9a4a","#4faa50","#5ab85a","#2f8a40","#6ac25e"];for(let x=-224;x<234;x+=6.5)for(let z=-352;z<264;z+=6.5){const xx=x+(rn()-.5)*3.4,zz=z+(rn()-.5)*3.4;if(rn()<.4||DIST(xx,zz)!=="park")continue;
    if(!free(xx,zz,2)||onRoad(xx,zz,1)||nearT(xx,zz,5)||ST.some(q=>Math.hypot(xx-q[0],zz-q[1])<9)||Math.hypot(xx-CEN[0],zz-CEN[1])<15)continue;const y=H(xx,zz)-.2;if(y<.3)continue;const sc=.8+rn()*.6;
    if(rn()<.55){gd.add(PR.cyl(.25*sc,.35*sc,1.8*sc,5),T([xx,y,zz]),"#6a4a30");gd.add(PR.sphere(2*sc,7,5),T([xx,y+2.8*sc,zz]),pick(TG))}else gd.add(PR.cyl(0,1.9*sc,5.4*sc,6),T([xx,y,zz]),pick(TG));own(xx,zz,1.8)}}
- /* il bordo luminoso di ogni quartiere, nel suo colore: da lontano si vedono sei sagome diverse */
- {const BC={noir:"#ffffff",fut:"#22f0ff",punk:"#ff3ea5",wc:"#5dffc0",neon:"#c070ff",baz:"#ffb21e"},S=2.6;for(let x=-226;x<236;x+=S)for(let z=-352;z<266;z+=S){const k=DIST(x,z);if(!BC[k])continue;
-   if([[S,0],[-S,0],[0,S],[0,-S]].every(([a,b])=>DIST(x+a,z+b)===k))continue;if(onRoad(x,z,0)||ST.some(q=>Math.hypot(x-q[0],z-q[1])<5))continue;const y=H(x,z);if(y<.2)continue;gw.add(PR.box(S*.96,1.1,S*.96,true).filter(t=>!t.every(p=>p[1]<.01)),T([x,y+.02,z]),BC[k])}}
+ const GCT={noir:["#3c3c42","#2a2a30"],punk:["#c4ff8a","#b4fa7a"],fut:["#b4c4da","#a6b8d0"],wc:["#b4ffd0","#a4f8c4"],green:["#7cc25a","#7cc25a"],park:["#6ab04e","#7cc25a"],neon:["#40207a","#38196c"],baz:["#d6a468","#cc9a5e"]},GC=(D,f)=>hex((GCT[D]||GCT.park)[f?0:1]);
  /* il suolo: un'unica superficie colorata quartiere per quartiere (come nella mappa 2D), spiaggia, prati, boschi, roccia e neve */
  {const X0=-300,X1=440,Z0=-534,Z1=336,DX=7.4,DZ=7.4,tris=[];for(let x=X0;x<X1;x+=DX)for(let z=Z0;z<Z1;z+=DZ){const a=[x,H(x,z),z],b=[x+DX,H(x+DX,z),z],c=[x+DX,H(x+DX,z+DZ),z+DZ],d=[x,H(x,z+DZ),z+DZ];tris.push([a,b,c],[a,c,d])}
   gd.add(tris,null,t=>{const y=(t[0][1]+t[1][1]+t[2][1])/3,x=(t[0][0]+t[1][0]+t[2][0])/3,z=(t[0][2]+t[1][2]+t[2][2])/3,n=t.fn[1];
    if(y<-.2)return y>-1.8?"#4fd6e2":y>-4.5?"#2f9ad0":"#1c62b8";
    if(z>zR(x)+wR(x)+30&&dC(x,z)<46&&y<.74)return "#f2d9a2";
-   const D=DIST(x,z);if(D){const f=fbm(x*.06,z*.06)>.5;return D==="river"?"#b8b0a4":D==="noir"?(f?"#3c3c42":"#2a2a30"):D==="punk"?(f?"#c4ff8a":"#b4fa7a"):D==="fut"?(f?"#b4c4da":"#a6b8d0"):D==="wc"?(f?"#b4ffd0":"#a4f8c4"):D==="green"?"#7cc25a":D==="park"?(f?"#6ab04e":"#7cc25a"):D==="drive"?"#3a3640":D==="neon"?(f?"#40207a":"#38196c"):(f?"#d6a468":"#cc9a5e")}
+   const D=DIST(x,z);if(D){if(D==="river")return "#b8b0a4";if(D==="drive")return "#3a3640";const f=fbm(x*.06,z*.06)>.5,c0=GC(D,f);
+    /* vicino al confine il colore sfuma in quello dei vicini (parco compreso): niente cambi netti tra un quartiere e l'altro */
+    let r=c0[0]*2,gg=c0[1]*2,b=c0[2]*2,n=2,mixd=false;for(let k=0;k<8;k++){const a=k*TAU/8,E=DIST(x+Math.cos(a)*11,z+Math.sin(a)*11);if(!E||E==="river"||E==="drive"||E===D){r+=c0[0];gg+=c0[1];b+=c0[2]}else{const c=GC(E,f);r+=c[0];gg+=c[1];b+=c[2];mixd=true}n++}
+    return mixd?[r/n,gg/n,b/n]:c0}
    if(y>64||(y>56&&n>.6))return "#f6f9ff";if(n<.72)return y>40?(y>54?"#a8b0c2":"#5e6678"):y>14?"#6e7466":"#7a9a5a";if(y>34)return n>.86?"#5f9a52":"#4f8a4a";if(y<1.6&&dC(x,z)<30)return "#f2d9a2";const q=fbm(x*.05,z*.05);return q<.42?"#7cc25a":q<.6?"#6ab04e":"#8ccc62"},{up:true})}
  /* i viali tra i quartieri e la strada lungo il fiume */
  {const RC="#2a2a32",seg=(a,b,w)=>{const dx=b[0]-a[0],dz=b[1]-a[1];gd.add(PR.box(Math.hypot(dx,dz)+.4,.12,w,true),T([(a[0]+b[0])/2,B0+.02,(a[1]+b[1])/2],[0,-Math.atan2(dz,dx),0]),RC)},
@@ -17476,7 +17477,7 @@ const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claud
  put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
  last:Date.now(),
  body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
-  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v205",
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v206",
    pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
  send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
  init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
