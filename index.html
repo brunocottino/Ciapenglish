@@ -459,7 +459,10 @@ h1,h2,h3{margin:0;font-family:var(--title);font-weight:400;line-height:1.15;text
 .bfcan{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:5px}.bfcan li{position:relative;padding-left:26px;font-size:15px;line-height:1.35}.bfcan li:before{content:"⭐";position:absolute;left:0}.bfcan.ok li:before{content:"✅"}
 .bfpath{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bfpath>div{display:flex;align-items:center;gap:6px;background:#fff;border:2.5px solid var(--line);border-radius:12px;padding:5px 8px;font-size:13px;line-height:1.2}.bfpath i{font-style:normal;font-size:18px}.bfpath .boss{grid-column:1/-1;background:#ffe6ea}.bfpath .jr{background:#fff3dc}.bfpath .done{opacity:.7}
 .bfspk{align-self:center}.bfopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bfopts button{background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 4px 0 var(--line);cursor:pointer}.bfopts img{width:100%;aspect-ratio:1;display:block}.bfopts .ok{background:#c6ecd0}.bfopts .no{background:#ffd6de;opacity:.6}
-.bfnav{justify-content:space-between}.bfnav .btn:only-child{margin-left:auto}.bfmini{text-align:left;margin-top:4px}.bfdone{width:100%;max-width:440px;text-align:left}
+.bfnav{justify-content:space-between}.bfnav .btn:only-child{margin-left:auto}
+/* i bottoni Salta/Avanti restano sempre in vista in fondo alla scheda, anche sui telefoni bassi: il testo scorre sopra */
+.bfnav{position:sticky;bottom:-12px;margin:0 -14px -12px;padding:10px 14px 12px;background:linear-gradient(rgba(255,255,255,0),var(--panel) 30%);z-index:2}
+@media (max-height:700px){.bfart{aspect-ratio:2/1}.brief{gap:9px}}.bfmini{text-align:left;margin-top:4px}.bfdone{width:100%;max-width:440px;text-align:left}
 .pgcan{background:#fff;border:2.5px solid var(--line);border-radius:14px;padding:8px 12px}.pgcan small{display:block;color:var(--mute);font-size:14px;line-height:1.35;margin-top:2px}.pgcan.cur{background:#fff8e0}
 .mbar{display:flex;height:16px;border-radius:999px;overflow:hidden;border:3px solid var(--line);background:#eee;margin:6px 0}.mbar i{display:block;height:100%}
 .opt.reveal{animation:pop .5s 2}
@@ -572,12 +575,15 @@ h1,h2,h3{margin:0;font-family:var(--title);font-weight:400;line-height:1.15;text
 .hudbox.coins{white-space:nowrap}
 #hme .grow{flex:none}.lvtag{white-space:nowrap}
 @media (max-width:440px){.hud{gap:6px}.hud .iconbtn{width:42px;height:42px;font-size:19px}.hud .hudbox{font-size:17px;padding:2px 8px 2px 4px;min-height:44px}.hud .hname{display:none}.hud .starbox{display:none}.lvtag i{width:22px}.hudbox .ch{width:32px!important;height:40px!important}.hud .hudbox img{width:22px}}
+/* telefoni stretti (360 px): la barra in alto entra tutta, la pagina non si rimpicciolisce */
+@media (max-width:389px){.hud{gap:4px}.hud .iconbtn{width:39px;height:42px;font-size:18px}.hud .hudbox{padding:2px 6px 2px 3px}.hud .grow{flex:1 1 0;min-width:0}}
 
 /* ===== impaginazione rifinita (tutte le misure) ===== */
 #fb{position:sticky;bottom:0;z-index:6}
 #fb .fb{position:static;margin:0 -16px -22px}
 .hintb{font-size:22px}
 .resA,.resB{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+/* Rigioca / Mappa sempre in vista in fondo allo schermo, anche quando i premi sono tanti */.resB .resnav{position:sticky;bottom:0;z-index:3;width:calc(100% + 32px);margin:0 -16px -22px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(21,18,58,0),rgba(21,18,58,.94) 38%)}
 .screen.lv{min-height:100dvh}
 .screen.lv .stage{justify-content:center;padding-block:6px}
 .screen.lv .opts .opt img{width:72%;height:auto;max-width:120px;aspect-ratio:1}
@@ -882,6 +888,7 @@ img.wthumb{object-fit:cover;width:100%;height:100%;display:block}.twc.lock img.w
 .w3hud>*{pointer-events:auto}.w3hud .grow{pointer-events:none}
 .w3t{background:#fff;border:3px solid var(--ink,#2a1535);border-radius:18px;box-shadow:0 4px 0 var(--ink,#2a1535);padding:5px 12px;max-width:52vw}
 .w3t small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#8a6ac8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.w3t b{font-size:18px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* nomi lunghi: si rimpiccioliscono quanto basta per stare su una riga; solo se non basta vanno a capo (mai tagliati) */.w3t b.lg{line-height:1.08;white-space:normal}.w3t{max-width:60vw}
 .w3st{background:#fff;border:3px solid var(--ink,#2a1535);border-radius:16px;box-shadow:0 4px 0 var(--ink,#2a1535);padding:6px 10px;font-weight:900;display:flex;align-items:center;gap:4px}
 .w3btns{position:absolute;right:0;top:56px;display:flex;flex-direction:column;gap:8px}.w3btns button{width:44px;height:44px;border-radius:14px;border:3px solid var(--ink,#2a1535);background:#fff;box-shadow:0 4px 0 var(--ink,#2a1535);font-size:18px;font-weight:900;cursor:pointer;color:var(--ink,#2a1535)}
 .w3hint{position:absolute;left:50%;top:calc(92px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(42,21,53,.8);color:#fff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:14px;transition:opacity .6s;pointer-events:none;text-align:center;width:max-content;max-width:calc(100% - 120px);z-index:2}
@@ -992,7 +999,7 @@ body:has(.w3cine:not(.off)) .w3hint{opacity:0!important}
 .cta3:active{transform:translateY(4px);box-shadow:0 2px 0 #1a0640}
 .cta3 .ctaart{flex:0 0 84px;height:64px;border-radius:14px;overflow:hidden;border:2.5px solid #1a0640}.cta3 .ctaart .wart{width:100%;height:100%;display:block}
 .cta3 .ctatx{flex:1;min-width:0;display:flex;flex-direction:column}.cta3 small{font-size:11px;font-weight:900;letter-spacing:.08em;color:#e5484d}
-.cta3 b{font-family:var(--title);font-weight:400;font-size:19px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cta3 em{font-style:normal;font-size:13px;font-weight:700;color:#5a4a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cta3 b{font-family:var(--title);font-weight:400;font-size:19px;line-height:1.1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}.cta3 em{font-style:normal;font-size:13px;font-weight:700;color:#5a4a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cta3 .ctaplay{flex:0 0 54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#fff;background:radial-gradient(circle at 35% 30%,#5be37f,#2fb857 60%,#1f8f3f);border:3px solid #1a0640;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);animation:ctap 1.6s ease-in-out infinite}
 @keyframes ctap{50%{transform:scale(1.08)}}
 .cta3.first{padding:12px}.cta3.first b{font-size:22px}
@@ -3364,7 +3371,7 @@ function finish(){if(G.test)return testDone();const n=G.Q.filter(q=>!q.retry).le
   ${G.newW.length?`<div class="row" style="justify-content:center">${G.newW.slice(0,12).map(w=>`<img src="${pixURL(w.e)}" width="40" title="${esc(w.en)}" alt="${esc(w.en)}">`).join("")}</div>`:""}
   ${unlocked?`<div class="panel" style="align-items:center"><img src="${pixURL(unlocked.ic)}" width="64" alt=""><b style="font-size:20px">Nuovo mondo sbloccato: ${unlocked.n}!</b>${newAcc?`<span>E un nuovo accessorio: <b>${newAcc}</b>!</span>`:""}</div>`:""}
   ${all?`<div class="panel" style="align-items:center"><b style="font-size:21px">🏆 Hai superato la Fenice delle Parole! Sei {CAMPIONESSA|CAMPIONE} DI CIAP-ENGLISH!</b>${newAcc?`<span>Hai vinto la <b>Corona</b>!</span>`:""}</div>`:""}
-  <div class="row" style="justify-content:center">${G.review?"":`<button class="btn w" id="again">↻ RIGIOCA</button>`}<button class="btn" id="cont">${G.review?"OK ▶":"MAPPA ▶"}</button></div></div></div>`;
+  <div class="row resnav" style="justify-content:center">${G.review?"":`<button class="btn w" id="again">↻ RIGIOCA</button>`}<button class="btn" id="cont">${G.review?"OK ▶":"MAPPA ▶"}</button></div></div></div>`;
  say(G.boss?"Ha ha ha! You won! Let's party, "+S.name+"!":G.jr?"Yay! I'm coming with you, "+S.name+"!":st===3?"Perfect! You are a star, "+S.name+"!":"Well done, "+S.name+"!");if(G.boss)setTimeout(()=>confetti(),900);
  app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(b.dataset.say));
  $("#again")&&($("#again").onclick=()=>startLevel(G.w,G.l));
@@ -11549,6 +11556,7 @@ function r3Joy(){const scr=document.querySelector(".w3d");if(!scr||scr.querySele
 {const st=document.createElement("style");st.textContent=`.r3joy{position:absolute;left:14px;bottom:calc(196px + env(safe-area-inset-bottom));width:112px;height:112px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.55),rgba(255,255,255,.25));border:3px solid rgba(35,29,79,.55);touch-action:none;z-index:4;box-shadow:0 4px 0 rgba(35,29,79,.35)}
 .r3joy i{position:absolute;left:30px;top:30px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffcc33 60%,#e8a010);border:3px solid #231d4f;box-shadow:0 3px 0 #231d4f;transition:transform .08s}
 .r3joy.on i{transition:none}.w3d.cine .r3joy{opacity:0;pointer-events:none}
+/* mentre il guardiano si presenta, joystick e frecce si fanno da parte (non coprono Lea) */.w3d.bintro .r3joy,.w3d.bintro .w3nav{opacity:0;pointer-events:none;transition:opacity .4s}.r3joy,.w3nav{transition:opacity .4s}
 @media (max-height:660px){.w3d .w3nav{bottom:calc(168px + env(safe-area-inset-bottom))}.r3joy{bottom:calc(166px + env(safe-area-inset-bottom))}}
 .r3poof{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(255,255,255,.96),rgba(255,236,170,.88) 45%,rgba(190,140,255,.7));animation:r3poof .7s ease-out forwards}@keyframes r3poof{0%{opacity:0}28%{opacity:1}100%{opacity:0}}`;document.head.appendChild(st)}
 /* oggetti in più, stanza per stanza */
@@ -14352,6 +14360,7 @@ function open2(wi){G0();S.h3d=(S.h3d||0)+1;const run=++RUN;const W=WORLDS[wi];S.
   <button class="w3nav l" id="w3prev" aria-label="Livello precedente">◀</button><button class="w3nav r" id="w3next" aria-label="Livello successivo">▶</button>
   <div class="w3panel" id="w3panel"></div></div>`;
  $("#w3w").appendChild(CV);
+ {const b=$(".w3t b"),fit=()=>{if(!b||!b.isConnected)return;b.style.fontSize="";b.classList.remove("lg");let f=18;while(b.scrollWidth>b.clientWidth+1&&f>14){f-=.5;b.style.fontSize=f+"px"}if(b.scrollWidth>b.clientWidth+1)b.classList.add("lg")};fit();document.fonts?.ready?.then(fit)}
  $("#back").onclick=()=>{RUN++;overworld()};$("#w3two").onclick=()=>{S.map3d=false;save();RUN++;worldMap2D(wi)};
  /* costruzione dopo un fotogramma, così compare subito il caricamento */
  requestAnimationFrame(()=>setTimeout(()=>{if(run!==RUN)return;let ctx;try{ctx=build(wi)}catch(err){console.error("build",err);BROKEN=true;return worldMap2D(wi)}
@@ -14536,11 +14545,11 @@ function start(wi,run,ctx,from,cur){const W=WORLDS[wi],th=ctx.th,items=ctx.items
   /* il compagno segue Lea */
   const hb=TP()?st.head:st.face,bk=TP()?.5:2.2,sd=TP()?1.9:1.2;const back=[ps.x-Math.sin(hb)*bk+Math.cos(hb)*sd,ps.y,ps.z-Math.cos(hb)*bk-Math.sin(hb)*sd];st.pet=V3.lerp(st.pet[0]||st.pet[2]?st.pet:back,back,Math.min(1,dt*3));if(PM){PM.p=[st.pet[0],st.pet[1],st.pet[2]];PM.r=[0,st.face,0];animBoss(PM,t,dt,Object.assign(po,{near:st.walk,happy:st.cheer>0}))}
   {bossTease-=dt;const lp=A.root.p;const lk=(m,o2)=>{const want=Math.atan2(lp[0]-m.p[0],lp[2]-m.p[2]);let d=((want-m.r[1]+Math.PI)%TAU+TAU)%TAU-Math.PI;m.r[1]+=d*Math.min(1,dt*2.5)};
-  if(bIntro){const I=bIntro;I.ft=(I.ft||0)+(cine?0:dt);if(I.t0==null)I.t0=I.ft;const e=I.ft-I.t0;
+  if(bIntro){const I=bIntro;if(!I.cls){I.cls=1;document.querySelector(".w3d")?.classList.add("bintro")}I.ft=(I.ft||0)+(cine?0:dt);if(I.t0==null)I.t0=I.ft;const e=I.ft-I.t0;
    if(I.ph===0&&e>.8){I.ph=1;bubble(gtx(BOSS_LINES[wi][0]),[BM.p[0],BM.p[1]+7.4,BM.p[2]],3000);SFX.tap&&SFX.tap()}
    else if(I.ph===1){lk(BM);if(e>3.9){I.ph=2;I.t0=I.ft}}
    else if(I.ph===2){/* due passi lungo il sentiero, poi la camera torna da Lea */const u=Math.min(1,e/2.6);I.s=I.s0+u*u*(3-2*u)*6.5;const q=I.off(I.s);const dx=q[0]-BM.p[0],dz=q[2]-BM.p[2];if(dx*dx+dz*dz>1e-6){const want=Math.atan2(dx,dz);let d=((want-BM.r[1]+Math.PI)%TAU+TAU)%TAU-Math.PI;BM.r[1]+=d*Math.min(1,dt*6)}BM.p=q;
-    if(u>=1){sparkle(BM.p,14);dust(BM.p,10,2);BM.p=[BP[0],BY,BP[1]];BM.r=[0,0,0];bIntro=null;if(!ctx.r3top){goal.yaw=startYaw;Object.assign(goal,{dist:TPD.dist+7,pitch:TPD.pitch+.08})}I.done&&I.done()}}
+    if(u>=1){sparkle(BM.p,14);dust(BM.p,10,2);BM.p=[BP[0],BY,BP[1]];BM.r=[0,0,0];bIntro=null;document.querySelector(".w3d")?.classList.remove("bintro");if(!ctx.r3top){goal.yaw=startYaw;Object.assign(goal,{dist:TPD.dist+7,pitch:TPD.pitch+.08})}I.done&&I.done()}}
    animBoss(BM,t,dt,Object.assign(bo,{near:bIntro?bIntro.ph===2||bIntro.ph===1:false,happy:false}));if(bIntro&&bIntro.ph===2){const w=Math.sin(t*9);BM.body.p=[0,Math.abs(w)*.35,0];BM.body.r=[0,0,w*.08];if(BM.arms){BM.arms[0].r=[w*.6,0,-.35];BM.arms[1].r=[-w*.6,0,.35]}}}
   else{if(BM.body.r)BM.body.r=[0,0,0];lk(BM);animBoss(BM,t,dt,Object.assign(bo,{near:(st.node===9&&!st.walk)||bossTease>0,happy:bossBeaten}))}
   if(JM){lk(JM);animBoss(JM,t,dt,Object.assign(jo,{near:st.node===5&&!st.walk,happy:false}))}}
@@ -15726,7 +15735,7 @@ const CITY={
 .qwst{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:4px}.qwst span{font-size:11.5px;font-weight:900;background:#f4f0fa;border-radius:99px;padding:2px 7px;color:#4a3d66}.qwst .fire{background:#ffe7d6;color:#b8461a}
 .qwho.many .qwwhere,.qwho.many .qwprog{display:none}.qwho.many .qwn{font-size:16px}
 .qwlast{position:absolute!important;top:6px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;font-weight:900;background:var(--line);color:#fff;border-radius:99px;padding:1px 8px;z-index:2;white-space:nowrap}
-.qwnew{border-style:dashed;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5);box-shadow:none;color:#fff;justify-content:center;min-height:118px;backdrop-filter:blur(4px)}.qwnew::before,.qwnew::after{display:none}.qwnew .qwprog{color:#f1e6ff}
+.qwnew{border-style:dashed;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5);box-shadow:none;color:#fff;justify-content:center;min-height:118px;backdrop-filter:blur(4px)}.qwnew::before,.qwnew::after{display:none}.qwnew .qwprog{color:#f1e6ff}.qwnew .qwn{white-space:normal;line-height:1.1;text-overflow:clip}
 .qwplus{font-size:40px;line-height:1}
 .qwho.going .qwcard:not(.pick),.qwho.going .qwhello,.qwho.going .qwfoot,.qwho.going .qwcls{opacity:0;transform:scale(.92);filter:blur(2px)}
 .qwcard.pick{animation:qwpick .55s cubic-bezier(.3,1.6,.5,1) forwards;z-index:3}
@@ -17476,7 +17485,7 @@ const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claud
  put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
  last:Date.now(),
  body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
-  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v207",
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v208",
    pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
  send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
  init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
