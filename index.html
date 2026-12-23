@@ -11844,7 +11844,6 @@ function r3Ghost(cam,dt){const w=window.__w3;if(!w||!cam||!cam.eye||!RGX)return;
   if(qx*qx+qz*qz<r*r&&qy>B.p[1]-1&&qy<B.p[1]+2.6*sc)hit=true;B._gf=(B._gf||0)+((hit?1:0)-(B._gf||0))*Math.min(1,dt*7);B.alpha=B._gf>.02?1-.7*B._gf:undefined}}
 R3CASTLE.cam=[
  /* leoni d'oro sui piedistalli e pennoni con le bandiere, davanti al ponte */{x0:4.6,x1:8.2,z0:25.2,z1:29.2,y0:-2,y1:5},{x0:-8.2,x1:-4.6,z0:25.2,z1:29.2,y0:-2,y1:5},
- ...[[7.2,29.5],[-7.2,29.5],[7.2,35.5],[-7.2,35.5]].map(([x,z])=>({x,z,r:1.05,y0:-2,y1:9.6})),
  /* le torri del portone (da dentro spariscono col resto del guscio) */{o:1,x:8.2,z:15.8,r:4.5,y0:-3,y1:62},{o:1,x:-8.2,z:15.8,r:4.5,y0:-3,y1:62},
  /* da fuori, il castello è pieno (tranne il passaggio del portone) */{o:1,f:(x,y,z)=>y<42&&Math.abs(x)<46.6&&z>-82.5&&z<14.8&&!(Math.abs(x)<4.4&&z>6)}];
 Object.assign(TH.magic,{topAt:()=>[0,4,-18],topD:150,topN:1.28});
@@ -14560,7 +14559,7 @@ function start(wi,run,ctx,from,cur){const W=WORLDS[wi],th=ctx.th,items=ctx.items
   if(TP()){/* terza persona: sempre alle spalle di Lea */const freeTP=nowS-userT>1.6&&!ptrs.size;if(wide>.99&&!st.walk&&!bIntro){if(nowS-userT>1.6&&!ptrs.size&&!(th._r3&&userT>0)){let d=((startYaw-goal.yaw+Math.PI)%TAU+TAU)%TAU-Math.PI;goal.yaw+=d*Math.min(1,dt*1.6);goal.dist+=(TPD.dist+7-goal.dist)*Math.min(1,dt*1.2);goal.pitch+=(TPD.pitch+.08-goal.pitch)*Math.min(1,dt*1.2)}}else if((freeTP&&goal.dist<35&&st.node!==9||freeTP&&st.walk)&&!(th._r3&&!st.mv)){/* guarda qualche metro più avanti sul sentiero: niente scatti nelle curve */let hv=st.mv&&st.lookH!=null?st.lookH:st.head;if(st.walk){const la=posAt(cl(st.s+dirW*7,0,PD[PD.length-1]));if(Math.hypot(la.x-ps.x,la.z-ps.z)>1)hv=Math.atan2(la.x-ps.x,la.z-ps.z)}const want=hv+Math.PI+.15;let d=((want-goal.yaw+Math.PI)%TAU+TAU)%TAU-Math.PI;goal.yaw+=d*Math.min(1,dt*(st.walk?2.4:1.6))*(st.camK??1);if(goal.dist<35){goal.dist+=(TPD.dist+(st.speed>4?1.6:0)+wide*7-goal.dist)*Math.min(1,dt*1.2);goal.pitch+=(TPD.pitch+wide*.08-goal.pitch)*Math.min(1,dt*1.2)}}}
   else if(st.walk&&free&&goal.dist<35){const want=st.face+Math.PI+.3;let d=((want-goal.yaw+Math.PI)%TAU+TAU)%TAU-Math.PI;goal.yaw+=d*Math.min(1,dt*1.6);idleOrbit=0}
   else if(free&&!st.walk&&t>4){idleOrbit+=dt;if(idleOrbit>7)goal.yaw+=dt*.045}
-  const k=1-Math.exp(-dt*(t<2.6?1.5:5));cam.yaw+=(goal.yaw-cam.yaw)*k;cam.pitch+=(goal.pitch-cam.pitch)*k;cam.dist+=(goal.dist-cam.dist)*k;if((st.walk||st.speed>.5)&&wide>0)wide=Math.max(0,wide-dt*.6);cam.fov=(TP()?1.36+wide*.1:1.06)+Math.min(1,st.speed/7)*.06;if(th._r3){/* vista dall'alto: obiettivo più stretto, niente bordi deformati */ctx._tk=(ctx._tk||0)+((ctx.r3top?1:0)-(ctx._tk||0))*Math.min(1,dt*3);cam.fov+=(1-cam.fov)*ctx._tk}
+  const k=1-Math.exp(-dt*(t<2.6?1.5:5));/* la telecamera gira sempre dal lato più corto (mai un giro intero su se stessa) */goal.yaw=cam.yaw+(((goal.yaw-cam.yaw+Math.PI)%TAU+TAU)%TAU-Math.PI);cam.yaw+=(goal.yaw-cam.yaw)*k;cam.pitch+=(goal.pitch-cam.pitch)*k;cam.dist+=(goal.dist-cam.dist)*k;if((st.walk||st.speed>.5)&&wide>0)wide=Math.max(0,wide-dt*.6);cam.fov=(TP()?1.36+wide*.1:1.06)+Math.min(1,st.speed/7)*.06;if(th._r3){/* vista dall'alto: obiettivo più stretto, niente bordi deformati */ctx._tk=(ctx._tk||0)+((ctx.r3top?1:0)-(ctx._tk||0))*Math.min(1,dt*3);cam.fov+=(1-cam.fov)*ctx._tk}
   const lead=TP()?1.2+Math.min(1,st.speed/7)*2.2:Math.min(1,st.speed/7)*2.6;const lh=TP()?st.head:st.face;if(bIntro&&bIntro.ph===2&&!ctx.r3top){const want=BM.r[1]+Math.PI+.2;let d=((want-goal.yaw+Math.PI)%TAU+TAU)%TAU-Math.PI;goal.yaw+=d*Math.min(1,dt*1.8);goal.pitch+=(.42-goal.pitch)*Math.min(1,dt*1.5)}
   const tgt=window.__camAt?window.__camAt():th._r3&&th.topAt&&ctx.r3top?V3.lerp([ps.x,ps.y+2.3,ps.z],th.topAt(),cl((cam.dist-30)/50,0,1)):bIntro&&bIntro.ph>0?[BM.p[0],BM.p[1]+3,BM.p[2]]:[ps.x+Math.sin(lh)*lead,ps.y+(TP()?2.3:1.7)+cam.dist*.035,ps.z+Math.cos(lh)*lead];cam.at=V3.lerp(cam.at,tgt,1-Math.exp(-dt*4.5));
   if(window.__camFix){const f=window.__camFix(ps,st,A);cam.at=f.at;cam.yaw=f.yaw;cam.pitch=f.pitch;cam.dist=f.dist;if(f.fov)cam.fov=f.fov}
@@ -14571,7 +14570,7 @@ function start(wi,run,ctx,from,cur){const W=WORLDS[wi],th=ctx.th,items=ctx.items
   cam.eye[1]+=camLift;
   /* niente camera dentro i palazzi: se l'occhio finisce in un edificio, si avvicina a Lea */
   if(th._r3&&ctx.r3top&&goal.dist<30)ctx.r3top=false;const r3Top=th._r3&&!!ctx.r3top,cHit=!r3Top&&(ctx.fwOn||th._r3)&&ctx.camHit;if((th.camIn&&!r3Top||cHit)&&!window.__camFix){let fa=1;for(let k=1;k<=14;k++){const f=k/14,x=cam.at[0]+(cam.eye[0]-cam.at[0])*f,y=cam.at[1]+(cam.eye[1]-cam.at[1])*f,z=cam.at[2]+(cam.eye[2]-cam.at[2])*f;if(th.camIn&&!r3Top&&th.camIn(x,y,z)){fa=Math.max(.18,f-1.2/14);break}if(cHit&&(th._r3||f>.2)&&cHit(x,y,z)){fa=Math.max(th._r3?.12:.4,f-1.2/14);break}}
-   camPull+=(fa-camPull)*Math.min(1,dt*(fa<camPull?10:1.5));if(camPull<.999)cam.eye=V3.add(cam.at,V3.sc(V3.sub(cam.eye,cam.at),camPull))}
+   camPull+=(fa-camPull)*Math.min(1,dt*(fa<camPull?7:1.5));if(camPull<.999)cam.eye=V3.add(cam.at,V3.sc(V3.sub(cam.eye,cam.at),camPull))}
   const gy=Math.max(ctx.H(cam.eye[0],cam.eye[2]),th.water??-99,th.floorAt?(th.floorAt(cam.eye[0],cam.eye[2])??-99):-99)+2.2;if(cam.eye[1]<gy)cam.eye[1]+=(gy-cam.eye[1])*Math.min(1,dt*12);
   list.length=0;for(const i of items)list.push(i);for(const d of dyn)d.collect(M4.id(),list);
   if(cine){cine.t=window.__cineT??cine.t+dt;const c=cineCam(cine),b=ss(cine.dur,cine.dur+cine.out,cine.t);const e0=cam.eye,a0=cam.at,f0=cam.fov;cam.eye=V3.lerp(c.eye,e0,b);cam.at=V3.lerp(c.at,a0,b);cam.fov=c.fov+(f0-c.fov)*b;ctx.cineCam=b<.5?{at:c.at,eye:c.eye}:null;
@@ -17477,7 +17476,7 @@ const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claud
  put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
  last:Date.now(),
  body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
-  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v206",
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v207",
    pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
  send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
  init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
