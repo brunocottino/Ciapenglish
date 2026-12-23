@@ -63,7 +63,7 @@
 .kxstart b{display:block;font-size:12px;letter-spacing:.5px;color:#a3006b;margin-bottom:2px}.kxstart i{font-style:normal;font-weight:900}.kxstart span{display:inline-block;background:#fff;border:2px solid #0a0614;padding:0 6px;margin:2px 1px;font-weight:900}
 
 /* missioni: sul telefono la scena è più bassa, così l'esercizio comincia subito */
-@media (max-width:600px){.kxscene svg{height:96px}.kxbub{margin-top:12px;font-size:15px;padding:7px 44px 7px 11px}.kxrub{margin:8px 0 8px}.kxrub b{margin-top:2px;font-size:14.5px}.kxcap{font-size:11.5px}}
+@media (max-width:600px){.kxscene svg{height:96px}.kxbub{margin-top:12px;font-size:15px;padding:7px 58px 7px 11px}.kxrub{margin:8px 0 8px}.kxrub b{margin-top:2px;font-size:14.5px}.kxcap{font-size:11.5px}}
 @media (max-width:600px) and (max-height:700px){.kxscene svg{height:80px}}
 /* missioni sul tablet: colonna più larga e testo più grande */
 @media (min-width:760px){.kxtop,.kxpages,.kxbari{max-width:760px}.kxpage{padding:6px 18px 32px}.kxpage>.kxbub,.kxpage>.kxrub,.kxpage>.kxbody{zoom:1.14}.kxscene svg{max-height:230px}.kxsheet{max-width:760px}.kxsheet .kxopt{font-size:18px}.kxsctx{font-size:17px}}
@@ -3424,7 +3424,7 @@ function parentPanel(){SCR="par";const acc=S.ok+S.ko?Math.round(S.ok/(S.ok+S.ko)
    ${S.limit?`<div class="row"><button class="btn sm b" id="plus10">+10 minuti solo per oggi</button><button class="btn sm w" id="zero">Azzera il tempo di oggi</button></div>`:""}
   </div>
   <div class="panel" data-pt="2">
-   <div class="toggle"><span>🔓 Sblocca tutti i mondi (gioco libero: tutti i livelli dell'isola A1, Ciap City e tutte le sue missioni)</span><button class="btn sm ${S.unlockAll?"":"w"}" id="ua">${S.unlockAll?"SÌ":"NO"}</button></div>
+   <div class="toggle"><span>🔓 Sblocca tutti i mondi (gioco libero: tutti i livelli dell'isola A1, Ciap City e Ciap World)</span><button class="btn sm ${S.unlockAll?"":"w"}" id="ua">${S.unlockAll?"SÌ":"NO"}</button></div>
    <div class="toggle"><span>📊 Statistiche d'uso anonime (minuti di gioco e livello, senza nomi: ci aiutano a migliorare Ciap English)</span><button class="btn sm ${(()=>{try{return localStorage.getItem("ciapStatsOff")==="1"}catch(e){return false}})()?"w":""}" id="usetg">${(()=>{try{return localStorage.getItem("ciapStatsOff")==="1"}catch(e){return false}})()?"NO":"SÌ"}</button></div>
    <div class="toggle"><span>Scrivi in STAMPATO MAIUSCOLO (per i più piccoli, come a scuola)</span><button class="btn sm ${S.caps?"":"w"}" id="caps">${S.caps?"SÌ":"NO"}</button></div>
    <span class="lbl">Vista</span>
@@ -16011,7 +16011,7 @@ button.ckgo:active{transform:rotate(-1deg) translate(3px,3px);box-shadow:2px 2px
 .kxcap{position:absolute;left:-4px;top:-4px;max-width:66%;background:#ffe22e;color:#0a0614;border:3px solid #0a0614;font-weight:800;font-size:12.5px;padding:3px 8px;line-height:1.25}
 .kxnm{position:absolute;right:6px;bottom:6px;font-family:var(--title);font-size:10px;background:#0a0614;color:#fff;padding:1px 6px;transform:rotate(-3deg)}
 .kxnpc{animation:kxbreath 3.2s ease-in-out infinite;transform-origin:45px 114px}@keyframes kxbreath{50%{transform:translateY(-1.5px) scale(1.01)}}
-.kxbub{position:relative;margin:16px 6px 4px 0;background:#fff;color:#0a0614;border:3px solid #0a0614;border-radius:18px;box-shadow:3px 3px 0 #0a0614;padding:8px 44px 9px 12px;font-weight:800;font-size:16px;line-height:1.3}
+.kxbub{position:relative;margin:16px 6px 4px 0;background:#fff;color:#0a0614;border:3px solid #0a0614;border-radius:18px;box-shadow:3px 3px 0 #0a0614;padding:8px 58px 9px 12px;font-weight:800;font-size:16px;line-height:1.3}
 .kxbub b{display:block;font-family:var(--title);font-weight:400;font-size:10.5px;color:#ff2e88}
 .kxbub::after,.kxbub::before{content:"";position:absolute;width:0;height:0;border-style:solid}
 .kxbub::after{top:-17px;right:56px;border-width:0 16px 17px 0;border-color:transparent #0a0614 transparent transparent}
@@ -16219,17 +16219,46 @@ button.ckgo:active{transform:rotate(-1deg) translate(3px,3px);box-shadow:2px 2px
 .kxlkgo{margin-top:16px}.kxlkgo[disabled]{opacity:.45;filter:grayscale(.6)}
 .ckcbs{font-family:var(--title);font-size:13px;background:#22e1ff;color:#0a0614;border:2.5px solid #0a0614;padding:2px 10px;transform:rotate(-3deg);box-shadow:2px 2px 0 #0a0614}
 @media (prefers-reduced-motion:reduce){.ckmast h1,.ckburst,.cklit,.ckvai,.ckstrip i.cur{animation:none!important}}
+/* ---------- Ciap World (B1): poster di viaggio, carta crema e mare profondo ---------- */
+.cx.ck.cw{background-color:#0a2c47;background-image:radial-gradient(rgba(255,255,255,.07) 1.1px,transparent 1.6px),linear-gradient(180deg,#082338 0%,#0d4866 55%,#12707f 100%)}
+.cw .ckmast small{background:#ffc24b;transform:none;border-radius:4px}.cw .ckmast h1{animation:none;transform:none;color:#fff6e3;text-shadow:0 4px 0 #0b1b2e;font-size:clamp(28px,8.8vw,42px)}
+.cw .ckb{box-shadow:3px 3px 0 #0b1b2e;background:#ffc24b}.cw .ckgear{background:#ffc24b}
+.cw .ckgo{background:#ffc24b;transform:none;border-radius:14px}.cw .ckgo .pl{background:#d9402b;border-radius:50%}.cw button.ckgo:active{transform:translate(3px,3px)}.cw .ckgo.done{background:#4fe0c0}
+.cw .ckpanel{box-shadow:5px 5px 0 #0b1b2e;border-radius:14px;background:#0d4263}.cw .kxsc{box-shadow:3px 3px 0 #0b1b2e}.cwmp{display:flex;flex-direction:column-reverse}.cw .ckzoom{position:static;width:100%;border:0;border-top:3px solid #0a0614;box-shadow:none;background:#fff6e3;border-radius:0;min-height:42px;font-size:12px}
+.cwlb{font-family:var(--body);font-weight:900;fill:#fff;stroke:#0b1b2e;stroke-width:.28em;paint-order:stroke;stroke-linejoin:round}.cwpin{cursor:pointer}
+.cwfly{animation:cwfly 1.1s linear infinite}@keyframes cwfly{to{stroke-dashoffset:-14.8}}
+.cwpass{background:#fff6e3;color:#2a2016;border:3px solid #0b1b2e;border-radius:14px;box-shadow:5px 5px 0 #0b1b2e;padding:10px 12px}
+.cwph{display:flex;align-items:center;gap:10px;border-bottom:2px dashed #cdb98c;padding-bottom:8px}.cwph>span{flex:1;min-width:0}.cwph small{display:block;font-weight:900;font-size:10.5px;letter-spacing:.08em;color:#7a6238}.cwph b{display:block;font-size:19px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cwph em{font-style:normal;font-weight:900;font-size:13px;background:#0b1b2e;color:#ffc24b;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.cwav{border:0;background:none;padding:0;flex:none;cursor:pointer}
+.cwsts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px}.cwsts button{border:0;background:none;padding:2px;cursor:pointer}.cwst{display:block;width:100%;height:auto;max-width:150px;margin:0 auto}
+.cwsx{font-family:var(--body);font-weight:900}.cwsg{font-family:var(--title)}
+.cwls{display:flex;flex-direction:column;gap:9px}.cwls h3{margin:4px 0 0;font-family:var(--body);font-weight:900;font-size:16px;color:#fff6e3}
+.cwbp{display:flex;align-items:stretch;width:100%;text-align:left;font:inherit;background:#fff6e3;color:#1d2a3a;border:3px solid #0b1b2e;border-radius:12px;box-shadow:4px 4px 0 #0b1b2e;padding:0;overflow:hidden;cursor:pointer}.cwbp:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #0b1b2e}
+.cwcd{flex:none;width:66px;background:var(--lc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-right:3px dashed #0b1b2e;padding:8px 0}.cwcd i{font-style:normal;font-size:24px;line-height:1}.cwcd b{font-family:var(--title);font-weight:400;font-size:14px;letter-spacing:.04em}
+.cwbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding:8px 6px 9px 11px}.cwbt small{font-weight:900;font-size:10.5px;letter-spacing:.06em;color:#5c5340}.cwbt b{font-size:17px;font-weight:900;line-height:1.15}.cwbt em{font-style:normal;font-size:13px;font-weight:700;color:#4d4a44;line-height:1.25}
+.cwbr{flex:none;width:44px;display:grid;place-items:center;font-size:17px;font-weight:900}.cwbp.nx{background:#fff}.cwbp.lk{background:#cfd6d6;box-shadow:none}.cwbp.lk .cwcd{background:#a9b8bd}
+.cwsoon{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;border:2.5px dashed rgba(255,246,227,.55);border-radius:12px;padding:9px 12px;color:#fff6e3}.cwsoon b{font-size:15px;font-weight:900}.cwsoon span{order:3;flex:1 1 100%;font-size:13px;font-weight:700;color:#cfe3ea}.cwsoon i{margin-left:auto;font-style:normal;font-weight:900;font-size:10.5px;letter-spacing:.06em;background:#fff6e3;color:#0b1b2e;border-radius:5px;padding:2px 7px}
+.cw .ckdos{transform:none;border-radius:12px;box-shadow:5px 5px 0 #0b1b2e;background:#fff6e3}.cw .ckdos i{color:#b3401f}
+.cw .kxscene{box-shadow:5px 5px 0 #0b1b2e;border-radius:12px}.cw .kxbar{background:#082338;box-shadow:0 -4px 0 #ffc24b}.cw .kxgo{background:#ffc24b;box-shadow:4px 4px 0 #0b1b2e}.cw .kxrub small{color:#cfe3ea}.cw .kxopt,.cw .kxfx,.cw .kxprompt{box-shadow:3px 3px 0 #0b1b2e}.cw .kxmodel{background:#082338}
+.cw .kxdoc{box-shadow:5px 5px 0 #0b1b2e;border-radius:6px}.kx[data-sc="lis"] .kxdoc{border:9px solid;border-image:repeating-linear-gradient(-45deg,#d9402b 0 12px,#fffdf3 12px 20px,#2b6fb0 20px 32px,#fffdf3 32px 40px) 9}
+.kx[data-sc="nyc"] .kxdoc .kxdh{font-family:Georgia,"Times New Roman",serif;font-weight:900;font-size:19px;line-height:1.15;letter-spacing:0;border-bottom:4px double #0a0614;padding-bottom:7px}
+.kxpr{margin:0 0 10px;border-radius:4px;transition:background .3s}.kxpr.hl{background:#ffe88a;box-shadow:0 0 0 4px #ffe88a}.kxins p{margin:0 0 10px}.kxev{margin-top:8px;min-height:38px}
+.kxgs{text-align:left;max-width:100%;padding:3px 8px;line-height:1.35}.kxgs span{white-space:normal}
+.kxstw{width:min(210px,58vw);margin:8px auto 4px;background:#fff6e3;border:3px solid #0b1b2e;border-radius:12px;padding:8px 8px 6px;position:relative;box-shadow:6px 6px 0 #0b1b2e;transform:rotate(-2deg);animation:kxcovin .6s cubic-bezier(.3,1.6,.5,1) both}
+.ptrk.tB1{background:#ffc24b;color:#3a2400}
+@media (prefers-reduced-motion:reduce){.cwfly{animation:none}}
 .ptrk{font-size:11px;font-weight:900;border-radius:99px;padding:1px 8px;margin-top:2px}.ptrk.tA1{background:#ffe7a3;color:#7a5600}.ptrk.tA2{background:#3cf0c5;color:#0e1330}
 `;const st=document.createElement("style");st.textContent=css;document.head.appendChild(st)}
 
-function cefr(){if(!S.cefr||typeof S.cefr!=="object")S.cefr={};const c=S.cefr;if(!c.city||typeof c.city!=="object")c.city={};return c}
-const cxDone=id=>(cefr().city[id]||0)>0;
-const cxLine=id=>CITY_LINES.find(l=>l.m.includes(id));
+function cefr(){if(!S.cefr||typeof S.cefr!=="object")S.cefr={};const c=S.cefr;if(!c.city||typeof c.city!=="object")c.city={};if(!c.world||typeof c.world!=="object")c.world={};return c}
+/* gli id di Ciap City stanno in city/cityPct, quelli di Ciap World in world/worldPct */
+const cxDone=id=>((CITY[id]?cefr().city:cefr().world)[id]||0)>0;
+const cxLine=id=>CITY_LINES.find(l=>l.m.includes(id))||{k:"cw",n:"Volo 1",it:"Atlantico",c:CW[id].c,m:CW_ORDER};
 function cxOpen(id){const l=cxLine(id),i=l.m.indexOf(id);return !!S.unlockAll||i===0||cxDone(l.m[i-1])}
 function cxNext(){return CX_ORDER.find(id=>!cxDone(id)&&cxOpen(id))||null}
 function wDoneN(){let n=0;WORLDS.forEach((W,i)=>{if(i!==CIAPW&&worldDone(i))n++});return n}
 function provaReady(){const c=cefr();if(c.A1)return true;const t=lastTest();return wDoneN()>=20||(S.age||0)>=11||!!(t&&t.sc>=2.5)}
-function hubTrack(){const c=cefr();return c.trk==="A2"&&c.A1&&c.A1.pass?"A2":"A1"}
+function hubTrack(){const c=cefr();return !(c.A1&&c.A1.pass)?"A1":c.trk==="B1"?(b1Open()?"B1":"A2"):c.trk==="A2"?"A2":"A1"}
 function home(){if(S.started)pathHub();else title()}
 const fillN=s=>String(s).replace(/\{N\}/g,S.name||"Lea");
 
@@ -16383,33 +16412,35 @@ function whoScreen(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cance
  $("#qwsnd").onclick=()=>{S.sfx=!S.sfx;save();try{musicSync()}catch(e){}$("#qwsnd").textContent=S.sfx?"🔊":"🔇"};scrollTo(0,0)}
 
 /* ---------- 2) "Il tuo percorso": l'isola in 3D in primo piano, dietro la città, il mondo e la sala d'esame ---------- */
-const hubTeenStyle=()=>hubTrack()==="A2"||(S.age||0)>=11;
+const hubTeenStyle=()=>hubTrack()!=="A1"||(S.age||0)>=11;
 let HUB3=null;
 function pathHub(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel()}catch(e){}window.__profAsked=1;HUB3=null;
  const c=cefr(),trk=hubTrack(),teen=hubTeenStyle(),pass=!!(c.A1&&c.A1.pass),ready=provaReady(),wd=wDoneN();
  const nx=nextLevelAction(),cx=cxNext(),nDone=CX_ORDER.filter(cxDone).length,a2av=pass&&c.cav,AV=sz=>a2av?kxFace(kxMe(),sz):avatarImg(S.av,sz);
- const a2ok=pass||(S.age||0)>=11,lk=k=>k==="B1"||k==="B2"||(k==="A2"&&!a2ok);
- const tl={A1:"A1 · L'isola di Ciapin",A2:a2ok?"A2 · Ciap City":"🔒 A2 · Ciap City",B1:"🔒 B1 · Ciap World",B2:"🔒 B2 · Exam Room"},
+ const a2ok=pass||(S.age||0)>=11,b1=b1Open(),wx=b1?cwNext():null,lk=k=>k==="B2"||(k==="B1"&&!b1)||(k==="A2"&&!a2ok);
+ const tl={A1:"A1 · L'isola di Ciapin",A2:a2ok?"A2 · Ciap City":"🔒 A2 · Ciap City",B1:b1?"B1 · Ciap World":"🔒 B1 · Ciap World",B2:"B2 · Exam Room"},
   /* sotto il nome, che cosa c'è: così i mondi si capiscono anche senza entrarci */
-  tsub={A1:"25 mondi da esplorare",A2:"la città · 9 missioni in metro",B1:"il giro del mondo",B2:"la sala degli esami"};
- const go=trk==="A2"
-  ?`<span class="hpl">▶</span><span class="htx"><small>${cx?`MISSIONE · ${esc(cxLine(cx).n)}`:"QUARTIERE 1 COMPLETATO"}</small><b>${cx?esc(CITY[cx].t):"Rifai le missioni"}</b></span>`
+  tsub={A1:"25 mondi da esplorare",A2:"la città · 9 missioni in metro",B1:"il giro del mondo",B2:"coming soon"};
+ const go=trk==="B1"
+  ?`<span class="hpl">✈</span><span class="htx"><small>${wx?`TAPPA ${CW_ORDER.indexOf(wx)+1} · ${esc(CW[wx].st.toUpperCase())}`:"VOLO 1 COMPLETATO"}</small><b>${wx?esc(CW[wx].t):"Migliora i tuoi voti"}</b></span>`
+  :trk==="A2"
+  ?`<span class="hpl">▶</span><span class="htx"><small>${cx?`MISSIONE · ${esc(cxLine(cx).n)}`:"CIAP CITY COMPLETATA"}</small><b>${cx?esc(CITY[cx].t):"Parti per Ciap World"}</b></span>`
   :`<span class="hpl">${nx?"▶":"🏆"}</span><span class="htx"><small>${nx?`MONDO ${wpos(nx.world)+1} · LIVELLO ${nx.level+1}`:"TUTTI I MONDI FATTI"}</small><b>${nx?esc(WORLDS[nx.world].n):"Rigioca i mondi"}</b></span>`;
- const side=trk==="A2"?`<button class="hside" id="hmap">🚇 <b>${nDone}/9</b></button>`
+ const side=trk==="B1"?`<button class="hside" id="hcw">🌍 <b>${cwN()}/3</b></button>`:trk==="A2"?`<button class="hside" id="hmap">🚇 <b>${nDone}/9</b></button>`
   :pass?`<button class="hside" id="hcity">Ciap City ▶</button>`:ready?`<button class="hside hot" id="hprova">🎓 Prova A1</button>`:`<button class="hside" id="hprova"><span>🎓 Prova A1</span><i class="hbar"><u style="width:${Math.min(100,wd/20*100)}%"></u></i><em>${wd}/20</em></button>`;
  app.innerHTML=`<div class="hub ${teen?"teen":"kid"}"><div class="hub3d" id="hub3d"></div><div class="hubc">
   <svg class="hubsc" viewBox="0 0 390 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${teen?hubTeen(trk,lk):hubKid(trk,lk)}</svg>
-  <div class="hubtop"><button class="hchip" id="hme" aria-label="Cambia giocatore">${AV(30)}<b>${esc(S.name)}</b><em>${trk}</em></button><span class="grow"></span>${trk==="A2"?`<span class="hchip s hrank"><i class="hri">🏙️ </i>${kxRank().n}</span>`:`<span class="hchip s">⭐ ${totalStars()}</span>`}${S.streak&&S.streak.n?`<span class="hchip s hstreak">🔥 ${S.streak.n}</span>`:""}<button class="hchip s hmenu" id="hgear" aria-label="Impostazioni">⚙️</button><button class="hchip s hmenu" id="hset" aria-label="Dove vuoi andare">☰</button></div>
+  <div class="hubtop"><button class="hchip" id="hme" aria-label="Cambia giocatore">${AV(30)}<b>${esc(S.name)}</b><em>${trk}</em></button><span class="grow"></span>${trk==="B1"?`<span class="hchip s hrank"><i class="hri">🌍 </i>REPORTER</span>`:trk==="A2"?`<span class="hchip s hrank"><i class="hri">🏙️ </i>${kxRank().n}</span>`:`<span class="hchip s">⭐ ${totalStars()}</span>`}${S.streak&&S.streak.n?`<span class="hchip s hstreak">🔥 ${S.streak.n}</span>`:""}<button class="hchip s hmenu" id="hgear" aria-label="Impostazioni">⚙️</button><button class="hchip s hmenu" id="hset" aria-label="Dove vuoi andare">☰</button></div>
   <div class="htags">${["B2","B1","A2","A1"].map(k=>`<button class="htag ${k===trk?"on":lk(k)?"lk":""}" data-k="${k}" data-x="${HZ[k].tag[0]}" data-y="${HZ[k].tag[1]}">${k===trk?`<span class="htav">${AV(22)}</span>`:""}<span class="htt">${tl[k]}<small>${tsub[k]}</small></span></button>`).join("")}<div class="hpin" data-x="${HZ[trk].pin[0]}" data-y="${HZ[trk].pin[1]}">${AV(34)}</div></div>
   <div class="hrail" id="hrail" aria-label="Vai a un livello">${["B2","B1","A2","A1"].map(k=>`<button data-r="${k}" class="${k===trk?"me":""} ${lk(k)?"lk":""}">${k===trk?`<span class="hrav">${AV(18)}</span>`:""}${k}</button>`).join("")}<button data-r="all" class="on" aria-label="Vedi tutti i livelli">⤢</button></div>
   <div class="hhint" id="hhint">👆 trascina su e giù per muoverti · pizzica per lo zoom</div>
   <div class="hgo"><button class="hrow" id="hgo">${go}</button>${side}</div></div></div>`;
  const hub=app.querySelector(".hub"),host=$("#hub3d");
  const on=(id,f)=>{const b=$("#"+id);if(b)b.onclick=()=>{try{SFX.unlock();SFX.tap&&SFX.tap()}catch(e){}f()}};
- on("hme",whoScreen);on("hgear",gearOpen);on("hset",hubMenu);on("hcity",cityMap);on("hprova",provaIntro);on("hmap",cityMap);
- on("hgo",()=>{if(trk==="A2"){cityMap();return}say("Welcome back, "+S.name+"!");if(nx){S.world=nx.world;save();worldMap(nx.world)}else overworld()});
+ on("hme",whoScreen);on("hgear",gearOpen);on("hset",hubMenu);on("hcity",cityMap);on("hprova",provaIntro);on("hmap",cityMap);on("hcw",ciapWorld);
+ on("hgo",()=>{if(trk==="B1")return ciapWorld();if(trk==="A2")return cx?cityMap():ciapWorld();say("Welcome back, "+S.name+"!");if(nx){S.world=nx.world;save();worldMap(nx.world)}else overworld()});
  /* tocco su un livello: la camera vola fin lì, poi si entra (o si apre la scheda) */
- const act=k=>{if(k==="A1")return title();if(k==="A2")return pass?cityMap():(S.age||0)>=11?a2AgeOffer():provaIntro();soon(k)};
+ const act=k=>{if(k==="A1")return title();if(k==="A2")return pass?cityMap():(S.age||0)>=11?a2AgeOffer():provaIntro();if(k==="B1")return ciapWorld();soon()};
  app.querySelectorAll(".htag").forEach(b=>b.onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}const k=b.dataset.k,P=HUB3;
   if(!P||!P.live)return act(k);if(P.busy)return;P.busy=1;P.focus=k;P.acted=0;setTimeout(()=>{if(HUB3!==P)return;P.busy=0;P.acted=performance.now();act(k)},1150)});
  hubPlace();requestAnimationFrame(hubPlace);try{document.fonts&&document.fonts.ready.then(hubPlace)}catch(e){}
@@ -16452,14 +16483,14 @@ function hubPlace(){const box=app.querySelector(".hubc"),sv=box&&box.querySelect
  if(HUB3&&HUB3.live)return;const m=sv.getScreenCTM();if(!m)return;app.querySelectorAll(".htag,.hpin").forEach(e=>{const p=sv.createSVGPoint();p.x=+e.dataset.x;p.y=+e.dataset.y;const q=p.matrixTransform(m);e.style.left=(q.x-r.left)+"px";e.style.top=(q.y-r.top)+"px"})}
 addEventListener("resize",()=>{if(app&&app.querySelector(".hub"))hubPlace()});
 /* il menu: tutto quello che prima erano pulsanti sulla pagina */
-function hubMenu(){const A1=cefr().A1,pass=!!(A1&&A1.pass),a2=hubTrack()==="A2",due=(()=>{try{return srsDue().length}catch(e){return 0}})();
+function hubMenu(){const A1=cefr().A1,pass=!!(A1&&A1.pass),a2=hubTrack()!=="A1",due=(()=>{try{return srsDue().length}catch(e){return 0}})();
  const it=(id,ic,l,x)=>`<button class="hsrow" id="${id}"><span>${ic}</span><b>${l}</b>${x!=null&&x!==""?`<em>${x}</em>`:""}</button>`;
  modal(`<h2 style="margin:0;font-size:22px">☰ Dove vuoi andare?</h2>
-  <div class="hsgrp"><small>Gioca</small><div class="hslist two">${it("hm_isl","🏝️","Mondi")}${a2?it("hm_map","🚇","Ciap City"):""}${it("hm_rip","🔁","Ripasso",due||"")}${it("hm_alb","📖","Album")}${it("hm_shop","🛍️","Negozio")}</div></div>
+  <div class="hsgrp"><small>Gioca</small><div class="hslist two">${it("hm_isl","🏝️","Mondi")}${a2?it("hm_map","🚇","Ciap City"):""}${b1Open()?it("hm_cw","🌍","Ciap World",`${cwN()}/3`):""}${it("hm_rip","🔁","Ripasso",due||"")}${it("hm_alb","📖","Album")}${it("hm_shop","🛍️","Negozio")}</div></div>
   <div class="hsgrp"><small>Percorso</small><div class="hslist two">${it("hm_test","🎯","Test di livello")}${it("hm_prova","🎓","Prova A1",pass?"✓":"")}${pass?it("hm_cert","📜","Attestato"):""}</div></div>
   <div class="row" style="justify-content:center"><button class="btn w" data-close>Chiudi</button></div>`,
  m=>{m.querySelector(".panel").classList.add("hmpanel");const on=(id,f)=>{const b=m.querySelector("#"+id);if(b)b.onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}f()}};const cl=f=>()=>{closeModal();f()};
-  on("hm_isl",cl(title));on("hm_map",cl(cityMap));on("hm_alb",cl(()=>album(S.world||0)));on("hm_shop",cl(shop));
+  on("hm_isl",cl(title));on("hm_map",cl(cityMap));on("hm_cw",cl(ciapWorld));on("hm_alb",cl(()=>album(S.world||0)));on("hm_shop",cl(shop));
   on("hm_rip",()=>{closeModal();if(!due){tell("Nessuna parola da ripassare adesso: ottimo lavoro! Torna più tardi.","happy");return}review()});
   on("hm_test",cl(levelTestIntro));on("hm_prova",cl(provaIntro));on("hm_cert",certA1);})}
 const hubSettings=hubMenu;
@@ -16501,8 +16532,7 @@ function gearOpen(){const rates=[[.8,"Lenta"],[.92,"Normale"],[1.02,"Veloce"]],r
   on("gs_more",()=>gearPar(3,"#ua"));on("gs_prog",()=>gearPar(0,""));
   on("gs_teach",()=>{try{teacherArea()}catch(e){console.error(e)}})})}
 
-function soon(k){const t={B1:["Ciap World","Viaggi, podcast, interviste e dibattiti con l'AI. Si apre dopo Ciap City (A2)."],B2:["Exam Room","Simulazioni d'esame a tempo con le 4 abilità e il livello stimato. Si apre dopo il B1."]}[k];
- modal(`<h2 style="margin:0">🔒 ${k} · ${t[0]}</h2><p style="margin:0;font-size:16px">${t[1]}</p><p class="muted" style="margin:0">In costruzione: arriva nei prossimi aggiornamenti.</p><div class="row" style="justify-content:center"><button class="btn" data-close>Ok</button></div>`)}
+function soon(){modal(`<h2 style="margin:0">🎓 B2 · Exam Room</h2><p style="margin:0;font-family:var(--title);font-size:26px">Coming soon</p><div class="row" style="justify-content:center"><button class="btn" data-close>Ok</button></div>`)}
 
 /* ---------- Prova A1: 4 abilità, 20 domande ---------- */
 const PROVA_SK=[["🎧","Ascolto"],["📖","Lettura"],["✍️","Scrittura"],["🗣️","Parlato"]];
@@ -16814,14 +16844,14 @@ function cityMap(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel(
   <div class="ckpanel"><span class="ckcorner">La metro delle missioni</span>${ck3Can()?`<button class="ck3sw" id="ck3sw" aria-label="Cambia tipo di mappa">${ck3On()?"🗺️ MAPPA 2D":"🏙️ CITTÀ 3D"}</button>`:""}${ck3On()?ck3HTML(nxt):`<button class="ckzoom" id="ckzoom" aria-label="Cambia zoom della mappa">${ckFit()?"🔍 INGRANDISCI":"🗺️ TUTTA LA CITTÀ"}</button>${ckMini()}<div class="ckscroll${ckFit()?" fit":""}" id="ckscroll"><svg viewBox="0 0 ${CKW} ${CKH}" role="img" aria-label="Mappa di Ciap City"><defs><clipPath id="ckpinc"><circle r="17.5"/></clipPath></defs>${ckCity()}${ckRails()}${CX_ORDER.map(stn).join("")}</svg></div>`}
    <div class="cklg">${CITY_LINES.map(l=>`<span><i style="background:${l.c}"></i>${l.n}</span>`).join("")}<span><i style="background:#fff;border-radius:4px"></i>Scambio</span><span><i style="background:repeating-linear-gradient(90deg,#ff2e88 0 3px,#0a0614 3px 6px)"></i>Galleria</span><span class="ckdrag"${ckFit()?" hidden":""}>👆 trascina per esplorare</span></div></div>
   ${nxt?`<button class="ckgo" id="ckgo" style="--lc:${nl.c}"><span class="e">${CKIC[nxt]}</span><span><small>TAPPA ${CX_ORDER.indexOf(nxt)+1} DI 9 · LINEA ${esc(nl.n.toUpperCase())}</small><b>${esc(CITY[nxt].t)}</b>${rt?`<i class="ckrt">🚇 ${esc(rt.txt)}</i>`:""}</span><span class="pl">▶</span></button>`
-   :`<div class="ckgo done"><span class="e">🏆</span><span><small>QUARTIERE 1 COMPLETATO</small><b>La Prova A2 arriva con il prossimo quartiere</b></span></div>`}
+   :`<button class="ckgo done" id="ckgo"><span class="e">🌍</span><span><small>CIAP CITY COMPLETATA · SI APRE IL B1</small><b>Parti per Ciap World</b></span><span class="pl">▶</span></button>`}
   <div class="ckcol"><h3>📚 LA TUA COLLEZIONE <small>${nDone}/9 copertine</small></h3><div class="ckcolr">${CX_ORDER.map(id=>`<button class="ckcov" data-m="${id}" aria-label="Copertina ${CX_ORDER.indexOf(id)+1}">${kxCover(id)}</button>`).join("")}</div>
    <p class="ckcolp">Ogni missione superata sblocca una copertina. Il voto (S, A, B, C) vale punti grado: S 4 · A 3 · B 2 · C 1. Rifai una missione per migliorare il voto.</p></div>
   ${CITY_LINES.map(l=>`<div class="cxln"><h3><span class="ckln" style="--lc:${l.c}">${l.n}</span><small>${l.it}</small></h3>${l.m.map(card).join("")}</div>`).join("")}
   ${kxB1()}
   <div class="ckdos"><h3>📁 Cosa so fare</h3>${nDone?CX_ORDER.filter(cxDone).map(id=>`<div><i>✓</i>${esc(CITY[id].can)}</div>`).join(""):`<div>Ogni missione completata aggiunge al dossier una cosa che sai fare in inglese, come nei descrittori del livello A2.</div>`}</div>
  </div></div>`;
- $("#cxback").onclick=pathHub;$("#ckgear").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}gearOpen()};if($("#ckzoom")){ckCenter(nxt);ckMiniBind();$("#ckzoom").onclick=()=>{const f=!ckFit();try{localStorage.setItem("ckfit",f?"1":"0")}catch(e){}$("#ckscroll").classList.toggle("fit",f);$("#ckmini").hidden=f;$("#ckzoom").textContent=f?"🔍 INGRANDISCI":"🗺️ TUTTA LA CITTÀ";const dg=app.querySelector(".ckdrag");if(dg)dg.hidden=f;ckCenter(nxt)};}ck3Bind(nxt);if($("#ck3sw"))$("#ck3sw").onclick=()=>{try{localStorage.setItem("ck3",ck3On()?"0":"1")}catch(e){}try{SFX.tap&&SFX.tap()}catch(e){}cityMap()};$("#cklook").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}kxLook(cityMap)};if($("#ckgo")&&nxt)$("#ckgo").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}missionIntro(nxt)};
+ $("#cxback").onclick=pathHub;$("#ckgear").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}gearOpen()};if($("#ckzoom")){ckCenter(nxt);ckMiniBind();$("#ckzoom").onclick=()=>{const f=!ckFit();try{localStorage.setItem("ckfit",f?"1":"0")}catch(e){}$("#ckscroll").classList.toggle("fit",f);$("#ckmini").hidden=f;$("#ckzoom").textContent=f?"🔍 INGRANDISCI":"🗺️ TUTTA LA CITTÀ";const dg=app.querySelector(".ckdrag");if(dg)dg.hidden=f;ckCenter(nxt)};}ck3Bind(nxt);if($("#ck3sw"))$("#ck3sw").onclick=()=>{try{localStorage.setItem("ck3",ck3On()?"0":"1")}catch(e){}try{SFX.tap&&SFX.tap()}catch(e){}cityMap()};$("#cklook").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}kxLook(cityMap)};if($("#ckgo"))$("#ckgo").onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}if(nxt)missionIntro(nxt);else ciapWorld()};
  app.querySelectorAll(".ckdl2").forEach(g=>g.addEventListener("click",()=>ckDInfo(g.dataset.d,app.querySelector(".ckpanel"))));
  app.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.m;if(!cxOpen(id)){try{SFX.no()}catch(e){}toastTop("🔒 Prima completa la missione precedente di questa linea");return}try{SFX.tap&&SFX.tap()}catch(e){}missionIntro(id)}));
  scrollTo(0,0)}
@@ -16925,7 +16955,7 @@ function kxMix(id){const M=CITY[id];if(!M.base)M.base=M.tasks.slice();const base
  if(!ex||!played)return base.slice();const out=base.slice(),used=new Set([0]);
  ex.forEach(e=>{if(Math.random()<.33)return;let k=out.findIndex((t,i)=>!used.has(i)&&t.sk===e.sk&&t.t!=="write"&&t.t!=="role");if(k<0)k=out.findIndex((t,i)=>!used.has(i)&&t.sk==="G");if(k<0)return;
   out[k]=Object.assign({cap:out[k].cap},e);used.add(k)});return out}
-{const m0=mission;mission=function(id){const M=CITY[id];if(M&&CX_EXTRA[id]){M.tasks=kxMix(id);M.steps=M.tasks}const r=m0.apply(this,arguments);try{const k=app.querySelector(".kx");if(k&&M)k.dataset.sc=M.scene}catch(e){}return r}}
+{const m0=mission;mission=function(id){const M=kxM(id);if(M&&CX_EXTRA[id]){M.tasks=kxMix(id);M.steps=M.tasks}const r=m0.apply(this,arguments);try{const k=app.querySelector(".kx");if(k&&M){k.dataset.sc=M.scene;k.classList.toggle("cw",isCW(id))}}catch(e){}return r}}
 function mxPow(ok,W2){const host=app.querySelector(".mx,.kx");if(!host)return;host.querySelectorAll(".ckpow").forEach(e=>e.remove());
  const W=W2||ok?W2||["NICE!","BOOM!","YES!","WOW!","SUPER!","ZAP!","GREAT!"]:["OOPS!","UH-OH!","NOPE!"],e=document.createElement("div");
  e.className="ckpow "+(ok?"ok":"no");e.innerHTML=`<svg viewBox="-60 -40 120 80"><polygon points="${ckBurst(14,58,40,.66,.35)}"/></svg><b>${W[Math.random()*W.length|0]}</b>`;host.appendChild(e);setTimeout(()=>e.remove(),950)}
@@ -16966,7 +16996,7 @@ const KX_PAL={day:["#3d9df0","#8fd0ff","#fff1c2","#9a8fe0","#5a4aa8"],dusk:["#3a
 const KX_SCN={food:"day",dirs:"day",signs:"day",shop:"dusk",station:"dusk",voice:"dusk",tickets:"night",chat:"night",email:"night"};
 function kxDefs(){return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.entries(KX_PAL).map(([k,p])=>`<linearGradient id="kxg_${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset=".6" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient>`).join("")}
  <pattern id="kxdot" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.3" fill="#0a0614"/></pattern><pattern id="kxdotw" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#fff"/></pattern></defs></svg>`}
-function kxBg(sc){const k=KX_SCN[sc]||"day",p=KX_PAL[k];let s=sc.length*97+11;const R=()=>(s=(s*16807)%2147483647)/2147483647;let far="",near="",win="";
+function kxBg(sc){if(KXW[sc])return KXW[sc]();const k=KX_SCN[sc]||"day",p=KX_PAL[k];let s=sc.length*97+11;const R=()=>(s=(s*16807)%2147483647)/2147483647;let far="",near="",win="";
  for(let x=-4;x<364;){const w=14+R()*22|0,t=48+R()*50|0;far+=`<rect x="${x}" y="${t}" width="${w}" height="${140-t}"/>`;x+=w+1}
  for(let x=-6;x<366;){const w=26+R()*30|0,t=82+R()*36|0;near+=`<rect x="${x}" y="${t}" width="${w}" height="${140-t}"/>`;for(let wx=x+5;wx<x+w-6;wx+=8)for(let wy=t+6;wy<134;wy+=10)if(R()<.25)win+=`M${wx} ${wy}h4v5h-4z`;x+=w+2}
  const orb=k==="day"?`<circle cx="190" cy="34" r="20" fill="#ffe22e" stroke="#0a0614" stroke-width="3"/><circle cx="190" cy="34" r="18" fill="url(#kxdotw)" opacity=".35"/>`:`<circle cx="196" cy="30" r="15" fill="#ffe9a8" stroke="#0a0614" stroke-width="3"/>`;
@@ -17161,7 +17191,7 @@ const kxFace=(o,sz,cls)=>`<span class="kxface ${cls||""}" style="width:${sz}px;h
 /* voti e gradi al posto di stelle e monete */
 const KX_GR=[["S",90,4],["A",80,3],["B",65,2],["C",55,1]];
 const kxGrade=p=>{const g=KX_GR.find(x=>p>=x[1]);return g?g[0]:""};
-function cxPct(id,c){c=c||cefr();const p=(c.cityPct||{})[id]||0;if(p)return p;const s=c.city[id]||0;return s>=3?85:s===2?72:s===1?58:0}
+function cxPct(id,c){c=c||cefr();const W=!CITY[id],p=((W?c.worldPct:c.cityPct)||{})[id]||0;if(p)return p;const s=((W?c.world:c.city)||{})[id]||0;return s>=3?85:s===2?72:s===1?58:0}
 const KX_RANK=[[0,"NUOVO ARRIVATO"],[1,"ROOKIE"],[9,"EXPLORER"],[18,"LOCAL"],[28,"LONDONER"]];
 function kxRank(c){c=c||cefr();if(!c.city)c.city={};const pts=CX_ORDER.reduce((a,id)=>{const g=KX_GR.find(x=>x[0]===kxGrade(cxPct(id,c)));return a+(g?g[2]:0)},0);
  let i=0;KX_RANK.forEach((r,k)=>{if(pts>=r[0])i=k});const nx=KX_RANK[i+1];return {pts,n:KX_RANK[i][1],i,next:nx&&nx[1],need:nx?nx[0]-pts:0,bar:nx?Math.round((pts-KX_RANK[i][0])/(nx[0]-KX_RANK[i][0])*100):100}}
@@ -17419,11 +17449,11 @@ function kxSee(el){if(!el)return;requestAnimationFrame(()=>{const sc=kxScroller(
 function kxKeepVis(b,gap,sh){if(!gap||!sh)return;requestAnimationFrame(()=>{const sc=kxScroller(gap);const st=Math.min(innerHeight,sh.parentNode.getBoundingClientRect().bottom)-sh.offsetHeight;b.style.paddingBottom=sh.offsetHeight+"px";
  const r=gap.getBoundingClientRect(),top=sc===document.scrollingElement?0:sc.getBoundingClientRect().top;let d=0;if(r.bottom>st-16)d=r.bottom-(st-16);else if(r.top<top+8)d=r.top-top-8;if(d)sc.scrollBy({top:Math.round(d),behavior:"smooth"});
  new MutationObserver((m,ob)=>{if(!sh.isConnected){b.style.paddingBottom="";ob.disconnect()}}).observe(sh.parentNode,{childList:true})})}
-function mission(id){const M=CITY[id];if(!M)return;G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel()}catch(e){}
- const l=cxLine(id),n=CX_ORDER.indexOf(id)+1;KX={id,M,i:-1,res:[],cur:null};
- app.innerHTML=`<div class="cx ck kx">${kxDefs()}<div class="kxtop"><button class="cxb ckb" id="kxx" aria-label="Esci">✕</button><div class="kxtt"><small style="color:${l.c}">MISSIONE #${n} · ${esc(M.st.toUpperCase())}</small><b>${esc(M.t)}</b><div class="ckstrip" id="kxstrip">${M.tasks.map(t=>`<i></i>`).join("")}</div></div><span class="kxsc" id="kxsc">—</span></div>
+function mission(id){const M=kxM(id),W=isCW(id);if(!M)return;G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel()}catch(e){}
+ const l=cxLine(id),n=(W?CW_ORDER:CX_ORDER).indexOf(id)+1;KX={id,M,i:-1,res:[],cur:null};
+ app.innerHTML=`<div class="cx ck kx">${kxDefs()}<div class="kxtop"><button class="cxb ckb" id="kxx" aria-label="Esci">✕</button><div class="kxtt"><small style="color:${l.c}">${W?"TAPPA ":"MISSIONE #"}${n} · ${esc(M.st.toUpperCase())}</small><b>${esc(M.t)}</b><div class="ckstrip" id="kxstrip">${M.tasks.map(t=>`<i></i>`).join("")}</div></div><span class="kxsc" id="kxsc">—</span></div>
   <div class="kxpages" id="kxpages"></div><div class="kxbar" id="kxbar"><div class="kxbari"><button class="kxhp" id="kxhp" hidden aria-label="Aiuto"><i>💡</i><span>Aiuto</span></button><div class="kxfb" id="kxfb"></div><button class="kxgo" id="kxgo" disabled>Controlla</button></div></div></div>`;
- $("#kxx").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}window.KX_SLOW=false;if(KX)clearTimeout(KX.nt);KX=null;cityMap()};
+ $("#kxx").onclick=()=>{try{speechSynthesis.cancel()}catch(e){}window.KX_SLOW=false;if(KX)clearTimeout(KX.nt);KX=null;W?ciapWorld():cityMap()};
  {const r=app.querySelector(".kx"),pk=()=>{if(KX&&KX.poke)KX.poke()};r.addEventListener("pointerdown",pk,true);r.addEventListener("input",pk,true)}
  app.querySelector(".kx").addEventListener("click",e=>{const s=e.target.closest(".kxsay");if(s)say(s.dataset.say,.92)});kxNext()}
 function kxNext(){if(!KX)return;KX.i++;window.KX_SLOW=false;try{speechSynthesis.cancel()}catch(e){}const M=KX.M,i=KX.i,T0=M.tasks[i],host=$("#kxpages");if(!host)return;
@@ -17445,34 +17475,220 @@ function kxNext(){if(!KX)return;KX.i++;window.KX_SLOW=false;try{speechSynthesis.
  KX.poke=()=>{if(!hp.classList.contains("nudge"))arm(35000)};const pr=KX.res[i-1];arm(pr&&pr.s<.5?12000:35000);
  KX.help=hp.onclick=()=>{if(fin||!KX||!KX.cur.help)return;const r=KX.cur.help();hp.classList.remove("nudge");if(typeof r==="string"){if(r)toastTop(r)}else if(r>0)api.charge(r)};
  go.onclick=()=>{if(fin||!KX.cur.check)return;const r=KX.cur.check();api.done(r.s,r.msg)};pg.scrollTop=0}
-function kxEnd(){const c=cefr(),id=KX.id,M=KX.M,R=KX.res.filter(Boolean),pct=R.length?R.reduce((a,x)=>a+x.s,0)/R.length:0,P=Math.round(pct*100),g=kxGrade(P),pass=!!g,n=CX_ORDER.indexOf(id)+1;
+function kxEnd(){const c=cefr(),id=KX.id,W=isCW(id),M=KX.M,R=KX.res.filter(Boolean),pct=R.length?R.reduce((a,x)=>a+x.s,0)/R.length:0,P=Math.round(pct*100),g=kxGrade(P),pass=!!g,n=(W?CW_ORDER:CX_ORDER).indexOf(id)+1;
  const prevP=cxPct(id),prevG=kxGrade(prevP),first=pass&&!prevG,better=pass&&!first&&P>prevP&&g!==prevG,best=Math.max(prevP,P),r0=kxRank();
- if(!c.cityPct)c.cityPct={};c.cityPct[id]=best;if(pass&&!(c.city[id]>0))c.city[id]=1;try{const sk={};Object.keys(KX_SK).forEach(k=>{const xs=R.filter(r=>r.sk===k);if(xs.length)sk[k]=Math.round(xs.reduce((a,x)=>a+x.s,0)/xs.length*100)});c.clog=(c.clog||[]).concat([{id,d:today(),p:P,sk}]).slice(-200);snapDay()}catch(e){}save();const nx=cxNext(),r1=kxRank(),up=r1.i>r0.i;
+ {const pk=W?"worldPct":"cityPct",dk=W?"world":"city";if(!c[pk])c[pk]={};c[pk][id]=best;if(pass&&!(c[dk][id]>0))c[dk][id]=1}try{const sk={};Object.keys(KX_SK).forEach(k=>{const xs=R.filter(r=>r.sk===k);if(xs.length)sk[k]=Math.round(xs.reduce((a,x)=>a+x.s,0)/xs.length*100)});c.clog=(c.clog||[]).concat([{id,d:today(),p:P,sk}]).slice(-200);snapDay()}catch(e){}save();const nx=W?cwNext():cxNext(),r1=kxRank(),up=r1.i>r0.i;
  if(pass){try{SFX.win();confetti()}catch(e){}}$("#kxbar").hidden=true;$("#kxsc").textContent=P+"%";
  const skl=Object.keys(KX_SK).map(k=>{const xs=R.filter(r=>r.sk===k);return xs.length?[k,Math.round(xs.reduce((a,x)=>a+x.s,0)/xs.length*100)]:null}).filter(Boolean);
  const pg=document.createElement("div");pg.className="kxpage in";
  pg.innerHTML=`<div class="kxend"><div class="kxbig"><svg viewBox="-80 -60 160 120"><polygon points="${ckBurst(16,78,54,.72,.3)}" fill="${pass?"#ffe22e":"#ff2e88"}"/></svg><b>${P}%</b></div>
-  <h2>${pass?"MISSIONE COMPIUTA!":"NON ANCORA…"}</h2>
-  ${pass?`<div class="kxcovw">${kxCover(id,1)}<span class="kxcovtag">${first?"NUOVA COPERTINA!":better?"VOTO MIGLIORATO!":"NELLA TUA COLLEZIONE"}</span></div>`:""}
-  <p class="kxendp">${pass?(first?`Copertina #${n} sbloccata con voto <b>${g}</b>.`:better?`Da ${prevG} a <b>${g}</b>: la copertina si aggiorna.`:`Voto di oggi <b>${g}</b> · il tuo record resta <b>${kxGrade(best)}</b> (${best}%).`):"Per passare serve almeno il 55% (voto C). Qui si allena l'inglese A2, già vicino al B1: riprova, adesso sai dove sono le trappole."}</p>
+  <h2>${pass?(W?"TAPPA COMPLETATA!":"MISSIONE COMPIUTA!"):"NON ANCORA…"}</h2>
+  ${pass&&W?`<div class="kxstw">${cwStamp(id,1)}<span class="kxcovtag" style="bottom:-14px">${first?"NUOVO TIMBRO!":better?"VOTO MIGLIORATO!":"SUL PASSAPORTO"}</span></div>`:pass?`<div class="kxcovw">${kxCover(id,1)}<span class="kxcovtag">${first?"NUOVA COPERTINA!":better?"VOTO MIGLIORATO!":"NELLA TUA COLLEZIONE"}</span></div>`:""}
+  <p class="kxendp">${pass?(first?(W?`${esc(M.st)} è sul tuo passaporto con voto <b>${g}</b>.`:`Copertina #${n} sbloccata con voto <b>${g}</b>.`):better?`Da ${prevG} a <b>${g}</b>: ${W?"il timbro":"la copertina"} si aggiorna.`:`Voto di oggi <b>${g}</b> · il tuo record resta <b>${kxGrade(best)}</b> (${best}%).`):`Per passare serve almeno il 55% (voto C). ${W?"Qui si allena l'inglese B1":"Qui si allena l'inglese A2, già vicino al B1"}: riprova, adesso sai dove sono le trappole.`}</p>
   <div class="kxgrl">${KX_GR.map(([L,q])=>`<span class="${L===g?"on":""}"><b>${L}</b>${q}%+</span>`).join("")}</div>
   ${up?`<div class="kxrankup"><small>NUOVO GRADO A CIAP CITY</small><b>${r1.n}</b></div>`:""}
-  <div class="kxskl"><b class="kxskh">LE TUE ABILITÀ IN QUESTA MISSIONE</b>${skl.map(([k,v])=>`<div class="kxskr"><span>${KX_SK[k][1]}</span><i><u style="width:${v}%;--c:${KX_SK[k][2]}"></u></i><b>${v}%</b></div>`).join("")}</div>
+  <div class="kxskl"><b class="kxskh">LE TUE ABILITÀ IN QUESTA ${W?"TAPPA":"MISSIONE"}</b>${skl.map(([k,v])=>`<div class="kxskr"><span>${KX_SK[k][1]}</span><i><u style="width:${v}%;--c:${KX_SK[k][2]}"></u></i><b>${v}%</b></div>`).join("")}</div>
   <div class="kxfoc"><small>🎯 FOCUS GRAMMATICALE</small><b>${esc(M.focus)}</b></div>
   ${pass?`<div class="mxcd"><small>${first?"Nuovo «so fare»":"So fare"}</small><b>✓ ${esc(M.can)}</b></div>`:""}
   <div class="mxkeys"><small>Frasi chiave</small>${M.keys.map(k=>`<button class="mxk kxsay" data-say="${esc(k.replace(/…/g,""))}">🔊 ${esc(k)}</button>`).join("")}</div>
-  ${kxB1()}
+  ${W?cwMeter():kxB1()}
   <div class="mxrow"><button class="mxbtn w" id="kxre">Rifai</button><button class="mxbtn" id="kxmap">${pass&&nx&&nx!==id?"Prossima ▶":"Mappa ▶"}</button></div></div>`;
  const host=$("#kxpages");host.appendChild(pg);if(up)try{toastTop("🏙️ Nuovo grado: "+r1.n+"!")}catch(e){}
- $("#kxre").onclick=()=>mission(id);$("#kxmap").onclick=()=>{KX=null;if(pass&&nx&&nx!==id)missionIntro(nx);else cityMap()}}
+ $("#kxre").onclick=()=>mission(id);$("#kxmap").onclick=()=>{KX=null;if(pass&&nx&&nx!==id)missionIntro(nx);else W?ciapWorld():cityMap()}}
 function kxB1(){const c=cefr(),p=c.cityPct||{},avg=Math.round(CX_ORDER.reduce((a,id)=>a+(p[id]||0),0)/CX_ORDER.length),lv=avg<35?"A2":avg<70?"A2+":"B1 in vista";
  return `<div class="kxb1"><small><span>VERSO IL B1</span><b>${lv}</b></small><div class="bar"><u style="width:${avg}%"></u></div><div class="ticks"><span>A2</span><span>A2+</span><span>B1</span></div><em>Media delle 9 missioni: ${avg}%</em></div>`}
-function missionIntro(id){const M=CITY[id],l=cxLine(id),n=CX_ORDER.indexOf(id)+1,bp=(cefr().cityPct||{})[id];
- modal(`<div class="mxin ckin" style="--lc:${l.c}"><div class="ckinhd"><span class="ckinb kxinb" style="background:${l.c}"><svg viewBox="18 6 64 64">${kxFig(M.npc.look)}</svg></span><div><small>${esc(l.n.toUpperCase())} · MISSIONE #${n}</small><h2>${esc(M.t)}</h2></div></div>
+function missionIntro(id){const M=kxM(id),W=isCW(id),l=cxLine(id),n=(W?CW_ORDER:CX_ORDER).indexOf(id)+1,bp=cxPct(id);
+ modal(`<div class="mxin ckin" style="--lc:${l.c}"><div class="ckinhd"><span class="ckinb kxinb" style="background:${l.c}"><svg viewBox="18 6 64 64">${kxFig(M.npc.look)}</svg></span><div><small>${W?`VOLO 1 · TAPPA ${n} · ${esc(M.st.toUpperCase())}`:`${esc(l.n.toUpperCase())} · MISSIONE #${n}`}</small><h2>${esc(M.t)}</h2></div></div>
   <div class="ckcapx"><small>LA STORIA</small>${esc(M.brief)}</div><div class="kxfoc lt"><small>🎯 FOCUS</small><b>${esc(M.focus)}</b></div>
   <div class="kxtk">${M.tasks.map(t=>`<span style="--c:${KX_SK[t.sk][2]}" title="${KX_SK[t.sk][1]}">${KX_SK[t.sk][0][0]}</span>`).join("")}</div>
   <p class="muted" style="margin:0">⏱ circa ${M.min} minuti · ${M.tasks.length} prove · per passare serve il 55%${bp?` · record ${bp}% (voto ${kxGrade(bp)||"–"})`:""}</p></div>
-  <div class="row" style="justify-content:center"><button class="btn w" data-close>Non ora</button><button class="btn" id="mgo">Inizia ▶</button></div>`,m=>m.querySelector("#mgo").onclick=()=>{closeModal();if(!cefr().cav)kxLook(()=>mission(id));else mission(id)})}
+  <div class="row" style="justify-content:center"><button class="btn w" data-close>Non ora</button><button class="btn" id="mgo">${W?"Si parte ✈":"Inizia ▶"}</button></div>`,m=>m.querySelector("#mgo").onclick=()=>{closeModal();if(!cefr().cav)kxLook(()=>mission(id));else mission(id)})}
+
+
+/* =====================================================================
+   B1 · CIAP WORLD: il giro del mondo da reporter (volo 1: Atlantico).
+   Stesso motore delle missioni A2, contenuti e formati da B1 (tipo Preliminary): testi lunghi con domande,
+   frasi da rimettere a posto, interviste, articolo, racconto a voce. I progressi stanno in cefr().world / worldPct.
+   ===================================================================== */
+const CW_ORDER=["lis","rek","nyc"];
+const CW_LEGS=[{n:"Volo 1",t:"Atlantico",m:CW_ORDER},{n:"Volo 2",t:"Africa e India",soon:"Il Cairo · Nairobi · Mumbai"},{n:"Volo 3",t:"Pacifico",soon:"Tokyo · Sydney · Rio"}];
+const CW={
+lis:{t:"La valigia fantasma",st:"Lisbona",code:"LIS",ic:"🚋",c:"#ffc24b",ink:"#b3401f",min:13,scene:"lis",
+ focus:"Raccontare: past simple, past continuous e present perfect",
+ npc:{n:"Inês",role:"voce della radio",look:{sk:"#d9a27c",h:"curly",hc:"#2a1610",top:"#ff7a3d",o:"jacket",a2:"#fff",bc:"#2a1610",ear:1,eye:"joy",lash:1,mo:"grin",br:"up",no:"btn"}},
+ brief:"Sei a Lisbona per la prima puntata del tuo podcast di viaggio, ma la valigia non è arrivata. Inês, che lavora in radio, ti aspetta all'aeroporto.",
+ can:"So raccontare un'esperienza dall'inizio alla fine: cosa stavo facendo, cosa è successo, com'è andata",
+ keys:["It hasn't arrived yet.","While we were waiting, …","In the end, …"],
+ tasks:[
+  {t:"gapdlg",sk:"S",cap:"Aeroporto di Lisbona, nastro 4. La tua valigia non c'è.",
+   lines:[["Inês","Hi! You must be {N}. Welcome to Lisbon! How was your flight?"],["you",0],["Inês","Oh no! And where's your suitcase? Is that small bag all you've got?"],["you",1],["Inês","How annoying! What did they say?"],["you",2],["Inês","Well, I can lend you a jacket until then. Have you ever been to Portugal before?"],["you",3]],
+   pool:["Not great, to be honest. We took off two hours late.","My suitcase hasn't arrived yet. I've already spoken to the airline.","They said it would probably be here tomorrow morning.","Never! In fact, it's my first trip without my parents.","It's a window seat, near the front of the plane.","No, thanks. I've already had something to eat."]},
+  {t:"lquiz",sk:"L",say:"Let me call my friend at the airport. Listen!",cap:"Inês telefona a Rui, che lavora all'ufficio bagagli.",who:{A:"Inês",B:"Rui"},
+   lines:[["A","Hi Rui, I'm calling about a suitcase. My guest flew in this morning, but the bag didn't turn up."],["B","Let me check. Is it the green one with a music sticker on it?"],["A","No, it's dark blue, and it's got a red ribbon on the handle."],["B","Ah, here we are. They put it on the wrong plane, so it's gone to Madrid. It'll be on the last flight tonight."],["A","Oh, good. Shall we come and pick it up?"],["B","There's no need. A driver can bring it to the hotel, but not before ten tomorrow morning."],["A","But we're recording on the tram at half past nine!"],["B","Then ask the hotel to keep it at reception. Just remember, they'll need to see the luggage receipt."]],
+   qs:[["What does the suitcase look like?","It's dark blue with a red ribbon.","It's green with a music sticker.","It's red with a blue handle."],["What has happened to it?","It has travelled to the wrong city.","Another passenger has taken it.","It's still on the plane in Lisbon."],["When will it reach the hotel?","Some time after ten tomorrow","On the last flight tonight","At half past nine tomorrow"],["What does the hotel need to see?","The luggage receipt","A passport","A message from the driver"]]},
+  {t:"mcloze",sk:"G",say:"This is the text for my radio page. Can you help me?",cap:"Il testo di Inês per il sito della radio.",
+   text:"Inês [[has worked|works|worked|is working]] for a local radio station since 2021. Last spring she [[recorded|has recorded|records|was recorded]] a show on a little yellow tram. While she [[was interviewing|has interviewed|interviews|is interviewing]] the driver, a seagull [[flew|has flown|flies|fly]] in through the window and stole her sandwich! Everybody laughed, and the driver [[had to|must|has to|should]] stop the tram. The video [[has been|was been|is|had]] online for a year now, and people still talk about it.",
+   why:["«since 2021»: è cominciato nel passato e dura ancora → present perfect.","«Last spring» è un momento finito → past simple.","While + azione in corso nel passato → past continuous.","L'azione breve che interrompe quella in corso → past simple.","L'obbligo nel passato è «had to»: must non ha il passato.","«for a year now»: dura ancora → has been."]},
+  {t:"tfn",sk:"R",say:"My cousin Tomás wrote this for our website. Read it!",cap:"Un post dal sito della radio.",title:"MY FIRST DAY IN LISBON · by Tomás, 16",
+   text:["I moved to Lisbon two years ago because my mum got a job here.","On my first day I decided to explore the city on my own, although I didn't know a single street.","I got on the wrong tram and ended up in a neighbourhood that wasn't even on my map.","I was about to call my parents when an old man offered to show me the way.","While we were walking, he told me stories about the houses and the people who used to live there.","We've been friends ever since, and he has taught me more Portuguese than any app.","I still get lost sometimes, but I don't mind any more."],
+   items:[["Tomás moved to Lisbon because of his mother's work.","T",0],["He already knew some of the streets.","F",1],["He phoned his parents to ask for help.","F",3],["The old man was born in Lisbon.","N",-1],["Tomás and the old man are still in contact.","T",5],["Getting lost still makes Tomás nervous.","F",6]]},
+  {t:"fix",sk:"G",say:"My listeners sent me these stories. Can you correct them?",
+   items:[["I have visited the castle yesterday afternoon.",[1,2],["visited"],"«Yesterday» è un momento finito: past simple, non present perfect."],["She has been my best friend since three years.",[6,6],["for"],"«For» con la durata (three years), «since» con l'inizio (since 2020)."],["He told that the tram was late.",[1,1],["said","told me","told us","told them","told her","told him"],"Tell vuole una persona: told me. Senza persona si usa said."],["We were very boring during the long flight.",[3,3],["bored"],"Bored = annoiato (come mi sento); boring = noioso (com'è una cosa)."],["I didn't saw the sign at the station.",[2,2],["see"],"Dopo didn't il verbo resta alla forma base: didn't see."]]},
+  {t:"role",sk:"S",say:"We're on air! Tell me about a journey that didn't go as planned. Where were you going, what went wrong, and how did it end?",min:35,
+   pts:[["Dove andavi",["was going","were going","re:\\b(was|were) (travelling|traveling|flying|driving|on (my|our) way)","re:\\bwent (to|on)\\b","re:\\b(trip|journey|holiday) to\\b"]],["Cosa è andato storto",["broke down","missed","lost","forgot","broke","cancelled","late","wrong","problem"]],["Un connettivo (while, when, because…)",["while","when","because","so","although"]],["Com'è finita",["in the end","finally","luckily","at last","eventually"]]],
+   model:"Last summer I was going to Rome with my family when our train broke down. We had to wait in the heat for two hours because nobody knew what to do. While we were sitting there, a woman shared her water with us. In the end another train arrived, and we got to Rome at midnight."}]},
+rek:{t:"La voce del vulcano",st:"Reykjavík",code:"KEF",ic:"🌋",c:"#4fe0c0",ink:"#0f6e7a",min:14,scene:"rek",
+ focus:"Ipotesi e consigli: first conditional, might, should, mustn't, don't have to",
+ npc:{n:"Katla",role:"guida dei vulcani",look:{sk:"#f7d9c4",h:"beanie",hc:"#d9b060",cap:"#e5484d",top:"#2a7d9a",o:"bomber",a2:"#fff",eye:"rnd",ey:"#2e7bd0",lash:1,mo:"smile",br:"up",no:"btn"}},
+ brief:"In Islanda registri la puntata sui vulcani con Katla, una guida. Ascolta chi ci vive accanto, prendi appunti e prepara i consigli per i tuoi ascoltatori.",
+ can:"So capire un'intervista e dare consigli spiegando cosa può succedere",
+ keys:["If it rains, we'll go to the museum.","You mustn't go alone.","It might be dangerous."],
+ tasks:[
+  {t:"lquiz",sk:"L",say:"Meet my neighbour Jón. He's got a great story!",cap:"Il tuo microfono è acceso: Katla intervista Jón.",who:{A:"Katla",B:"Jón"},
+   lines:[["A","Jón, you've lived next to a volcano for over thirty years. Aren't you ever scared?"],["B","Not really. I respect it, which isn't the same as being afraid. We get a text message if anything changes."],["A","And has that ever happened?"],["B","Twice. The first time we had to leave at four in the morning. I forgot my shoes, but I remembered the cat!"],["A","So why don't you move to the city?"],["B","My daughter keeps asking me that. But I'd miss the silence."],["A","What would you say to visitors who want to see an eruption?"],["B","Don't go alone, and listen to the guides. The gas is more dangerous than the lava, because you can't see it."]],
+   qs:[["How does Jón feel about the volcano?","He takes it seriously, but he isn't frightened.","He's more nervous than he used to be.","He thinks nothing could ever happen."],["What did he do the first time he had to leave?","He went out without his shoes.","He left the cat at home.","He didn't read the message."],["Why does he stay there?","He loves how quiet it is.","His daughter wants him to stay.","The city is too expensive."],["What does he say about the gas?","It's a bigger danger than the lava.","It's easy to notice.","It only affects the guides."]]},
+  {t:"notes",sk:"L",say:"Here's my voice message about tomorrow. Take notes!",cap:"Il vocale di Katla: domani si sale al cratere.",title:"TOMORROW'S TRIP",
+   audio:"Hi, this is Katla with the plan for tomorrow. We'll meet outside the swimming pool, not at the hotel, at a quarter to eight. Please be on time, because the bus won't wait. The walk to the crater takes about three hours, so wear strong boots. If it rains, we'll visit the lava museum instead. The trip costs sixty-five euros. Lunch is included, but you should bring some water with you.",
+   f:[["Meeting point: outside the …",["swimming pool","pool"]],["Time",["7:45","quarter to eight","a quarter to eight","quarter to 8","a quarter to 8"]],["The walk takes (hours)",["3","three","3 hours","three hours","about three hours","about 3 hours"]],["What to wear: strong …",["boots","strong boots"]],["If it rains: lava …",["museum","lava museum"]],["Price in euros",["65","sixty-five","sixty five","65 euros","65 euro","€65","65€"]]]},
+  {t:"cloze",sk:"G",say:"I'm writing a page for visitors. Which words are missing?",cap:"La pagina di Katla per i visitatori.",
+   text:"I've been a guide [[for]] six years, and I still love it. If the sky is clear tonight, we [[will|might|may|could|can|should]] see the northern lights. You don't [[have|need]] to be an expert, but you [[should|must]] wear warm clothes, [[because|as|since]] it can be minus ten out there. And [[if|when|whenever]] you get cold, just tell me: I always bring hot chocolate!",
+   why:["Durata (six years) → for.","First conditional: if + presente, poi will (o might, may, could se non è sicuro).","Don't have to / don't need to = non è obbligatorio.","Un consiglio forte: should, oppure must.","Si spiega il motivo: because (vanno bene anche as e since).","If (o when) + presente: if you get cold."]},
+  {t:"mmatch",sk:"R",say:"These people need a plan. Which trip is best for them?",cap:"Il pannello delle gite nell'ufficio di Katla.",title:"THINGS TO DO AROUND REYKJAVÍK",
+   opts:[["Blue Steam Pool","A hot pool under the open sky. Open until midnight. Under-16s swim free with an adult."],["Ice Cave Walk","Four hours on the ice. You must be over 14 and fit. Equipment is included, but book two days before."],["Seabird Boat","A slow, gentle boat trip to see seabirds and seals. Perfect for small children. Mornings only."],["Night Lights Bus","Leaves at 9 pm. If there are no northern lights, your next trip is free."],["Saga House","An indoor show about old Icelandic legends, with headphones in ten languages."],["Black Beach Riding","Two-hour horse-riding lessons for beginners, every afternoon at three."]],
+   people:[["Elif","Elif has been to Iceland twice, but she has never managed to see the northern lights. She doesn't want to pay again if she's unlucky.",3],["The Costa family","The Costas have a three-year-old who loves animals. They'd like something calm before lunch.",2],["Marek, 17","Marek runs every day and wants a real challenge. He doesn't mind planning ahead.",1],["Aiko","Aiko has got a cold and the weather is terrible. She'd like to find out about local culture.",4]]},
+  {t:"write",sk:"W",say:"I'd love to have you on my next trip! Write me an email.",prompt:"Katla ti ha scritto: «When can you come, and what would you like to see? Is there anything you're worried about?» Rispondile con un'email di 60–100 parole.",min:60,max:100,
+   pts:[["Quando puoi andare",["re:\\bnext (week|month|summer|spring|winter|autumn|year|weekend)","re:\\bin (january|february|march|april|may|june|july|august|september|october|november|december)\\b","holidays","weekend"]],["Cosa vorresti vedere",["i'd love to see","i'd like","i would like","i'd love","i would love","i want to see"]],["Una preoccupazione",["worried","afraid","nervous","scared"]],["Una frase con «if»",["if"]],["Il saluto finale",["best wishes","see you","regards","looking forward","bye","take care"]]],
+   model:"Hi Katla,\nThank you for your message. I can come in April, because I'll be on holiday from school. I'd love to see the crater and, if the sky is clear, the northern lights too! There's only one thing I'm worried about: I've never walked for three hours in the cold. If I get tired, will we be able to stop? Should I buy special boots, or can I rent them there?\nSee you soon,\n{N}"},
+  {t:"role",sk:"S",say:"Last question for the podcast! What should people do to stay safe in the mountains? Give our listeners some advice.",min:30,
+   pts:[["Un consiglio (should, must…)",["you should","should","must","have to","need to"]],["Cosa non fare",["mustn't","shouldn't","never","don't","must not","should not"]],["Una frase con «if»",["if"]],["Il perché",["because","so that","otherwise"]]],
+   model:"First of all, you should always check the weather before you leave. You mustn't go alone, because the mountains can be dangerous. If you get lost, don't panic: stay where you are and call for help. You should also take warm clothes, water and some food with you."}]},
+nyc:{t:"Prima pagina",st:"New York",code:"JFK",ic:"🗽",c:"#ff8a5c",ink:"#2b4fa0",min:15,scene:"nyc",
+ focus:"Scrivere per gli altri: forma passiva e pronomi relativi (who, which, where, whose)",
+ npc:{n:"Marcus",role:"direttore della rivista",look:{sk:"#6b432b",h:"fade",hc:"#120c08",top:"#2b3a67",o:"blazer",a2:"#ffc24b",g:1,eye:"alm",mo:"smile",br:"up",bd:1,no:"wide"}},
+ brief:"Marcus dirige una rivista di New York e ha ascoltato il tuo podcast. Se superi la prova in redazione, il tuo articolo va in prima pagina.",
+ can:"So capire un articolo lungo, seguire un dibattito e scrivere un mio articolo su un posto speciale",
+ keys:["It was built in 1904.","The place where I grew up.","I'd recommend it to anyone who loves music."],
+ tasks:[
+  {t:"rquiz",sk:"R",say:"This was our best story last month. Read it carefully!",cap:"In redazione, 14° piano. Il caffè è già finito.",title:"THE GIRL WHO GREW A FOREST ON A ROOF",
+   text:["Three years ago, the roof of Maya Torres's school in Brooklyn was just a grey, empty space full of broken chairs. Today it is covered with tomatoes, sunflowers and more than forty young trees. Maya, who was fourteen at the time, says it all began with a science project that failed. “My beans died in two weeks,” she laughs, “so I asked if I could try again outside.”","At first, the head teacher refused. People thought the roof was too weak, and nobody wanted to pay for an engineer. Maya didn't give up. She wrote to every building company in the area and, after thirty-one letters, one of them finally agreed to check it for free. The roof, it turned out, was strong enough.","Money was the next problem. Instead of asking for donations, Maya's classmates made soup with vegetables that a supermarket was going to throw away, and sold it after school. They hoped to earn a hundred dollars. By the end of the week they had made nearly nine hundred.","Now the garden is used by the whole neighbourhood. Elderly people who live alone come up to chat, and younger students have their science lessons there. Maya is leaving for university in September, and everyone asks what will happen to her forest. “It was never really mine,” she says. “That's the best thing about it.”"],
+   qs:[["Why did Maya start growing plants on the roof?","Her first attempt had gone wrong.","A teacher told her class to do it.","She wanted to get rid of the old chairs.","She had always dreamed of being a gardener.",0],["How did Maya solve the problem with the roof?","She kept asking until a company helped her.","She paid an engineer to look at it.","She persuaded the head teacher to repair it.","She found a stronger roof nearby.",1],["What was surprising about the soup sale?","It made much more money than they had hoped.","A supermarket bought all the soup.","It only lasted for one day.","People gave money but didn't want the soup.",2],["What does Maya mean at the end of the article?","She's happy that the garden belongs to everyone.","She's sad that she has to leave the garden.","She thinks other people did all the work.","She isn't interested in the garden any more.",3]]},
+  {t:"mcloze",sk:"G",say:"Next, a short piece about the subway. Choose the right words.",cap:"Un pezzo breve sulla metropolitana.",
+   text:"The New York subway [[was opened|opens|has opened|was opening]] in 1904. Today it [[is used|uses|is using|used]] by millions of people, and trains run all night. It's also a huge stage for musicians [[who|which|whose|where]] want to play for the city. I love the big stations [[where|which|who|whose]] you can hear jazz, opera and drums on the same day. Last night I met a violinist [[whose|who|which|that]] music made everybody stop. I think people like her should [[be paid|pay|paid|to be paid]] more!",
+   why:["«In 1904» + qualcuno l'ha aperta → passivo al passato: was opened.","La metro non usa, viene usata → is used by.","Persone + verbo → who.","Un luogo in cui succede qualcosa → where.","La musica di quella violinista → whose (possesso).","Dopo should: be + participio → be paid."]},
+  {t:"lquiz",sk:"L",say:"I'm recording a debate for our website. Listen!",cap:"Lo studio della rivista: Marcus intervista Dana, che ha un caffè in centro.",who:{A:"Marcus",B:"Dana"},
+   lines:[["A","So, Dana, the city wants to ban cars from the centre at weekends. Are you for or against it?"],["B","I used to be against it, actually. I thought my café would lose customers."],["A","And what changed your mind?"],["B","They tried it for a month last autumn. The street was full of people, and I had to hire two more waiters."],["A","But what about people who can't walk very far?"],["B","That's a fair point. I'd only support it if there were free electric buses every few minutes."],["A","Some drivers say it isn't fair to them."],["B","I understand them, but they can still drive from Monday to Friday. A city should be for people first, and cars second."]],
+   qs:[["What did Dana think of the idea at first?","It would be bad for her business.","It was a great idea.","Nobody would notice the difference."],["What happened during the test month?","The café needed more staff.","The café lost some customers.","The street became too noisy."],["When would Dana support the plan?","If there were free buses","If it only lasted a month","If drivers paid less"],["What is Dana's opinion in the end?","People matter more than cars in a city.","Cars should be banned every day.","The drivers are completely right."]]},
+  {t:"insert",sk:"R",say:"Oh no, some sentences have fallen out of this article!",cap:"Il computer ha tolto quattro frasi dall'articolo.",title:"HOW TO MAKE A GREAT PODCAST",
+   text:["Everyone has a story to tell, but not everyone knows how to tell it. The first rule is simple. {0} If you try to talk about everything, your listeners will remember nothing.","You don't need expensive equipment. {1} What really matters is a quiet room, so close the window and put a blanket on the table.","When you interview somebody, prepare your questions, but don't read them like a shopping list. {2} My best moments have all come from questions I hadn't planned.","Finally, be patient. {3} A year later there were four thousand of them, and some still write to me every week."],
+   pool:["Choose one idea and stay with it.","I recorded my first ten episodes on an old phone.","Listen to the answers and follow them.","My first episode had only twelve listeners.","However, it was too late to invite her again.","That's why I decided to become a photographer."],
+   why:["«Un'idea sola» si oppone a «talk about everything».","«An old phone» dimostra che non serve attrezzatura costosa.","Invece di leggere la lista, si seguono le risposte.","«Four thousand of them»: of them sono i listeners della frase prima."]},
+  {t:"fix",sk:"G",say:"Check these captions before we print them, please.",
+   items:[["This photo was took from the top of the bridge.",[3,3],["taken"],"Passivo = be + participio passato: take, took, taken."],["The man which drives this taxi comes from Ghana.",[2,2],["who","that"],"Per le persone si usa who (o that), which è per le cose."],["If I would have more time, I would stay another week.",[2,3],["had"],"Dopo if non si mette would: If I had more time, I would stay."],["English is speak in many countries around the world.",[2,2],["spoken"],"Passivo = be + participio passato: speak, spoke, spoken."],["This is the most exciting city I have never visited.",[8,8],["ever"],"Con il superlativo si usa ever: the most … I have ever visited."]]},
+  {t:"write",sk:"W",say:"The front page is yours. Write your article!",prompt:"Scrivi un articolo di 80–120 parole dal titolo «A place I'll never forget»: che posto è, quando ci sei stato, perché è speciale e a chi lo consigli.",min:80,max:120,
+   pts:[["Che posto è e dove si trova",["re:\\b(is|it's) (a|an|in|near|on|called)\\b","near"]],["Cosa hai fatto lì (passato)",["went","visited","stayed","saw","walked","discovered","spent"]],["Una frase con who, which, where o whose",["re:\\w+ (who|which|where|whose)\\b"]],["Perché è speciale",["because","special","unforgettable"]],["A chi lo consigli",["recommend","you should","you'll love"]]],
+   model:"A place I'll never forget is a small island near Venice called Burano. I went there two years ago with my grandparents. Every house is painted in a different colour, because in the past fishermen wanted to find their homes in the fog. We visited a little shop where an old lady was making lace by hand. She told us that she had learnt from her mother when she was six! It's a special place because life is slow and people still talk in the street. I'd recommend it to anyone who loves colours, stories and good fish."}]}};
+for(const k in CW)CW[k].steps=CW[k].tasks;
+const isCW=id=>Object.prototype.hasOwnProperty.call(CW,id),kxM=id=>CITY[id]||CW[id];
+const b1Open=()=>{const c=cefr();return !!(c.A1&&c.A1.pass)&&(!!S.unlockAll||CX_ORDER.every(cxDone))};
+const cwNext=()=>CW_ORDER.find(id=>!cxDone(id))||null;
+const cwN=()=>CW_ORDER.filter(cxDone).length;
+/* ---------- la mappa del mondo a puntini (terre emerse da Natural Earth, pubblico dominio): per ogni riga coppie [salto, lunghezza] ---------- */
+const CW_LAND="0n0101020101020202010c0g0w030a090902|0m0403010201010201020101090e0u01090d010201020501|000108010f0503020107080c0k0109020402010m01080101|0001040l0301040301010303060a0i0802010301010401010116|0004010x04030101040605040b09021k|0301030t0301030305050j05011q|0605010m070309020j05021h0304|0901070i06060n0103010103021c0701|08010a0i04070m0104010101021b0703|0k0j010a0i020101021i0602|0l0r01010k02011j|0m0m010102030j1m|0m0o01010o0c01010105010y|0m0m0p010104010101050503010y0301|0m0l0p04060101030108020u0401|0n0j0q04060101010209020p03010501|0n0j0u040a0y03010202|0p0f0t070a0y0401|0p01010c0t0b01030101010z|0q0805010r0o010t|0s0506010q0k0106010q|0t040x0k0109030k0101|0u03030104010n0m010804070206|0v03010205040k0l02060605040401010401|0x030t0n0104080307040501|10030q0q0b0207050501|120103030l0n02010a0207010102|130101070j0p0c0106010a01|15080j05010i0k010501|150b0o0f0k020402|140c0o0e0m010305|140e0m0d0n02020301010401|140h0j0c0p010c04|140i0j0b0q010c04|150h0j0b1401|150g0k0b|150f0l0b03010w02|170d0l0b02020t060102|180c0l0904020t0a|180c0l0903020r0e0601|180a0o0803020q0g|18090p070x0f|17090r060x0f|17080s050y0f|17080s0211020606|17062704|17042b010b01|16042c010a01|17032l02|16032m01|1603|16020401|1801";
+const cwXY=(lo,la)=>[(lo+180)*2,(78-la)*2.3];
+const CW_LAND_D=(()=>{let d="";CW_LAND.split("|").forEach((r,j)=>{let i=0;for(let k=0;k<r.length;k+=4){i+=parseInt(r.substr(k,2),36);const n=parseInt(r.substr(k+2,2),36);for(let q=0;q<n;q++){const [x,y]=cwXY(-178.75+(i+q)*2.5,76-j*2.5);d+=`M${+x.toFixed(1)} ${+y.toFixed(1)}h0`}i+=n}});return d})();
+const CWP={home:[-.1,51.5],lis:[-9.1,38.7],rek:[-21.9,64.1],nyc:[-74,40.7]};
+const CWP2=[["Il Cairo",31.2,30],["Nairobi",36.8,-1.3],["Mumbai",72.9,19],["Tokyo",139.7,35.7],["Sydney",151.2,-33.9],["Rio",-43.2,-22.9]];
+const cwArc=(a,b,h)=>{const [x1,y1]=a,[x2,y2]=b,mx=(x1+x2)/2,my=(y1+y2)/2,L=Math.hypot(x2-x1,y2-y1)||1;return [x1,y1,mx-(y2-y1)/L*L*h,my+(x2-x1)/L*L*h,x2,y2]};
+const cwQ=([x1,y1,cx,cy,x2,y2],t)=>[(1-t)*(1-t)*x1+2*t*(1-t)*cx+t*t*x2,(1-t)*(1-t)*y1+2*t*(1-t)*cy+t*t*y2];
+let CWFULL=false;
+function cwMap(full){const nxt=cwNext(),me=kxMe(),K=full?2.1:1,P=k=>cwXY(...CWP[k]),seq=["home",...CW_ORDER],ink="#0b1b2e",f=v=>+(v*K).toFixed(1),hs=[.18,-.3,.22];
+ const arcs=seq.slice(1).map((id,i)=>{const A=cwArc(P(seq[i]),P(id),hs[i]),dn=cxDone(id),cur=id===nxt,d=`M${A[0]} ${A[1]}Q${A[2].toFixed(1)} ${A[3].toFixed(1)} ${A[4]} ${A[5]}`;
+  let s=`<path d="${d}" fill="none" stroke="${dn?"#ffc24b":cur?"#fff":"#7fb0c4"}" stroke-width="${f(dn?2.2:1.6)}" stroke-dasharray="${dn?"none":`${f(4)} ${f(3.4)}`}" stroke-linecap="round" opacity="${dn||cur?1:.45}" ${cur?'class="cwfly"':""}/>`;
+  if(cur){const [x,y]=cwQ(A,.5),[x3,y3]=cwQ(A,.56),an=Math.atan2(y3-y,x3-x)*180/Math.PI;s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${an.toFixed(0)}) scale(${K})"><path d="M9 0Q8 -1.8 5 -1.8L2 -1.8L-2 -8H-4L-2 -1.8H-6L-8 -4.4H-9.4L-8.4 0L-9.4 4.4H-8L-6 1.8H-2L-4 8H-2L2 1.8H5Q8 1.8 9 0Z" fill="#fff" stroke="${ink}" stroke-width="1.1" stroke-linejoin="round"/></g>`}return s}).join("");
+ const off={lis:full?[-13,13,"end"]:[13,14,"start"],rek:[0,-18,"middle"],nyc:[0,25,"middle"]};
+ const lab=(x,y,t,anc,fs,dim)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" font-size="${fs}" class="cwlb" ${dim?'opacity=".75"':""}>${esc(t)}</text>`;
+ const pins=CW_ORDER.map((id,i)=>{const M=CW[id],[x,y]=P(id),dn=cxDone(id),op=cxOpen(id),cur=id===nxt,[lx,ly,an]=off[id];
+  return `<g class="cwpin" data-w="${id}">${cur?`<circle cx="${x}" cy="${y}" r="${f(15)}" fill="none" stroke="${M.c}" stroke-width="${f(2)}" class="cxpulse"/>`:""}<circle cx="${x}" cy="${y}" r="${f(10.5)}" fill="${dn?M.c:op?"#fff6e3":"#5f8296"}" stroke="${ink}" stroke-width="${f(1.8)}"/>${op||dn?`<text x="${x}" y="${y+f(4)}" text-anchor="middle" font-size="${f(11)}">${M.ic}</text>`:`<text x="${x}" y="${y+f(3.6)}" text-anchor="middle" font-size="${f(10)}" class="cwlb" style="stroke:none;fill:${ink}">${i+1}</text>`}${dn?`<g transform="translate(${x+f(8.5)} ${y-f(8.5)}) scale(${K})"><circle r="4.6" fill="${ink}"/><path d="M-2.2 0L-.6 1.7L2.4 -1.8" stroke="#ffc24b" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>`:""}${lab(x+f(lx),y+f(ly),M.st,an,f(9.5))}<circle cx="${x}" cy="${y}" r="${f(18)}" fill="transparent"/></g>`}).join("");
+ const [hx,hy]=P("home"),here=(()=>{const i=nxt?CW_ORDER.indexOf(nxt):CW_ORDER.length;return seq[i]})(),home=`<circle cx="${hx}" cy="${hy}" r="${f(4.5)}" fill="#ff2e88" stroke="${ink}" stroke-width="${f(1.5)}"/>${lab(hx+f(8),hy+f(3),"Ciap City","start",f(8.5))}`;
+ const [ax,ay]=P(here),mex=here==="home"?hx-f(12):ax-f(19),mey=here==="home"?hy-f(12):ay-f(2),who=`<g transform="translate(${mex.toFixed(1)} ${mey.toFixed(1)}) scale(${K})"><circle r="9" fill="${me.bg||"#ffc24b"}" stroke="${ink}" stroke-width="1.8"/><svg x="-8" y="-8" width="16" height="16" viewBox="16 9 68 68" style="border-radius:50%">${kxFig(me)}</svg><circle r="8.4" fill="none" stroke="#fff" stroke-width="1.2"/></g>`;
+ const fut=full?CWP2.map(([n,lo,la])=>{const [x,y]=cwXY(lo,la);return `<circle cx="${x}" cy="${y}" r="11" fill="#0e3a56" stroke="#ffc24b" stroke-width="2.5" stroke-dasharray="4 3"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="13">🔒</text>${lab(x,y+32,n,"middle",20,1)}`}).join(""):"";
+ const g=[];for(let lo=-180;lo<=180;lo+=15)g.push(`M${cwXY(lo,0)[0]} -30V330`);for(let la=90;la>=-60;la-=15)g.push(`M-10 ${cwXY(0,la)[1].toFixed(1)}H730`);
+ return `<svg viewBox="${full?"30 -34 690 340":"176 -8 238 180"}" role="img" aria-label="Mappa del mondo: tappe del volo 1"><defs><linearGradient id="cwsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d4263"/><stop offset="1" stop-color="#0f6a80"/></linearGradient></defs><rect x="-20" y="-40" width="780" height="400" fill="url(#cwsea)"/><path d="${g.join("")}" stroke="#fff" stroke-width=".6" opacity=".1"/><path d="${CW_LAND_D}" stroke="#f3dfb2" stroke-width="4" stroke-linecap="round" opacity=".92"/>${arcs}${fut}${home}${pins}${who}</svg>`}
+/* il timbro sul passaporto: al posto della copertina di Ciap City */
+function cwStamp(id,big){const M=CW[id],p=cxPct(id),g=kxGrade(p),i=CW_ORDER.indexOf(id);
+ if(!g)return `<svg class="cwst lk" viewBox="0 0 120 120" aria-label="Timbro di ${esc(M.st)} da conquistare"><circle cx="60" cy="60" r="50" fill="none" stroke="#b9a988" stroke-width="2.5" stroke-dasharray="6 6"/><text x="60" y="58" text-anchor="middle" font-size="26" opacity=".35">${M.ic}</text><text x="60" y="82" text-anchor="middle" class="cwsx" font-size="12" fill="#8a7a58">${esc(M.st)}</text></svg>`;
+ const lg=((cefr().clog||[]).filter(x=>x.id===id&&kxGrade(x.p)).pop()||{}).d||today(),dt=lg.split("-").reverse().join("."),k=M.ink,ang=[-9,7,-5][i%3];
+ const ring=`<g fill="none" stroke="${k}"><circle cx="60" cy="60" r="54" stroke-width="3.5"/><circle cx="60" cy="60" r="38" stroke-width="1.8"/></g>`;
+ return `<svg class="cwst ${big?"big":""}" viewBox="0 0 120 120" aria-label="Timbro di ${esc(M.st)}, voto ${g}"><g transform="rotate(${ang} 60 60)" opacity=".93">${ring}<defs><path id="cwp${id}${big?"b":""}" d="M60 60m-43 0a43 43 0 0 1 86 0"/><path id="cwq${id}${big?"b":""}" d="M60 60m-49.5 0a49.5 49.5 0 0 0 99 0"/></defs>
+  <text class="cwsx" font-size="12" fill="${k}" letter-spacing="1.5"><textPath href="#cwp${id}${big?"b":""}" startOffset="50%" text-anchor="middle">${esc(M.st.toUpperCase())}</textPath></text><text class="cwsx" font-size="8.5" fill="${k}" letter-spacing="1"><textPath href="#cwq${id}${big?"b":""}" startOffset="50%" text-anchor="middle">CIAP WORLD · B1</textPath></text>
+  <text x="60" y="56" text-anchor="middle" font-size="24">${M.ic}</text><rect x="24" y="61" width="72" height="15" fill="#fff6e3" stroke="${k}" stroke-width="1.6"/><text x="60" y="72.3" text-anchor="middle" class="cwsx" font-size="10.5" fill="${k}">${dt}</text><text x="60" y="92" text-anchor="middle" class="cwsg" font-size="17" fill="${k}">${g}</text></g></svg>`}
+function cwMeter(){const n=cwN(),avg=Math.round(CW_ORDER.reduce((a,id)=>a+cxPct(id),0)/CW_ORDER.length);
+ return `<div class="kxb1"><small><span>VOLO 1</span><b>${n}/${CW_ORDER.length} tappe</b></small><div class="bar"><u style="width:${avg}%"></u></div><em>Media delle tappe, contando zero quelle da fare: ${avg}%</em></div>`}
+/* la schermata di Ciap World */
+function ciapWorld(){G=null;try{closeModal()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(!b1Open())return b1Gate();const c=cefr();if(c.trk!=="B1"){c.trk="B1";save()}
+ if(!c.cav)return kxLook(ciapWorld);
+ const nxt=cwNext(),n=cwN(),me=kxMe(),tap=()=>{try{SFX.tap&&SFX.tap()}catch(e){}};
+ const row=id=>{const M=CW[id],i=CW_ORDER.indexOf(id),dn=cxDone(id),op=cxOpen(id),gr=kxGrade(cxPct(id))||"C";
+  return `<button class="cwbp ${op?"":"lk"} ${id===nxt?"nx":""}" data-w="${id}" style="--lc:${M.c}"><span class="cwcd"><i>${M.ic}</i><b>${M.code}</b></span><span class="cwbt"><small>TAPPA ${i+1} · ${esc(M.st.toUpperCase())}</small><b>${esc(M.t)}</b><em>${op?esc(M.can):`Si apre dopo ${esc(CW[CW_ORDER[i-1]].st)}`}</em></span><span class="cwbr">${dn?`<i class="kxgr g${gr}">${gr}</i>`:op?"▶":"🔒"}</span></button>`};
+ app.innerHTML=`<div class="cx ck cw"><div class="cxc">
+  <div class="cktop"><button class="tback" id="cxback" aria-label="Torna ai 4 mondi"><b>←</b><small>4 MONDI</small></button><div class="ckmast"><small>B1 · VOLO 1 · ATLANTICO</small><h1>CIAP WORLD</h1></div><button class="ckgear" id="ckgear" aria-label="Impostazioni">⚙️</button></div>
+  ${nxt?`<button class="ckgo" id="cwgo" style="--lc:${CW[nxt].c}"><span class="e">${CW[nxt].ic}</span><span><small>PROSSIMA TAPPA · ${esc(CW[nxt].st.toUpperCase())}</small><b>${esc(CW[nxt].t)}</b></span><span class="pl">✈</span></button>`
+   :`<div class="ckgo done"><span class="e">🏆</span><span><small>VOLO 1 COMPLETATO</small><b>Il volo 2 è in arrivo. Intanto migliora i tuoi voti!</b></span></div>`}
+  <div class="ckpanel cwmp"><button class="ckzoom" id="cwz">${CWFULL?"🔍 IL TUO VOLO":"🌍 TUTTO IL MONDO"}</button><div id="cwm">${cwMap(CWFULL)}</div></div>
+  <div class="cwpass"><div class="cwph"><button class="cwav" id="cklook" aria-label="Cambia personaggio">${kxFace(me,52)}</button><span><small>PASSAPORTO · REPORTER</small><b>${esc(S.name||"")}</b></span><em>${n}/3 timbri</em></div><div class="cwsts">${CW_ORDER.map(id=>`<button data-w="${id}">${cwStamp(id)}</button>`).join("")}</div></div>
+  <div class="cwls"><h3>Volo 1 · Atlantico</h3>${CW_ORDER.map(row).join("")}</div>
+  <div class="cwls"><h3>Prossimi voli</h3>${CW_LEGS.filter(l=>l.soon).map(l=>`<div class="cwsoon"><b>${l.n} · ${l.t}</b><span>${l.soon}</span><i>IN ARRIVO</i></div>`).join("")}</div>
+  ${n?`<div class="ckdos"><h3>📁 Cosa so fare</h3>${CW_ORDER.filter(cxDone).map(id=>`<div><i>✓</i>${esc(CW[id].can)}</div>`).join("")}</div>`:""}
+ </div></div>`;
+ $("#cxback").onclick=pathHub;$("#ckgear").onclick=()=>{tap();gearOpen()};$("#cklook").onclick=()=>{tap();kxLook(ciapWorld)};
+ if(nxt)$("#cwgo").onclick=()=>{tap();missionIntro(nxt)};
+ const bind=r=>r.querySelectorAll("[data-w]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.w;if(!cxOpen(id)){try{SFX.no()}catch(e){}toastTop(`🔒 Prima finisci la tappa di ${CW[CW_ORDER[CW_ORDER.indexOf(id)-1]].st}`);return}tap();missionIntro(id)}));bind(app);
+ $("#cwz").onclick=()=>{tap();CWFULL=!CWFULL;$("#cwm").innerHTML=cwMap(CWFULL);$("#cwz").textContent=CWFULL?"🔍 IL TUO VOLO":"🌍 TUTTO IL MONDO";bind($("#cwm"))};
+ scrollTo(0,0)}
+/* B1 ancora chiuso: si dice quanto manca e che cosa c'è dentro */
+function b1Gate(){const c=cefr(),pass=!!(c.A1&&c.A1.pass),n=CX_ORDER.filter(cxDone).length;
+ modal(`<h2 style="margin:0">🌍 B1 · Ciap World</h2><p style="margin:0;font-size:16px">Diventi reporter e giri il mondo: interviste, podcast, articoli. Prime tappe: Lisbona, Reykjavík e New York.</p><p style="margin:0;font-size:16px"><b>🔒 Si apre quando finisci le 9 missioni di Ciap City.</b><br>${pass?`Ne hai fatte ${n} su 9.`:"Prima c'è la Prova A1, poi la città."}</p><p class="muted" style="margin:0">Un genitore può aprirlo subito: ⚙️ → Mondi aperti e altre opzioni.</p><div class="row" style="justify-content:center"><button class="btn w" data-close>Chiudi</button>${pass?`<button class="btn" id="b1c">Vai a Ciap City ▶</button>`:""}</div>`,m=>{const b=m.querySelector("#b1c");if(b)b.onclick=()=>{closeModal();cityMap()}})}
+/* ---------- due formati nuovi, tipici del B1 ---------- */
+Object.assign(KX_RUB,{rquiz:["Read the article. Choose the best answer for each question.","Leggi l'articolo e scegli la risposta giusta. Conta il senso, non la parola uguale."],
+ insert:["Four sentences are missing. Put them back. There are two extra sentences.","Mancano quattro frasi: tocca uno spazio e scegli quella giusta. Due sono di troppo."]});
+KXT.rquiz=(T,b,api)=>{const Q=T.qs.map(q=>({a:q[1],o:shuffle(q.slice(1,5)),v:null})),hk={};
+ b.innerHTML=`<div class="kxdoc"><div class="kxdh">${esc(T.title)}</div>${T.text.map((p,k)=>`<p class="kxpr" data-s="${k}">${esc(p)}</p>`).join("")}</div>${Q.map((q,k)=>`<div class="kxq" data-k="${k}"><p>${k+1}. ${esc(T.qs[k][0])}</p><div class="opts">${q.o.map(o=>`<button>${esc(o)}</button>`).join("")}</div><div class="kxwhy"></div></div>`).join("")}`;
+ const rows=[...b.querySelectorAll(".kxq")],rdy=()=>api.ready(Q.every(q=>q.v));
+ rows.forEach((r,k)=>r.querySelectorAll(".opts button").forEach(x=>x.onclick=()=>{if(r.classList.contains("done"))return;r.querySelectorAll(".opts button").forEach(y=>y.classList.toggle("on",y===x));Q[k].v=x.textContent;rdy()}));
+ return {check(){let ok=0;Q.forEach((q,k)=>{const r=rows[k],g=q.v===q.a,s=T.qs[k][5];if(g)ok++;r.classList.add("done",g?"ok":"no");[...r.querySelectorAll(".opts button")].find(x=>x.textContent===q.a).classList.add("right");
+   r.querySelector(".kxwhy").innerHTML=`<button class="kxsm w kxev">🔎 La risposta è nel paragrafo ${s+1}</button>`;r.querySelector(".kxev").onclick=()=>{b.querySelectorAll(".kxpr").forEach(p=>p.classList.toggle("hl",+p.dataset.s===s));kxSee(b.querySelector(`.kxpr[data-s="${s}"]`))}});return {s:ok/Q.length,msg:`${ok}/${Q.length} risposte giuste`}},
+  help(){let k=Q.findIndex((q,i)=>!hk[i]&&!q.v);if(k<0)k=Q.findIndex((q,i)=>!hk[i]);if(k<0)return "Hai già usato l'aiuto su tutte le domande.";hk[k]=1;const s=T.qs[k][5];
+   kxGone([...rows[k].querySelectorAll(".opts button")],x=>x.textContent===Q[k].a).forEach(x=>{if(x.classList.contains("on")){x.classList.remove("on");Q[k].v=null}});rdy();b.querySelectorAll(".kxpr").forEach(p=>p.classList.toggle("hl",+p.dataset.s===s));kxFlash(rows[k]);return 1/Q.length},
+  solve(){Q.forEach((q,k)=>[...rows[k].querySelectorAll(".opts button")].find(x=>x.textContent===q.a).click())}}};
+KXT.insert=(T,b,api)=>{const n=T.pool.length-2,fill=Array(n).fill(null),ord=shuffle(T.pool.map((p,i)=>i)),root=b.closest(".kx"),hk={};let cur=-1;
+ b.innerHTML=`<div class="kxdoc kxins"><div class="kxdh">${esc(T.title)}</div>${T.text.map(p=>`<p>${esc(p).replace(/\{(\d)\}/g,(m,g)=>`<button class="kxgap kxgs" data-g="${g}"><i>${+g+1}</i><span></span></button>`)}</p>`).join("")}</div><div id="kxw"></div>`;
+ const gap=g=>b.querySelector(`.kxgs[data-g="${g}"]`);
+ const draw=()=>{fill.forEach((v,g)=>{const e=gap(g);e.classList.toggle("f",v!==null);e.classList.toggle("sel",g===cur);e.querySelector("span").textContent=v===null?"tocca e scegli la frase":T.pool[v]});api.ready(fill.every(v=>v!==null))};
+ const open=g=>{cur=g;draw();const os=ord.filter(p=>!(hk[g]||[]).includes(p)).map(p=>({v:p,h:esc(T.pool[p]),c:fill[g]===p?"on":fill.includes(p)?"used":""}));
+  kxSheet(b,gap(g),`Spazio ${g+1}: quale frase va qui?`,"",os,v=>{cur=-1;if(v!==null){const p=+v,was=fill.indexOf(p);if(was>=0)fill[was]=null;fill[g]=p;try{SFX.tap&&SFX.tap()}catch(e){}}draw();
+   if(v!==null){const nx=fill.indexOf(null);if(nx>=0)setTimeout(()=>{if(b.isConnected&&!b.classList.contains("chk"))open(nx)},180)}},{one:1,help:!hk[g],cls:"kxsgd"})};
+ b.querySelectorAll(".kxgs").forEach(e=>e.onclick=()=>{if(!b.classList.contains("chk"))open(+e.dataset.g)});draw();
+ return {check(){b.classList.add("chk");cur=-1;root.querySelectorAll(".kxsheet").forEach(x=>x.remove());const res=fill.map((v,g)=>v===g);res.forEach((ok,g)=>{const e=gap(g);e.classList.remove("sel");e.classList.add(ok?"ok":"no");if(!ok)e.querySelector("span").innerHTML=`<s>${esc(T.pool[fill[g]])}</s> <em>${esc(T.pool[g])}</em>`});
+   b.querySelector("#kxw").innerHTML=kxWhy(T.why,res);const ok=res.filter(Boolean).length;return {s:ok/n,msg:`${ok}/${n} frasi al posto giusto`}},
+  help(){let g=cur>=0&&!hk[cur]?cur:fill.findIndex((v,i)=>v===null&&!hk[i]);if(g<0)g=fill.findIndex((v,i)=>!hk[i]);if(g<0)return "Hai già usato l'aiuto su tutti gli spazi.";
+   const bad=shuffle(T.pool.map((p,i)=>i).filter(i=>i!==g)),out=bad.filter(i=>!fill.includes(i)||fill[g]===i).concat(bad).filter((x,i,a)=>a.indexOf(x)===i);hk[g]=out.slice(0,T.pool.length-2);if(hk[g].includes(fill[g]))fill[g]=null;open(g);return 1/n},
+  solve(){fill.forEach((v,g)=>fill[g]=g);cur=-1;draw()}}};
+/* ---------- le scene ---------- */
+const KXW={
+ lis(){const I='stroke="#0a0614" stroke-width="2.5" stroke-linejoin="round"',cs=["#fff1d6","#ffd9a0","#f7b98c","#fbe3e0","#bfe3ea","#ffe9b8"];let s=7,h="";const R=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let r=0;r<3;r++)for(let x=-6-r*9;x<366;x+=30){const t=66+r*17+Math.sin(x/52+r)*9-(x>190?(x-190)*.07:0)|0,c=cs[R()*6|0];h+=`<path d="M${x} 150V${t}h29V150z" fill="${c}" stroke="#5a2c1c" stroke-width="1.6"/><path d="M${x-2} ${t}l7 -9h19l7 9z" fill="${r%2?"#c8502e":"#dd6a3c"}" stroke="#5a2c1c" stroke-width="1.6" stroke-linejoin="round"/><path d="M${x+5} ${t+6}h5v7h-5zM${x+18} ${t+6}h5v7h-5z" fill="#4a6a8a"/>`}
+  return `<defs><linearGradient id="kxlis" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa9dc"/><stop offset=".55" stop-color="#ffe0a6"/></linearGradient></defs><rect width="360" height="150" fill="url(#kxlis)"/><circle cx="226" cy="28" r="15" fill="#fff3b8"/><g fill="#fff" opacity=".85"><ellipse cx="120" cy="24" rx="22" ry="5"/><ellipse cx="134" cy="19" rx="13" ry="5"/><ellipse cx="300" cy="20" rx="24" ry="5"/></g>${h}<path d="M0 134H360V150H0z" fill="#8d8478"/><path d="M0 138H360M0 145H360" stroke="#4c463f" stroke-width="1.6"/><path d="M88 52H262" stroke="#3a3530" stroke-width="1.2"/>
+   <g transform="translate(112 62)"><path d="M62 -10v12M56 -10h12" stroke="#0a0614" stroke-width="2.2"/><path d="M6 6Q6 0 14 0H112Q120 0 120 6V12H6z" fill="#fff6e3" ${I}/><rect x="4" y="11" width="118" height="54" rx="5" fill="#ffc21f" ${I}/><path d="M4 44H122" stroke="#fff6e3" stroke-width="5"/><path d="M12 17h18v20H12zM35 17h18v20H35zM58 17h18v20H58zM96 17h18v20H96z" fill="#bfe6f2" ${I}/><rect x="80" y="17" width="12" height="44" fill="#8a4a1c" ${I}/><rect x="30" y="1.5" width="62" height="10" rx="2" fill="#0a0614"/><text x="61" y="9.5" text-anchor="middle" class="ckneon" fill="#ffc24b" font-size="7.5">LISBOA</text><circle cx="28" cy="68" r="7" fill="#3a3530" ${I}/><circle cx="98" cy="68" r="7" fill="#3a3530" ${I}/><circle cx="14" cy="55" r="3.6" fill="#fffbe0" stroke="#0a0614" stroke-width="1.6"/></g>`},
+ rek(){const cs=["#e5484d","#ffc24b","#3d8bd4","#fff6e3","#3fa878","#e5484d","#fff6e3","#ffc24b"];
+  return `<defs><linearGradient id="kxrek" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071a33"/><stop offset="1" stop-color="#1c5a78"/></linearGradient><linearGradient id="kxau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6bff" stop-opacity="0"/><stop offset=".55" stop-color="#4fe0c0" stop-opacity=".75"/><stop offset="1" stop-color="#7dffb0" stop-opacity="0"/></linearGradient></defs><rect width="360" height="150" fill="url(#kxrek)"/><g fill="#fff">${[[20,12],[60,30],[96,10],[132,40],[176,14],[214,34],[252,8],[290,26],[330,12],[346,44],[40,52]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1:1.6}"/>`).join("")}</g>
+   <path d="M-10 26Q50 -4 110 24T230 18T370 22V70Q300 44 230 64T110 62T-10 70z" fill="url(#kxau)"/><path d="M60 8Q120 30 180 6T320 6V42Q250 60 180 38T60 44z" fill="url(#kxau)" opacity=".8"/>
+   <path d="M60 128L142 56Q150 50 160 51L186 51Q196 51 203 57L290 128z" fill="#3a4a62" stroke="#0a0614" stroke-width="2.5" stroke-linejoin="round"/><path d="M118 77L142 56Q150 50 160 51H186Q196 51 203 57L228 78L212 74L202 86L186 74L172 90L158 74L142 84L134 74z" fill="#f4fbff" stroke="#0a0614" stroke-width="2" stroke-linejoin="round"/><path d="M156 51Q172 59 190 51z" fill="#ff7a3d" stroke="#0a0614" stroke-width="1.6"/><path d="M172 47Q160 40 168 32Q178 26 171 16Q184 22 183 32Q180 40 186 47z" fill="#c9d6e2" opacity=".75"/>
+   <path d="M0 126Q90 116 180 124T360 122V150H0z" fill="#dff1f7" stroke="#0a0614" stroke-width="2.5"/><g stroke="#0a0614" stroke-width="2.2" stroke-linejoin="round">${cs.map((c,i)=>{const x=94+i*22,y=108+(i%3)*3;return `<path d="M${x} ${y}h19v${136-y}h-19z" fill="${c}"/><path d="M${x-2} ${y}l11.5 -11l11.5 11z" fill="#3a4a62"/><path d="M${x+5} ${y+6}h8v7h-8z" fill="#ffe9a0" stroke-width="1.4"/>`}).join("")}</g><path d="M0 138Q180 132 360 138V150H0z" fill="#f7fcff"/>`},
+ nyc(){let s=31;const R=()=>(s=(s*16807)%2147483647)/2147483647;let a="",b="",w="";for(let x=-6;x<366;){const W=16+R()*18|0,t=34+R()*44|0;a+=`M${x} 150V${t}h${W}V150z`;x+=W+2}
+  for(let x=-8;x<366;){const W=24+R()*20|0,t=74+R()*30|0;b+=`<path d="M${x} 150V${t}h${W}V150z" fill="${["#b8583e","#8a4a5e","#c9774c","#5a5a86"][R()*4|0]}" stroke="#0a0614" stroke-width="2"/>`;for(let q=x+5;q<x+W-6;q+=8)for(let y=t+7;y<130;y+=11)if(R()<.6)w+=`M${q} ${y}h4v6h-4z`;x+=W+1}
+  return `<defs><linearGradient id="kxnyc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a8fd8"/><stop offset=".7" stop-color="#ffd0b0"/></linearGradient></defs><rect width="360" height="150" fill="url(#kxnyc)"/><g fill="#fff" opacity=".8"><ellipse cx="116" cy="22" rx="24" ry="5"/><ellipse cx="258" cy="30" rx="26" ry="5"/></g><path d="${a}" fill="#7f8fc4"/><g fill="#5f6fae" stroke="#0a0614" stroke-width="2" stroke-linejoin="round"><path d="M150 150V60h6V44h6V32h5l3 -24l3 24h5V44h6V60h6V150z"/></g><path d="M160 66v60M170 40v86M180 66v60" stroke="#c9d4ff" stroke-width="1.4" stroke-dasharray="3 3"/>${b}<path d="${w}" fill="#ffe39a"/>
+   <g stroke="#0a0614" stroke-width="2" stroke-linejoin="round"><path d="M224 74l3 -14M240 74l-3 -14" /><path d="M221 40h22v20h-22z" fill="#a8683a"/><path d="M219 40l13 -10l13 10z" fill="#6a3f24"/></g><path d="M0 132H360V150H0z" fill="#4a4a5c"/><path d="M0 142H360" stroke="#ffe39a" stroke-width="2" stroke-dasharray="12 9"/>
+   <g transform="translate(110 100)" stroke="#0a0614" stroke-width="2.5" stroke-linejoin="round"><path d="M28 16L40 0H84L98 16z" fill="#ffc21f"/><path d="M36 15L44 4H60V15zM65 4H81L90 15H65z" fill="#cfeaf5" stroke-width="2"/><path d="M4 36V24Q4 16 14 16H112Q124 17 126 28V36z" fill="#ffc21f"/><path d="M8 27H122" stroke="#0a0614" stroke-width="4" stroke-dasharray="5 5"/><rect x="50" y="-9" width="24" height="9" rx="2" fill="#fff6e3" stroke-width="2"/><circle cx="30" cy="36" r="8.5" fill="#2a2a34"/><circle cx="100" cy="36" r="8.5" fill="#2a2a34"/><circle cx="30" cy="36" r="3" fill="#fff" stroke="none"/><circle cx="100" cy="36" r="3" fill="#fff" stroke="none"/><text x="62" y="-1.8" text-anchor="middle" class="ckneon" fill="#0a0614" stroke="none" font-size="7">TAXI</text></g>`}};
 
 /* ---------- flashcard da stampare (idea dai siti per bambini: schede da ritagliare per giocare lontano dallo schermo) ---------- */
 function printCards(wi){const list=WORLDS.map((W,i)=>[W,i]).filter(([W,i])=>W.st<=2&&i!==CIAPW);if(wi==null)wi=list.some(([W,i])=>i===S.world)?S.world:list[0][1];
@@ -17485,7 +17701,7 @@ function printCards(wi){const list=WORLDS.map((W,i)=>[W,i]).filter(([W,i])=>W.st
  ov.querySelector("#prit").onchange=e=>ov.classList.toggle("noit",!e.target.checked);
  ov.querySelector("#prgo").onclick=()=>{const ims=[...ov.querySelectorAll("img")];Promise.all(ims.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,4000)}))).then(()=>window.print())}}
 /* ---------- statistiche d'uso anonime (solo sul sito pubblicato, mai nell'artifact o in locale) ----------
-   Ogni dispositivo ha un codice casuale; si inviano solo minuti di gioco del giorno, livello (A1/A2), mondo,
+   Ogni dispositivo ha un codice casuale; si inviano solo minuti di gioco del giorno, livello (A1/A2/B1), mondo,
    numero di profili, versione e tipo di dispositivo. Nessun nome, età o risposta. Si può spegnere dall'area genitori. */
 const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claude|localhost|127\.0\.0\.1/.test(location.hostname)&&localStorage.getItem("ciapStatsOff")!=="1"}catch(e){return false}},
  id(){let v="";try{v=localStorage.getItem("ciapDev")||"";if(!/^[a-z0-9]{12,24}$/.test(v)){v=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>(b%36).toString(36)).join("")+Date.now().toString(36).slice(-6);localStorage.setItem("ciapDev",v)}}catch(e){}return v},
@@ -17493,7 +17709,7 @@ const USE={on(){try{return location.protocol==="https:"&&!window.claude&&!/claud
  put(o){try{localStorage.setItem("ciapUse",JSON.stringify(o))}catch(e){}},
  last:Date.now(),
  body(){const o=this.st();let np=1;try{np=profData().list.length||1}catch(e){}const ua=navigator.userAgent;
-  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v209",
+  return JSON.stringify({id:this.id(),day:o.day,m:o.m,lv:(()=>{try{return hubTrack()}catch(e){return "A1"}})(),w:(G&&G.w!=null&&!G.cls?String(G.w):S.world!=null?String(S.world):""),np,v:"v210",
    pl:/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"desktop",inst:matchMedia("(display-mode: standalone)").matches||navigator.standalone?1:0})},
  send(beacon){if(!this.on()||!this.id())return;const b=this.body();try{if(beacon&&navigator.sendBeacon)navigator.sendBeacon("/api/ping",new Blob([b],{type:"application/json"}));else fetch("/api/ping",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}}).catch(()=>{})}catch(e){}},
  init(){if(!this.on())return;["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,()=>{this.last=Date.now()},{passive:true,capture:true}));
@@ -17505,7 +17721,7 @@ try{USE.init()}catch(e){}
 {const st0=start;start=function(){let many=false;try{many=profData().list.length>1}catch(e){}if(S.started||many){try{bgStars()}catch(e){}whoScreen()}else st0.apply(this,arguments)}}
 {const t0=title;title=function(){const r=t0.apply(this,arguments);try{if(S.started){const bar=app.querySelector(".tbar3");if(bar&&!bar.querySelector("#hubb")){const b=document.createElement("button");b.className="tback";b.id="hubb";b.setAttribute("aria-label","Torna ai 4 mondi");b.title="Torna ai 4 mondi A1 → B2";b.innerHTML="<b>←</b><small>4 MONDI</small>";bar.insertBefore(b,bar.firstChild);b.onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}pathHub()}}}}catch(e){}return r}}
 {const ps0=profSwitch;profSwitch=function(id,go){ps0.call(this,id,false);if(go!==false)home()}}
-{const pp0=profPicker;profPicker=function(){const r=pp0.apply(this,arguments);try{const cur=profData().cur;document.querySelectorAll(".pcard[data-pid]").forEach(b=>{const s=b.dataset.pid===cur?S:profRead(b.dataset.pid),c=s.cefr||{},t=c.trk==="A2"&&c.A1&&c.A1.pass?"A2":"A1";if(!b.querySelector(".ptrk"))b.insertAdjacentHTML("beforeend",`<span class="ptrk t${t}">${t}</span>`)})}catch(e){}return r}}
+{const pp0=profPicker;profPicker=function(){const r=pp0.apply(this,arguments);try{const cur=profData().cur;document.querySelectorAll(".pcard[data-pid]").forEach(b=>{const s=b.dataset.pid===cur?S:profRead(b.dataset.pid),c=s.cefr||{},t=(c.trk==="A2"||c.trk==="B1")&&c.A1&&c.A1.pass?c.trk:"A1";if(!b.querySelector(".ptrk"))b.insertAdjacentHTML("beforeend",`<span class="ptrk t${t}">${t}</span>`)})}catch(e){}return r}}
 {const f0=finish;finish=function(){if(G&&G.prova)return provaDone();return f0.apply(this,arguments)}}
 {const r1=renderQ;renderQ=function(){const r=r1.apply(this,arguments);try{/* precarica le immagini 3D della prossima domanda */const n=G&&G.Q&&G.Q[G.i+1];if(n){const es=[n.img,n.w&&n.w.e,...(n.opts||[]).map(o=>o&&o.e),...(n.ws||[]).map(o=>o.e)].filter(Boolean);es.forEach(e=>{const u=pixURL(e);if(/^https/.test(u)){const i=new Image();i.src=u}})}}catch(e){}return r}}
 {const r0=renderQ;renderQ=function(){try{const q=G&&G.prova&&G.Q[G.i];if(q&&q.psec!=null&&!q.pshown){q.pshown=1;toastTop(`${PROVA_SK[q.psec][0]} Parte ${q.psec+1} di 4: ${PROVA_SK[q.psec][1]}`)}}catch(e){}return r0.apply(this,arguments)}}
@@ -17766,8 +17982,8 @@ initCloud();
 const AD_W=[
  {k:"A1",ic:"🏝️",n:"L'isola di Ciapin",c:"#1fb5a0",sub:"25 mondi · Cambridge Starters, Movers, Flyers"},
  {k:"A2",ic:"🏙️",n:"Ciap City",c:"#ff2e88",sub:"9 missioni di vita reale · formati tipo Key"},
- {k:"B1",ic:"🌍",n:"Ciap World",c:"#2a8cff",sub:"viaggi, podcast, interviste · tipo Preliminary"},
- {k:"B2",ic:"🎓",n:"Exam Room",c:"#8a5cf6",sub:"simulazioni d'esame a tempo · tipo First"}];
+ {k:"B1",ic:"🌍",n:"Ciap World",c:"#2a8cff",sub:"primo volo: 3 tappe da reporter · formati tipo Preliminary"},
+ {k:"B2",ic:"🎓",n:"Exam Room",c:"#8a5cf6",sub:"coming soon"}];
 const AD_SK=[["L","🎧","Ascolto"],["R","📖","Lettura"],["W","✍️","Scrittura"],["S","🗣️","Parlato"],["G","🧩","Grammatica"]];
 const AD_SKD={L:["capisce parole e frasi semplici dette piano","capisce annunci, messaggi vocali e dialoghi brevi di tutti i giorni"],
  R:["legge parole, nomi e frasi molto semplici","legge messaggi, cartelli, menu ed email brevi"],
@@ -17784,23 +18000,27 @@ const AD_HOME={food:"Al bar o in pizzeria fate ordinare a {N} una cosa in ingles
  email:"Scrivete insieme una email vera di 5 righe a un parente o a un amico: cosa avete fatto nel weekend.",
  shop:"In un negozio di vestiti giocate: voi siete il commesso. «Can I help you?» … «Can I try this on?»",
  tickets:"Cercate per gioco un treno su un sito in inglese: date, orari, prezzo. Chi trova il viaggio più economico?",
+ lis:"A cena ognuno racconta un viaggio andato storto, in inglese: dove andavate, che cosa è successo, com'è finita. Bastano 5 frasi.",
+ rek:"Fatevi dare da {N} tre consigli in inglese per una gita: «You should…», «You mustn't…», «If it rains, we'll…».",
+ nyc:"Scegliete un posto che amate: {N} scrive 5 frasi per una guida turistica in inglese, voi fate due domande.",
  signs:"A passeggio fotografate 5 cartelli e diteli insieme in inglese: No parking, Exit, Closed, Push, Pull."};
 /* calcola tutto su un profilo qualsiasi: per un attimo S diventa quel profilo (senza salvare nulla) */
 function adWith(s,f){if(!s||s===S)return f();const k=S;S=s;try{return f()}finally{S=k}}
-function adState(){const c=S.cefr||{},c2=Object.assign({},c,{city:c.city||{}}),A1=c.A1,pass=!!(A1&&A1.pass),wd=wDoneN();
+function adState(){const c=S.cefr||{},c2=Object.assign({},c,{city:c.city||{},world:c.world||{}}),A1=c.A1,pass=!!(A1&&A1.pass),wd=wDoneN();
  const nD=CX_ORDER.filter(id=>(c2.city[id]||0)>0).length,avg=Math.round(CX_ORDER.reduce((a,id)=>a+cxPct(id,c2),0)/9);
  let est=0;try{est=pgEstimate(stageStats()).est}catch(e){}
- const lv=!pass?(est<.8?"Pre-A1":est<2?"A1−":"A1"):nD<3?"A1+":(nD<9||avg<70)?"A2":"A2+";
+ const nW=CW_ORDER.filter(id=>(c2.world[id]||0)>0).length,b1=pass&&(!!S.unlockAll||nD>=9),wavg=Math.round(CW_ORDER.reduce((a,id)=>a+cxPct(id,c2),0)/CW_ORDER.length);
+ const lv=!pass?(est<.8?"Pre-A1":est<2?"A1−":"A1"):nD>=9&&nW>=3&&wavg>=70?"B1−":nD<3?"A1+":(nD<9||avg<70)?"A2":"A2+";
  const rk=pass?kxRank(c2):null,op=id=>{const l=cxLine(id),i=l.m.indexOf(id);return i===0||c2.city[l.m[i-1]]>0};
  const stops=[
   Object.assign({},AD_W[0],{st:pass?"done":"cur",p:pass?100:Math.min(99,Math.round(Math.min(1,wd/20)*100)),m:pass?(A1.skip?(A1.ag?"saltata (aperta su richiesta, 11+ anni)":"saltata (aperta dai genitori)"):`Prova A1 superata · ${A1.pct}%`):`${wd}/20 mondi verso la Prova A1`}),
   Object.assign({},AD_W[1],{st:!pass?"lock":nD>=9?"done":"cur",p:pass?Math.round(nD/9*100):0,m:pass?`${nD}/9 missioni · ${rk.n}`:"si apre con la Prova A1"}),
-  Object.assign({},AD_W[2],{st:"lock",p:0,m:"in costruzione"}),Object.assign({},AD_W[3],{st:"lock",p:0,m:"in costruzione"})];
- return {c:c2,A1,pass,wd,nD,avg,est,lv,stops,cur:stops.find(s=>s.st==="cur")||stops[pass?1:0],cx:pass?CX_ORDER.find(id=>!(c2.city[id]>0)&&op(id))||null:null}}
+  Object.assign({},AD_W[2],{st:!b1?"lock":nD>=9?"cur":"open",p:Math.round(nW/3*100),m:b1?(nW>=3?"volo 1 completato, volo 2 in arrivo":`${nW}/3 tappe del volo 1`):"si apre dopo le 9 missioni di Ciap City"}),Object.assign({},AD_W[3],{st:"lock",p:0,m:"coming soon"})];
+ return {c:c2,A1,pass,wd,nD,nW,b1,wx:b1&&nD>=9?CW_ORDER.find(id=>!(c2.world[id]>0))||null:null,avg,est,lv,stops,cur:stops.find(s=>s.st==="cur")||stops[pass?1:0],cx:pass?CX_ORDER.find(id=>!(c2.city[id]>0)&&op(id))||null:null}}
 function adSkills(st){const out={},A1M={ascolto:"L",lessico:"R",scrittura:"W",parlato:"S",frasi:"G"};let h={sk:{}};try{h=histSum(0,30)}catch(e){}
  for(const k in A1M){const a=h.sk&&h.sk[k];if(a&&a[1]>=8)out[A1M[k]]={v:Math.round(a[0]/a[1]*100),src:"isola",n:a[1]}}
  const lim=pgDay(30),cl=((S.cefr||{}).clog||[]).filter(x=>x.d>=lim);
- AD_SK.forEach(([k])=>{const xs=cl.map(x=>x.sk&&x.sk[k]).filter(v=>v!=null);if(xs.length)out[k]={v:Math.round(xs.reduce((a,b)=>a+b,0)/xs.length),src:"Ciap City",n:xs.length}});
+ AD_SK.forEach(([k])=>{const xs=cl.map(x=>x.sk&&x.sk[k]).filter(v=>v!=null);if(xs.length)out[k]={v:Math.round(xs.reduce((a,b)=>a+b,0)/xs.length),src:"missioni",n:xs.length}});
  if(st&&st.pass&&!cl.length){/* missioni giocate prima di questo aggiornamento: si usa la media per linea */
   [["sp",["S"]],["li",["L"]],["rw",["R","W"]]].forEach(([lk,ks])=>{const ms=CITY_LINES.find(l=>l.k===lk).m.filter(id=>st.c.city[id]>0);if(ms.length){const v=Math.round(ms.reduce((a,id)=>a+cxPct(id,st.c),0)/ms.length);ks.forEach(k=>out[k]={v,src:"Ciap City",n:ms.length})}})}
  return out}
@@ -17817,7 +18037,8 @@ function adNextHTML(st){const nm=esc(S.name||"");let ic,t,d,btn="";const pace=ad
  if(!st.pass){if(provaReady()){ic="🎓";t="La Prova A1 è pronta";d="20 domande in 4 parti (ascolto, lettura, scrittura, parlato), circa 12 minuti. Superata, si apre Ciap City (A2).";btn=`<button class="adbtn" id="adprova">Apri la Prova A1 ▶</button>`}
   else{ic="🏝️";t=`Mancano ${20-st.wd} mondi alla Prova A1`;d=`${nm} ha completato ${st.wd} mondi dell'isola sui 20 richiesti. Se sa già un po' d'inglese, il Test di livello (circa 8 minuti) può aprire la prova subito.`;btn=`<button class="adbtn w" id="adtest">🎯 Test di livello</button>`}}
  else if(st.cx){const M=CITY[st.cx],n=CX_ORDER.indexOf(st.cx)+1;ic=CKIC[st.cx];t=`Missione ${n} di 9 · ${esc(M.t)}`;d=`<b>Cosa imparerà:</b> ${esc(M.can)}<br><b>Grammatica:</b> ${esc(M.focus)}`}
- else{ic="🏆";t="Ciap City completata";d="Il B1 (Ciap World) arriva con un prossimo aggiornamento. Intanto conviene rifare le missioni con voto B o C: ogni voto migliore vale punti grado."}
+ else if(st.wx){const M=CW[st.wx];ic=M.ic;t=`Ciap World · tappa ${CW_ORDER.indexOf(st.wx)+1} di 3 · ${esc(M.st)}`;d=`<b>Cosa imparerà:</b> ${esc(M.can)}<br><b>Grammatica:</b> ${esc(M.focus)}`}
+ else{ic="🏆";t="Primo volo di Ciap World completato";d="Il volo 2 è in arrivo. Intanto conviene rifare le tappe e le missioni con voto B o C."}
  return `<div class="adc"><h3>Prossimo traguardo</h3><div class="adnx"><span class="adnxi">${ic}</span><div><b>${t}</b><p>${d}</p>${pace?`<p class="adpace">⏱ ${pace}</p>`:""}</div></div>${btn}</div>`}
 function adWeekHTML(){const w=adWeek(),mx=Math.max(20,...w.bars.map(b=>b.m));
  return `<div class="adc"><h3>Questa settimana</h3><div class="adwk">${w.bars.map(b=>`<div><em>${b.m?b.m+"'":""}</em><i style="height:${Math.max(3,b.m/mx*56)}px;background:${b.m?"#8a5cf6":"#e6e1f3"}"></i><small>${b.l}</small></div>`).join("")}</div>
@@ -17828,14 +18049,14 @@ function adSkillsHTML(st){const sk=adSkills(st),A1=st.A1,pk={L:0,R:1,W:2,S:3},li
   return `<div class="adsk"><div class="adskh"><span>${ic} <b>${n}</b></span><em>${v==null?"pochi dati":v+"%"}</em></div><div class="adbar"><i style="width:${v||0}%;background:${col}"></i>${pv!=null?`<s style="left:${pv}%"></s>`:""}</div><small><b>${st.pass?"A2":"A1"}:</b> ${AD_SKD[k][li]}${x?` · <span>${x.src}, ultimi 30 giorni</span>`:""}</small></div>`}).join("");
  const r=AD_SK.filter(([k])=>sk[k]).sort((a,b)=>sk[a[0]].v-sk[b[0]].v),weak=r.length>1?r[0]:null,strong=r.length>1?r[r.length-1]:null;
  return `<div class="adc"><h3>Le cinque abilità</h3>${rows}${A1&&A1.sk&&!A1.skip?`<p class="adnote">La tacca scura è il risultato della Prova A1.</p>`:""}${weak&&sk[strong[0]].v>sk[weak[0]].v?`<div class="adhint">💪 Punto forte: <b>${strong[2]}</b> · 🎯 Da allenare: <b>${weak[2]}</b><br>${AD_TIP[weak[0]]}</div>`:""}</div>`}
-function adCanHTML(st){const done=WORLD_ORDER.filter(w=>GOALS[w]&&starsOf(w,9)>0),md=CX_ORDER.filter(id=>st.c.city[id]>0);
+function adCanHTML(st){const done=WORLD_ORDER.filter(w=>GOALS[w]&&starsOf(w,9)>0),md=CX_ORDER.filter(id=>st.c.city[id]>0),bd=CW_ORDER.filter(id=>st.c.world[id]>0);
  const a1=done.slice(-5).reverse().map(w=>`<li><b>${esc(WORLDS[w].n)}</b> ${GOALS[w].c.map(esc).join(" · ")}</li>`).join(""),
-  a2=md.map(id=>{const g=kxGrade(cxPct(id,st.c))||"C";return `<li><i class="adgr g${g}">${g}</i><b>${esc(CITY[id].t)}</b> ${esc(CITY[id].can)}</li>`}).join("");
- return `<div class="adc"><h3>Cosa sa fare in inglese</h3>${a2?`<div class="adcw" style="--c:${AD_W[1].c}">🏙️ Ciap City · A2</div><ul class="adcan">${a2}</ul>`:""}${a1?`<div class="adcw" style="--c:${AD_W[0].c}">🏝️ L'isola · A1${done.length>5?` <small>ultimi 5 di ${done.length} mondi</small>`:""}</div><ul class="adcan">${a1}</ul>`:""}${!a1&&!a2?`<p class="adnote">Qui compare in parole semplici cosa ${esc(S.name||"")} sa fare davvero, per esempio «sa ordinare al bar» o «sa raccontare cosa ha fatto ieri». Si riempie a ogni mondo e a ogni missione completata.</p>`:""}</div>`}
+  li=id=>{const g=kxGrade(cxPct(id,st.c))||"C",M=kxM(id);return `<li><i class="adgr g${g}">${g}</i><b>${esc(M.t)}</b> ${esc(M.can)}</li>`},a2=md.map(li).join(""),b1=bd.map(li).join("");
+ return `<div class="adc"><h3>Cosa sa fare in inglese</h3>${b1?`<div class="adcw" style="--c:${AD_W[2].c}">🌍 Ciap World · B1</div><ul class="adcan">${b1}</ul>`:""}${a2?`<div class="adcw" style="--c:${AD_W[1].c}">🏙️ Ciap City · A2</div><ul class="adcan">${a2}</ul>`:""}${a1?`<div class="adcw" style="--c:${AD_W[0].c}">🏝️ L'isola · A1${done.length>5?` <small>ultimi 5 di ${done.length} mondi</small>`:""}</div><ul class="adcan">${a1}</ul>`:""}${!a1&&!a2&&!b1?`<p class="adnote">Qui compare in parole semplici cosa ${esc(S.name||"")} sa fare davvero, per esempio «sa ordinare al bar» o «sa raccontare cosa ha fatto ieri». Si riempie a ogni mondo e a ogni missione completata.</p>`:""}</div>`}
 function adHard(s){return Object.entries((s||S).wm||{}).filter(([k,r])=>r.n>=3&&r.m<2.5).sort((a,b)=>(a[1].ok/a[1].n)-(b[1].ok/b[1].n)).map(([k])=>k.split("|")[1])}
 function adHomeHTML(st){const nm=esc(S.name||"");let main;
- if(st.pass){const id=st.cx||CX_ORDER.filter(x=>st.c.city[x]>0).slice(-1)[0]||"food",M=CITY[id];
-  main=`<div class="adc"><h3>La sfida della settimana</h3><div class="adnx"><span class="adnxi">${CKIC[id]}</span><div><b>${esc(M.t)}</b><p>${esc(fillN(AD_HOME[id]||""))}</p></div></div>
+ if(st.pass){const id=st.cx||st.wx||CW_ORDER.filter(x=>st.c.world[x]>0).slice(-1)[0]||CX_ORDER.filter(x=>st.c.city[x]>0).slice(-1)[0]||"food",M=kxM(id);
+  main=`<div class="adc"><h3>La sfida della settimana</h3><div class="adnx"><span class="adnxi">${CKIC[id]||M.ic}</span><div><b>${esc(M.t)}</b><p>${esc(fillN(AD_HOME[id]||""))}</p></div></div>
    ${(M.keys||[]).length?`<div class="adpat"><small>Le frasi modello</small>${M.keys.map(k=>`<span>${esc(fillN(k))}</span>`).join("")}</div>`:""}
    ${(()=>{const ln=M.tasks.map(x=>x.say).filter(x=>typeof x==="string"&&x.length<90).slice(0,4);return ln.length?`<div class="adpat"><small>Ascoltate e rispondete insieme</small></div><div class="adkeys">${ln.map(k=>`<button class="adsay" data-say="${esc(fillN(k))}">🔊 ${esc(fillN(k))}</button>`).join("")}</div>`:""})()}<p class="adnote">Toccate una frase per sentirla. Non serve sapere l'inglese: basta ripeterla insieme.</p></div>`}
  else{const nx=(()=>{try{return nextLevelAction()}catch(e){return null}})(),w=nx?nx.world:(S.world||0),W=WORLDS[w],P=nx&&LEVEL_PLAN[nx.level],Gd=GOALS[w];
@@ -17858,8 +18079,8 @@ function adBindTabs(root,set){const show=i=>{set(i);root.querySelectorAll("[data
  root.querySelectorAll("[data-adt]").forEach(b=>b.onclick=()=>{try{SFX.tap&&SFX.tap()}catch(e){}show(+b.dataset.adt);scrollTo(0,0)})}
 function adSayBind(root){root.querySelectorAll(".adsay").forEach(b=>b.onclick=()=>{say(b.dataset.say);b.classList.add("hit")})}
 function adReport(st){const w=adWeek();return [`Ciap English · ${S.name} · ${pgD(today())}`,`Livello stimato: ${st.lv} (quadro europeo)`,
- ...st.stops.slice(0,2).map(s=>`${s.k} ${s.n}: ${s.m}`),`Questa settimana: ${fmt(w.sec)} di gioco in ${w.days} giorni${w.cl.length?`, ${w.cl.length} missioni`:""}`,
- st.cx?`Prossima missione: ${CITY[st.cx].t}`:!st.pass?`Prova A1: ${st.wd}/20 mondi`:""].filter(Boolean).join("\n")}
+ ...st.stops.slice(0,st.b1?3:2).map(s=>`${s.k} ${s.n}: ${s.m}`),`Questa settimana: ${fmt(w.sec)} di gioco in ${w.days} giorni${w.cl.length?`, ${w.cl.length} missioni`:""}`,
+ st.cx?`Prossima missione: ${CITY[st.cx].t}`:st.wx?`Prossima tappa: ${CW[st.wx].st}, ${CW[st.wx].t}`:!st.pass?`Prova A1: ${st.wd}/20 mondi`:""].filter(Boolean).join("\n")}
 
 /* ---------- AREA GENITORI ---------- */
 {const pp0=parentPanel;parentPanel=function(){const again=!!app.querySelector(".adpar"),y=scrollY;pp0.apply(this,arguments);
@@ -17883,7 +18104,7 @@ function adReport(st){const w=adWeek();return [`Ciap English · ${S.name} · ${p
  on("adcopy",()=>{const t=adReport(st);try{navigator.clipboard.writeText(t).then(()=>toastTop("📋 Resoconto copiato: incollalo dove vuoi."),()=>modal(`<textarea class="tnames" rows="7">${esc(t)}</textarea><button class="btn" data-close>Ok</button>`))}catch(e){modal(`<textarea class="tnames" rows="7">${esc(t)}</textarea><button class="btn" data-close>Ok</button>`)}});
  on("adopenA2",()=>modal(`<h2 style="margin:0;font-size:20px">🏙️ Aprire Ciap City?</h2><p style="margin:0;text-align:left">Consigliato solo se ${nm} ha già un livello A1 sicuro. Le missioni di Ciap City sono in inglese vero, da A2. Potete richiuderla quando volete.</p><div class="row" style="justify-content:center"><button class="btn w" data-close>No</button><button class="btn" id="y">Sì, apri</button></div>`,m=>m.querySelector("#y").onclick=()=>{const c=cefr();c.A1={pass:true,pct:0,sk:[0,0,0,0],d:today(),n:0,skip:1};c.trk="A2";save();closeModal();toastTop("🏙️ Ciap City è aperta.");parentPanel()}));
  on("adcloseA2",()=>{const c=cefr();delete c.A1;c.trk="A1";save();toastTop("Ciap City richiusa: si apre con la Prova A1.");parentPanel()});
- on("adresA2",()=>modal(`<p style="margin:0;font-size:18px">Cancellare voti e missioni di Ciap City? Avatar e Prova A1 restano.</p><div class="row" style="justify-content:center"><button class="btn w" data-close>No</button><button class="btn p" id="y">Sì, da capo</button></div>`,m=>m.querySelector("#y").onclick=()=>{const c=cefr();c.city={};c.cityPct={};c.clog=[];save();closeModal();parentPanel()}));
+ on("adresA2",()=>modal(`<p style="margin:0;font-size:18px">Cancellare voti e missioni di Ciap City? Avatar e Prova A1 restano.</p><div class="row" style="justify-content:center"><button class="btn w" data-close>No</button><button class="btn p" id="y">Sì, da capo</button></div>`,m=>m.querySelector("#y").onclick=()=>{const c=cefr();c.city={};c.cityPct={};c.clog=(c.clog||[]).filter(x=>isCW(x.id));save();closeModal();parentPanel()}));
  root.querySelectorAll("[data-pid]").forEach(b=>b.onclick=()=>{if(b.classList.contains("on"))return;profSwitch(b.dataset.pid,false);parentPanel()});
  if(again)requestAnimationFrame(()=>scrollTo(0,y));else scrollTo(0,0)}}
 
@@ -17904,7 +18125,7 @@ function adClassHTML(){const d=profData(),groups=profGroups(d.list).map(g=>g[0])
  const weak=skAvg.length>1?skAvg.slice().sort((a,b)=>a.v-b.v)[0]:null;
  const hw={};ss.forEach(x=>x.hard.forEach(w=>hw[w]=(hw[w]||0)+1));const hard=Object.entries(hw).sort((a,b)=>b[1]-a[1]).filter(e=>e[1]>=(ss.length>=4?2:1)).slice(0,10);
  const nm=x=>esc(x.p.name);
- return pick+`<div class="adc"><h3>Dove si trova la classe</h3><div class="adboard">${AD_W.map(w=>`<div class="adcol ${w.k>"A2"?"lock":""}" style="--c:${w.c}"><h4><span>${w.ic}</span>${w.k}<small>${esc(w.n)}</small></h4>${col(w).map(x=>`<div class="adkid"><span class="adkav">${profAv(x.p,26)}</span><b>${nm(x)}</b><em>${x.st.lv}</em><i style="width:${x.st.cur.p}%"></i></div>`).join("")||`<p>${w.k>"A2"?"in arrivo":"—"}</p>`}</div>`).join("")}</div></div>
+ return pick+`<div class="adc"><h3>Dove si trova la classe</h3><div class="adboard">${AD_W.map(w=>`<div class="adcol ${w.k==="B2"?"lock":""}" style="--c:${w.c}"><h4><span>${w.ic}</span>${w.k}<small>${esc(w.n)}</small></h4>${col(w).map(x=>`<div class="adkid"><span class="adkav">${profAv(x.p,26)}</span><b>${nm(x)}</b><em>${x.st.lv}</em><i style="width:${x.st.cur.p}%"></i></div>`).join("")||`<p>${w.k==="B2"?"coming soon":"—"}</p>`}</div>`).join("")}</div></div>
   <div class="adc"><h3>Colpo d'occhio</h3><div class="adst">${Object.entries(lvC).map(([l,n])=>`<div><b>${n}</b><small>${l}</small></div>`).join("")}</div>
    <ul class="adins">${ready.length?`<li>🎓 <b>Pronti per la Prova A1:</b> ${ready.map(nm).join(", ")}</li>`:""}${idle.length?`<li>💤 <b>Fermi da più di 7 giorni:</b> ${idle.map(nm).join(", ")}</li>`:""}${never.length?`<li>🆕 <b>Non hanno ancora giocato:</b> ${never.map(nm).join(", ")}</li>`:""}
    ${weak?`<li>🎯 <b>Abilità più debole della classe:</b> ${weak.ic} ${weak.n} (${weak.v}%) · ${AD_TIP[weak.k]}</li>`:""}</ul>
@@ -17917,24 +18138,26 @@ function adLessonHTML(){return `<div class="adc"><h3>Che cosa facciamo oggi?</h3
    <button class="adlc" id="adlMed" style="--c:#ff9d2e"><span>🏫</span><b>Lezioni per le medie</b><small>per classe e argomento del programma: grammatica e lessico</small></button>
    <div class="adlc big" style="--c:${AD_W[1].c}"><span>🏙️</span><b>A2 · Missione di Ciap City alla LIM</b><small>la classe vive la missione insieme: dialoghi, annunci, messaggi, scrittura</small>
     <div class="admis">${CITY_LINES.map(l=>l.m.map(id=>`<button data-tmis="${id}" style="--lc:${l.c}"><i>${CKIC[id]}</i><b>${esc(CITY[id].t)}</b><small>${esc(l.n)} · ${esc(CITY[id].focus)}</small></button>`).join("")).join("")}</div></div>
-   <div class="adlc lock" style="--c:${AD_W[2].c}"><span>🌍</span><b>B1 · Ciap World</b><small>viaggi, podcast e dibattiti: in arrivo</small></div>
-   <div class="adlc lock" style="--c:${AD_W[3].c}"><span>🎓</span><b>B2 · Exam Room</b><small>simulazioni d'esame a tempo: in arrivo</small></div></div></div>`}
-/* sblocca tutti i mondi: isola A1 (tutti i livelli), Ciap City aperta anche senza Prova A1, tutte le missioni. Spegnendo si richiude solo ciò che lo sblocco aveva aperto */
+   <div class="adlc big" style="--c:${AD_W[2].c}"><span>🌍</span><b>B1 · Tappa di Ciap World alla LIM</b><small>articoli, interviste, dibattiti e scrittura di livello B1</small>
+    <div class="admis">${CW_ORDER.map(id=>`<button data-tmis="${id}" style="--lc:${CW[id].c}"><i>${CW[id].ic}</i><b>${esc(CW[id].t)}</b><small>${esc(CW[id].st)} · ${esc(CW[id].focus)}</small></button>`).join("")}</div></div>
+   <div class="adlc lock" style="--c:${AD_W[3].c}"><span>🎓</span><b>B2 · Exam Room</b><small>coming soon</small></div></div></div>`}
+/* sblocca tutti i mondi: isola A1 (tutti i livelli), Ciap City aperta anche senza Prova A1, tutte le missioni, Ciap World (B1). Spegnendo si richiude solo ciò che lo sblocco aveva aperto */
 function adUnlock(s,on){s.unlockAll=!!on;const c=s.cefr||(s.cefr={});if(on){if(!(c.A1&&c.A1.pass))c.A1={pass:true,pct:0,sk:[0,0,0,0],d:today(),n:0,skip:1,ua:1}}else if(c.A1&&c.A1.ua){delete c.A1;c.trk="A1"}return s}
 function adUnlockClass(cls,on){const d=profData();let n=0;d.list.filter(p=>cls==null||(p.cls||"")===cls).forEach(p=>{if(p.id===d.cur){adUnlock(S,on);save()}else{const x=profRead(p.id);if(!x)return;adUnlock(x,on);try{localStorage.setItem(pKey(p.id),JSON.stringify(x))}catch(e){}}n++});return n}
 {const c0=adClassHTML;adClassHTML=function(){const h=c0.apply(this,arguments),d=profData(),ss=d.list.filter(p=>AD_CLS==null||(p.cls||"")===AD_CLS);if(!ss.length)return h;
  const on=ss.filter(p=>{const x=p.id===d.cur?S:profRead(p.id);return x&&x.unlockAll}).length;
- return h+`<div class="adc"><h3>🔓 Mondi aperti per la classe</h3><p class="adnote" style="margin-top:0">${on?`Gioco libero attivo per ${on} su ${ss.length}.`:"Ora ogni alunno segue il percorso in ordine."} Con il gioco libero tutti i livelli dell'isola, Ciap City e tutte le missioni sono aperti: utile per fare in classe una missione insieme.</p><div class="row" style="flex-wrap:wrap;gap:8px"><button class="adbtn" id="adua1">🔓 Sblocca tutti i mondi${AD_CLS?" a "+esc(AD_CLS):""}</button>${on?`<button class="adbtn w" id="adua0">🔒 Richiudi (percorso in ordine)</button>`:""}</div></div>`}}
+ return h+`<div class="adc"><h3>🔓 Mondi aperti per la classe</h3><p class="adnote" style="margin-top:0">${on?`Gioco libero attivo per ${on} su ${ss.length}.`:"Ora ogni alunno segue il percorso in ordine."} Con il gioco libero tutti i livelli dell'isola, Ciap City e Ciap World sono aperti: utile per fare in classe una missione insieme.</p><div class="row" style="flex-wrap:wrap;gap:8px"><button class="adbtn" id="adua1">🔓 Sblocca tutti i mondi${AD_CLS?" a "+esc(AD_CLS):""}</button>${on?`<button class="adbtn w" id="adua0">🔒 Richiudi (percorso in ordine)</button>`:""}</div></div>`}}
 {const t0=teacherHome;teacherHome=function(){const r=t0.apply(this,arguments);const b1=$("#adua1"),b0=$("#adua0");
  if(b1)b1.onclick=()=>{const n=adUnlockClass(AD_CLS,true);toastTop(`🔓 Tutti i mondi aperti per ${n} alunni.`);teacherHome()};
  if(b0)b0.onclick=()=>{const n=adUnlockClass(AD_CLS,false);toastTop(`🔒 Percorso in ordine per ${n} alunni.`);teacherHome()};return r}}
 function adProgHTML(){const byS=[0,1,2,3].map(s=>WORLD_ORDER.filter(w=>w!==CIAPW&&WORLDS[w].st===s));
- return `<div class="adc"><h3>Il programma del viaggio</h3><p class="adnote" style="margin-top:0">Riferimento: Indicazioni Nazionali, livello A1 al termine della primaria e A2 al termine della secondaria di primo grado. Le prove seguono i formati Cambridge (Young Learners, Key, Preliminary, First).</p>${adJourney({stops:AD_W.map((w,i)=>Object.assign({},w,{st:i<2?"done":"lock",p:100,m:w.sub}))})}</div>
+ return `<div class="adc"><h3>Il programma del viaggio</h3><p class="adnote" style="margin-top:0">Riferimento: Indicazioni Nazionali, livello A1 al termine della primaria e A2 al termine della secondaria di primo grado. Le prove seguono i formati Cambridge (Young Learners, Key, Preliminary, First).</p>${adJourney({stops:AD_W.map((w,i)=>Object.assign({},w,{st:i<3?"done":"lock",p:100,m:w.sub}))})}</div>
   <div class="adc"><h3>🏝️ A1 · L'isola di Ciapin</h3><p class="adnote" style="margin-top:0">Ogni mondo ha 10 livelli: parole nuove, spelling, frasi, traduzione, ripasso e boss finale. Ascolto, lettura, scrittura e pronuncia in ogni livello.</p>
    ${byS.map((ws,s)=>`<div class="adstage" style="--c:${STAGES[s].c}"><b>${STAGES[s].n}</b><small>${STAGES[s].age} · ${PG_ST[s][1]}</small></div><div class="adchips">${ws.map(w=>`<span>${WORLDS[w].ic&&WORLDS[w].ic[0]!=="@"?WORLDS[w].ic+" ":""}${esc(WORLDS[w].n)}</span>`).join("")}</div>`).join("")}
    <p class="adnote">Alla fine: <b>Prova A1</b>, 20 domande sulle quattro abilità.</p></div>
   <div class="adc"><h3>🏙️ A2 · Ciap City</h3><div class="adprog">${CITY_LINES.map(l=>l.m.map(id=>`<div style="--lc:${l.c}"><i>${CKIC[id]}</i><div><b>#${CX_ORDER.indexOf(id)+1} ${esc(CITY[id].t)}</b><small><u>${esc(l.n)}</u> · ${esc(CITY[id].focus)}</small><p>${esc(CITY[id].can)}</p></div></div>`).join("")).join("")}</div></div>
-  <div class="adc"><h3>🌍 B1 · 🎓 B2</h3><p class="adnote" style="margin-top:0"><b>Ciap World (B1)</b>: viaggi, podcast, interviste e dibattiti con l'intelligenza artificiale. <b>Exam Room (B2)</b>: simulazioni d'esame a tempo con le quattro abilità e il livello stimato. In costruzione.</p></div>`}
+  <div class="adc"><h3>🌍 B1 · Ciap World</h3><p class="adnote" style="margin-top:0">Primo volo, 3 tappe. I voli 2 e 3 sono in arrivo.</p><div class="adprog">${CW_ORDER.map((id,i)=>`<div style="--lc:${CW[id].c}"><i>${CW[id].ic}</i><div><b>#${i+1} ${esc(CW[id].t)}</b><small><u>${esc(CW[id].st)}</u> · ${esc(CW[id].focus)}</small><p>${esc(CW[id].can)}</p></div></div>`).join("")}</div></div>
+  <div class="adc"><h3>🎓 B2 · Exam Room</h3><p class="adnote" style="margin-top:0">Coming soon.</p></div>`}
 function adRegHTML(){const d=tLoad(),h=d.hist||[];
  return `<div class="adc"><h3>Storico delle prove in classe</h3>${h.length?h.slice(0,10).map((x,i)=>`<button class="thist" data-th="${i}"><b>${esc(x.date)}</b> · ${esc(x.world)} · ${esc(x.level)} · ${esc(x.kindT)}<br><small>🏆 ${esc(x.top||"")}</small></button>`).join("")+`<div class="adrow"><button class="adbtn w" id="adcsv">⬇️ Scarica tutto (CSV)</button></div>`:`<p class="adnote" style="margin-top:0">Ancora nessuna prova. Le prove alla LIM compaiono qui con classifica e risultati.</p>`}</div>
   <div class="adc"><h3>Profili e classi</h3><p class="adnote" style="margin-top:0">Crea una classe da un elenco di nomi, esporta i profili su file per portarli dalla LIM ai tablet, azzera o elimina un percorso.</p><button class="adbtn w" id="adprof2">👥 Gestisci profili e classi</button></div>
@@ -17960,6 +18183,7 @@ function adTeachMission(id){if(!TSNAP)TSNAP=JSON.stringify(S);window.__tmis=1;co
 function adTmisEnd(){window.__tmis=0;tRestore();teacherHome()}
 {const sv0=save;save=function(){if(window.__tmis)return;return sv0.apply(this,arguments)}}
 {const f0=cityMap;cityMap=function(){if(window.__tmis)return adTmisEnd();return f0.apply(this,arguments)}}
+{const f0=ciapWorld;ciapWorld=function(){if(window.__tmis)return adTmisEnd();return f0.apply(this,arguments)}}
 {const f0=missionIntro;missionIntro=function(){if(window.__tmis)return adTmisEnd();return f0.apply(this,arguments)}}
 {const f0=pathHub;pathHub=function(){if(window.__tmis)return adTmisEnd();return f0.apply(this,arguments)}}
 {const f0=title;title=function(){if(window.__tmis)return adTmisEnd();return f0.apply(this,arguments)}}
