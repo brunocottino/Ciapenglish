@@ -13,6 +13,7 @@
 | 2026-12-13 | v188 |
 | 2026-12-21 | v196 |
 | 2026-12-30 | v234 |
+| 2026-12-31 | v237 |
 
 ## Altre regole
 - Non dare lo zip a ogni miglioramento.
